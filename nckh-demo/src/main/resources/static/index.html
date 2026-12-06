@@ -3,33 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#07396b">
-  <title>Cổng nghiên cứu sinh viên · UET</title>
+  <meta name="theme-color" content="#083653">
+  <title data-i18n="Cổng nghiên cứu sinh viên · UET">Cổng nghiên cứu sinh viên · UET</title>
+  <link rel="icon" type="image/webp" href="/images/uet.webp">
   <link rel="stylesheet" href="/css/app.css">
   <script type="module" src="/js/app.js"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Đến nội dung chính</a>
-  <header class="masthead">
-    <div class="masthead-inner">
-      <button class="menu-button" id="menu" aria-label="Mở điều hướng" aria-expanded="false">☰</button>
-      <a href="#home" class="brand">
-        <span class="brand-mark" aria-hidden="true">UET</span>
-        <span class="brand-text"><strong>Trường Đại học Công nghệ</strong><small>ĐẠI HỌC QUỐC GIA HÀ NỘI</small></span>
+  <a class="skip" href="#main" data-i18n="Đến nội dung chính">Đến nội dung chính</a>
+  <div class="shell" id="shell">
+    <div class="sidebar" id="sidebar">
+      <a href="#home" class="brand" aria-label="Cổng NCKH UET · Tổng quan" data-i18n-label="Cổng NCKH UET · Tổng quan">
+        <span class="brand-mark"><img src="/images/uet.webp" alt="" width="38" height="38"></span>
+        <span class="brand-text"><strong data-i18n="UET Nghiên cứu">UET Nghiên cứu</strong><small data-i18n="Trường Đại học Công nghệ">Trường Đại học Công nghệ</small></span>
       </a>
-      <div class="mast-actions" id="account-actions"><button class="button header-button" id="login-button">Đăng nhập</button></div>
+      <nav id="navigation" aria-label="Điều hướng chính" data-i18n-label="Điều hướng chính"></nav>
+      <div class="sidebar-foot" data-i18n="Đại học Quốc gia Hà Nội">Đại học Quốc gia Hà Nội</div>
     </div>
-  </header>
-  <div class="shell">
-    <aside id="sidebar" class="sidebar" aria-label="Menu chức năng">
-      <div class="sidebar-top"><span class="side-symbol" aria-hidden="true">✣</span><span><strong>Quản lý NCKH</strong><small>Cổng nghiên cứu sinh viên</small></span></div>
-      <nav id="navigation"></nav>
-      <div class="sidebar-foot">UET <span>·</span> Khoa Công nghệ thông tin</div>
-    </aside>
-    <main id="main" tabindex="-1"><div class="loading" role="status">Đang tải dữ liệu…</div></main>
+    <header class="masthead">
+      <button class="menu-button icon-button" id="menu" type="button" aria-label="Mở điều hướng" data-i18n-label="Mở điều hướng" aria-expanded="false" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <button class="sidebar-toggle icon-button" id="sidebar-toggle" type="button" aria-label="Thu gọn thanh điều hướng" aria-expanded="true" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m7-11-3 3 3 3"/>
+        </svg>
+      </button>
+      <a class="mobile-brand" href="#home" aria-label="Cổng NCKH UET · Tổng quan" data-i18n-label="Cổng NCKH UET · Tổng quan">
+        <img src="/images/uet.webp" alt="" width="36" height="36">
+        <strong data-i18n="UET Nghiên cứu">UET Nghiên cứu</strong>
+      </a>
+      <span class="mast-title" data-i18n="Cổng nghiên cứu sinh viên">Cổng nghiên cứu sinh viên</span>
+      <div class="mast-actions">
+        <select class="language-select" id="language" aria-label="Ngôn ngữ" data-i18n-label="Ngôn ngữ">
+          <option value="vi" lang="vi">Tiếng Việt</option>
+          <option value="en" lang="en">English</option>
+        </select>
+        <div class="account-actions" id="account-actions"></div>
+      </div>
+    </header>
+    <div class="menu-backdrop" id="menu-backdrop" hidden></div>
+    <main id="main" tabindex="-1"><div class="loading" role="status" data-i18n="Đang tải dữ liệu…">Đang tải dữ liệu…</div></main>
   </div>
   <dialog id="dialog" aria-labelledby="dialog-title">
-    <div class="dialog-top"><h2 id="dialog-title"></h2><button id="close-dialog" type="button" class="icon-button" aria-label="Đóng">×</button></div>
+    <div class="dialog-top"><h2 id="dialog-title"></h2><button id="close-dialog" type="button" class="icon-button" aria-label="Đóng" data-i18n-label="Đóng">×</button></div>
     <div id="dialog-content"></div>
   </dialog>
   <div class="toast" id="toast" role="status" hidden></div>

@@ -57,7 +57,7 @@ class SecurityConfig {
                 .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/v1/topics", "/api/v1/topics/{id}",
                     "/api/v1/periods", "/api/v1/periods/current").permitAll()
                 .requestMatchers("/api/**").authenticated()
-                .requestMatchers("/", "/index.html", "/css/**", "/js/**", "/actuator/health", "/favicon.ico").permitAll()
+                .requestMatchers("/", "/index.html", "/css/**", "/js/**", "/images/uet.webp", "/actuator/health", "/favicon.ico").permitAll()
                 .anyRequest().denyAll())
             .exceptionHandling(c -> c
                 .authenticationEntryPoint((req, res, error) -> error(res, 401, "Vui lòng đăng nhập."))

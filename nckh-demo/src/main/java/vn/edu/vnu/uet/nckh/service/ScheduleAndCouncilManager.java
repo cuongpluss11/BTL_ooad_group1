@@ -70,10 +70,10 @@ public class ScheduleAndCouncilManager {
     public Map<String,Object> candidates(String type) {
         require(Set.of("DEFENSE","APPEAL").contains(type),HttpStatus.BAD_REQUEST,"Loại hội đồng không hợp lệ.");
         var topics = type.equals("DEFENSE") ? db.list("""
-            SELECT t.topic_id,t.title,t.supervisor_id,p.defense_date,p.result_publish_date FROM research_topics t
+            SELECT t.topic_id,t.topic_code,t.title,t.supervisor_id,p.defense_date,p.result_publish_date FROM research_topics t
             JOIN research_periods p USING(period_id) WHERE t.status='IN_PROGRESS' AND p.status='DEFENSE_PHASE' ORDER BY t.topic_code
             """) : db.list("""
-            SELECT t.topic_id,t.title,t.supervisor_id,g.appeal_id FROM research_topics t JOIN grade_appeals g USING(topic_id)
+            SELECT t.topic_id,t.topic_code,t.title,t.supervisor_id,g.appeal_id FROM research_topics t JOIN grade_appeals g USING(topic_id)
             WHERE g.status='PENDING' ORDER BY t.topic_code
             """);
         return Map.of("topics",topics,"members",users.list("""

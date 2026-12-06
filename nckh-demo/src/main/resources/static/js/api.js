@@ -1,3 +1,4 @@
+import { t } from "./i18n.js";
 const base = "/api/v1";
 let csrfToken;
 
@@ -22,7 +23,7 @@ export async function api(path, { method = "GET", body, key } = {}) {
   const response = await fetch(base + path, { method, headers, body, cache: "no-store" });
   const text = await response.text();
   const data = text && response.headers.get("Content-Type")?.includes("json") ? JSON.parse(text) : null;
-  if (!response.ok) throw new ApiError(response.status, data?.message ?? "Yêu cầu chưa được thực hiện.");
+  if (!response.ok) throw new ApiError(response.status, t(data?.message ?? "Yêu cầu chưa được thực hiện."));
   return data;
 }
 
