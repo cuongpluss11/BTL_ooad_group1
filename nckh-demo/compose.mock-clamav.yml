@@ -1,0 +1,13 @@
+services:
+  backend:
+    environment:
+      SPRING_PROFILES_ACTIVE: demo,demo-mock-clamav
+    depends_on: !override
+      mysql:
+        condition: service_healthy
+      external-mock:
+        condition: service_started
+      mailpit:
+        condition: service_started
+  clamav:
+    profiles: [real-scanner]

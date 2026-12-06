@@ -1,0 +1,334 @@
+"""Run against a fresh, isolated NCKH Docker Compose stack."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+from http.cookiejar import CookieJar
+import json
+import subprocess
+import time
+from urllib.error import HTTPError
+from urllib.request import HTTPCookieProcessor, Request, build_opener
+from uuid import uuid4
+
+DEMO_PASSWORD = "Demo@123456"
+FILE = b"%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Count 0 /Kids [] >>\nendobj\n%%EOF\n"
+EICAR = b"X5O!P%@AP[4\\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*"
+VIETNAM = timezone(timedelta(hours=7))
+
+
+class Client:
+    def __init__(self, base, *, csrf_required=True):
+        self.base = base
+        self.opener = build_opener(HTTPCookieProcessor(CookieJar()))
+        self.csrf = None
+        self.csrf_required = csrf_required
+
+    def login(self, name, password=DEMO_PASSWORD, expected=200):
+        return self.call("POST", "/auth/login", {"username": name, "password": password}, expected=expected)
+
+    def call(self, method, path, data=None, *, expected=200, key=None, file=None):
+        headers = {"Accept": "application/json"}
+        body = None
+        if method != "GET" and self.csrf_required:
+            if not self.csrf:
+                self.csrf = self.call("GET", "/auth/csrf")["token"]
+            headers["X-CSRF-TOKEN"] = self.csrf
+        if key:
+            headers["Idempotency-Key"] = key
+        if file is not None:
+            boundary = uuid4().hex
+            headers["Content-Type"] = "multipart/form-data; boundary=" + boundary
+            marker = ("--" + boundary).encode()
+            parts = []
+            if data is not None:
+                parts.extend([marker, b'Content-Disposition: form-data; name="data"', b"Content-Type: application/json",
+                              b"", json.dumps(data).encode()])
+            filename = b"demo.txt" if file == EICAR else b"demo.pdf"
+            parts.extend([marker, b'Content-Disposition: form-data; name="file"; filename="' + filename + b'"',
+                          b"Content-Type: application/octet-stream", b"", file, marker + b"--", b""])
+            body = b"\r\n".join(parts)
+        elif data is not None:
+            headers["Content-Type"] = "application/json"
+            body = json.dumps(data).encode()
+        request = Request(self.base + path, body, headers, method=method)
+        try:
+            response = self.opener.open(request, timeout=18)
+        except HTTPError as response_error:
+            response = response_error
+        with response:
+            raw = response.read()
+            actual = response.status
+            allowed = (expected,) if isinstance(expected, int) else expected
+            assert actual in allowed, f"{method} {path}: expected {expected}, got {actual}: {raw[:400]!r}"
+            if expected == (200, 403, 409):
+                return actual
+            if not raw:
+                return None
+            return json.loads(raw) if "json" in response.headers.get("Content-Type", "") else raw
+
+    def sse(self):
+        return self.opener.open(Request(self.base + "/notifications/stream", headers={"Accept": "text/event-stream"}), timeout=10)
+
+
+def event(stream, name, data=None):
+    current = None
+    for _ in range(180):
+        line = stream.readline().decode().strip()
+        if not line and current is None:
+            continue
+        if line.startswith("event:"):
+            current = line[6:].strip()
+        elif current == name and line.startswith("data:"):
+            value = line[5:].strip()
+            if data is None or data == value:
+                return value
+        elif not line:
+            current = None
+    raise AssertionError(f"SSE did not deliver {name}")
+
+
+def wait_for(check, timeout=25):
+    end = time.monotonic() + timeout
+    while time.monotonic() < end:
+        value = check()
+        if value:
+            return value
+        time.sleep(0.3)
+    raise AssertionError("Timed out waiting for background state")
+
+
+def mysql(project, sql, allowed=0):
+    command = ["docker", "compose", "-p", project, "exec", "-T", "mysql", "sh", "-c",
+               'MYSQL_PWD="$MYSQL_PASSWORD" exec mysql -u nckh -D nckh_db -N -B -e "$1"', "nckh-check", sql]
+    result = subprocess.run(command, capture_output=True, text=True, timeout=20)
+    assert result.returncode == allowed, result.stderr
+    return result.stdout if allowed == 0 else result.stderr
+
+
+def run(args):
+    base = args.url.rstrip("/") + "/api/v1"
+    anonymous = Client(base)
+    assert anonymous.call("GET", "/topics")["total"] == 5, "Use a fresh demo DB."
+    assert anonymous.call("GET", "/periods/current")["period_id"] == "period-registration"
+    accounts = {name: Client(base) for name in ("sv01", "sv02", "gv01", "gv02", "hd01", "hd02", "hd03", "dean01", "admin01", "admin02")}
+    for name, client in accounts.items():
+        client.login(name)
+    sv, sv2, gv, gv2, hd1, hd2, hd3, dean, admin, admin2 = accounts.values()
+    sv.call("GET", "/admin/accounts", expected=403)
+    anonymous.call("GET", "/profile", expected=401)
+    assert set(dean.call("GET", "/auth/me")["roles"]) == {"DEAN", "LECTURER", "COUNCIL_MEMBER"}
+
+    # DS-01
+    bad = Client(base)
+    for _ in range(5):
+        failed = bad.login("sv03", "invalid", expected=401)
+    assert bad.login("sv03", expected=401) == failed
+    for _ in range(5):
+        assert bad.login("unknown_test_user", "invalid", expected=401) == failed
+    lock = mysql(args.project, "SELECT failed_login_attempts, TIMESTAMPDIFF(MINUTE,NOW(),locked_until) FROM accounts WHERE username='sv03'")
+    assert lock.strip().split("\t")[0] == "5" and int(lock.strip().split("\t")[1]) in (29, 30), lock
+    assert any("đăng nhập" in row["title"] for row in admin.call("GET", "/notifications"))
+    print("PASS DS-01: common 401, five attempts, 30-minute lock and alert", flush=True)
+
+    # DS-02
+    sv.call("PUT", "/profile", {"skills": ["Data analysis"], "researchInterests": ["IoT"]}, file=FILE)
+    profile = sv.call("POST", "/profile/sync")
+    assert profile["gpa"] == 3.72 and "Data analysis" in profile["skills_json"]
+    assert sv.call("PUT", "/profile", file=EICAR, expected=422)["message"]
+    assert sv.call("GET", "/profile")["cv_file_id"] == profile["cv_file_id"]
+    assert any(row["action_name"] == "FILE_MALWARE_BLOCKED" for row in admin.call("GET", "/admin/audit"))
+    print("PASS DS-02: read-only academic sync and real ClamAV blocking", flush=True)
+
+    # DS-03
+    proposed = gv.call("POST", "/topics", {"periodId": "period-proposal", "title": "NCKH demo approval",
+        "researchArea": "Data", "description": "Research objective", "maxQuota": 1}, file=FILE)["id"]
+    gv.call("POST", f"/evaluations/topics/{proposed}/approve", expected=403)
+    hd1.call("POST", f"/evaluations/topics/{proposed}/approve")
+    gv.call("PUT", f"/topics/{proposed}", {"title": "changed", "maxQuota": 5}, file=FILE, expected=409)
+    public = anonymous.call("GET", f"/topics/{proposed}")
+    assert public["is_core_locked"] and public["max_quota"] == 1
+    print("PASS DS-03: proposal, role and ownership, core fields locked", flush=True)
+
+    # DS-04
+    ids = []
+    for student in (sv, sv2):
+        key = uuid4().hex
+        result = student.call("POST", "/registrations/topics/topic-slot", key=key)
+        assert student.call("POST", "/registrations/topics/topic-slot", key=key) == result
+        student.call("POST", "/registrations/topics/topic-other", key=key, expected=409)
+        student.call("POST", "/registrations/topics/topic-other", key=uuid4().hex)
+        ids.append(result["registrationId"])
+    gv2.call("POST", f"/registrations/{ids[0]}/approve", expected=403)
+    with ThreadPoolExecutor(max_workers=20) as pool:
+        results = list(pool.map(lambda i: gv.call("POST", f"/registrations/{ids[i % 2]}/approve", expected=(200, 403, 409)), range(20)))
+    assert results.count(200) == 1, results
+    winner = None
+    outsider = None
+    for student in (sv, sv2):
+        records = {row["topic_id"]: row["status"] for row in student.call("GET", "/registrations")}
+        if records["topic-slot"] == "APPROVED":
+            assert records["topic-other"] == "CANCELLED"
+            winner = student
+        else:
+            outsider = student
+    assert winner is not None and outsider is not None
+    assert anonymous.call("GET", "/topics/topic-slot")["status"] == "FULL_QUOTA"
+    assert mysql(args.project, "SELECT COUNT(*) FROM student_period_memberships WHERE topic_id='topic-slot' AND is_active").strip() == "1"
+    print("PASS DS-04: idempotency, ownership, 20 approvals, one active membership", flush=True)
+
+    # Current period workspace, private materials and lecturer announcements.
+    workspace = "/workspaces/topic-slot"
+    assert winner.call("GET", "/workspaces/current")["topic_id"] == "topic-slot"
+    assert outsider.call("GET", "/workspaces/current", expected=204) is None
+    anonymous.call("GET", workspace, expected=401)
+    outsider.call("GET", workspace, expected=403)
+    gv2.call("GET", workspace, expected=403)
+    gv2.call("POST", workspace + "/files", file=FILE, expected=403)
+    winner.call("POST", "/registrations/topics/topic-other", key=uuid4().hex, expected=409)
+    file = gv.call("POST", workspace + "/files", file=FILE)["id"]
+    outsider.call("GET", workspace + "/files/" + file, expected=403)
+    winner.call("GET", "/topics/topic-slot/files/" + file, expected=404)
+    assert winner.call("GET", workspace + "/files/" + file) == FILE
+    assert all(row["file_id"] != file for row in anonymous.call("GET", "/topics/topic-slot")["guidance_files"])
+    announcement = {"title": "Research group schedule", "content": "Meet in the next lab session."}
+    winner.call("POST", workspace + "/announcements", announcement, expected=403)
+    gv2.call("POST", workspace + "/announcements", announcement, expected=403)
+    notice = gv.call("POST", workspace + "/announcements", announcement)["id"]
+    group = winner.call("GET", workspace)
+    assert group["topic"]["topic_id"] == "topic-slot" and len(group["members"]) == 1
+    assert any(row["file_id"] == file for row in group["materials"])
+    assert any(row["notification_id"] == notice for row in group["announcements"])
+    assert any(row["notification_id"] == notice for row in winner.call("GET", "/notifications"))
+    assert all(row["notification_id"] != notice for row in outsider.call("GET", "/notifications"))
+    gv.call("DELETE", workspace + "/files/" + file)
+    winner.call("GET", workspace + "/files/" + file, expected=404)
+    print("PASS workspace: one current topic, member-only materials, group-only announcements", flush=True)
+
+    # UC 2.5, 2.9, 2.16 and 2.18
+    report_input = {"reportType": "PERIODIC", "phaseNumber": 1, "note": "Progress"}
+    report = sv.call("POST", "/reports/topics/topic-report", report_input, file=FILE)["id"]
+    sv.call("POST", "/reports/topics/topic-report", report_input, file=FILE)
+    versions = {r["version_no"] for r in sv.call("GET", "/reports") if r["topic_id"] == "topic-report"}
+    assert versions == {1, 2}
+    gv2.call("PUT", f"/reports/{report}/evaluation", {"score": 9, "comment": "test"}, expected=403)
+    gv.call("PUT", f"/reports/{report}/evaluation", {"score": 8.5, "comment": "Good progress"})
+    assert any(r["process_score"] == 8.5 for r in sv.call("GET", "/reports"))
+    meeting = datetime.now(VIETNAM) + timedelta(days=1)
+    appointment_data = {"topicId": "topic-report", "lecturerId": "gv01", "startTime": meeting.strftime("%Y-%m-%dT%H:%M:%S"),
+        "endTime": (meeting + timedelta(minutes=40)).strftime("%Y-%m-%dT%H:%M:%S"),
+        "meetingMode": "OFFLINE", "location": "Room 302", "content": "Discuss report"}
+    appointment = sv.call("POST", "/appointments", appointment_data)["id"]
+    gv2.call("POST", f"/appointments/{appointment}/confirm", expected=403)
+    gv.call("POST", f"/appointments/{appointment}/confirm")
+    sv.call("POST", "/appointments", appointment_data, expected=409)
+    sv.call("POST", f"/appointments/{appointment}/cancel", {"reason": "Timetable updated"})
+    print("PASS reports and appointments: repeat uploads, object authorization, calendar conflict", flush=True)
+
+    # DS-05
+    initial = next(row for row in hd1.call("GET", "/evaluations/assigned") if row["topic_id"] == "topic-defense")
+    evaluation = {"score": 8, "comment": "Signed review", "version": initial["version"]}
+    saved = hd1.call("PUT", "/evaluations/topics/topic-defense", evaluation)
+    assert saved["version"] > initial["version"]
+    hd1.call("PUT", "/evaluations/topics/topic-defense", evaluation, expected=409)
+    assert hd2.call("PUT", "/evaluations/topics/topic-defense", {"score": 9, "comment": "Second review"})["completed"]
+    for client in (sv, anonymous, admin):
+        assert "final_defense_score" not in client.call("GET", "/topics/topic-defense")
+    assert gv.call("GET", "/topics/topic-defense")["final_defense_score"] == 8.5
+    print("PASS DS-05: @Version conflict, 100% panel, scores hidden before publication", flush=True)
+
+    # DS-06
+    assert sv.call("GET", "/appeals/topics/topic-appeal/window")["eligible"]
+    appeal = sv.call("POST", "/appeals/topics/topic-appeal", {"reason": "Check the calculation"}, file=FILE)["id"]
+    sv.call("POST", "/appeals/topics/topic-appeal", {"reason": "Second open appeal"}, file=FILE, expected=409)
+    payload = {"topicId": "topic-appeal", "type": "APPEAL", "memberIds": ["hd01"]}
+    dean.call("POST", "/councils/assignments", payload, expected=400)
+    dean.call("POST", "/councils/assignments", {**payload, "memberIds": ["hd02", "hd03"]})
+    assert not hd2.call("POST", f"/appeals/{appeal}/resolve", {"score": 8.2, "comment": "First review"})["completed"]
+    assert hd3.call("POST", f"/appeals/{appeal}/resolve", {"score": 8.8, "comment": "Second review"})["completed"]
+    assert sv.call("GET", "/topics/topic-appeal")["final_defense_score"] == 8.5
+    scores = mysql(args.project, "SELECT evaluation_round,score FROM evaluation_records WHERE topic_id='topic-appeal' ORDER BY evaluation_round,score")
+    assert "INITIAL_DEFENSE\t7.50" in scores and scores.count("APPEAL") == 2, scores
+    print("PASS DS-06: window, same-topic guard, independent panel and original result preserved", flush=True)
+
+    # DS-07
+    subject = "NCKH integration " + uuid4().hex[:8]
+    with sv.sse() as live:
+        event(live, "ready")
+        started = time.monotonic()
+        broadcast = admin.call("POST", "/notifications", {"title": subject, "content": "Demo notification", "channel": "BOTH"})["id"]
+        event(live, "notification", broadcast)
+        elapsed = time.monotonic() - started
+        assert elapsed < 1, f"SSE elapsed {elapsed:.3f}s"
+        mail = Client(args.mailpit)
+        wait_for(lambda: any(row["Subject"] == subject for row in mail.call("GET", "/api/v1/messages")["messages"]))
+        admin.call("POST", f"/notifications/{broadcast}/revoke")
+        event(live, "revoked", broadcast)
+        assert not any(row["notification_id"] == broadcast for row in sv.call("GET", "/notifications"))
+    print(f"PASS DS-07: SSE in {elapsed:.3f}s, Mailpit, revoke", flush=True)
+
+    # DS-08
+    admin.call("POST", "/admin/shifts/shift-demo/close")
+    mock = Client(args.wiremock, csrf_required=False)
+    mapping = str(uuid4())
+    override = {"id": mapping, "priority": 1, "request": {"method": "POST", "urlPath": "/faculty/sync"},
+        "response": {"status": 503}}
+    mock.call("POST", "/__admin/mappings", override, expected=201)
+    try:
+        now = datetime.now(VIETNAM)
+        stamp = lambda dt: dt.strftime("%Y-%m-%dT%H:%M:%S")
+        shift = admin.call("POST", "/admin/shifts", {"periodId": "period-registration", "shiftName": "DS08",
+            "openTime": stamp(now + timedelta(seconds=2)), "closeTime": stamp(now + timedelta(seconds=9))})["id"]
+        def task(status, minimum=0):
+            return next((row for row in admin.call("GET", "/admin/faculty-sync")
+                if row["shift_id"] == shift and row["status"] == status and row["retry_count"] >= minimum), None)
+        retry = wait_for(lambda: task("PENDING", 1))
+        mock.call("PUT", f"/__admin/mappings/{mapping}", {**override, "response": {"status": 422}})
+        failed = wait_for(lambda: task("FAILED_INTERVENTION_REQUIRED"))
+        assert failed["idempotency_key"] == retry["idempotency_key"]
+        mock.call("DELETE", f"/__admin/mappings/{mapping}")
+        admin.call("POST", f"/admin/faculty-sync/{failed['task_id']}/retry")
+        assert wait_for(lambda: task("COMPLETED"))["idempotency_key"] == retry["idempotency_key"]
+    finally:
+        mock.call("DELETE", f"/__admin/mappings/{mapping}", expected=(200, 404))
+    print("PASS DS-08: scheduled close, 503 retry, 422 intervention, stable idempotency key", flush=True)
+
+    # DS-09
+    with sv2.sse() as live:
+        event(live, "ready")
+        admin.call("POST", "/admin/accounts/sv02/lock", {"reason": "Session revocation test"})
+        event(live, "session-ended")
+        sv2.call("GET", "/auth/me", expected=401)
+    admin.call("POST", "/admin/accounts/admin02/lock", {"reason": "Last-admin test"})
+    admin.call("POST", "/admin/accounts/admin01/lock", {"reason": "Must fail"}, expected=409)
+    admin2.call("GET", "/admin/accounts", expected=401)
+    print("PASS DS-09: revoke persisted session and SSE, keep one active admin", flush=True)
+
+    # DS-10
+    logs = admin.call("GET", "/admin/audit")
+    assert any(row.get("new_data_value", {}).get("score") == "[MASKED]" for row in logs
+        if isinstance(row.get("new_data_value"), dict))
+    assert "append-only" in mysql(args.project, "UPDATE audit_logs SET outcome='EDITED' LIMIT 1", allowed=1)
+    assert "append-only" in mysql(args.project, "DELETE FROM audit_logs LIMIT 1", allowed=1)
+    count = mysql(args.project, "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name<>'flyway_schema_history'")
+    assert count.strip() == "27"
+    print("PASS DS-10: masked audit, immutable triggers, 27 business tables", flush=True)
+
+    now = datetime.now(VIETNAM)
+    milestones = ("proposalStart", "proposalEnd", "approvalEnd", "registrationStart", "registrationEnd",
+                  "reportDeadline", "defenseDate", "resultPublishDate")
+    dates = {key: (now + timedelta(days=index + 1)).strftime("%Y-%m-%dT%H:%M:%S")
+             for index, key in enumerate(milestones)}
+    new_period = dean.call("POST", "/periods", {"name": "Next research period", "academicYear": "2026–2027", **dates})["id"]
+    assert anonymous.call("GET", "/periods/current")["period_id"] == new_period
+    assert winner.call("GET", "/workspaces/current", expected=204) is None
+    assert winner.call("GET", workspace)["topic"]["topic_id"] == "topic-slot"
+    print("PASS current period: publishing switches the calendar while enrolled members can still open the previous workspace", flush=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--url", default="http://127.0.0.1:8180")
+    parser.add_argument("--mailpit", default="http://127.0.0.1:8125")
+    parser.add_argument("--wiremock", default="http://127.0.0.1:8192")
+    parser.add_argument("--project", default="nckh-qa")
+    run(parser.parse_args())

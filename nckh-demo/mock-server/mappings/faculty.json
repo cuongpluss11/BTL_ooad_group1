@@ -1,0 +1,19 @@
+{
+  "id": "4158db38-9286-4859-af18-ba41164ec3a3",
+  "request": {
+    "method": "POST",
+    "urlPath": "/faculty/sync",
+    "headers": {
+      "Idempotency-Key": {
+        "matches": ".+"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {"Content-Type": "application/json; charset=UTF-8"},
+    "jsonBody": {
+      "accepted": true
+    }
+  }
+}
