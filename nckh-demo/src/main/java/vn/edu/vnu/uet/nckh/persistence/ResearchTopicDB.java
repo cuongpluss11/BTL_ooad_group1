@@ -234,6 +234,13 @@ public class ResearchTopicDB extends SqlStore {
             """);
     }
 
+    public List<Map<String,Object>> listShiftSchedule(String periodId) {
+        return list("""
+            SELECT shift_id,shift_name,open_time,close_time,status FROM registration_shifts
+            WHERE period_id=? ORDER BY open_time,shift_id
+            """, periodId);
+    }
+
     public List<Map<String,Object>> listShifts() {
         return list("""
             SELECT s.*,p.period_name,(SELECT COUNT(*) FROM shift_topics st WHERE st.shift_id=s.shift_id) topic_count

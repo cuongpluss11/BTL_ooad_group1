@@ -1,7 +1,7 @@
 # Baseline Log 17 — Cài đặt và nhật ký triển khai Cổng NCKH UET
 
 - **Dự án:** Hệ thống quản lý sinh viên nghiên cứu khoa học, Nhóm 1, Trường Đại học Công nghệ, ĐHQGHN.
-- **Phạm vi:** Từ commit đầu tiên có mã nguồn và Docker Compose đến các thay đổi đã thực hiện trong workspace ngày 06/12/2026.
+- **Phạm vi:** Từ commit đầu tiên có mã nguồn và Docker Compose đến các thay đổi đã thực hiện trong workspace ngày 07/12/2026.
 - **Nguồn đối chiếu:** [Baseline Log 16](16-DEMO-IMPLEMENTATION-PLAN.md), commit `9ab3c03` của repository này, mã đang chạy trong `assignment-03-nckh/nckh-demo` và các log build còn lưu dưới `nckh-demo/target`.
 
 ## 1. Mốc khởi tạo và bằng chứng
@@ -48,7 +48,7 @@ Dockerfile chép `pom.xml` và chạy `mvn -B dependency:go-offline` trước kh
 | Phần | Cài đặt tại mốc `9ab3c03` |
 | --- | --- |
 | Khởi động và cấu hình | `NckhApplication.java`, `application.yml`, `Dockerfile`, `docker-compose.yml` và các cấu hình TLS, ClamAV mô phỏng. Spring Boot phục vụ API và tài nguyên web tĩnh. |
-| CSDL | Flyway `V1` tạo 27 bảng nghiệp vụ, khóa ngoại, khóa thành viên đang hoạt động và trigger bảo vệ nhật ký. `V2` nạp 11 tài khoản demo, 6 đề tài, 5 đợt và dữ liệu trình diễn. `V3` bổ sung phạm vi vòng phúc khảo và phiên bản báo cáo. `V4` thêm đợt hiện hành và thông báo theo đề tài. `V5` nạp 3 tham số động khóa đăng nhập vào `system_configs`. |
+| CSDL | Flyway `V1` tạo 27 bảng nghiệp vụ, khóa ngoại, khóa thành viên đang hoạt động và trigger bảo vệ nhật ký. `V2` nạp 11 tài khoản demo, 6 đề tài, 5 đợt và dữ liệu trình diễn. `V3` bổ sung phạm vi vòng phúc khảo và phiên bản báo cáo. `V4` thêm đợt hiện hành và thông báo theo đề tài. `V5` nạp 3 tham số động khóa đăng nhập vào `system_configs`. `V6` đổi tên ca mẫu thành `Ca đăng ký mẫu`. |
 | API và phân quyền | Các lớp dưới `api/controller` nhận yêu cầu, các manager trong `service` kiểm tra nghiệp vụ. Xác thực DB với BCrypt, token phiên trong cookie, CSRF, kiểm tra quyền theo vai trò và theo đối tượng, nhật ký kiểm toán. |
 | Luồng sinh viên và giảng viên | Tra cứu đề tài, hồ sơ và đồng bộ học vụ, đề xuất, đăng ký, duyệt/hủy phân công, đặt hẹn, quản lý nhóm, tài liệu, thông báo, nộp và theo dõi báo cáo. |
 | Hội đồng và điều phối | Duyệt đề tài, công bố đợt, phân công hội đồng, chấm nghiệm thu, phúc khảo, ca đăng ký, quản lý tài khoản, nhật ký và thông báo chung. |
@@ -107,6 +107,13 @@ Thêm log 17 vào chỉ mục baseline và ghi quy tắc cập nhật trong `AGE
 | Tài liệu phân công & hướng dẫn Docker | `[Quản trị dự án]` | Thêm tài liệu phân chia hiện thực hóa 19 UC / 192 sơ đồ và bổ sung Mục 7 hướng dẫn chạy `nckh-demo` bằng Docker (`docker compose up -d --build`, `compose.mock-clamav.yml`, `mvn test`, `check-demo.py`). | `doc/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md`. |
 | Cập nhật `README.md` & sửa mã hóa `AGENTS.md` | `[Mở rộng Demo/UX]` | Bổ sung badges và bảng **Công nghệ sử dụng** chi tiết vào `nckh-demo/README.md`, cập nhật đường dẫn thư mục `BTL_ooad_group1/nckh-demo`, bổ sung mô tả migration `V5`, các UC/NFR mở rộng, 17 kiểm chứng `check-demo.py` và lệnh đo tải `k6`; sửa lại UTF-8 cho `nckh-demo/AGENTS.md`. | `nckh-demo/README.md`, `nckh-demo/AGENTS.md`. |
 | Đồng bộ quy tắc nhóm `.agent/` | `[Quản trị dự án]` | Đưa thư mục quy tắc làm việc `.agent/rule/` lên kho GitHub để các thành viên dùng chung quy chuẩn baseline logs, formatting và rà soát tài liệu. | `.agent/rule/{always-reread-working-doc,gdocs-doc-formatting,humanizer,use-baseline-logs}.md`. |
+
+### 4.8. 07/12/2026 — `[Mở rộng Demo/UX]` Đồng bộ trạng thái ca đăng ký Việt/Anh
+
+- `GET /api/v1/periods/current` trả trạng thái từng ca đã lưu trong CSDL. Trang Tổng quan hiển thị tình trạng đăng ký trong đợt. Trang Lịch NCKH hiển thị từng ca cùng giờ mở, giờ đóng theo lịch và trạng thái thực tế. Khi quản trị viên đóng ca, bảng quản trị cập nhật sau khi yêu cầu thành công. Các màn hình đăng ký đang hiển thị kiểm tra thay đổi mỗi 5 giây.
+- Nhãn Việt/Anh của bộ lọc, thẻ đề tài, chi tiết đề tài và bảng trạng thái dùng chung bộ nhãn. Flyway tự áp dụng `V6__rename_demo_registration_shift.sql` để bỏ chữ “đang mở” khỏi tên ca mẫu trên bản cài mới và bản nâng cấp.
+- Tệp chính gồm `ScheduleAndCouncilApiController.java`, `ResearchPeriodDTO.java`, `ResearchTopicDB.java`, `ScheduleAndCouncilManager.java`, `static/js/{app,ui,research,oversight,messages-en}.js` và `scripts/check-demo.py`.
+- Maven chạy đạt 11/11 kiểm thử. Kiểm tra cú pháp JavaScript và Python thành công. Chromium với Spring Boot và MySQL riêng xác nhận trạng thái Việt/Anh, đóng thủ công trước hạn, cập nhật trên trang đang mở, ẩn nút đăng ký và đổi hồ sơ đang chờ sang đã từ chối. API công khai cũng trả đúng trạng thái khi tạo, hủy, mở tự động và đóng tự động. Bước `mvn package` dừng ở plugin đóng gói JAR do lỗi tải phụ thuộc từ Maven Central.
 
 ## 5. Cách cập nhật log khi sửa mã
 

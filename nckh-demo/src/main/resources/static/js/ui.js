@@ -11,17 +11,21 @@ const statuses = {
   UNASSIGNED: "Đã hủy phân công", IN_PROGRESS: "Đang thực hiện", UNDER_EVALUATION: "Đang nghiệm thu",
   EVALUATED: "Đã chấm", UNDER_APPEAL: "Đang phúc khảo", UNDER_REVIEW: "Đang phúc khảo", RESOLVED: "Đã giải quyết",
   PUBLISHED: "Đã công bố", UPCOMING: "Sắp mở", OPEN: "Đang mở", CLOSED: "Đã đóng",
-  PROPOSAL_OPEN: "Đang nhận đề xuất", REGISTRATION_OPEN: "Đang đăng ký", IN_EXECUTION: "Đang nghiên cứu",
+  PROPOSAL_OPEN: "Đang nhận đề xuất", REGISTRATION_OPEN: "Giai đoạn đăng ký", IN_EXECUTION: "Đang nghiên cứu",
   DEFENSE_PHASE: "Nghiệm thu", RESULTS_PUBLISHED: "Đã công bố điểm", SUMMARIZED: "Đã tổng hợp", CONFIRMED: "Đã xác nhận",
   ON_TIME: "Đúng hạn", LATE: "Nộp trễ", NOT_SUBMITTED: "Chưa nộp", COMPLETED: "Hoàn thành",
   FAILED_INTERVENTION_REQUIRED: "Cần xử lý", FAILED: "Thất bại", SUCCESS: "Thành công", DRAFT: "Bản nháp",
-  NEW: "Mới tiếp nhận"
+  NEW: "Mới tiếp nhận", ACCEPTING_REGISTRATIONS: "Đang nhận đăng ký", NO_REGISTRATION_SHIFT: "Chưa có ca đăng ký"
 };
-const positive = new Set(["APPROVED", "ACTIVE", "IN_PROGRESS", "ON_TIME", "COMPLETED", "OPEN", "CONFIRMED", "RESOLVED", "SUCCESS", "SUMMARIZED"]);
+const positive = new Set(["APPROVED", "ACTIVE", "IN_PROGRESS", "ON_TIME", "COMPLETED", "OPEN", "CONFIRMED", "RESOLVED", "SUCCESS", "SUMMARIZED",
+  "ACCEPTING_REGISTRATIONS"]);
 const negative = new Set(["REJECTED", "LOCKED", "FAILED", "FAILED_INTERVENTION_REQUIRED", "LATE", "NOT_SUBMITTED"]);
 const warning = new Set(["PENDING", "PENDING_APPROVAL", "FULL_QUOTA", "UNDER_APPEAL", "UNDER_REVIEW", "NEW"]);
+const statusLabel = (value) => t(statuses[value] ?? value ?? "—");
+export const statusOptions = (...values) => values.map(value => [value, statusLabel(value)]);
 export const badge = (value) => '<span class="pill ' + (positive.has(value) ? "positive" : negative.has(value) ? "negative" :
-  warning.has(value) ? "warning" : "neutral") + '">' + h(t(statuses[value] ?? value ?? "—")) + "</span>";
+  warning.has(value) ? "warning" : "neutral") + '">' + h(statusLabel(value)) + "</span>";
+export const topicBadge = (topic) => badge(topic.status === "APPROVED" && topic.is_registration_open ? "ACCEPTING_REGISTRATIONS" : topic.status);
 
 export function parseDate(value) {
   if (!value) return null;

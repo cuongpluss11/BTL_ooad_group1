@@ -9,6 +9,7 @@ import vn.edu.vnu.uet.nckh.api.dto.Actions.Identifier;
 import vn.edu.vnu.uet.nckh.api.dto.PeriodSummaryDTO;
 import vn.edu.vnu.uet.nckh.api.dto.ResearchPeriodDTO;
 import vn.edu.vnu.uet.nckh.api.dto.ResearchPeriodDTO.CouncilCandidatesDTO;
+import vn.edu.vnu.uet.nckh.api.dto.ResearchPeriodDTO.ShiftScheduleEntry;
 import vn.edu.vnu.uet.nckh.security.PrincipalAccount;
 import vn.edu.vnu.uet.nckh.service.ScheduleAndCouncilManager;
 import vn.edu.vnu.uet.nckh.service.ScheduleAndCouncilManager.*;
@@ -28,7 +29,9 @@ class ScheduleAndCouncilApiController {
     @GetMapping("/periods/current")
     ResponseEntity<ResearchPeriodDTO> currentPeriod() {
         var period = schedule.currentPeriod();
-        return period == null ? ResponseEntity.noContent().build() : ResponseEntity.ok(ResearchPeriodDTO.from(period));
+        if (period == null) return ResponseEntity.noContent().build();
+        var shifts = schedule.shiftSchedule((String) period.get("period_id")).stream().map(ShiftScheduleEntry::from).toList();
+        return ResponseEntity.ok(ResearchPeriodDTO.from(period, shifts));
     }
 
     @PostMapping("/periods") @PreAuthorize("hasRole('DEAN')")

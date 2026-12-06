@@ -20,8 +20,23 @@ public record ResearchPeriodDTO(
     @JsonProperty("defense_date") LocalDateTime defenseDate,
     @JsonProperty("result_publish_date") LocalDateTime resultPublishDate,
     String status,
-    @JsonProperty("schedule_version") Long scheduleVersion
+    @JsonProperty("schedule_version") Long scheduleVersion,
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    @JsonProperty("registration_shifts") List<ShiftScheduleEntry> registrationShifts
 ) {
+    public record ShiftScheduleEntry(
+        @JsonProperty("shift_id") String shiftId,
+        @JsonProperty("shift_name") String shiftName,
+        @JsonProperty("open_time") LocalDateTime openTime,
+        @JsonProperty("close_time") LocalDateTime closeTime,
+        String status
+    ) {
+        public static ShiftScheduleEntry from(Map<String, Object> row) {
+            return new ShiftScheduleEntry(str(row, "shift_id"), str(row, "shift_name"), time(row, "open_time"),
+                time(row, "close_time"), str(row, "status"));
+        }
+    }
+
     @JsonInclude(JsonInclude.Include.NON_NULL)
     public record CandidateTopicDTO(
         @JsonProperty("topic_id") String topicId,
@@ -58,12 +73,16 @@ public record ResearchPeriodDTO(
     }
 
     public static ResearchPeriodDTO from(Map<String, Object> row) {
+        return from(row, null);
+    }
+
+    public static ResearchPeriodDTO from(Map<String, Object> row, List<ShiftScheduleEntry> registrationShifts) {
         return new ResearchPeriodDTO(
             str(row, "period_id"), str(row, "period_name"), str(row, "academic_year"),
             time(row, "proposal_start_date"), time(row, "proposal_end_date"), time(row, "approval_end_date"),
             time(row, "registration_start_date"), time(row, "registration_end_date"), time(row, "report_deadline"),
             time(row, "defense_date"), time(row, "result_publish_date"), str(row, "status"),
-            longVal(row, "schedule_version")
+            longVal(row, "schedule_version"), registrationShifts
         );
     }
 }

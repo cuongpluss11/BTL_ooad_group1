@@ -277,7 +277,16 @@ def run(args):
     print(f"PASS DS-07: SSE in {elapsed:.3f}s, Mailpit, revoke", flush=True)
 
     # DS-08
+    def public_shifts():
+        period = anonymous.call("GET", "/periods/current")
+        return {row["shift_id"]: row for row in period["registration_shifts"]}
+
+    before = public_shifts()["shift-demo"]
+    assert before["status"] == "OPEN" and datetime.fromisoformat(before["close_time"]) > datetime.now(VIETNAM).replace(tzinfo=None)
     admin.call("POST", "/admin/shifts/shift-demo/close")
+    after = public_shifts()["shift-demo"]
+    assert after["status"] == "CLOSED" and after["close_time"] == before["close_time"]
+    assert not anonymous.call("GET", "/topics/topic-other")["is_registration_open"]
     mock = Client(args.wiremock, csrf_required=False)
     mapping = str(uuid4())
     override = {"id": mapping, "priority": 1, "request": {"method": "POST", "urlPath": "/faculty/sync"},
@@ -292,6 +301,7 @@ def run(args):
             return next((row for row in admin.call("GET", "/admin/faculty-sync")
                 if row["shift_id"] == shift and row["status"] == status and row["retry_count"] >= minimum), None)
         retry = wait_for(lambda: task("PENDING", 1))
+        assert public_shifts()[shift]["status"] == "CLOSED"
         mock.call("PUT", f"/__admin/mappings/{mapping}", {**override, "response": {"status": 422}})
         failed = wait_for(lambda: task("FAILED_INTERVENTION_REQUIRED"))
         assert failed["idempotency_key"] == retry["idempotency_key"]
@@ -307,7 +317,7 @@ def run(args):
                    for row in admin.call("GET", "/admin/audit?action=FACULTY_SYNC_COMPLETED"))
     finally:
         mock.call("DELETE", f"/__admin/mappings/{mapping}", expected=(200, 404))
-    print("PASS DS-08: scheduled close, 503 retry, 422 intervention, stable idempotency key", flush=True)
+    print("PASS DS-08: public manual and scheduled close status, 503 retry, 422 intervention, stable idempotency key", flush=True)
 
     # DS-09
     with sv2.sse() as live:

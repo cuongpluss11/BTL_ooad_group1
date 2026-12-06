@@ -1,6 +1,6 @@
 import { t } from "./i18n.js";
 import { api, get, post, put, multipart, fileLink } from "./api.js";
-import { h, url, date, badge, page, panel, table, inline, btnLink, action, modal, form, field, textarea, select, upload,
+import { h, url, date, badge, statusOptions, page, panel, table, inline, btnLink, action, modal, form, field, textarea, select, upload,
   inputValues, done, confirmAction, reasonAction, empty, description, info, roleNames, state } from "./ui.js";
 
 const dateField = (label, name, required = true) => field(label, name, { type: "datetime-local", required });
@@ -82,8 +82,7 @@ async function councils({ arg }) {
       [topicHeading(row), type === "DEFENSE" ? date(row.defense_date) : t("Chờ phân công")]));
 }
 
-async function shifts() {
-  const [rows, periods, tasks] = await Promise.all([get("/admin/shifts"), get("/periods"), get("/admin/faculty-sync")]);
+function shifts({ data: [rows, periods, tasks] }) {
   const available = periods.filter(row => ["PUBLISHED", "PROPOSAL_OPEN", "REGISTRATION_OPEN"].includes(row.status));
   const create = action(t("Tạo ca đăng ký"), () => modal(t("Tạo ca đăng ký"), () => form(
     select(t("Đợt nghiên cứu"), "periodId", available.map(row => [row.period_id, row.period_name]), { placeholder: t("Chọn đợt") }),
@@ -120,7 +119,7 @@ async function shifts() {
     action(t("Hủy ca"), () => reasonAction(t("Hủy ca đăng ký"), (reason) => post(path + "/cancel", reason)), "danger small"));
   };
   return page(t("Ca đăng ký"), t("Tạo ca, điều phối chỉ tiêu và kiểm tra tiến trình đồng bộ Khoa."), create) +
-    table([t("Ca đăng ký"), t("Mở / đóng (UTC+7)"), t("Đề tài"), t("Trạng thái"), t("Thao tác")], rows.map(row => [
+    table([t("Ca đăng ký"), t("Lịch mở / đóng (UTC+7)"), t("Đề tài"), t("Trạng thái"), t("Thao tác")], rows.map(row => [
       '<strong>' + h(row.shift_name) + '</strong><br><small class="subtle">' + h(row.period_name) + '</small>',
       date(row.open_time) + '<br>' + date(row.close_time), h(row.topic_count), badge(row.status), control(row)
     ])) + '<div class="section-bar"><h2>' + h(t("Đồng bộ với Khoa")) + '</h2>' + action(t("Tải lại trạng thái"), () => done(t("Đã cập nhật trạng thái."))) + '</div>' +
@@ -137,7 +136,7 @@ async function accounts({ arg }) {
   const rows = await get("/admin/accounts?" + query);
   const filters = form(field(t("Tên hoặc tài khoản"), "q", { value: query.get("q"), required: false }) +
     select(t("Vai trò"), "role", roles, { value: query.get("role"), placeholder: t("Tất cả"), required: false }) +
-    select(t("Trạng thái"), "status", [["ACTIVE", t("Hoạt động")], ["LOCKED", t("Đã khóa")]],
+    select(t("Trạng thái"), "status", statusOptions("ACTIVE", "LOCKED"),
       { value: query.get("status"), placeholder: t("Tất cả"), required: false }), t("Lọc"), (element) => {
       location.hash = "#accounts/" + url(new URLSearchParams(inputValues(element)).toString());
     }, "filter");
@@ -243,9 +242,8 @@ async function errorReports({ arg = "" } = {}) {
   const query = new URLSearchParams(arg);
   const statusFilter = query.get("status") ?? "";
   const rows = await get("/admin/error-reports" + (statusFilter ? "?status=" + url(statusFilter) : ""));
-  const filters = form(select(t("Trạng thái"), "status", [
-    ["NEW", t("Mới tiếp nhận")], ["IN_PROGRESS", t("Đang thực hiện")], ["RESOLVED", t("Đã giải quyết")], ["REJECTED", t("Đã từ chối")]
-  ], { value: statusFilter, placeholder: t("Tất cả"), required: false }), t("Lọc"), (element) => {
+  const filters = form(select(t("Trạng thái"), "status", statusOptions("NEW", "IN_PROGRESS", "RESOLVED", "REJECTED"),
+    { value: statusFilter, placeholder: t("Tất cả"), required: false }), t("Lọc"), (element) => {
     const value = inputValues(element).status;
     location.hash = "#errorReports" + (value ? "/" + url("status=" + value) : "");
   }, "filter");

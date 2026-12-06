@@ -42,6 +42,8 @@ public class ScheduleAndCouncilManager {
 
     public Map<String,Object> currentPeriod() { return db.currentPeriod(); }
 
+    public List<Map<String,Object>> shiftSchedule(String periodId) { return db.listShiftSchedule(periodId); }
+
     @Transactional
     public String publish(String dean, PeriodInput input) {
         var dates = Arrays.asList(input.proposalStart(), input.proposalEnd(), input.approvalEnd(), input.registrationStart(),

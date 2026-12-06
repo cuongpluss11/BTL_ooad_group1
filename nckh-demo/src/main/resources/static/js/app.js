@@ -1,8 +1,8 @@
 import { getLanguage, getLocale, readPreference, savePreference, setLanguage, t } from "./i18n.js";
 import { ApiError, get, post } from "./api.js";
 import { h, url, state, has, roleNames, main, onRefresh, resetActions, toast, modal, form, field, select, inputValues,
-  action, btnLink, badge, empty, page, icon, parseDate } from "./ui.js";
-import { periodMilestones, researchViews } from "./research.js";
+  action, btnLink, topicBadge, empty, page, icon, parseDate } from "./ui.js";
+import { periodMilestones, periodBadges, researchViews } from "./research.js";
 import { oversightViews } from "./oversight.js";
 
 const links = [
@@ -22,6 +22,15 @@ const links = [
 ];
 const routes = Object.fromEntries(links.flatMap(([, items]) => items.map(item => [item[0], item])));
 const views = { ...researchViews, ...oversightViews, home };
+const liveDataLoaders = {
+  home: loadHome,
+  periods: () => get("/periods/current"),
+  topics: ({ arg }) => Promise.all([get("/topics?" + new URLSearchParams(arg)), get("/periods")]),
+  topic: ({ arg }) => get("/topics/" + url(arg)),
+  registrations: () => get("/registrations"),
+  applicants: () => get("/registrations/applicants"),
+  shifts: () => Promise.all([get("/admin/shifts"), get("/periods"), get("/admin/faculty-sync")])
+};
 const accountActions = document.querySelector("#account-actions");
 const shell = document.querySelector("#shell");
 const sidebar = document.querySelector("#sidebar");
@@ -30,9 +39,11 @@ const languagePicker = document.querySelector("#language");
 const menu = document.querySelector("#menu");
 const backdrop = document.querySelector("#menu-backdrop");
 const nav = document.querySelector("#navigation");
+const dialog = document.querySelector("#dialog");
 const compactLayout = window.matchMedia("(max-width: 880px)");
 let stream;
 let renderId = 0;
+let liveRefreshTimer;
 let studentTopic = null;
 let studentTopicRequest;
 const route = () => (location.hash.slice(1) || "home").split("/");
@@ -247,9 +258,7 @@ function login() {
 }
 
 export function topicCard(topic) {
-  const topicStatus = topic.status === "APPROVED" && topic.is_registration_open ?
-    '<span class="pill positive">' + h(t("Đang nhận đăng ký")) + '</span>' : badge(topic.status);
-  return '<article class="topic-card"><div class="card-top"><span>' + icon("book") + h(topic.topic_code) + '</span>' + topicStatus +
+  return '<article class="topic-card"><div class="card-top"><span>' + icon("book") + h(topic.topic_code) + '</span>' + topicBadge(topic) +
     '</div><div class="card-content"><p class="card-area">' + h(topic.research_area) + '</p>' +
     '<h3><a href="#topic/' + url(topic.topic_id) + '">' + h(topic.title) + '</a></h3><p class="card-supervisor">' +
     icon("user") + h(topic.supervisor_name) + '</p></div><div class="card-bottom"><span>' +
@@ -273,16 +282,20 @@ function calendarPreview(period) {
     '<a class="calendar-link" href="#periods">' + h(t("Xem lịch NCKH")) + icon("arrow") + '</a></aside>';
 }
 
-async function home() {
+async function loadHome() {
   const period = await get("/periods/current");
   const filter = period ? "?period=" + url(period.period_id) : "?period=none";
   const [catalog, open] = await Promise.all([get("/topics" + filter), get("/topics" + filter + "&status=APPROVED")]);
+  return { period, catalog, open };
+}
+
+function home({ data: { period, catalog, open } }) {
   const metric = (symbol, number, label) => '<div class="metric"><span class="metric-icon">' + icon(symbol) +
     '</span><div><strong>' + h(number) + '</strong><small>' + h(label) + '</small></div></div>';
   const featured = [...catalog.items].sort((a, b) => Number(b.is_registration_open) - Number(a.is_registration_open)).slice(0, 3);
   const introduction = state.actor ? t("Xin chào, {name}.", { name: state.actor.fullName }) :
     t("Tìm đề tài và theo dõi các mốc nghiên cứu khoa học tại UET.");
-  const periodSummary = period ? '<div class="hero-meta">' + h(t("Năm học")) + ' ' + h(period.academic_year) + badge(period.status) + '</div>' : "";
+  const periodSummary = period ? '<div class="hero-meta">' + h(t("Năm học")) + ' ' + h(period.academic_year) + periodBadges(period) + '</div>' : "";
 
   return '<div class="page-heading"><div><h1>' + h(t("Tổng quan")) + '</h1><p class="subtle">' + h(introduction) + '</p></div></div>' +
     '<div class="home-columns"><section class="hero" aria-labelledby="period-heading"><p class="hero-label">' + h(t("Đợt nghiên cứu hiện hành")) + '</p>' +
@@ -297,7 +310,7 @@ async function home() {
 
 const formFieldSelector = "form input[name], form select[name], form textarea[name]";
 
-function restoreFormFields(previous) {
+function restoreFormFields(previous, focused = -1) {
   main.querySelectorAll(formFieldSelector).forEach((field, index) => {
     const old = previous[index];
     if (!old || old.name !== field.name || old.type !== field.type) return;
@@ -307,11 +320,39 @@ function restoreFormFields(previous) {
       const selected = new Set(Array.from(old.selectedOptions, option => option.value));
       for (const option of field.options) option.selected = selected.has(option.value);
     } else field.value = old.value;
+    if (index === focused) field.focus({ preventScroll: true });
   });
+}
+
+function watchLiveView(id, view, context, load, initialData) {
+  let snapshot = JSON.stringify(initialData);
+  async function poll() {
+    if (id !== renderId) return;
+    try {
+      if (document.hidden || dialog.open) return;
+      const data = await load(context);
+      if (id !== renderId || document.hidden || dialog.open) return;
+      const next = JSON.stringify(data);
+      if (next === snapshot) return;
+      const fields = [...main.querySelectorAll(formFieldSelector)];
+      const focused = fields.indexOf(document.activeElement);
+      resetActions();
+      main.innerHTML = view({ ...context, data });
+      restoreFormFields(fields, focused);
+      snapshot = next;
+    } catch (error) {
+      if (id === renderId && error instanceof ApiError && error.status === 401 && state.actor)
+        await endSession(t("Phiên đăng nhập đã hết hạn."));
+    } finally {
+      if (id === renderId) liveRefreshTimer = setTimeout(poll, 5000);
+    }
+  }
+  liveRefreshTimer = setTimeout(poll, 5000);
 }
 
 async function render({ retainFormFields = false } = {}) {
   const id = ++renderId;
+  clearTimeout(liveRefreshTimer);
   const previous = retainFormFields ? [...main.querySelectorAll(formFieldSelector)] : [];
   let [path, arg, secondary] = route();
   let current = views[path] ? path : "home";
@@ -344,10 +385,16 @@ async function render({ retainFormFields = false } = {}) {
         // The course shortcut can fall back to the dedicated page if its lookup fails.
       });
     }
-    const result = await views[current]({ arg: arg ? decodeURIComponent(arg) : "", secondary: secondary ?? "", login, topicCard });
+    const view = views[current];
+    const context = { arg: arg ? decodeURIComponent(arg) : "", secondary: secondary ?? "", login, topicCard };
+    const load = liveDataLoaders[current];
+    const data = load ? await load(context) : undefined;
+    if (id !== renderId) return;
+    const result = await view({ ...context, data });
     if (id === renderId) {
       main.innerHTML = result;
       if (previous.length) restoreFormFields(previous);
+      if (load) watchLiveView(id, view, context, load, data);
     }
   } catch (error) {
     if (id !== renderId) return;

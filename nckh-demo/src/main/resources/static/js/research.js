@@ -1,6 +1,6 @@
 import { t } from "./i18n.js";
 import { api, get, post, put, multipart, fileLink } from "./api.js";
-import { h, url, state, has, date, badge, page, panel, info, table, inline, btnLink, action, modal, form, icon,
+import { h, url, state, has, date, badge, topicBadge, statusOptions, page, panel, info, table, inline, btnLink, action, modal, form, icon,
   field, textarea, select, upload, inputValues, done, confirmAction, reasonAction, empty, description } from "./ui.js";
 
 const arrayValues = (str) => String(str ?? "").split(",").map(item => item.trim()).filter(Boolean);
@@ -14,21 +14,28 @@ export const periodMilestones = [
   ["proposal_start_date", "Bắt đầu nhận đề xuất"],
   ["proposal_end_date", "Hạn đề xuất"],
   ["approval_end_date", "Hạn phê duyệt"],
-  ["registration_start_date", "Mở đăng ký"],
-  ["registration_end_date", "Đóng đăng ký"],
+  ["registration_start_date", "Mở cửa sổ đăng ký"],
+  ["registration_end_date", "Hạn cửa sổ đăng ký"],
   ["report_deadline", "Hạn báo cáo"],
   ["defense_date", "Nghiệm thu"],
   ["result_publish_date", "Công bố điểm"]
 ];
 
-async function topics({ arg, topicCard }) {
+export function periodBadges(period) {
+  const phase = badge(period.status);
+  if (period.status !== "REGISTRATION_OPEN") return phase;
+  const shifts = period.registration_shifts ?? [];
+  const status = ["OPEN", "UPCOMING", "CLOSED", "CANCELLED"].find(value => shifts.some(shift => shift.status === value));
+  return phase + badge(status ?? "NO_REGISTRATION_SHIFT");
+}
+
+function topics({ arg, topicCard, data: [catalog, periods] }) {
   const search = new URLSearchParams(arg);
-  const [catalog, periods] = await Promise.all([get("/topics?" + search), get("/periods")]);
   const filters = form(field(t("Từ khóa"), "q", { value: search.get("q"), required: false }) +
     select(t("Đợt nghiên cứu"), "period", periods.map(row => [row.period_id, row.period_name]),
       { value: search.get("period"), required: false, placeholder: t("Tất cả các đợt") }) +
-    select(t("Trạng thái"), "status", [["APPROVED", t("Đã duyệt")], ["FULL_QUOTA", t("Đủ chỉ tiêu")], ["IN_PROGRESS", t("Đang thực hiện")],
-      ["EVALUATED", t("Đã chấm")]], { value: search.get("status"), required: false, placeholder: t("Tất cả trạng thái") }), t("Tìm kiếm"),
+    select(t("Trạng thái"), "status", statusOptions("APPROVED", "FULL_QUOTA", "IN_PROGRESS", "EVALUATED"),
+      { value: search.get("status"), required: false, placeholder: t("Tất cả trạng thái") }), t("Tìm kiếm"),
     (element) => { location.hash = "#topics/" + url(new URLSearchParams(inputValues(element)).toString()); }, "filter");
   const pagination = (next, label) => {
     const copy = new URLSearchParams(search);
@@ -38,12 +45,11 @@ async function topics({ arg, topicCard }) {
   return page(t("Tra cứu đề tài"), t("Tìm theo tên đề tài, mã, lĩnh vực hoặc giảng viên hướng dẫn.")) + panel(filters) +
     '<div class="section-bar"><h2>' + h(t("Số đề tài: {count}", { count: catalog.total })) + '</h2>' + inline(
       catalog.page > 0 ? pagination(catalog.page - 1, t("Trang trước")) : "",
-      (catalog.page + 1) * catalog.pageSize < catalog.total ? pagination(catalog.page + 1, "Trang sau") : "") + '</div>' +
+      (catalog.page + 1) * catalog.pageSize < catalog.total ? pagination(catalog.page + 1, t("Trang sau")) : "") + '</div>' +
     (catalog.items.length ? '<div class="topic-grid">' + catalog.items.map(topicCard).join("") + '</div>' : empty(t("Không tìm thấy đề tài phù hợp.")));
 }
 
-async function topic({ arg, login }) {
-  const detail = await get("/topics/" + url(arg));
+function topic({ arg, login, data: detail }) {
   const register = () => {
     if (!state.actor) { login(); return; }
     const key = crypto.randomUUID();
@@ -54,7 +60,7 @@ async function topic({ arg, login }) {
     action(t("Đăng ký đề tài"), register, "") : "";
   return page(detail.title, detail.topic_code + " · " + detail.research_area, button) + panel(info([
     [t("Giảng viên hướng dẫn"), h(detail.supervisor_name)], [t("Đợt nghiên cứu"), h(detail.period_name)],
-    [t("Trạng thái"), badge(detail.status)], [t("Số lượng đăng ký đã duyệt"), h(detail.current_approved_students + " / " + detail.max_quota)],
+    [t("Trạng thái"), topicBadge(detail)], [t("Số lượng đăng ký đã duyệt"), h(detail.current_approved_students + " / " + detail.max_quota)],
     ...(detail.final_defense_score == null ? [] : [[t("Điểm nghiệm thu"), h(detail.final_defense_score) + " / 10"]])
   ])) + panel('<h2>' + h(t("Mô tả và mục tiêu")) + '</h2><p>' + h(detail.description_and_objectives) + '</p>' +
     (detail.selection_criteria ? '<h3>' + h(t("Tiêu chí tuyển chọn")) + '</h3><p>' + h(detail.selection_criteria) + '</p>' : "") +
@@ -64,8 +70,7 @@ async function topic({ arg, login }) {
         : action(file.original_file_name, login)))) : "");
 }
 
-async function periods() {
-  const period = await get("/periods/current");
+function periods({ data: period }) {
   const create = has("DEAN") ? action(t("Công bố đợt"), () => modal(t("Công bố đợt nghiên cứu"), () => form(
     field(t("Tên đợt"), "name", { max: 150 }) + field(t("Năm học"), "academicYear", { value: "2026–2027", max: 32 }) +
     '<div class="form-grid">' + dateField(t("Bắt đầu nhận đề xuất"), "proposalStart") + dateField(t("Hạn đề xuất"), "proposalEnd") +
@@ -75,9 +80,14 @@ async function periods() {
     t("Công bố"), async (element) => { await post("/periods", inputValues(element)); await done(t("Đã công bố đợt nghiên cứu.")); })), "") : "";
   const header = page(t("Lịch NCKH"), t("Các mốc của đợt hiện hành theo giờ Việt Nam (UTC+7)."), create);
   if (!period) return header + empty(t("Chưa có đợt nghiên cứu đã công bố."));
+  const shifts = period.registration_shifts ?? [];
   return header + '<section class="panel period-panel"><div class="section-bar"><div><h2>' + h(period.period_name) +
-    '</h2><p class="subtle">' + h(t("Năm học")) + ' ' + h(period.academic_year) + '</p></div>' + badge(period.status) + '</div>' +
-    info(periodMilestones.map(([key, label]) => [t(label), date(period[key])])) + '</section>';
+    '</h2><p class="subtle">' + h(t("Năm học")) + ' ' + h(period.academic_year) + '</p></div>' + inline(periodBadges(period)) + '</div>' +
+    info(periodMilestones.map(([key, label]) => [t(label), date(period[key])])) + '</section>' +
+    '<div class="section-bar"><h2>' + h(t("Ca đăng ký")) + '</h2></div>' +
+    (shifts.length ? table([t("Tên ca"), t("Mở theo lịch"), t("Đóng theo lịch"), t("Trạng thái")], shifts.map(shift => [
+      h(shift.shift_name), date(shift.open_time), date(shift.close_time), badge(shift.status)
+    ])) : empty(t("Chưa có ca đăng ký")));
 }
 
 async function profile() {
@@ -101,11 +111,10 @@ async function profile() {
   ])) + panel('<h2>' + h(t("Thông tin tự khai")) + '</h2>' + edit);
 }
 
-async function registrations() {
-  const rows = await get("/registrations");
+function registrations({ data: rows }) {
   return page(t("Đăng ký của tôi"), t("Theo dõi tình trạng hồ sơ đã nộp."), btnLink(t("Tra cứu đề tài"), "#topics", "")) +
     table([t("Đề tài"), t("Ngày gửi"), t("Trạng thái"), t("Phản hồi")], rows.map(row =>
-      [heading(row), date(row.registered_at), badge(row.status), h(row.rejection_or_cancel_reason ?? "—")]));
+      [heading(row), date(row.registered_at), badge(row.status), h(t(row.rejection_or_cancel_reason ?? "—"))]));
 }
 
 function topicFields(periodOptions, row = {}) {
@@ -163,8 +172,7 @@ async function supervision() {
     (cards.length ? '<div class="topic-grid">' + cards.join("") + '</div>' : empty(t("Bạn chưa có đề tài hướng dẫn.")));
 }
 
-async function applicants() {
-  const rows = await get("/registrations/applicants");
+function applicants({ data: rows }) {
   const path = (row, decision) => "/registrations/" + url(row.registration_id) + "/" + decision;
   function actions(row) {
     if (row.status === "PENDING") return inline(
