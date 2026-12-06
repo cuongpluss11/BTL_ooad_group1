@@ -26,7 +26,7 @@ class Client:
     def login(self, name, password=DEMO_PASSWORD, expected=200):
         return self.call("POST", "/auth/login", {"username": name, "password": password}, expected=expected)
 
-    def call(self, method, path, data=None, *, expected=200, key=None, file=None):
+    def call(self, method, path, data=None, *, expected=200, key=None, file=None, multipart=False):
         headers = {"Accept": "application/json"}
         body = None
         if method != "GET" and self.csrf_required:
@@ -35,7 +35,7 @@ class Client:
             headers["X-CSRF-TOKEN"] = self.csrf
         if key:
             headers["Idempotency-Key"] = key
-        if file is not None:
+        if file is not None or multipart:
             boundary = uuid4().hex
             headers["Content-Type"] = "multipart/form-data; boundary=" + boundary
             marker = ("--" + boundary).encode()
@@ -43,9 +43,11 @@ class Client:
             if data is not None:
                 parts.extend([marker, b'Content-Disposition: form-data; name="data"', b"Content-Type: application/json",
                               b"", json.dumps(data).encode()])
-            filename = b"demo.txt" if file == EICAR else b"demo.pdf"
-            parts.extend([marker, b'Content-Disposition: form-data; name="file"; filename="' + filename + b'"',
-                          b"Content-Type: application/octet-stream", b"", file, marker + b"--", b""])
+            if file is not None:
+                filename = b"demo.txt" if file == EICAR else b"demo.pdf"
+                parts.extend([marker, b'Content-Disposition: form-data; name="file"; filename="' + filename + b'"',
+                              b"Content-Type: application/octet-stream", b"", file])
+            parts.extend([marker + b"--", b""])
             body = b"\r\n".join(parts)
         elif data is not None:
             headers["Content-Type"] = "application/json"
@@ -116,6 +118,12 @@ def run(args):
     sv, sv2, gv, gv2, hd1, hd2, hd3, dean, admin, admin2 = accounts.values()
     sv.call("GET", "/admin/accounts", expected=403)
     anonymous.call("GET", "/profile", expected=401)
+    denied_logs = admin.call("GET", "/admin/audit?action=ACCESS_DENIED")
+    assert any(row.get("actor_id") == "sv01" and row.get("username") == "sv01" and row.get("outcome") == "REJECTED"
+               for row in denied_logs), denied_logs
+    unauth_logs = admin.call("GET", "/admin/audit?action=UNAUTHENTICATED_ACCESS")
+    assert any(row.get("actor_type") == "UNAUTHENTICATED" and row.get("outcome") == "REJECTED"
+               for row in unauth_logs), unauth_logs
     assert set(dean.call("GET", "/auth/me")["roles"]) == {"DEAN", "LECTURER", "COUNCIL_MEMBER"}
 
     # DS-01
@@ -144,10 +152,12 @@ def run(args):
         "researchArea": "Data", "description": "Research objective", "maxQuota": 1}, file=FILE)["id"]
     gv.call("POST", f"/evaluations/topics/{proposed}/approve", expected=403)
     hd1.call("POST", f"/evaluations/topics/{proposed}/approve")
+    gv.call("PUT", f"/topics/{proposed}", {"selectionCriteria": "GPA >= 3.2", "expectedProducts": "1 paper + demo"}, multipart=True)
     gv.call("PUT", f"/topics/{proposed}", {"title": "changed", "maxQuota": 5}, file=FILE, expected=409)
     public = anonymous.call("GET", f"/topics/{proposed}")
     assert public["is_core_locked"] and public["max_quota"] == 1
-    print("PASS DS-03: proposal, role and ownership, core fields locked", flush=True)
+    assert public["selection_criteria"] == "GPA >= 3.2" and public["expected_products"] == "1 paper + demo"
+    print("PASS DS-03: proposal, role and ownership, core fields locked with NS-05 whitelist", flush=True)
 
     # DS-04
     ids = []
@@ -285,9 +295,16 @@ def run(args):
         mock.call("PUT", f"/__admin/mappings/{mapping}", {**override, "response": {"status": 422}})
         failed = wait_for(lambda: task("FAILED_INTERVENTION_REQUIRED"))
         assert failed["idempotency_key"] == retry["idempotency_key"]
+        sync_failed_logs = admin.call("GET", "/admin/audit?action=FACULTY_SYNC_FAILED")
+        assert any(row.get("target_entity_id") == failed["task_id"] and row.get("outcome") == "REJECTED"
+                   for row in sync_failed_logs), sync_failed_logs
+        wait_for(lambda: any("đồng bộ Hệ thống Khoa" in row.get("title", "") and failed["task_id"] in row.get("content", "")
+                             for row in admin.call("GET", "/notifications")))
         mock.call("DELETE", f"/__admin/mappings/{mapping}")
         admin.call("POST", f"/admin/faculty-sync/{failed['task_id']}/retry")
         assert wait_for(lambda: task("COMPLETED"))["idempotency_key"] == retry["idempotency_key"]
+        assert any(row.get("target_entity_id") == failed["task_id"]
+                   for row in admin.call("GET", "/admin/audit?action=FACULTY_SYNC_COMPLETED"))
     finally:
         mock.call("DELETE", f"/__admin/mappings/{mapping}", expected=(200, 404))
     print("PASS DS-08: scheduled close, 503 retry, 422 intervention, stable idempotency key", flush=True)
@@ -301,6 +318,8 @@ def run(args):
     admin.call("POST", "/admin/accounts/admin02/lock", {"reason": "Last-admin test"})
     admin.call("POST", "/admin/accounts/admin01/lock", {"reason": "Must fail"}, expected=409)
     admin2.call("GET", "/admin/accounts", expected=401)
+    admin.call("POST", "/admin/accounts/sv02/unlock", {"reason": "Restore after lock test"})
+    sv2.login("sv02")
     print("PASS DS-09: revoke persisted session and SSE, keep one active admin", flush=True)
 
     # DS-10
@@ -323,6 +342,62 @@ def run(args):
     assert winner.call("GET", "/workspaces/current", expected=204) is None
     assert winner.call("GET", workspace)["topic"]["topic_id"] == "topic-slot"
     print("PASS current period: publishing switches the calendar while enrolled members can still open the previous workspace", flush=True)
+
+    # Optional 6.3: UC 3.4 & UC 3.27 (anonymous & authenticated error reports + admin triage)
+    anon_err = anonymous.call("POST", "/error-reports", {
+        "senderEmail": "guest@uet.demo", "title": "Guest bug report", "errorDescription": "Page layout overlap on 320px"
+    })["id"]
+    sv_err = sv.call("POST", "/error-reports", {
+        "title": "Attachment upload hint", "errorDescription": "Need clearer size hint"
+    }, file=FILE)["id"]
+    err_list = admin.call("GET", "/admin/error-reports?status=NEW")
+    assert {anon_err, sv_err}.issubset({row["report_id"] for row in err_list})
+    admin.call("POST", f"/admin/error-reports/{anon_err}/take")
+    admin.call("POST", f"/admin/error-reports/{anon_err}/resolve", {"resolution": "Fixed in CSS responsive grid"})
+    admin.call("POST", f"/admin/error-reports/{sv_err}/reject", {"reason": "Duplicate enhancement request"})
+    resolved_rows = admin.call("GET", "/admin/error-reports?status=RESOLVED")
+    assert any(row["report_id"] == anon_err and row["admin_resolution"] == "Fixed in CSS responsive grid" for row in resolved_rows)
+    print("PASS UC 3.4 & 3.27: anonymous and authenticated error reports, admin take/resolve/reject", flush=True)
+
+    # Optional 6.3: NFR 6 (dynamic system_configs view & update with audit trail)
+    cfgs = admin.call("GET", "/admin/configs")
+    assert all(row["data_type"] != "COUNTER" for row in cfgs)
+    assert any(row["config_key"] == "auth_max_failed_attempts" for row in cfgs)
+    updated_cfg = admin.call("PUT", "/admin/configs/auth_lockout_minutes", {"value": "35"})
+    assert updated_cfg["config_value"] == "35"
+    admin.call("PUT", "/admin/configs/auth_lockout_minutes", {"value": "not-a-number"}, expected=400)
+    admin.call("PUT", "/admin/configs/auth_lockout_minutes", {"value": "30"})
+    assert any(row["action_name"] == "SYSTEM_CONFIG_UPDATED" for row in admin.call("GET", "/admin/audit?action=SYSTEM_CONFIG_UPDATED"))
+    print("PASS NFR 6: dynamic system_configs listing, validation, update and audit", flush=True)
+
+    # Optional 6.3: UC 3.23 (Dean period summary and SUMMARIZED transition)
+    summary = dean.call("GET", "/periods/period-results/summary")
+    assert summary["can_summarize"] and summary["open_appeals"] == 0 and summary["evaluated_topics"] >= 1, summary
+    finalized = dean.call("POST", "/periods/period-results/summarize")
+    assert finalized["period"]["status"] == "SUMMARIZED" and not finalized["can_summarize"]
+    dean.call("POST", "/periods/period-results/summarize", expected=409)
+    assert any(row["action_name"] == "PERIOD_SUMMARIZED" and row["target_entity_id"] == "period-results"
+               for row in admin.call("GET", "/admin/audit?action=PERIOD_SUMMARIZED"))
+    print("PASS UC 3.23: Dean period summary aggregation and transition to SUMMARIZED", flush=True)
+
+    # Startup Recovery B3: due IN_PROGRESS job recovers to COMPLETED on backend restart
+    recovery_job = str(uuid4())
+    mysql(args.project, (
+        "INSERT INTO scheduled_jobs(job_id,job_type,target_id,scheduled_at,status,schedule_version) "
+        f"VALUES('{recovery_job}','PERIOD_REFRESH','period-registration',NOW(3) - INTERVAL 1 MINUTE,'IN_PROGRESS',0)"
+    ))
+    restart = subprocess.run(["docker", "compose", "-p", args.project, "restart", "backend"], capture_output=True, text=True, timeout=60)
+    assert restart.returncode == 0, restart.stderr
+    health_url = args.url.rstrip("/") + "/actuator/health"
+    def healthy():
+        try:
+            with build_opener().open(Request(health_url, headers={"Accept": "application/json"}), timeout=5) as res:
+                return json.loads(res.read()).get("status") == "UP"
+        except Exception:
+            return False
+    wait_for(healthy, timeout=60)
+    wait_for(lambda: mysql(args.project, f"SELECT status FROM scheduled_jobs WHERE job_id='{recovery_job}'").strip() == "COMPLETED", timeout=30)
+    print("PASS Startup Recovery B3: interrupted IN_PROGRESS scheduled job recovered to COMPLETED", flush=True)
 
 
 if __name__ == "__main__":

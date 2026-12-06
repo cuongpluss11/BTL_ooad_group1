@@ -12,13 +12,14 @@ const statuses = {
   EVALUATED: "Đã chấm", UNDER_APPEAL: "Đang phúc khảo", UNDER_REVIEW: "Đang phúc khảo", RESOLVED: "Đã giải quyết",
   PUBLISHED: "Đã công bố", UPCOMING: "Sắp mở", OPEN: "Đang mở", CLOSED: "Đã đóng",
   PROPOSAL_OPEN: "Đang nhận đề xuất", REGISTRATION_OPEN: "Đang đăng ký", IN_EXECUTION: "Đang nghiên cứu",
-  DEFENSE_PHASE: "Nghiệm thu", RESULTS_PUBLISHED: "Đã công bố điểm", CONFIRMED: "Đã xác nhận",
+  DEFENSE_PHASE: "Nghiệm thu", RESULTS_PUBLISHED: "Đã công bố điểm", SUMMARIZED: "Đã tổng hợp", CONFIRMED: "Đã xác nhận",
   ON_TIME: "Đúng hạn", LATE: "Nộp trễ", NOT_SUBMITTED: "Chưa nộp", COMPLETED: "Hoàn thành",
-  FAILED_INTERVENTION_REQUIRED: "Cần xử lý", FAILED: "Thất bại", SUCCESS: "Thành công", DRAFT: "Bản nháp"
+  FAILED_INTERVENTION_REQUIRED: "Cần xử lý", FAILED: "Thất bại", SUCCESS: "Thành công", DRAFT: "Bản nháp",
+  NEW: "Mới tiếp nhận"
 };
-const positive = new Set(["APPROVED", "ACTIVE", "IN_PROGRESS", "ON_TIME", "COMPLETED", "OPEN", "CONFIRMED", "RESOLVED", "SUCCESS"]);
+const positive = new Set(["APPROVED", "ACTIVE", "IN_PROGRESS", "ON_TIME", "COMPLETED", "OPEN", "CONFIRMED", "RESOLVED", "SUCCESS", "SUMMARIZED"]);
 const negative = new Set(["REJECTED", "LOCKED", "FAILED", "FAILED_INTERVENTION_REQUIRED", "LATE", "NOT_SUBMITTED"]);
-const warning = new Set(["PENDING", "PENDING_APPROVAL", "FULL_QUOTA", "UNDER_APPEAL", "UNDER_REVIEW"]);
+const warning = new Set(["PENDING", "PENDING_APPROVAL", "FULL_QUOTA", "UNDER_APPEAL", "UNDER_REVIEW", "NEW"]);
 export const badge = (value) => '<span class="pill ' + (positive.has(value) ? "positive" : negative.has(value) ? "negative" :
   warning.has(value) ? "warning" : "neutral") + '">' + h(t(statuses[value] ?? value ?? "—")) + "</span>";
 

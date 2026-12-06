@@ -29,7 +29,7 @@ services:
         condition: service_healthy
   mysql:
     image: mysql:8.0
-    command: ["--character-set-server=utf8mb4","--collation-server=utf8mb4_unicode_ci","--default-time-zone=+07:00","--innodb-flush-log-at-trx-commit=1","--log-bin-trust-function-creators=1"]
+    command: ["--character-set-server=utf8mb4","--collation-server=utf8mb4_unicode_ci","--default-time-zone=+07:00","--innodb-flush-log-at-trx-commit=1","--sync-binlog=1","--log-bin-trust-function-creators=1"]
     environment:
       TZ: Asia/Ho_Chi_Minh
       MYSQL_DATABASE: nckh_db

@@ -1,11 +1,14 @@
 package vn.edu.vnu.uet.nckh.api.controller;
 
+import java.util.List;
 import java.util.Set;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import vn.edu.vnu.uet.nckh.api.dto.Actions.*;
+import vn.edu.vnu.uet.nckh.api.dto.AppointmentDTO;
+import vn.edu.vnu.uet.nckh.api.dto.AppointmentDTO.ScheduleNoteDTO;
 import vn.edu.vnu.uet.nckh.security.PrincipalAccount;
 import vn.edu.vnu.uet.nckh.service.AppointmentCoordinator;
 import vn.edu.vnu.uet.nckh.service.AppointmentCoordinator.AppointmentInput;
@@ -15,30 +18,39 @@ import static vn.edu.vnu.uet.nckh.domain.model.Rules.require;
 @RequestMapping("/api/v1/appointments")
 class AppointmentApiController {
     private final AppointmentCoordinator appointments;
-    AppointmentApiController(AppointmentCoordinator appointments) { this.appointments=appointments; }
+
+    AppointmentApiController(AppointmentCoordinator appointments) { this.appointments = appointments; }
 
     @GetMapping @PreAuthorize("hasRole('STUDENT')")
-    Object mine(@AuthenticationPrincipal PrincipalAccount actor) { return appointments.list(actor.id(),false); }
+    List<AppointmentDTO> mine(@AuthenticationPrincipal PrincipalAccount actor) {
+        return appointments.list(actor.id(), false).stream().map(AppointmentDTO::from).toList();
+    }
 
     @GetMapping("/supervision") @PreAuthorize("hasRole('LECTURER')")
-    Object supervision(@AuthenticationPrincipal PrincipalAccount actor) { return appointments.list(actor.id(),true); }
+    List<AppointmentDTO> supervision(@AuthenticationPrincipal PrincipalAccount actor) {
+        return appointments.list(actor.id(), true).stream().map(AppointmentDTO::from).toList();
+    }
 
     @GetMapping("/schedule-note/{lecturer}") @PreAuthorize("hasRole('STUDENT')")
-    Object note(@AuthenticationPrincipal PrincipalAccount actor,@PathVariable String lecturer) { return appointments.scheduleNote(actor.id(),lecturer); }
+    ScheduleNoteDTO note(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String lecturer) {
+        return ScheduleNoteDTO.from(appointments.scheduleNote(actor.id(), lecturer));
+    }
 
     @PutMapping("/schedule-note") @PreAuthorize("hasRole('LECTURER')")
-    void note(@AuthenticationPrincipal PrincipalAccount actor,@RequestBody ScheduleNote input) { appointments.updateNote(actor.id(),input.note()); }
+    void note(@AuthenticationPrincipal PrincipalAccount actor, @RequestBody ScheduleNote input) {
+        appointments.updateNote(actor.id(), input.note());
+    }
 
     @PostMapping @PreAuthorize("hasRole('STUDENT')")
-    Identifier book(@AuthenticationPrincipal PrincipalAccount actor,@RequestBody AppointmentInput input) {
-        return new Identifier(appointments.book(actor.id(),input));
+    Identifier book(@AuthenticationPrincipal PrincipalAccount actor, @RequestBody AppointmentInput input) {
+        return new Identifier(appointments.book(actor.id(), input));
     }
 
     @PostMapping("/{id}/{action}") @PreAuthorize("hasAnyRole('LECTURER','STUDENT')")
-    void decide(@AuthenticationPrincipal PrincipalAccount actor,@PathVariable String id,@PathVariable String action,
-                @RequestBody(required=false) Reason reason) {
-        require(Set.of("confirm","reject","cancel").contains(action),HttpStatus.NOT_FOUND,"Thao tác không tồn tại.");
-        require(action.equals("cancel") || actor.has("LECTURER"),HttpStatus.FORBIDDEN,"Bạn không có quyền xử lý yêu cầu.");
-        appointments.decide(actor.id(),id,action,reason==null?null:reason.reason());
+    void decide(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String id, @PathVariable String action,
+                @RequestBody(required = false) Reason reason) {
+        require(Set.of("confirm", "reject", "cancel").contains(action), HttpStatus.NOT_FOUND, "Thao tác không tồn tại.");
+        require(action.equals("cancel") || actor.has("LECTURER"), HttpStatus.FORBIDDEN, "Bạn không có quyền xử lý yêu cầu.");
+        appointments.decide(actor.id(), id, action, reason == null ? null : reason.reason());
     }
 }

@@ -39,7 +39,7 @@ class SecurityConfig {
         return provider;
     }
 
-    @Bean SecurityFilterChain api(HttpSecurity http, SessionTokenStore sessions,
+    @Bean SecurityFilterChain api(HttpSecurity http, SessionTokenStore sessions, SecurityIntrusionRecorder recorder,
                                   @Value("${nckh.cookies-secure}") boolean secure) throws Exception {
         var csrf = new CookieCsrfTokenRepository();
         csrf.setHeaderName("X-CSRF-TOKEN");
@@ -54,14 +54,21 @@ class SecurityConfig {
             .authorizeHttpRequests(c -> c
                 .dispatcherTypeMatchers(DispatcherType.ASYNC, DispatcherType.ERROR).permitAll()
                 .requestMatchers("/api/v1/auth/csrf", "/api/v1/auth/login").permitAll()
+                .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/v1/error-reports").permitAll()
                 .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/v1/topics", "/api/v1/topics/{id}",
                     "/api/v1/periods", "/api/v1/periods/current").permitAll()
                 .requestMatchers("/api/**").authenticated()
                 .requestMatchers("/", "/index.html", "/css/**", "/js/**", "/images/uet.webp", "/actuator/health", "/favicon.ico").permitAll()
                 .anyRequest().denyAll())
             .exceptionHandling(c -> c
-                .authenticationEntryPoint((req, res, error) -> error(res, 401, "Vui lòng đăng nhập."))
-                .accessDeniedHandler((req, res, error) -> error(res, 403, "Bạn không có quyền thực hiện thao tác này hoặc phiên yêu cầu đã hết hạn.")))
+                .authenticationEntryPoint((req, res, failure) -> {
+                    recorder.record(req, "UNAUTHENTICATED_ACCESS", "Authentication required");
+                    error(res, 401, "Vui lòng đăng nhập.");
+                })
+                .accessDeniedHandler((req, res, failure) -> {
+                    recorder.record(req, "ACCESS_DENIED", "Access denied");
+                    error(res, 403, "Bạn không có quyền thực hiện thao tác này hoặc phiên yêu cầu đã hết hạn.");
+                }))
             .addFilterBefore(new OpaqueSessionAuthFilter(sessions), AnonymousAuthenticationFilter.class)
             .build();
     }

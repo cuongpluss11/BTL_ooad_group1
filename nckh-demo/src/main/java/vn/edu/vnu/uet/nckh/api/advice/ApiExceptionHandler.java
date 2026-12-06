@@ -1,9 +1,12 @@
 package vn.edu.vnu.uet.nckh.api.advice;
 
+import jakarta.servlet.http.HttpServletRequest;
 import java.util.Map;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.PessimisticLockingFailureException;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
+import vn.edu.vnu.uet.nckh.security.SecurityIntrusionRecorder;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -15,9 +18,21 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 
 @RestControllerAdvice
 class ApiExceptionHandler {
+    private final SecurityIntrusionRecorder recorder;
+
+    ApiExceptionHandler(SecurityIntrusionRecorder recorder) { this.recorder = recorder; }
+
     @ExceptionHandler(ResponseStatusException.class)
-    ResponseEntity<?> status(ResponseStatusException error) {
-        return ResponseEntity.status(error.getStatusCode()).body(Map.of("message", error.getReason()));
+    ResponseEntity<?> status(ResponseStatusException error, HttpServletRequest request) {
+        String reason = error.getReason() == null ? "Yêu cầu chưa được thực hiện." : error.getReason();
+        if (error.getStatusCode().value() == 403) recorder.record(request, "OBJECT_ACCESS_DENIED", reason);
+        return ResponseEntity.status(error.getStatusCode()).body(Map.of("message", reason));
+    }
+
+    @ExceptionHandler(AccessDeniedException.class)
+    ResponseEntity<?> denied(HttpServletRequest request) {
+        recorder.record(request, "ACCESS_DENIED", "Access denied");
+        return ResponseEntity.status(403).body(Map.of("message", "Bạn không có quyền thực hiện thao tác này hoặc phiên yêu cầu đã hết hạn."));
     }
 
     @ExceptionHandler({DataIntegrityViolationException.class, PessimisticLockingFailureException.class,
