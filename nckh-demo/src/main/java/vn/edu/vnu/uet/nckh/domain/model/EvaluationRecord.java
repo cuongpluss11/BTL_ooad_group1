@@ -30,6 +30,14 @@ public class EvaluationRecord {
 
     public Long version() { return version; }
     public String id() { return id; }
+    public String topicId() { return topicId; }
+    public String assignmentId() { return assignmentId; }
+    public String evaluatorId() { return evaluatorId; }
+    public String round() { return round; }
+    public BigDecimal score() { return score; }
+    public String comment() { return comment; }
+    public LocalDateTime evaluatedAt() { return evaluatedAt; }
+    public boolean isFinalized() { return finalized; }
     public void evaluate(BigDecimal score, String comment, LocalDateTime now) {
         this.score = score;
         this.comment = comment;

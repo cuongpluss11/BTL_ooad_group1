@@ -6,15 +6,17 @@ import { periodMilestones, researchViews } from "./research.js";
 import { oversightViews } from "./oversight.js";
 
 const links = [
-  ["", [["home", "home", "Tổng quan"], ["topics", "book", "Tra cứu đề tài"], ["periods", "calendar", "Lịch NCKH"]]],
+  ["", [["home", "home", "Tổng quan"], ["topics", "book", "Tra cứu đề tài"], ["periods", "calendar", "Lịch NCKH"],
+    ["reportError", "mail", "Báo cáo lỗi"]]],
   ["Sinh viên", [["profile", "user", "Hồ sơ cá nhân", "STUDENT"], ["registrations", "file", "Đăng ký của tôi", "STUDENT"],
     ["reports", "book", "Đề tài của tôi", "STUDENT"], ["booking", "clock", "Đặt lịch hẹn", "STUDENT"], ["appeals", "review", "Khiếu nại điểm", "STUDENT"]]],
   ["Giảng viên", [["supervision", "book", "Đề tài hướng dẫn", "LECTURER"], ["applicants", "group", "Hồ sơ đăng ký", "LECTURER"],
     ["tracking", "file", "Theo dõi báo cáo", "LECTURER"], ["appointments", "clock", "Quản lý lịch hẹn", "LECTURER"]]],
   ["Hội đồng", [["approvals", "check", "Phê duyệt đề tài", ["COUNCIL_MEMBER", "DEAN"]], ["defense", "file", "Chấm nghiệm thu", "COUNCIL_MEMBER"],
     ["review", "review", "Hội đồng phúc khảo", "COUNCIL_MEMBER"]]],
-  ["Trưởng khoa", [["councils", "group", "Phân công hội đồng", "DEAN"]]],
+  ["Trưởng khoa", [["councils", "group", "Phân công hội đồng", "DEAN"], ["summary", "check", "Tổng hợp đợt NCKH", "DEAN"]]],
   ["Quản trị", [["shifts", "calendar", "Ca đăng ký", "ADMIN"], ["accounts", "user", "Quản lý tài khoản", "ADMIN"],
+    ["configs", "file", "Cấu hình hệ thống", "ADMIN"], ["errorReports", "review", "Xử lý báo cáo lỗi", "ADMIN"],
     ["audit", "file", "Nhật ký kiểm toán", "ADMIN"], ["announcements", "mail", "Thông báo chung", "ADMIN"]]],
   ["Thông báo", [["notifications", "bell", "Hộp thông báo", []]]]
 ];

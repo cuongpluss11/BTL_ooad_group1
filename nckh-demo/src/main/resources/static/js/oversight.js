@@ -1,6 +1,6 @@
 import { t } from "./i18n.js";
-import { get, post, put, fileLink } from "./api.js";
-import { h, url, date, badge, page, panel, table, inline, btnLink, action, modal, form, field, textarea, select,
+import { api, get, post, put, multipart, fileLink } from "./api.js";
+import { h, url, date, badge, page, panel, table, inline, btnLink, action, modal, form, field, textarea, select, upload,
   inputValues, done, confirmAction, reasonAction, empty, description, info, roleNames, state } from "./ui.js";
 
 const dateField = (label, name, required = true) => field(label, name, { type: "datetime-local", required });
@@ -126,7 +126,7 @@ async function shifts() {
     ])) + '<div class="section-bar"><h2>' + h(t("Đồng bộ với Khoa")) + '</h2>' + action(t("Tải lại trạng thái"), () => done(t("Đã cập nhật trạng thái."))) + '</div>' +
     table([t("Tác vụ"), t("Trạng thái"), t("Số lần thử lại"), t("Lần tiếp theo"), t("Thao tác")], tasks.map(task => [
       '<small>' + h(task.idempotency_key) + '</small>', badge(task.status), h(task.retry_count), date(task.next_retry_at),
-      task.status === "FAILED_INTERVENTION_REQUIRED" || (task.status === "PENDING" && task.retry_count > 0) ?
+      task.status === "FAILED_INTERVENTION_REQUIRED" ?
         action(t("Thử lại"), async () => { await post("/admin/faculty-sync/" + url(task.task_id) + "/retry"); await done(t("Đã xếp lại tác vụ.")); }) : ""
     ]));
 }
@@ -164,14 +164,32 @@ const auditLabels = {
   LOGIN_FAILED: "Đăng nhập thất bại", LOGIN_SUCCEEDED: "Đăng nhập thành công", ACCOUNT_LOCKED: "Khóa tài khoản",
   ACCOUNT_UNLOCKED: "Mở khóa tài khoản", TOPIC_APPROVED: "Phê duyệt đề tài", DEFENSE_SCORED: "Chấm nghiệm thu",
   DEFENSE_FINALIZED: "Chốt điểm nghiệm thu", APPEAL_FINALIZED: "Chốt phúc khảo", SHIFT_CLOSED: "Đóng ca",
-  FILE_MALWARE_BLOCKED: "Chặn tệp mã độc", ANNOUNCEMENT_SENT: "Gửi thông báo", ANNOUNCEMENT_REVOKED: "Thu hồi thông báo"
+  FILE_MALWARE_BLOCKED: "Chặn tệp mã độc", ANNOUNCEMENT_SENT: "Gửi thông báo", ANNOUNCEMENT_REVOKED: "Thu hồi thông báo",
+  ACCESS_DENIED: "Từ chối quyền", OBJECT_ACCESS_DENIED: "Từ chối quyền đối tượng", UNAUTHENTICATED_ACCESS: "Truy cập chưa xác thực",
+  FACULTY_SYNC_COMPLETED: "Đồng bộ Khoa thành công", FACULTY_SYNC_FAILED: "Lỗi đồng bộ Khoa",
+  ERROR_REPORT_SUBMITTED: "Gửi báo cáo lỗi", ERROR_REPORT_TAKEN: "Tiếp nhận báo cáo lỗi",
+  ERROR_REPORT_RESOLVED: "Giải quyết báo cáo lỗi", ERROR_REPORT_REJECTED: "Từ chối báo cáo lỗi",
+  SYSTEM_CONFIG_UPDATED: "Cập nhật cấu hình hệ thống", PERIOD_SUMMARIZED: "Tổng hợp đợt NCKH"
 };
-async function audit() {
-  const rows = await get("/admin/audit");
-  return page(t("Nhật ký kiểm toán"), t("Nhật ký chỉ đọc. Điểm và nhận xét chuyên môn được ẩn với quản trị viên.")) +
+async function audit({ arg = "" } = {}) {
+  const query = new URLSearchParams(arg);
+  const qs = query.toString();
+  const rows = await get("/admin/audit" + (qs ? "?" + qs : ""));
+  const actions = Object.entries(auditLabels).map(([code, label]) => [code, t(label)]);
+  const filters = form(
+    select(t("Thao tác"), "action", actions, { value: query.get("action"), placeholder: t("Tất cả"), required: false }) +
+    dateField(t("Từ thời điểm"), "from", false) + dateField(t("Đến thời điểm"), "to", false), t("Lọc"), (element) => {
+      const values = inputValues(element);
+      const next = new URLSearchParams();
+      if (values.action) next.set("action", values.action);
+      if (values.from) next.set("from", values.from);
+      if (values.to) next.set("to", values.to);
+      location.hash = "#audit" + (next.toString() ? "/" + url(next.toString()) : "");
+    }, "filter");
+  return page(t("Nhật ký kiểm toán"), t("Nhật ký chỉ đọc. Điểm và nhận xét chuyên môn được ẩn với quản trị viên.")) + panel(filters) +
     table([t("Thời gian"), t("Thao tác"), t("Tài khoản"), t("Kết quả"), t("Dữ liệu")], rows.map(row => [
       date(row.timestamp), h(t(auditLabels[row.action_name] ?? row.action_name)) + '<br><small class="subtle">' + h(row.target_entity_name) + '</small>',
-      h(row.actor_id ?? t("Hệ thống")), badge(row.outcome),
+      h(row.username ?? row.actor_id ?? (row.actor_type === "UNAUTHENTICATED" ? t("Chưa đăng nhập") : t("Hệ thống"))), badge(row.outcome),
       row.new_data_value ? '<pre class="audit">' + h(JSON.stringify(row.new_data_value, null, 2)) + '</pre>' : "—"
     ]));
 }
@@ -202,4 +220,109 @@ async function announcements() {
     ]));
 }
 
-export const oversightViews = { approvals, defense, review, councils, shifts, accounts, audit, notifications, announcements };
+async function reportError() {
+  const fields = field(t("Email liên hệ"), "senderEmail", { type: "email", max: 150, required: !state.actor }) +
+    field(t("Tiêu đề lỗi"), "title", { max: 200 }) +
+    textarea(t("Mô tả chi tiết lỗi"), "errorDescription") +
+    (state.actor ? upload(t("Tệp minh chứng (tùy chọn · tối đa 10 MB)"), false, ".pdf,.png,.jpg,.jpeg,.zip") : "");
+  const submitForm = form(fields, t("Gửi báo cáo lỗi"), async (element) => {
+    const { file, senderEmail, title, errorDescription } = inputValues(element);
+    const payload = { senderEmail: senderEmail || null, title, errorDescription };
+    if (file && file.size > 0) {
+      await api("/error-reports", { method: "POST", body: multipart(payload, file) });
+    } else {
+      await post("/error-reports", payload);
+    }
+    element.reset();
+    await done(t("Đã gửi báo cáo lỗi đến quản trị viên."));
+  });
+  return page(t("Báo cáo lỗi hệ thống"), t("Gửi phản ánh sự cố kỹ thuật (hỗ trợ cả người dùng chưa đăng nhập).")) + panel(submitForm);
+}
+
+async function errorReports({ arg = "" } = {}) {
+  const query = new URLSearchParams(arg);
+  const statusFilter = query.get("status") ?? "";
+  const rows = await get("/admin/error-reports" + (statusFilter ? "?status=" + url(statusFilter) : ""));
+  const filters = form(select(t("Trạng thái"), "status", [
+    ["NEW", t("Mới tiếp nhận")], ["IN_PROGRESS", t("Đang thực hiện")], ["RESOLVED", t("Đã giải quyết")], ["REJECTED", t("Đã từ chối")]
+  ], { value: statusFilter, placeholder: t("Tất cả"), required: false }), t("Lọc"), (element) => {
+    const value = inputValues(element).status;
+    location.hash = "#errorReports" + (value ? "/" + url("status=" + value) : "");
+  }, "filter");
+  const controls = (row) => {
+    const base = "/admin/error-reports/" + url(row.report_id);
+    const items = [];
+    if (row.attachment_file_id) items.push(download(t("Tệp đính kèm"), base + "/files/" + url(row.attachment_file_id)));
+    if (row.status === "NEW") {
+      items.push(action(t("Tiếp nhận"), async () => { await post(base + "/take"); await done(t("Đã tiếp nhận báo cáo lỗi.")); }, "small"));
+    }
+    if (["NEW", "IN_PROGRESS"].includes(row.status)) {
+      items.push(action(t("Giải quyết"), () => modal(t("Giải quyết báo cáo lỗi"), () => form(
+        textarea(t("Kết quả xử lý"), "resolution"), t("Đánh dấu đã giải quyết"), async (element) => {
+          await post(base + "/resolve", inputValues(element));
+          await done(t("Đã cập nhật kết quả xử lý."));
+        })), "small"));
+      items.push(action(t("Từ chối"), () => reasonAction(t("Từ chối báo cáo lỗi"), (reason) => post(base + "/reject", reason)), "danger small"));
+    }
+    return inline(...items);
+  };
+  return page(t("Xử lý báo cáo lỗi"), t("Tiếp nhận, xử lý hoặc từ chối báo cáo lỗi từ người dùng.")) + panel(filters) +
+    table([t("Tiêu đề và mô tả"), t("Người gửi"), t("Thời gian"), t("Trạng thái"), t("Thao tác")], rows.map(row => [
+      '<strong>' + h(row.title) + '</strong><br><small class="subtle">' + h(row.error_description) + '</small>' +
+        (row.admin_resolution ? '<br><small>' + h(t("Kết quả xử lý")) + ': ' + h(row.admin_resolution) + '</small>' : "") +
+        (row.rejection_reason ? '<br><small>' + h(t("Lý do")) + ': ' + h(row.rejection_reason) + '</small>' : ""),
+      h(row.reporter_name ?? t("Khách ẩn danh")) + '<br><small class="subtle">' + h(row.sender_email) + '</small>',
+      date(row.created_at), badge(row.status), controls(row)
+    ]));
+}
+
+async function configs() {
+  const rows = await get("/admin/configs");
+  const edit = (row) => action(t("Chỉnh sửa"), () => modal(row.config_key, () => form(
+    description(row.description ?? "") +
+    field(t("Giá trị cấu hình"), "value", { value: row.config_value, type: row.data_type === "INTEGER" ? "number" : "text", max: 255 }),
+    t("Lưu cấu hình"), async (element) => {
+      await put("/admin/configs/" + url(row.config_key), inputValues(element));
+      await done(t("Đã cập nhật cấu hình hệ thống."));
+    })), "small");
+  return page(t("Cấu hình hệ thống"), t("Quản lý các tham số động của hệ thống (lưu lịch sử kiểm toán khi thay đổi).")) +
+    table([t("Khóa tham số"), t("Kiểu dữ liệu"), t("Giá trị hiện hành"), t("Mô tả"), t("Thao tác")], rows.map(row => [
+      '<code>' + h(row.config_key) + '</code>', h(row.data_type), '<strong>' + h(row.config_value) + '</strong>',
+      h(row.description ?? "—"), edit(row)
+    ]));
+}
+
+async function summary({ arg = "" } = {}) {
+  const periods = await get("/periods");
+  if (!periods.length) return page(t("Tổng hợp đợt NCKH"), t("Tổng hợp số liệu và chốt trạng thái đợt nghiên cứu.")) + empty(t("Chưa có đợt nghiên cứu đã công bố."));
+  const selectedId = periods.some(p => p.period_id === arg) ? arg : periods[0].period_id;
+  const data = await get("/periods/" + url(selectedId) + "/summary");
+  const picker = form(select(t("Chọn đợt nghiên cứu"), "periodId", periods.map(p => [p.period_id, p.period_name + " (" + p.academic_year + ")"]),
+    { value: selectedId }), t("Xem tổng hợp"), (element) => {
+    location.hash = "#summary/" + url(inputValues(element).periodId);
+  }, "filter");
+  const finalizeBtn = data.can_summarize ? action(t("Chốt tổng hợp đợt"), () => confirmAction(
+    t("Chốt tổng hợp đợt nghiên cứu"),
+    t("Chuyển đợt sang trạng thái Đã tổng hợp (SUMMARIZED)? Thao tác này không thể hoàn tác."),
+    async () => { await post("/periods/" + url(selectedId) + "/summarize"); await done(t("Đã tổng hợp đợt nghiên cứu.")); },
+    t("Chốt tổng hợp đợt")), "") : "";
+  return page(t("Tổng hợp đợt NCKH"), t("Xem số liệu tổng hợp và chốt trạng thái kết thúc đợt nghiên cứu."), finalizeBtn) +
+    panel(picker) +
+    panel('<div class="section-bar"><div><h2>' + h(data.period.period_name) + '</h2><p class="subtle">' +
+      h(t("Năm học")) + ' ' + h(data.period.academic_year) + '</p></div>' + badge(data.period.status) + '</div>' +
+      info([
+        [t("Tổng số đề tài"), h(data.total_topics)],
+        [t("Đề tài đã chấm nghiệm thu"), h(data.evaluated_topics)],
+        [t("Đề tài đang thực hiện / nghiệm thu"), h((data.in_progress_topics ?? 0) + (data.under_evaluation_topics ?? 0))],
+        [t("Đề tài đang phúc khảo"), h(data.under_appeal_topics)],
+        [t("Điểm nghiệm thu trung bình"), data.average_defense_score == null ? "—" : h(data.average_defense_score) + " / 10"],
+        [t("Sinh viên tham gia"), h(data.active_students)],
+        [t("Báo cáo đã nộp"), h(data.submitted_reports)],
+        [t("Đơn phúc khảo chưa xử lý"), h(data.open_appeals)]
+      ]));
+}
+
+export const oversightViews = {
+  approvals, defense, review, councils, shifts, accounts, audit, notifications, announcements,
+  reportError, errorReports, configs, summary
+};

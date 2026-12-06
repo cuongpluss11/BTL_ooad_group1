@@ -1,12 +1,17 @@
 package vn.edu.vnu.uet.nckh.api.controller;
 
 import java.io.IOException;
+import java.util.List;
+import org.springframework.core.io.Resource;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import vn.edu.vnu.uet.nckh.api.dto.Actions.Identifier;
+import vn.edu.vnu.uet.nckh.api.dto.ProgressReportDTO;
+import vn.edu.vnu.uet.nckh.api.dto.ProgressReportDTO.StudentGroupDTO;
 import vn.edu.vnu.uet.nckh.security.PrincipalAccount;
 import vn.edu.vnu.uet.nckh.service.ReportTrackingManager;
 import vn.edu.vnu.uet.nckh.service.ReportTrackingManager.*;
@@ -15,33 +20,43 @@ import vn.edu.vnu.uet.nckh.service.ReportTrackingManager.*;
 @RequestMapping("/api/v1/reports")
 class ProgressReportApiController {
     private final ReportTrackingManager reports;
-    ProgressReportApiController(ReportTrackingManager reports) { this.reports=reports; }
+
+    ProgressReportApiController(ReportTrackingManager reports) { this.reports = reports; }
 
     @GetMapping("/groups") @PreAuthorize("hasRole('STUDENT')")
-    Object groups(@AuthenticationPrincipal PrincipalAccount actor) { return reports.myTopics(actor.id()); }
+    List<StudentGroupDTO> groups(@AuthenticationPrincipal PrincipalAccount actor) {
+        return reports.myTopics(actor.id()).stream().map(StudentGroupDTO::from).toList();
+    }
 
     @GetMapping @PreAuthorize("hasRole('STUDENT')")
-    Object list(@AuthenticationPrincipal PrincipalAccount actor) { return reports.list(actor.id(),false); }
+    List<ProgressReportDTO> list(@AuthenticationPrincipal PrincipalAccount actor) {
+        return reports.list(actor.id(), false).stream().map(ProgressReportDTO::from).toList();
+    }
 
     @GetMapping("/tracking") @PreAuthorize("hasRole('LECTURER')")
-    Object tracking(@AuthenticationPrincipal PrincipalAccount actor) { return reports.list(actor.id(),true); }
+    List<ProgressReportDTO> tracking(@AuthenticationPrincipal PrincipalAccount actor) {
+        return reports.list(actor.id(), true).stream().map(ProgressReportDTO::from).toList();
+    }
 
-    @PostMapping(path="/topics/{topic}",consumes=MediaType.MULTIPART_FORM_DATA_VALUE) @PreAuthorize("hasRole('STUDENT')")
-    Identifier submit(@AuthenticationPrincipal PrincipalAccount actor,@PathVariable String topic,@RequestPart("data") ReportInput data,
-                      @RequestPart("file") MultipartFile file) throws IOException {
-        return new Identifier(reports.submit(actor.id(),topic,data,HttpFiles.upload(file)));
+    @PostMapping(path = "/topics/{topic}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE) @PreAuthorize("hasRole('STUDENT')")
+    Identifier submit(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String topic, @RequestPart("data") ReportInput data,
+                      @RequestPart("file") MultipartFile file,
+                      @RequestHeader(value = "Idempotency-Key", required = false) String key) throws IOException {
+        return new Identifier(reports.submit(actor.id(), topic, data, HttpFiles.upload(file), key));
     }
 
     @PutMapping("/{id}/evaluation") @PreAuthorize("hasRole('LECTURER')")
-    void evaluate(@AuthenticationPrincipal PrincipalAccount actor,@PathVariable String id,@RequestBody TrackingInput input) {
-        reports.scoreReport(actor.id(),id,input);
+    void evaluate(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String id, @RequestBody TrackingInput input) {
+        reports.scoreReport(actor.id(), id, input);
     }
 
     @PostMapping("/topics/{topic}/remind") @PreAuthorize("hasRole('LECTURER')")
-    void remind(@AuthenticationPrincipal PrincipalAccount actor,@PathVariable String topic) { reports.remind(actor.id(),topic); }
+    void remind(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String topic) {
+        reports.remind(actor.id(), topic);
+    }
 
     @GetMapping("/{id}/files/{file}") @PreAuthorize("hasAnyRole('STUDENT','LECTURER')")
-    Object download(@AuthenticationPrincipal PrincipalAccount actor,@PathVariable String id,@PathVariable String file) {
-        return HttpFiles.download(reports.download(actor.id(),id,file,actor.has("LECTURER"),actor.has("STUDENT")));
+    ResponseEntity<Resource> download(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String id, @PathVariable String file) {
+        return HttpFiles.download(reports.download(actor.id(), id, file, actor.has("LECTURER"), actor.has("STUDENT")));
     }
 }

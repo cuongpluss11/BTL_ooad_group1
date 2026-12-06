@@ -1,10 +1,14 @@
 package vn.edu.vnu.uet.nckh.api.controller;
 
-import org.springframework.security.access.prepost.PreAuthorize;
+import java.util.List;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import vn.edu.vnu.uet.nckh.api.dto.Actions.Identifier;
+import vn.edu.vnu.uet.nckh.api.dto.PeriodSummaryDTO;
+import vn.edu.vnu.uet.nckh.api.dto.ResearchPeriodDTO;
+import vn.edu.vnu.uet.nckh.api.dto.ResearchPeriodDTO.CouncilCandidatesDTO;
 import vn.edu.vnu.uet.nckh.security.PrincipalAccount;
 import vn.edu.vnu.uet.nckh.service.ScheduleAndCouncilManager;
 import vn.edu.vnu.uet.nckh.service.ScheduleAndCouncilManager.*;
@@ -13,23 +17,42 @@ import vn.edu.vnu.uet.nckh.service.ScheduleAndCouncilManager.*;
 @RequestMapping("/api/v1")
 class ScheduleAndCouncilApiController {
     private final ScheduleAndCouncilManager schedule;
-    ScheduleAndCouncilApiController(ScheduleAndCouncilManager schedule) { this.schedule=schedule; }
 
-    @GetMapping("/periods") Object periods() { return schedule.periods(); }
+    ScheduleAndCouncilApiController(ScheduleAndCouncilManager schedule) { this.schedule = schedule; }
 
-    @GetMapping("/periods/current") ResponseEntity<?> currentPeriod() {
-        var period=schedule.currentPeriod();
-        return period==null?ResponseEntity.noContent().build():ResponseEntity.ok(period);
+    @GetMapping("/periods")
+    List<ResearchPeriodDTO> periods() {
+        return schedule.periods().stream().map(ResearchPeriodDTO::from).toList();
+    }
+
+    @GetMapping("/periods/current")
+    ResponseEntity<ResearchPeriodDTO> currentPeriod() {
+        var period = schedule.currentPeriod();
+        return period == null ? ResponseEntity.noContent().build() : ResponseEntity.ok(ResearchPeriodDTO.from(period));
     }
 
     @PostMapping("/periods") @PreAuthorize("hasRole('DEAN')")
-    Identifier publish(@AuthenticationPrincipal PrincipalAccount actor,@RequestBody PeriodInput input) {
-        return new Identifier(schedule.publish(actor.id(),input));
+    Identifier publish(@AuthenticationPrincipal PrincipalAccount actor, @RequestBody PeriodInput input) {
+        return new Identifier(schedule.publish(actor.id(), input));
+    }
+
+    @GetMapping("/periods/{id}/summary") @PreAuthorize("hasRole('DEAN')")
+    PeriodSummaryDTO summary(@PathVariable String id) {
+        return PeriodSummaryDTO.from(schedule.summary(id));
+    }
+
+    @PostMapping("/periods/{id}/summarize") @PreAuthorize("hasRole('DEAN')")
+    PeriodSummaryDTO summarize(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String id) {
+        return PeriodSummaryDTO.from(schedule.summarize(actor.id(), id));
     }
 
     @GetMapping("/councils/candidates") @PreAuthorize("hasRole('DEAN')")
-    Object candidates(@RequestParam String type) { return schedule.candidates(type); }
+    CouncilCandidatesDTO candidates(@RequestParam String type) {
+        return CouncilCandidatesDTO.from(schedule.candidates(type));
+    }
 
     @PostMapping("/councils/assignments") @PreAuthorize("hasRole('DEAN')")
-    void assign(@AuthenticationPrincipal PrincipalAccount actor,@RequestBody AssignmentInput input) { schedule.assign(actor.id(),input); }
+    void assign(@AuthenticationPrincipal PrincipalAccount actor, @RequestBody AssignmentInput input) {
+        schedule.assign(actor.id(), input);
+    }
 }

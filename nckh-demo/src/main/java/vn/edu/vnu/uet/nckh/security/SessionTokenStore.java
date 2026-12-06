@@ -27,8 +27,7 @@ public class SessionTokenStore {
         byte[] bytes = new byte[32];
         random.nextBytes(bytes);
         String raw = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
-        users.run("INSERT INTO user_sessions(session_token_hash,account_id,active_roles_json,last_accessed_at) VALUES(?,?,?,?)",
-            digest(raw), account, users.encode(users.roles(account)), LocalDateTime.now(clock));
+        users.saveSession(digest(raw), account, users.roles(account), LocalDateTime.now(clock));
         return raw;
     }
 
@@ -36,15 +35,9 @@ public class SessionTokenStore {
         if (raw == null || !raw.matches("[A-Za-z0-9_-]{43}")) return null;
         String hash = digest(raw);
         var now = LocalDateTime.now(clock);
-        var account = users.optional("""
-            SELECT a.account_id,a.username,a.full_name,s.active_roles_json FROM user_sessions s
-            JOIN accounts a ON a.account_id=s.account_id
-            WHERE s.session_token_hash=? AND s.status='ACTIVE' AND a.status='ACTIVE' AND s.last_accessed_at>?
-            """, hash, now.minusMinutes(30));
-        if (account == null || (touch && users.run("""
-            UPDATE user_sessions SET last_accessed_at=GREATEST(last_accessed_at,?)
-            WHERE session_token_hash=? AND status='ACTIVE' AND last_accessed_at>?
-            """, now, hash, now.minusMinutes(30)) == 0)) return null;
+        var cutoff = now.minusMinutes(30);
+        var account = users.findActiveSession(hash, cutoff);
+        if (account == null || (touch && !users.touchSession(hash, now, cutoff))) return null;
         try {
             var roles = new com.fasterxml.jackson.databind.ObjectMapper()
                 .readerForListOf(String.class).<java.util.List<String>>readValue(account.get("active_roles_json").toString());
@@ -56,13 +49,11 @@ public class SessionTokenStore {
     }
 
     public void revoke(String hash) {
-        users.run("UPDATE user_sessions SET status='REVOKED',revoked_at=? WHERE session_token_hash=? AND status='ACTIVE'",
-            LocalDateTime.now(clock), hash);
+        users.revokeSession(hash, LocalDateTime.now(clock));
     }
 
     public void revokeDbSessionsInTx(String account) {
-        users.run("UPDATE user_sessions SET status='REVOKED',revoked_at=? WHERE account_id=? AND status='ACTIVE'",
-            LocalDateTime.now(clock), account);
+        users.revokeDbSessionsInTx(account, LocalDateTime.now(clock));
     }
 
     public static String digest(String raw) {

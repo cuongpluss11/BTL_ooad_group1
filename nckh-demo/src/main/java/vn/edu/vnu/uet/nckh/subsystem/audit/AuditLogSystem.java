@@ -1,83 +1,90 @@
 package vn.edu.vnu.uet.nckh.subsystem.audit;
 
-import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
+import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
+import vn.edu.vnu.uet.nckh.domain.enums.ActorTypeEnum;
 import vn.edu.vnu.uet.nckh.persistence.AdminDB;
+import vn.edu.vnu.uet.nckh.persistence.UserDB;
+import vn.edu.vnu.uet.nckh.security.PrincipalAccount;
+import vn.edu.vnu.uet.nckh.subsystem.interfaces.AuditEvent;
+import vn.edu.vnu.uet.nckh.subsystem.interfaces.AuditLogFilter;
 import vn.edu.vnu.uet.nckh.subsystem.interfaces.IAuditLogSystem;
+
 import static vn.edu.vnu.uet.nckh.domain.model.Rules.id;
 
 @Component
 public class AuditLogSystem implements IAuditLogSystem {
     private final AdminDB db;
+    private final UserDB users;
     private final ObjectMapper mapper;
-    AuditLogSystem(AdminDB db, ObjectMapper mapper) { this.db = db; this.mapper = mapper; }
+    private final ApplicationEventPublisher events;
+
+    AuditLogSystem(AdminDB db, UserDB users, ObjectMapper mapper, ApplicationEventPublisher events) {
+        this.db = db;
+        this.users = users;
+        this.mapper = mapper;
+        this.events = events;
+    }
 
     @Override public void record(String actor, String action, String target, String targetId, Map<String,?> data) {
-        insert(actor, null, action, target, targetId, data, "SUCCESS");
+        recordImmutableLog(new AuditEvent(actor, null, action, target, targetId, Map.of(), data));
     }
 
-    @Override @Transactional(propagation = Propagation.REQUIRES_NEW)
+    @Override
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void rejected(String actor, String ip, String action, String target, String targetId, Map<String,?> data) {
-        insert(actor, ip, action, target, targetId, data, "REJECTED");
+        recordRejectedLog(new AuditEvent(actor, ip, action, target, targetId, Map.of(), data));
     }
 
-    private void insert(String actor, String ip, String action, String target, String targetId, Map<String,?> data, String outcome) {
-        db.run("""
-            INSERT INTO audit_logs(log_id,actor_type,actor_id,client_ip_address,action_name,target_entity_name,target_entity_id,new_data_value,outcome)
-            VALUES(?,?,?,?,?,?,?,?,?)
-            """, id(), actor == null ? (ip == null ? "SYSTEM" : "ANONYMOUS") : "USER", actor, ip,
-            action, target, targetId, db.encode(sanitize(data)), outcome);
+    @Override public void recordImmutableLog(AuditEvent event) { insert(event, "SUCCESS"); }
+
+    @Override
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public void recordRejectedLog(AuditEvent event) {
+        insert(event, "REJECTED");
+        if ("ACCESS_DENIED".equals(event.action())) events.publishEvent(event);
     }
 
-    @Override public List<Map<String,Object>> listMasked() {
-        return db.list("""
-            SELECT log_id,actor_type,actor_id,action_name,target_entity_name,target_entity_id,
-            previous_data_value,new_data_value,outcome,timestamp FROM audit_logs
-            ORDER BY timestamp DESC,log_id DESC LIMIT 150
-            """).stream().map(row -> {
-                row.put("new_data_value", readMasked(row.get("new_data_value")));
-                row.put("previous_data_value", readMasked(row.get("previous_data_value")));
-                return row;
-            }).toList();
+    private void insert(AuditEvent event, String outcome) {
+        var authentication = SecurityContextHolder.getContext().getAuthentication();
+        var principal = authentication != null && authentication.getPrincipal() instanceof PrincipalAccount actor
+            && actor.id().equals(event.actorId()) ? actor : null;
+        var request = RequestContextHolder.getRequestAttributes() instanceof ServletRequestAttributes attrs ? attrs.getRequest() : null;
+        String ip = event.clientIp() != null ? event.clientIp() : request == null ? null : request.getRemoteAddr();
+        String username = principal != null ? principal.username() : event.actorId() == null ? null : users.username(event.actorId());
+        var roles = principal != null ? principal.roles() : event.actorId() == null ? List.<String>of() : users.roles(event.actorId());
+        String activeRole = roles.size() == 1 ? roles.getFirst() : null;
+        ActorTypeEnum actorType = event.actorId() != null ? ActorTypeEnum.USER :
+            event.clientIp() != null ? ActorTypeEnum.UNAUTHENTICATED : ActorTypeEnum.SYSTEM;
+        db.insertAuditLog(id(), actorType, username, activeRole, new AuditEvent(event.actorId(), ip, event.action(),
+            event.target(), event.targetId(), AuditEventSanitizer.sanitize(event.previousData()),
+            AuditEventSanitizer.sanitize(event.newData())), outcome);
+    }
+
+    @Override public List<Map<String,Object>> retrieveAuditLogs(AuditLogFilter filter) {
+        return db.findAuditLogs(filter).stream().map(row -> {
+            row.put("new_data_value", readMasked(row.get("new_data_value")));
+            row.put("previous_data_value", readMasked(row.get("previous_data_value")));
+            return row;
+        }).toList();
     }
 
     private Object readMasked(Object json) {
         if (json == null) return null;
         try {
-            return mask(mapper.readValue(json.toString(), new TypeReference<Map<String,Object>>() {}));
-        } catch (com.fasterxml.jackson.core.JsonProcessingException e) {
+            Object data = mapper.readValue(json.toString(), Object.class);
+            return ScoreMaskingFilter.mask(data instanceof Map<?,?> map ? AuditEventSanitizer.sanitize(map) : data);
+        } catch (JsonProcessingException e) {
             return "[MASKED]";
         }
-    }
-
-    private static Object mask(Object value) {
-        if (value instanceof Map<?,?> map) {
-            var copy = new LinkedHashMap<String,Object>();
-            map.forEach((key,item) -> {
-                String name = key.toString();
-                String lower = name.toLowerCase(java.util.Locale.ROOT);
-                copy.put(name, lower.contains("score") || lower.contains("comment") ? "[MASKED]" : mask(item));
-            });
-            return copy;
-        }
-        if (value instanceof List<?> list) return list.stream().map(AuditLogSystem::mask).toList();
-        return value;
-    }
-
-    private static Map<String,Object> sanitize(Map<String,?> data) {
-        var clean = new LinkedHashMap<String,Object>();
-        data.forEach((key,value) -> {
-            String lower = key.toLowerCase(java.util.Locale.ROOT);
-            if (!Set.of("password", "passwordhash", "token", "sessiontoken", "secret", "authorization").contains(lower))
-                clean.put(key, value);
-        });
-        return clean;
     }
 }

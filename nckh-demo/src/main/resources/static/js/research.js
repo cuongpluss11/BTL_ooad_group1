@@ -7,7 +7,7 @@ const arrayValues = (str) => String(str ?? "").split(",").map(item => item.trim(
 const parse = (json, fallback) => { try { return JSON.parse(json) ?? fallback; } catch { return fallback; } };
 const dateField = (label, name, required = true) => field(label, name, { type: "datetime-local", required });
 const linkFile = (label, path) => btnLink(label, fileLink(path));
-const localRequest = (path, data, file, method = "POST") => api(path, { method, body: multipart(data, file) });
+const localRequest = (path, data, file, method = "POST", key = null) => api(path, { method, body: multipart(data, file), key });
 const heading = (row) => '<strong>' + h(row.title) + '</strong><br><small class="subtle">' + h(row.topic_code ?? "") + '</small>';
 
 export const periodMilestones = [
@@ -130,12 +130,16 @@ async function supervision() {
       await localRequest("/topics", data, file);
       await done(t("Đã gửi đề xuất cho hội đồng."));
     })), "");
-  const edit = (row) => action(row.is_core_locked ? t("Thêm tài liệu") : t("Cập nhật"), () => modal(row.title, () => {
-    const fields = row.is_core_locked ? description(t("Đề tài đã được phê duyệt. Các trường cốt lõi đã khóa.")) : topicFields(null, row);
-    return form(fields + upload(t("Tài liệu hướng dẫn"), Boolean(row.is_core_locked), ".pdf,.docx,.pptx,.zip,.rar"), t("Lưu thay đổi"), async (element) => {
+  const edit = (row) => action(row.is_core_locked ? t("Cập nhật bổ sung") : t("Cập nhật"), () => modal(row.title, () => {
+    const fields = row.is_core_locked
+      ? description(t("Đề tài đã được phê duyệt. Các trường cốt lõi đã khóa; bạn có thể cập nhật tiêu chí, sản phẩm và tài liệu hướng dẫn.")) +
+        textarea(t("Tiêu chí tuyển chọn"), "selectionCriteria", row.selection_criteria, false) +
+        textarea(t("Sản phẩm dự kiến"), "expectedProducts", row.expected_products, false)
+      : topicFields(null, row);
+    return form(fields + upload(t("Tài liệu hướng dẫn"), false, ".pdf,.docx,.pptx,.zip,.rar"), t("Lưu thay đổi"), async (element) => {
       const { file, ...data } = inputValues(element);
       if (!row.is_core_locked) data.maxQuota = Number(data.maxQuota);
-      await localRequest("/topics/" + url(row.topic_id), row.is_core_locked ? null : data, file, "PUT");
+      await localRequest("/topics/" + url(row.topic_id), data, file, "PUT");
       await done();
     });
   }));
@@ -238,13 +242,16 @@ async function workspace({ arg, secondary }) {
         '</p><p>' + h(item.content) + '</p></article>').join("")) : empty(t("Giảng viên hướng dẫn chưa đăng thông báo."))));
   }
   if (active === "reports") {
-    const submit = submissionsOpen ? action(t("Nộp báo cáo"), () => modal(t("Nộp báo cáo nghiên cứu"), () => form(
-      select(t("Loại báo cáo"), "reportType", [["PERIODIC", t("Định kỳ")], ["FINAL", t("Tổng kết")]]) +
-      textarea(t("Ghi chú"), "note", "", false) + upload(t("Tệp báo cáo · tối đa 50 MB")), t("Nộp báo cáo"), async (element) => {
-        const { file, ...values } = inputValues(element);
-        await localRequest("/reports/topics/" + topicId, { ...values, phaseNumber: 1 }, file);
-        await done(t("Đã nộp báo cáo."));
-      })), "") : "";
+    const submit = submissionsOpen ? action(t("Nộp báo cáo"), () => {
+      const key = crypto.randomUUID();
+      modal(t("Nộp báo cáo nghiên cứu"), () => form(
+        select(t("Loại báo cáo"), "reportType", [["PERIODIC", t("Định kỳ")], ["FINAL", t("Tổng kết")]]) +
+        textarea(t("Ghi chú"), "note", "", false) + upload(t("Tệp báo cáo · tối đa 50 MB")), t("Nộp báo cáo"), async (element) => {
+          const { file, ...values } = inputValues(element);
+          await localRequest("/reports/topics/" + topicId, { ...values, phaseNumber: 1 }, file, "POST", key);
+          await done(t("Đã nộp báo cáo."));
+        }));
+    }, "") : "";
     return layout('<div class="section-bar"><div><h2>' + h(t("Báo cáo của đề tài")) + '</h2><p class="subtle">' + h(t("Hạn nộp ·")) + ' ' +
       date(topic.report_deadline) + '</p></div>' + submit + '</div>' + reportTable(entries, null, true));
   }

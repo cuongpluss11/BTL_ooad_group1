@@ -1,3 +1,3 @@
-# Nhật ký triển khai NCKH
+﻿# Nháº­t kÃ½ triá»ƒn khai NCKH
 
-Khi thay đổi mã nguồn, cấu hình hoặc phụ thuộc trong thư mục demo, cập nhật [Baseline Log 17](../baseline-logs/17-DEMO-IMPLEMENTATION-CHANGELOG.md) trong cùng đợt sửa. Ghi ngày UTC+7, thay đổi, tệp chính, ảnh hưởng vận hành và kết quả kiểm chứng. Khi thay image, thư viện, cổng hoặc migration, cập nhật mục kiểm kê tương ứng trong log.
+Khi thay Ä‘á»•i mÃ£ nguá»“n, cáº¥u hÃ¬nh hoáº·c phá»¥ thuá»™c trong thÆ° má»¥c demo, cáº­p nháº­t [Baseline Log 17](../baseline-logs/17-DEMO-IMPLEMENTATION-CHANGELOG.md) trong cÃ¹ng Ä‘á»£t sá»­a. Ghi ngÃ y UTC+7, thay Ä‘á»•i, tá»‡p chÃ­nh, áº£nh hÆ°á»Ÿng váº­n hÃ nh vÃ  káº¿t quáº£ kiá»ƒm chá»©ng. Khi thay image, thÆ° viá»‡n, cá»•ng hoáº·c migration, cáº­p nháº­t má»¥c kiá»ƒm kÃª tÆ°Æ¡ng á»©ng trong log.

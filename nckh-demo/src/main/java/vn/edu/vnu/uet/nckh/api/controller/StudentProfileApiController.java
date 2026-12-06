@@ -1,11 +1,14 @@
 package vn.edu.vnu.uet.nckh.api.controller;
 
 import java.io.IOException;
+import org.springframework.core.io.Resource;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+import vn.edu.vnu.uet.nckh.api.dto.StudentProfileDTO;
 import vn.edu.vnu.uet.nckh.security.PrincipalAccount;
 import vn.edu.vnu.uet.nckh.service.StudentProfileManager;
 import vn.edu.vnu.uet.nckh.service.StudentProfileManager.ProfileInput;
@@ -15,20 +18,28 @@ import vn.edu.vnu.uet.nckh.service.StudentProfileManager.ProfileInput;
 @PreAuthorize("hasRole('STUDENT')")
 class StudentProfileApiController {
     private final StudentProfileManager profiles;
-    StudentProfileApiController(StudentProfileManager profiles) { this.profiles=profiles; }
 
-    @GetMapping Object get(@AuthenticationPrincipal PrincipalAccount actor) { return profiles.get(actor.id()); }
+    StudentProfileApiController(StudentProfileManager profiles) { this.profiles = profiles; }
 
-    @PostMapping("/sync") Object sync(@AuthenticationPrincipal PrincipalAccount actor) { return profiles.sync(actor.id()); }
+    @GetMapping
+    StudentProfileDTO get(@AuthenticationPrincipal PrincipalAccount actor) {
+        return StudentProfileDTO.from(profiles.get(actor.id()));
+    }
 
-    @PutMapping(consumes=MediaType.MULTIPART_FORM_DATA_VALUE)
-    Object update(@AuthenticationPrincipal PrincipalAccount actor,@RequestPart(value="data",required=false) ProfileInput input,
-                  @RequestPart(value="file",required=false) MultipartFile file) throws IOException {
-        return profiles.update(actor.id(),input,HttpFiles.upload(file));
+    @PostMapping("/sync")
+    StudentProfileDTO sync(@AuthenticationPrincipal PrincipalAccount actor) {
+        return StudentProfileDTO.from(profiles.sync(actor.id()));
+    }
+
+    @PutMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    StudentProfileDTO update(@AuthenticationPrincipal PrincipalAccount actor,
+                             @RequestPart(value = "data", required = false) ProfileInput input,
+                             @RequestPart(value = "file", required = false) MultipartFile file) throws IOException {
+        return StudentProfileDTO.from(profiles.update(actor.id(), input, HttpFiles.upload(file)));
     }
 
     @GetMapping("/cv/{file}")
-    Object cv(@AuthenticationPrincipal PrincipalAccount actor,@PathVariable String file) {
-        return HttpFiles.download(profiles.cv(actor.id(),file));
+    ResponseEntity<Resource> cv(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String file) {
+        return HttpFiles.download(profiles.cv(actor.id(), file));
     }
 }
