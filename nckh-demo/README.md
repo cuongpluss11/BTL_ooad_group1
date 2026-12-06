@@ -57,7 +57,9 @@ Bấm **Đăng nhập → Tài khoản trình diễn** để điền nhanh tài 
 
 Ngoài 19 UC trong phạm vi Assignment 3, demo có hộp thông báo, gửi và thu hồi thông báo chung, quản lý chỉ tiêu trong ca và đọc nhật ký đã che điểm.
 
-Trong **Nhóm và báo cáo**, sinh viên thấy đề tài đã tham gia của đợt hiện hành. Chọn **Mở đề tài** để xem tổng quan, thành viên, tài liệu, thông báo và lịch sử báo cáo. Giảng viên chọn **Đề tài hướng dẫn → Mở đề tài**, sau đó mở tab **Thông báo** để gửi cho thành viên nhóm hoặc tab **Tài liệu** để thêm tệp hướng dẫn.
+Sinh viên chọn mã đề tài trên thanh điều hướng để mở đề tài đã tham gia trong đợt hiện hành. Mục **Đề tài của tôi** hướng dẫn tra cứu và đăng ký khi sinh viên chưa tham gia. Giảng viên vào **Đề tài hướng dẫn** và chọn tên đề tài trên thẻ. Trong trang đề tài, mở **Thông báo** để gửi cho thành viên nhóm hoặc **Tài liệu** để thêm tệp hướng dẫn. Hội đồng, Trưởng khoa và Quản trị dùng các mục theo vai trò để chấm, phân công và điều phối đề tài.
+
+Nút cạnh tiêu đề cổng thu gọn hoặc mở rộng thanh điều hướng trên máy tính. Bộ chọn **Tiếng Việt / English** ở thanh trên đổi ngôn ngữ giao diện. Trình duyệt nhớ cả hai lựa chọn khi tải lại.
 
 ## Kiến trúc và tiến trình
 

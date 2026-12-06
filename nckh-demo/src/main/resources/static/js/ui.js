@@ -1,3 +1,4 @@
+import { getLocale, t } from "./i18n.js";
 export const h = (value) => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 export const url = encodeURIComponent;
@@ -19,16 +20,39 @@ const positive = new Set(["APPROVED", "ACTIVE", "IN_PROGRESS", "ON_TIME", "COMPL
 const negative = new Set(["REJECTED", "LOCKED", "FAILED", "FAILED_INTERVENTION_REQUIRED", "LATE", "NOT_SUBMITTED"]);
 const warning = new Set(["PENDING", "PENDING_APPROVAL", "FULL_QUOTA", "UNDER_APPEAL", "UNDER_REVIEW"]);
 export const badge = (value) => '<span class="pill ' + (positive.has(value) ? "positive" : negative.has(value) ? "negative" :
-  warning.has(value) ? "warning" : "neutral") + '">' + h(statuses[value] ?? value ?? "—") + "</span>";
+  warning.has(value) ? "warning" : "neutral") + '">' + h(t(statuses[value] ?? value ?? "—")) + "</span>";
 
-export function date(value) {
-  if (!value) return "—";
+export function parseDate(value) {
+  if (!value) return null;
   const raw = String(value);
   const local = raw.endsWith("Z") || /[+-]\d\d:\d\d$/.test(raw);
   const parsed = new Date(local ? raw : raw.replace(" ", "T") + "+07:00");
-  if (Number.isNaN(parsed.valueOf())) return h(raw);
-  return h(new Intl.DateTimeFormat("vi-VN", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" }).format(parsed));
+  return Number.isNaN(parsed.valueOf()) ? null : parsed;
 }
+
+export function date(value) {
+  const parsed = parseDate(value);
+  return parsed ? h(new Intl.DateTimeFormat(getLocale(), { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" }).format(parsed)) :
+    h(value || "—");
+}
+
+const iconPaths = {
+  home: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  book: '<path d="M6 3h14v18H6a2 2 0 0 1 0-4h14M6 3a2 2 0 0 0-2 2v14M8 7h8m-8 4h6"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/>',
+  user: '<circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/>',
+  file: '<path d="M6 3h8l5 5v13H6zM14 3v6h5m-9 4h5m-5 4h5"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+  review: '<path d="M5 4h14v12H9l-4 4zM9 8h6m-6 4h4"/>',
+  group: '<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-15a3 3 0 0 1 0 6m1 3a4 4 0 0 1 4 4v2"/>',
+  bell: '<path d="M18 9a6 6 0 0 0-12 0c0 6-2 6-2 8h16c0-2-2-2-2-8m-8 11a2 2 0 0 0 4 0"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
+  arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>'
+};
+
+export const icon = (name) => '<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" ' +
+  'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + iconPaths[name] + '</svg>';
 
 export const state = { actor: null, unread: 0 };
 export const has = (role) => state.actor?.roles.includes(role) ?? false;
@@ -98,7 +122,7 @@ export const inputValues = (element) => Object.fromEntries(new FormData(element)
 export const table = (headers, rows) => rows.length ?
   '<div class="table-wrap"><table><thead><tr>' + headers.map(label => '<th scope="col">' + h(label) + '</th>').join("") +
   '</tr></thead><tbody>' + rows.map(row => "<tr>" + row.map(cell => "<td>" + cell + "</td>").join("") + "</tr>").join("") +
-  '</tbody></table></div>' : empty("Chưa có dữ liệu trong mục này.");
+  '</tbody></table></div>' : empty(t("Chưa có dữ liệu trong mục này."));
 export const panel = (content) => '<section class="panel">' + content + "</section>";
 export const empty = (message) => '<div class="empty">' + h(message) + "</div>";
 export const inline = (...items) => '<div class="inline">' + items.filter(Boolean).join("") + "</div>";
@@ -110,7 +134,7 @@ export const topicLink = (row) => '<a href="#topic/' + url(row.topic_id) + '">' 
 export const description = (value) => '<p class="subtle">' + h(value) + '</p>';
 
 export function page(title, caption = "", right = "") {
-  return '<p class="crumb"><a href="#home">Tổng quan</a><span>/</span>' + h(title) + '</p><div class="page-heading"><div><h1>' +
+  return '<p class="crumb"><a href="#home">' + h(t("Tổng quan")) + '</a><span>/</span>' + h(title) + '</p><div class="page-heading"><div><h1>' +
     h(title) + '</h1>' + (caption ? description(caption) : "") + '</div>' + right + '</div>';
 }
 
@@ -123,18 +147,18 @@ export function modal(title, body) {
   dialog.showModal();
 }
 
-export async function done(message = "Đã lưu thay đổi.") {
+export async function done(message = t("Đã lưu thay đổi.")) {
   if (dialog.open) dialog.close();
   toast(message);
   await refresh();
 }
 
-export function confirmAction(title, descriptionText, request, label = "Xác nhận") {
+export function confirmAction(title, descriptionText, request, label = t("Xác nhận")) {
   modal(title, () => '<p>' + h(descriptionText) + '</p>' + form("", label, async () => { await request(); await done(); }));
 }
 
 export function reasonAction(title, request) {
-  modal(title, () => form(textarea("Lý do", "reason"), "Xác nhận", async (element) => {
+  modal(title, () => form(textarea(t("Lý do"), "reason"), t("Xác nhận"), async (element) => {
     await request(inputValues(element));
     await done();
   }));

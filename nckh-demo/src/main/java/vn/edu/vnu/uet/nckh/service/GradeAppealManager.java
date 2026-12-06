@@ -78,7 +78,7 @@ public class GradeAppealManager {
 
     public List<Map<String,Object>> assigned(String actor) {
         return db.list("""
-            SELECT g.appeal_id,g.topic_id,g.appeal_reason,g.old_score,g.status,g.evidence_file_id,t.title,
+            SELECT g.appeal_id,g.topic_id,g.appeal_reason,g.old_score,g.status,g.evidence_file_id,t.title,t.topic_code,
             e.score,e.comment,e.version FROM grade_appeals g JOIN research_topics t USING(topic_id)
             JOIN council_assignments a ON a.appeal_id=g.appeal_id AND a.council_type='APPEAL'
             LEFT JOIN evaluation_records e ON e.assignment_id=a.assignment_id AND e.evaluation_round='APPEAL'
