@@ -1,86 +1,127 @@
-# Cổng nghiên cứu sinh viên UET
+# Cổng nghiên cứu sinh viên UET (`nckh-demo`)
 
-Ứng dụng demo tiếng Việt cho Hệ thống quản lý sinh viên nghiên cứu khoa học của Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội. Mã nguồn nằm trong `nckh-demo`. Các tài liệu tham chiếu nằm trong [baseline-logs](../baseline-logs) và [Thiết kế chi tiết](../assignment%2003/Thi%E1%BA%BFt%20k%E1%BA%BF%20chi%20ti%E1%BA%BFt).
+![Java](https://img.shields.io/badge/Java-21-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3.13-6DB33F?style=flat-square&logo=springboot&logoColor=white)
+![Spring Security](https://img.shields.io/badge/Spring%20Security-6.3-6DB33F?style=flat-square&logo=springsecurity&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![Flyway](https://img.shields.io/badge/Flyway-10-CC0200?style=flat-square&logo=flyway&logoColor=white)
+![Docker Compose](https://img.shields.io/badge/Docker%20Compose-v2-2496ED?style=flat-square&logo=docker&logoColor=white)
+![ClamAV](https://img.shields.io/badge/ClamAV-clamd-333333?style=flat-square)
+![Frontend](https://img.shields.io/badge/HTML5%20%7C%20CSS3%20%7C%20Vanilla%20JS-SSE-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![k6](https://img.shields.io/badge/k6-Load%20Test-7D64FF?style=flat-square&logo=k6&logoColor=white)
+
+Ứng dụng demo song ngữ (**Tiếng Việt / English**) cho **Hệ thống quản lý sinh viên nghiên cứu khoa học** của Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội (Nhóm 1 — OOAD). Mã nguồn nằm trong `nckh-demo/` của kho lưu trữ `BTL_ooad_group1`, tài liệu thiết kế và nhật ký đồng bộ nằm trong [baseline-logs](../baseline-logs) và [doc](../doc).
+
+---
+
+## Công nghệ sử dụng
+
+| Lớp / Thành phần | Công nghệ & Phiên bản | Vai trò trong hệ thống |
+| :--- | :--- | :--- |
+| **Ngôn ngữ & Build** | Java 21 (Eclipse Temurin), Maven 3.9 | Biên dịch, đóng gói `nckh-demo-1.0.0.jar`, chạy JUnit 5 / Mockito |
+| **Backend Framework** | Spring Boot `3.3.13` (`Web`, `Security`, `Data JPA`, `Mail`, `Actuator`) | REST API (15 controllers), xác thực phiên mờ + CSRF, SSE, gửi email, `/actuator/health` |
+| **Truy cập dữ liệu** | MySQL `8.0` (InnoDB, `utf8mb4`), HikariCP (`pool=30`), Flyway `10`, JDBC + JPA `@Version` | 27 bảng nghiệp vụ, khóa bi quan/lạc quan, migration `V1`–`V5`, trigger bất biến `audit_logs` |
+| **Quét mã độc & Lưu trữ** | ClamAV (`clamav/clamav:stable`, cổng `3310`) + Local Storage (`SHA-256`) | Quét `zINSTREAM` fail-closed, kiểm tra magic bytes, đối soát checksum định kỳ |
+| **Tích hợp & Giả lập** | WireMock `3.13.2`, Mailpit `v1.27` | Giả lập `UniversityAPI` (`8091`), `FacultyAPI` (`8092`) và SMTP inbox (`8025`) |
+| **Giao diện Web** | HTML5, CSS3, Vanilla JavaScript (ES Modules), Fetch API, `EventSource` SSE | SPA phân vai trò (VI/EN), thu gọn sidebar, nhận thông báo & thu hồi phiên thời gian thực |
+| **Container & Kiểm thử** | Docker, Docker Compose, JUnit 5 / Mockito, Python `check-demo.py`, Grafana `k6` | Triển khai 1 lệnh, kiểm thử đơn vị, 17 kịch bản E2E (`DS-01`–`DS-10`+) & đo tải 150 CCU |
+
+---
 
 ## Chạy bằng Docker
 
-Từ thư mục `assignment-03-nckh/nckh-demo`, chạy với Docker Engine và Docker Compose đang hoạt động.
+Yêu cầu: **Docker Desktop** (hoặc Docker Engine + Docker Compose v2) đang chạy. Từ thư mục `BTL_ooad_group1/nckh-demo`:
 
 ```powershell
 docker compose up -d --build
 docker compose ps
 ```
 
-| Thành phần | Địa chỉ |
-| --- | --- |
-| Cổng NCKH | [localhost:8080](http://localhost:8080) |
-| Health check | [localhost:8080/actuator/health](http://localhost:8080/actuator/health) |
-| Mailpit | [localhost:8025](http://localhost:8025) |
-| Mock Nhà trường | `http://localhost:8091/university/students/24020001/academic` |
-| Mock Khoa | `http://localhost:8092/faculty/sync` |
+| Thành phần | Địa chỉ / Cổng | Ghi chú |
+| :--- | :--- | :--- |
+| **Cổng NCKH (Web + API)** | [http://localhost:8080](http://localhost:8080) | Giao diện người dùng & REST API `/api/v1/**` |
+| **Health check** | [http://localhost:8080/actuator/health](http://localhost:8080/actuator/health) | Trả về `{"status":"UP"}` khi hệ thống sẵn sàng |
+| **Mailpit (Email giả lập)** | [http://localhost:8025](http://localhost:8025) | Xem email thông báo, nhắc hạn, cảnh báo bảo mật |
+| **Mock Nhà trường** | `http://localhost:8091/university/students/24020001/academic` | WireMock trả dữ liệu học vụ chỉ đọc |
+| **Mock Khoa** | `http://localhost:8092/faculty/sync` | WireMock nhận payload đồng bộ cuối ca |
 
-Lần đầu, Compose tải image và đợi MySQL cùng ClamAV sẵn sàng. MySQL và cổng quét ClamAV ở trong mạng Docker. Flyway tự chạy khi backend khởi động.
+Lần chạy đầu, Compose sẽ tải image và đợi `mysql` (`--innodb-flush-log-at-trx-commit=1 --sync-binlog=1`) cùng `clamav` khỏe rồi mới khởi động `backend`. Flyway tự động chạy 05 bản migration:
 
-- **V1** tạo 27 bảng nghiệp vụ InnoDB, khóa ngoại, ràng buộc chỉ tiêu, khóa duy nhất cho thành viên đang hoạt động và trigger chống sửa hoặc xóa nhật ký.
-- **V2** nạp 11 tài khoản giả lập, 6 đề tài và 5 đợt mẫu ở các giai đoạn khác nhau. Mốc được tính theo giờ Việt Nam tại lần chạy migration để có thể demo song song các nghiệp vụ.
-- **V3** bổ sung phạm vi hội đồng theo từng đơn phúc khảo và số phiên bản nộp báo cáo. Số bảng nghiệp vụ vẫn là 27.
-- **V4** cấu hình một đợt hiển thị trên lịch NCKH và gắn thông báo của giảng viên với đề tài. Đợt mới sẽ hiển thị sau khi Trưởng khoa công bố.
+- **V1**: Tạo 27 bảng nghiệp vụ InnoDB, khóa ngoại, ràng buộc chỉ tiêu, khóa duy nhất thành viên đang hoạt động (`uq_active_student_period`) và trigger chống `UPDATE`/`DELETE` trên `audit_logs`.
+- **V2**: Nạp 11 tài khoản mẫu, 6 đề tài và 5 đợt NCKH ở các giai đoạn khác nhau (tính theo giờ UTC+7 tại thời điểm chạy để demo song song mọi luồng).
+- **V3**: Bổ sung phạm vi hội đồng theo từng đơn phúc khảo (`appeal_id`, `round_scope`) và số phiên bản nộp báo cáo (`version_no`). Giữ nguyên 27 bảng.
+- **V4**: Cấu hình đợt hiện hành (`current_research_period`) và thông báo gắn theo đề tài (`research_topic_id`).
+- **V5**: Nạp 3 tham số cấu hình khóa đăng nhập động (`auth_max_failed_attempts`, `auth_failed_window_minutes`, `auth_lockout_minutes`) vào `system_configs`.
 
-Dữ liệu MySQL và tệp đính kèm nằm trong các volume `mysql-data` và `file-storage`. Có thể tạm dừng bằng `docker compose stop` và chạy lại bằng `docker compose up -d`. Xem quá trình migrate hoặc lỗi khởi động bằng `docker compose logs --tail 60 backend`.
-
-Mặc định ứng dụng dùng HTTP trên loopback. Khi có kho khóa PKCS#12 và chứng chỉ tin cậy, đặt kho khóa vào `tls/server.p12`, truyền mật khẩu qua biến `NCKH_TLS_PASSWORD` và chạy lệnh sau để bật TLS 1.3 cùng cookie `Secure`.
-
-```powershell
-docker compose -f docker-compose.yml -f compose.tls.yml up -d --build
-```
-
-Máy ít RAM có thể chạy profile mô phỏng ClamAV. Profile này chỉ nhận dạng mẫu kiểm thử EICAR chuẩn qua SHA-256. Các phép kiểm chứng quét mã độc dùng Compose mặc định với ClamAV thật.
+### Các lệnh vận hành thường dùng
 
 ```powershell
-docker compose -f docker-compose.yml -f compose.mock-clamav.yml up -d --build
+# Xem log backend / quá trình migrate
+docker compose logs -f --tail 80 backend
+
+# Tạm dừng và bật lại (giữ nguyên dữ liệu DB & tệp đã tải lên)
+docker compose stop
+docker compose up -d
+
+# Dừng và xóa sạch dữ liệu volume để reset lại từ đầu
+docker compose down -v
+docker compose up -d --build
 ```
+
+### Tùy chọn TLS 1.3 và chế độ tiết kiệm RAM (Mock ClamAV)
+
+- **Bật TLS 1.3 + cookie `Secure`:** đặt kho khóa PKCS#12 vào `tls/server.p12`, truyền mật khẩu qua biến `NCKH_TLS_PASSWORD`:
+  ```powershell
+  docker compose -f docker-compose.yml -f compose.tls.yml up -d --build
+  ```
+- **Máy ít RAM (bỏ container ClamAV thật):** bật profile `demo-mock-clamav` (chỉ nhận diện mẫu kiểm thử `EICAR` chuẩn theo SHA-256):
+  ```powershell
+  docker compose -f docker-compose.yml -f compose.mock-clamav.yml up -d --build
+  ```
+
+---
 
 ## Tài khoản demo và ca sử dụng
 
-Bấm **Đăng nhập → Tài khoản trình diễn** để điền nhanh tài khoản. Mật khẩu demo chung là `Demo@123456`. CSDL lưu các giá trị BCrypt có salt riêng.
+Bấm **Đăng nhập → Tài khoản trình diễn** để điền nhanh tài khoản. Mật khẩu chung cho toàn bộ tài khoản mẫu là `Demo@123456`.
 
 | Vai trò | Tài khoản | Luồng trên web |
-| --- | --- | --- |
-| Mọi người dùng | Tất cả | Đăng nhập và tra cứu đề tài đã duyệt, UC 2.1–2.2 |
-| Sinh viên | `sv01`, `sv02`, `sv03` | Hồ sơ, đồng bộ học vụ, đăng ký, nộp báo cáo và khiếu nại, UC 2.3–2.6. Đặt lịch hẹn, UC 2.16 |
-| Giảng viên | `gv01`, `gv02` | Đề xuất, duyệt hồ sơ sinh viên, theo dõi báo cáo, UC 2.7–2.9. Quản lý đề tài và lịch hẹn, UC 2.17–2.18 |
-| Thành viên Hội đồng | `hd01`, `hd02`, `hd03` | Duyệt đề tài, nghiệm thu và phúc khảo, UC 2.10–2.12 |
-| Trưởng khoa | `dean01` | Công bố lịch và phân công hội đồng, UC 2.13–2.14 |
-| Quản trị viên | `admin01`, `admin02` | Tạo, đóng và hủy ca, thử lại đồng bộ Khoa, phân quyền và khóa tài khoản, UC 2.15, 2.19 |
+| :--- | :--- | :--- |
+| Mọi người dùng | Tất cả / Khách | Đăng nhập, tra cứu đề tài đã duyệt (`UC 2.1`–`2.2`) và gửi báo cáo lỗi (`UC 3.4`) |
+| Sinh viên | `sv01`, `sv02`, `sv03` | Hồ sơ, đồng bộ học vụ, đăng ký, nộp báo cáo, khiếu nại (`UC 2.3`–`2.6`), đặt lịch hẹn (`UC 2.16`) |
+| Giảng viên | `gv01`, `gv02` | Đề xuất, duyệt hồ sơ sinh viên, theo dõi báo cáo (`UC 2.7`–`2.9`), quản lý đề tài & lịch hẹn (`UC 2.17`–`2.18`) |
+| Thành viên Hội đồng | `hd01`, `hd02`, `hd03` | Duyệt đề tài, chấm nghiệm thu và chấm phúc khảo (`UC 2.10`–`2.12`) |
+| Trưởng khoa | `dean01` | Công bố lịch, phân công hội đồng (`UC 2.13`–`2.14`) và tổng hợp kết thúc đợt `SUMMARIZED` (`UC 3.23`) |
+| Quản trị viên | `admin01`, `admin02` | Ca đăng ký & đồng bộ Khoa (`UC 2.15`), tài khoản/RBAC/audit (`UC 2.19`), thông báo (`UC 3.3`/`3.16`), cấu hình động (`NFR 6`), xử lý báo cáo lỗi (`UC 3.27`) |
 
-`dean01` có thêm vai trò giảng viên và hội đồng. `gv01` và `gv02` cũng là thành viên hội đồng. Quyền trên từng đề tài, nhóm, tệp, phiếu điểm và đơn được kiểm tra ở backend. Có thể dùng hai cửa sổ với hồ sơ trình duyệt riêng để xem SSE và mô phỏng các vai trò cùng lúc.
+`dean01` kiêm nhiệm vai trò giảng viên và hội đồng; `gv01`, `gv02` kiêm nhiệm hội đồng. Có thể dùng 2 cửa sổ trình duyệt độc lập để kiểm tra SSE thời gian thực giữa các vai trò. Nút cạnh tiêu đề thu gọn thanh điều hướng, bộ chọn **Tiếng Việt / English** chuyển ngôn ngữ tức thời.
 
-Ngoài 19 UC trong phạm vi Assignment 3, demo có hộp thông báo, gửi và thu hồi thông báo chung, quản lý chỉ tiêu trong ca và đọc nhật ký đã che điểm.
-
-Sinh viên chọn mã đề tài trên thanh điều hướng để mở đề tài đã tham gia trong đợt hiện hành. Mục **Đề tài của tôi** hướng dẫn tra cứu và đăng ký khi sinh viên chưa tham gia. Giảng viên vào **Đề tài hướng dẫn** và chọn tên đề tài trên thẻ. Trong trang đề tài, mở **Thông báo** để gửi cho thành viên nhóm hoặc **Tài liệu** để thêm tệp hướng dẫn. Hội đồng, Trưởng khoa và Quản trị dùng các mục theo vai trò để chấm, phân công và điều phối đề tài.
-
-Nút cạnh tiêu đề cổng thu gọn hoặc mở rộng thanh điều hướng trên máy tính. Bộ chọn **Tiếng Việt / English** ở thanh trên đổi ngôn ngữ giao diện. Trình duyệt nhớ cả hai lựa chọn khi tải lại.
+---
 
 ## Kiến trúc và tiến trình
 
-| Tầng | Hiện thực |
-| --- | --- |
-| Presentation | HTML, CSS và JavaScript trong `src/main/resources/static`. Fetch API, multipart và EventSource |
-| Application | `api/controller`, các DTO yêu cầu và `service`. Phân quyền Spring Security và giao dịch theo luồng nghiệp vụ |
-| Business Services | `domain`, sáu facade `*DB` và sáu subsystem qua `I*System`. JPA và `@Version` cho phiếu điểm, truy vấn SQL có tham số cho dữ liệu tổng hợp và khóa MySQL |
-| Middleware | `security`, `config`, HikariCP, Flyway, REST client, SMTP, bộ lập lịch và ClamAV |
+| Tầng | Hiện thực trong `nckh-demo` |
+| :--- | :--- |
+| **Presentation** | HTML5, CSS3 và JavaScript ES Modules trong `src/main/resources/static` (Fetch API, multipart, `EventSource` SSE) |
+| **Web API & DTO** | 15 `*ApiController` và Java `record` DTO trong `api/controller/` & `api/dto/`, xử lý lỗi tập trung `ApiExceptionHandler` |
+| **Application & Domain** | 14 `*Manager`/`Coordinator` trong `service/`, 20 Enum trong `domain/enums/`, các lớp miền trong `domain/model/` |
+| **Persistence** | 06 lớp `*DB` (`UserDB`, `ResearchTopicDB`, `EvaluationDB`, `InteractionDB`, `AdminDB`, `AttachmentDB`) với `SqlStore` giới hạn `protected` + JPA `@Version` trên `EvaluationRecord` |
+| **Subsystems** | 06 giao diện `I*System` và 06 subsystem (`university`, `faculty`, `notification`, `filesecurity`, `scheduler`, `audit`) đóng gói nội bộ package-private, không gọi ngược lên `service` (`R-12`) |
 
-Luồng chính đi từ Trưởng khoa công bố đợt, giảng viên đề xuất, Hội đồng duyệt và khóa trường cốt lõi, đến Quản trị viên mở ca để sinh viên đăng ký. Duyệt sinh viên khóa Account trước ResearchTopic và chốt thành viên trong một giao dịch. Khi hết chỉ tiêu, các đơn chờ của đề tài bị từ chối và các đơn khác của người trúng tuyển trong cùng đợt bị hủy.
+---
 
-Khi đóng ca, hệ thống chốt danh sách nhóm và ghi tác vụ đồng bộ Khoa trong cùng giao dịch. Worker gửi bản chụp sau commit, thử lại lỗi tạm thời và giữ khóa idempotency cho lần gửi lại. Hệ thống lưu lịch nhắc hẹn, đóng ca và mốc đợt trong MySQL để xử lý công việc còn lại khi khởi động lại.
+## Kiểm thử tự động (`mvn test`, `check-demo.py` & `k6`)
 
-Nghiệm thu và phúc khảo lưu từng phiếu, chỉ tổng hợp khi đủ thành viên được phân công. Kết quả nghiệm thu chỉ hiển thị cho sinh viên của nhóm sau mốc công bố. Hội đồng phúc khảo độc lập và giữ nguyên phiếu nghiệm thu ban đầu. Cửa sổ khiếu nại bỏ qua thứ Bảy, Chủ nhật và danh sách ngày nghỉ trong `system_configs.working_day_holidays`.
+### 1. Unit test và kiểm tra cú pháp JS
 
-Bản demo dùng một mốc báo cáo cho mỗi đợt và giữ lịch sử các lần nộp. Phiếu đánh giá dùng entity JPA có `@Version`. Các truy vấn nghiệp vụ còn lại đi qua facade `*DB` sử dụng JDBC và DDL Assignment 3. Cấu hình TLS tùy chọn dành cho môi trường có chứng chỉ. Chỉ tiêu tải, SLA và phương án sao lưu ở máy độc lập thuộc môi trường triển khai.
+```powershell
+mvn -B test
+Get-ChildItem src/main/resources/static/js/*.js | ForEach-Object { node --check $_.FullName }
+```
 
-## Kiểm chứng DS-01 đến DS-10
+### 2. Kiểm chứng E2E trên Docker QA (17 kịch bản)
 
-Chạy script trên **một stack mới**, vì các kịch bản thay đổi hồ sơ, ca đăng ký, điểm và trạng thái tài khoản mẫu. Stack QA dùng cổng và volume độc lập với bản demo.
+Chạy trên **một project Compose độc lập** (`nckh-qa`, cổng `8180`) với CSDL mới để không ảnh hưởng stack demo:
 
 ```powershell
 $env:NCKH_PORT='8180'
@@ -88,20 +129,28 @@ $env:NCKH_MAILPIT_PORT='8125'
 $env:NCKH_UNIVERSITY_PORT='8191'
 $env:NCKH_FACULTY_PORT='8192'
 docker compose -p nckh-qa up -d --build
-# Đợi http://localhost:8180/actuator/health trả UP, sau đó chạy.
-python scripts/check-demo.py
-docker compose -p nckh-qa stop
+# Đợi http://localhost:8180/actuator/health trả UP, sau đó chạy:
+python scripts/check-demo.py --project nckh-qa
+docker compose -p nckh-qa down -v
 ```
 
-| Mã | Điều kiện script kiểm tra |
-| --- | --- |
-| DS-01 | Cùng phản hồi 401, 5 lần sai, khóa 30 phút, cảnh báo Admin |
-| DS-02 | Đồng bộ dữ liệu học vụ, giữ thông tin tự khai, ClamAV chặn EICAR |
-| DS-03 | Chặn tự duyệt, Hội đồng phê duyệt, khóa tên và chỉ tiêu đối với giảng viên |
-| DS-04 | Idempotency, 20 yêu cầu duyệt song song, một thành viên cho suất cuối |
-| DS-05 | Chấm đồng thời trả 409, tổng hợp đủ hội đồng, ẩn điểm trước công bố |
-| DS-06 | Cửa sổ khiếu nại, một đơn đang mở, hội đồng độc lập, lưu phiếu chấm ban đầu |
-| DS-07 | SSE, gửi email Mailpit và thu hồi thông báo |
-| DS-08 | Đóng ca theo lịch, lỗi 503 thử lại, lỗi 422 cần xử lý và giữ nguyên idempotency key |
-| DS-09 | Thu hồi phiên và SSE, khóa tài khoản, giữ tối thiểu một Admin hoạt động |
-| DS-10 | Admin thấy `[MASKED]`, MySQL chặn UPDATE/DELETE audit và đủ 27 bảng |
+| Mã | Điều kiện kiểm chứng tự động |
+| :--- | :--- |
+| `DS-01` | Phản hồi `401` đồng nhất, 5 lần sai khóa 30 phút (`V5`), cảnh báo Admin, audit `ACCESS_DENIED`/`UNAUTHENTICATED_ACCESS` |
+| `DS-02` | Đồng bộ học vụ chỉ đọc, giữ thông tin tự khai, ClamAV thật chặn tệp `EICAR` (`422`) |
+| `DS-03` | Chặn tự duyệt đề tài (`403`), Hội đồng duyệt khóa trường cốt lõi & whitelist `NS-05` |
+| `DS-04` | `Idempotency-Key`, 20 luồng duyệt song song suất cuối, đúng 1 thành viên hoạt động (`FULL_QUOTA`) |
+| `DS-05` | `@Version` trả `409` khi chấm đồng thời, tổng hợp đủ 100% hội đồng, ẩn `final_defense_score` trước công bố |
+| `DS-06` | Cửa sổ 7 ngày làm việc, 1 đơn mở, hội đồng phúc khảo độc lập, bảo toàn phiếu chấm ban đầu |
+| `DS-07` | Outbox đẩy SSE `< 1s`, gửi email Mailpit và thu hồi thông báo tức thời |
+| `DS-08` | Đóng ca tự động, lỗi `503` retry, lỗi `422` chuyển `FAILED_INTERVENTION_REQUIRED` + cảnh báo Admin + retry giữ `idempotency_key` |
+| `DS-09` | Thu hồi phiên DB & đóng SSE tức thời khi khóa tài khoản, bảo vệ Admin hoạt động cuối cùng |
+| `DS-10` | Admin thấy `[MASKED]` ở nhật ký, trigger MySQL chặn `UPDATE`/`DELETE`, giữ đúng 27 bảng nghiệp vụ |
+| Mở rộng & B3 | Không gian nhóm (`workspace`), báo cáo/lịch hẹn, chuyển đợt hiện hành, `UC 3.4` & `UC 3.27`, `NFR 6` (`system_configs`), `UC 3.23` (`SUMMARIZED`) và **Startup Recovery B3** |
+
+### 3. Đo tải SLA bằng Grafana `k6` (100–150 CCU)
+
+```powershell
+$net = (docker inspect nckh-qa-backend-1 --format '{{range $k,$v := .NetworkSettings.Networks}}{{$k}}{{end}}').Trim()
+docker run --rm --network $net -v "${PWD}\scripts:/scripts:ro" -e BASE_URL=http://backend:8080 -e TARGET_VUS=120 grafana/k6:latest run /scripts/load-test.js
+```
