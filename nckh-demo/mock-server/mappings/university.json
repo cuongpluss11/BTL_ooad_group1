@@ -1,0 +1,16 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/university/students/2402000[1-3]/academic"
+  },
+  "response": {
+    "status": 200,
+    "headers": {"Content-Type": "application/json; charset=UTF-8"},
+    "jsonBody": {
+      "className": "K69-CA-CLC",
+      "academicYear": "2024–2028",
+      "gpa": 3.72,
+      "cpa": 3.61
+    }
+  }
+}

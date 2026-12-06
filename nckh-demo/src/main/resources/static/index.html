@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07396b">
+  <title>Cổng nghiên cứu sinh viên · UET</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Đến nội dung chính</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <button class="menu-button" id="menu" aria-label="Mở điều hướng" aria-expanded="false">☰</button>
+      <a href="#home" class="brand">
+        <span class="brand-mark" aria-hidden="true">UET</span>
+        <span class="brand-text"><strong>Trường Đại học Công nghệ</strong><small>ĐẠI HỌC QUỐC GIA HÀ NỘI</small></span>
+      </a>
+      <div class="mast-actions" id="account-actions"><button class="button header-button" id="login-button">Đăng nhập</button></div>
+    </div>
+  </header>
+  <div class="shell">
+    <aside id="sidebar" class="sidebar" aria-label="Menu chức năng">
+      <div class="sidebar-top"><span class="side-symbol" aria-hidden="true">✣</span><span><strong>Quản lý NCKH</strong><small>Cổng nghiên cứu sinh viên</small></span></div>
+      <nav id="navigation"></nav>
+      <div class="sidebar-foot">UET <span>·</span> Khoa Công nghệ thông tin</div>
+    </aside>
+    <main id="main" tabindex="-1"><div class="loading" role="status">Đang tải dữ liệu…</div></main>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-top"><h2 id="dialog-title"></h2><button id="close-dialog" type="button" class="icon-button" aria-label="Đóng">×</button></div>
+    <div id="dialog-content"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

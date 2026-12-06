@@ -1,0 +1,172 @@
+export const h = (value) => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+  .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+export const url = encodeURIComponent;
+export const roleNames = {
+  STUDENT: "Sinh viên", LECTURER: "Giảng viên", COUNCIL_MEMBER: "Hội đồng", DEAN: "Trưởng khoa", ADMIN: "Quản trị viên"
+};
+const statuses = {
+  ACTIVE: "Hoạt động", LOCKED: "Đã khóa", PENDING: "Chờ xử lý", PENDING_APPROVAL: "Chờ phê duyệt",
+  APPROVED: "Đã duyệt", FULL_QUOTA: "Đủ chỉ tiêu", REJECTED: "Đã từ chối", CANCELLED: "Đã hủy",
+  UNASSIGNED: "Đã hủy phân công", IN_PROGRESS: "Đang thực hiện", UNDER_EVALUATION: "Đang nghiệm thu",
+  EVALUATED: "Đã chấm", UNDER_APPEAL: "Đang phúc khảo", UNDER_REVIEW: "Đang phúc khảo", RESOLVED: "Đã giải quyết",
+  PUBLISHED: "Đã công bố", UPCOMING: "Sắp mở", OPEN: "Đang mở", CLOSED: "Đã đóng",
+  PROPOSAL_OPEN: "Đang nhận đề xuất", REGISTRATION_OPEN: "Đang đăng ký", IN_EXECUTION: "Đang nghiên cứu",
+  DEFENSE_PHASE: "Nghiệm thu", RESULTS_PUBLISHED: "Đã công bố điểm", CONFIRMED: "Đã xác nhận",
+  ON_TIME: "Đúng hạn", LATE: "Nộp trễ", NOT_SUBMITTED: "Chưa nộp", COMPLETED: "Hoàn thành",
+  FAILED_INTERVENTION_REQUIRED: "Cần xử lý", FAILED: "Thất bại", SUCCESS: "Thành công", DRAFT: "Bản nháp"
+};
+const positive = new Set(["APPROVED", "ACTIVE", "IN_PROGRESS", "ON_TIME", "COMPLETED", "OPEN", "CONFIRMED", "RESOLVED", "SUCCESS"]);
+const negative = new Set(["REJECTED", "LOCKED", "FAILED", "FAILED_INTERVENTION_REQUIRED", "LATE", "NOT_SUBMITTED"]);
+const warning = new Set(["PENDING", "PENDING_APPROVAL", "FULL_QUOTA", "UNDER_APPEAL", "UNDER_REVIEW"]);
+export const badge = (value) => '<span class="pill ' + (positive.has(value) ? "positive" : negative.has(value) ? "negative" :
+  warning.has(value) ? "warning" : "neutral") + '">' + h(statuses[value] ?? value ?? "—") + "</span>";
+
+export function date(value) {
+  if (!value) return "—";
+  const raw = String(value);
+  const local = raw.endsWith("Z") || /[+-]\d\d:\d\d$/.test(raw);
+  const parsed = new Date(local ? raw : raw.replace(" ", "T") + "+07:00");
+  if (Number.isNaN(parsed.valueOf())) return h(raw);
+  return h(new Intl.DateTimeFormat("vi-VN", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" }).format(parsed));
+}
+
+export const state = { actor: null, unread: 0 };
+export const has = (role) => state.actor?.roles.includes(role) ?? false;
+export const main = document.querySelector("main");
+const dialog = document.querySelector("#dialog");
+const popupContent = document.querySelector("#dialog-content");
+let toastTimer;
+let refreshPage;
+let key = 0;
+const pageActions = new Map();
+const dialogActions = new Map();
+let active = pageActions;
+
+export function onRefresh(handler) { refreshPage = handler; }
+export function refresh() { return refreshPage?.(); }
+export function resetActions() { pageActions.clear(); active = pageActions; }
+
+export function toast(message, error = false) {
+  const node = document.querySelector("#toast");
+  node.textContent = message;
+  node.dataset.error = String(error);
+  node.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { node.hidden = true; }, 4200);
+}
+
+function register(callback) {
+  const id = "a" + ++key;
+  active.set(id, callback);
+  return id;
+}
+
+export function action(label, callback, tone = "secondary small") {
+  return '<button type="button" class="button ' + h(tone) + '" data-click="' + register(callback) + '">' + h(label) + '</button>';
+}
+
+export function form(fields, label, callback, className = "") {
+  return '<form class="' + h(className) + '" data-submit="' + register(callback) + '">' + fields +
+    '<button type="submit" class="button">' + h(label) + '</button></form>';
+}
+
+export function field(label, name, { type = "text", value = "", required = true, max, min, step, accept } = {}) {
+  const input = '<input name="' + h(name) + '" type="' + h(type) + '" value="' + (type === "file" ? "" : h(value)) + '"' +
+    (required ? " required" : "") + (max != null ? ' ' + (type === "number" ? "max" : "maxlength") + '="' + h(max) + '"' : "") +
+    (min != null ? ' min="' + h(min) + '"' : "") + (step != null ? ' step="' + h(step) + '"' : "") +
+    (accept ? ' accept="' + h(accept) + '"' : "") + ">";
+  return '<label class="field"><span>' + h(label) + "</span>" + input + "</label>";
+}
+
+export function textarea(label, name, value = "", required = true) {
+  return '<label class="field"><span>' + h(label) + '</span><textarea name="' + h(name) + '" maxlength="10000"' +
+    (required ? " required" : "") + ">" + h(value) + "</textarea></label>";
+}
+
+export function select(label, name, options, { value = "", multiple = false, required = true, placeholder } = {}) {
+  const chosen = Array.isArray(value) ? value : [value];
+  let html = '<label class="field"><span>' + h(label) + '</span><select name="' + h(name) + '"' +
+    (multiple ? ' multiple size="4"' : "") + (required ? " required" : "") + ">";
+  if (placeholder != null) html += '<option value="">' + h(placeholder) + '</option>';
+  for (const [id, text] of options) html += '<option value="' + h(id) + '"' + (chosen.includes(id) ? " selected" : "") + ">" + h(text) + "</option>";
+  return html + "</select></label>";
+}
+
+export const upload = (label, required = true, accept = ".pdf,.docx,.zip,.rar") =>
+  field(label, "file", { type: "file", required, accept });
+export const inputValues = (element) => Object.fromEntries(new FormData(element).entries());
+export const table = (headers, rows) => rows.length ?
+  '<div class="table-wrap"><table><thead><tr>' + headers.map(label => '<th scope="col">' + h(label) + '</th>').join("") +
+  '</tr></thead><tbody>' + rows.map(row => "<tr>" + row.map(cell => "<td>" + cell + "</td>").join("") + "</tr>").join("") +
+  '</tbody></table></div>' : empty("Chưa có dữ liệu trong mục này.");
+export const panel = (content) => '<section class="panel">' + content + "</section>";
+export const empty = (message) => '<div class="empty">' + h(message) + "</div>";
+export const inline = (...items) => '<div class="inline">' + items.filter(Boolean).join("") + "</div>";
+export const info = (items) => '<dl class="details">' + items.map(([name, value]) =>
+  "<div><dt>" + h(name) + "</dt><dd>" + value + "</dd></div>").join("") + "</dl>";
+export const btnLink = (label, href, tone = "secondary small") =>
+  '<a class="button ' + h(tone) + '" href="' + h(href) + '">' + h(label) + "</a>";
+export const topicLink = (row) => '<a href="#topic/' + url(row.topic_id) + '">' + h(row.title) + '</a>';
+export const description = (value) => '<p class="subtle">' + h(value) + '</p>';
+
+export function page(title, caption = "", right = "") {
+  return '<p class="crumb"><a href="#home">Tổng quan</a><span>/</span>' + h(title) + '</p><div class="page-heading"><div><h1>' +
+    h(title) + '</h1>' + (caption ? description(caption) : "") + '</div>' + right + '</div>';
+}
+
+export function modal(title, body) {
+  if (dialog.open) dialog.close();
+  dialogActions.clear();
+  active = dialogActions;
+  document.querySelector("#dialog-title").textContent = title;
+  try { popupContent.innerHTML = body(); } finally { active = pageActions; }
+  dialog.showModal();
+}
+
+export async function done(message = "Đã lưu thay đổi.") {
+  if (dialog.open) dialog.close();
+  toast(message);
+  await refresh();
+}
+
+export function confirmAction(title, descriptionText, request, label = "Xác nhận") {
+  modal(title, () => '<p>' + h(descriptionText) + '</p>' + form("", label, async () => { await request(); await done(); }));
+}
+
+export function reasonAction(title, request) {
+  modal(title, () => form(textarea("Lý do", "reason"), "Xác nhận", async (element) => {
+    await request(inputValues(element));
+    await done();
+  }));
+}
+
+document.querySelector("#close-dialog").addEventListener("click", () => dialog.close());
+
+for (const [area, handlers] of [[main, pageActions], [popupContent, dialogActions]]) {
+  area.addEventListener("click", async (event) => {
+    const button = event.target.closest("[data-click]");
+    if (!button || button.disabled) return;
+    button.disabled = true;
+    try { await handlers.get(button.dataset.click)?.(); }
+    catch (error) { toast(error.message, true); }
+    finally { button.disabled = false; }
+  });
+
+  area.addEventListener("submit", async (event) => {
+    const element = event.target.closest("[data-submit]");
+    if (!element) return;
+    event.preventDefault();
+    if (!element.reportValidity()) return;
+    element.querySelector(".error")?.remove();
+    const submit = event.submitter;
+    if (submit) submit.disabled = true;
+    try { await handlers.get(element.dataset.submit)?.(element); }
+    catch (error) {
+      const node = document.createElement("p");
+      node.className = "error";
+      node.setAttribute("role", "alert");
+      node.textContent = error.message;
+      element.append(node);
+    } finally { if (submit) submit.disabled = false; }
+  });
+}

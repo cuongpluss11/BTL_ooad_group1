@@ -1,0 +1,9 @@
+services:
+  backend:
+    environment:
+      TLS_ENABLED: "true"
+      TLS_KEY_STORE: file:/run/nckh-tls/server.p12
+      TLS_KEY_STORE_PASSWORD: ${NCKH_TLS_PASSWORD:?Set NCKH_TLS_PASSWORD}
+      COOKIE_SECURE: "true"
+    volumes:
+      - ./tls/server.p12:/run/nckh-tls/server.p12:ro

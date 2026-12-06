@@ -1,0 +1,6 @@
+target
+.git
+.env
+tls
+.idea
+*.log

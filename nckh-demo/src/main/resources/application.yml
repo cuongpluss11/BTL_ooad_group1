@@ -1,0 +1,52 @@
+server:
+  address: ${BIND_ADDRESS:0.0.0.0}
+  port: ${PORT:8080}
+  error:
+    include-message: never
+  ssl:
+    enabled: ${TLS_ENABLED:false}
+    enabled-protocols: TLSv1.3
+    key-store: ${TLS_KEY_STORE:}
+    key-store-password: ${TLS_KEY_STORE_PASSWORD:}
+    key-store-type: PKCS12
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3306/nckh_db}
+    username: ${DB_USER:nckh}
+    password: ${DB_PASSWORD:nckh-local-demo}
+    hikari:
+      transaction-isolation: TRANSACTION_REPEATABLE_READ
+      connection-init-sql: "SET time_zone = '+07:00'"
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+  flyway:
+    enabled: true
+  mail:
+    host: ${SMTP_HOST:localhost}
+    port: ${SMTP_PORT:1025}
+    properties:
+      mail.smtp.connectiontimeout: 2500
+      mail.smtp.timeout: 2500
+      mail.smtp.writetimeout: 2500
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 51MB
+  task:
+    scheduling:
+      pool:
+        size: 4
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+nckh:
+  cookies-secure: ${COOKIE_SECURE:false}
+  storage: ${FILE_STORAGE:./target/files}
+  clamd-host: ${CLAMD_HOST:localhost}
+  clamd-port: ${CLAMD_PORT:3310}
+  university-url: ${UNIVERSITY_URL:http://localhost:8091/university}
+  faculty-url: ${FACULTY_URL:http://localhost:8092/faculty}
