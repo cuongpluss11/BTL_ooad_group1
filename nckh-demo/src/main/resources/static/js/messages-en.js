@@ -519,5 +519,14 @@ export default {
   "Điểm nghiệm thu trung bình": "Average defense score",
   "Sinh viên tham gia": "Active students",
   "Báo cáo đã nộp": "Submitted reports",
-  "Đơn phúc khảo chưa xử lý": "Open appeals"
+  "Đơn phúc khảo chưa xử lý": "Open appeals",
+  "Khung giờ rảnh theo ngày, giờ": "Available date & time slots",
+  "Ngày": "Date",
+  "Từ giờ": "From",
+  "Đến giờ": "To",
+  "Thêm khung giờ": "Add slot",
+  "Chưa có khung giờ rảnh theo ngày.": "No specific date/time slots added yet.",
+  "Chọn ngày và giờ kết thúc sau giờ bắt đầu.": "Choose a valid date with end time after start time.",
+  "Chọn nhanh khung giờ rảnh của giảng viên": "Quick-pick supervisor's available slot",
+  "Giảng viên chưa thêm khung giờ cố định, bạn có thể tự chọn ngày và giờ bên dưới.": "Supervisor has not added fixed slots yet; you can choose a date and time below."
 };

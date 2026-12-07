@@ -253,6 +253,7 @@ Sơ đồ chọn các quan hệ chính phục vụ truy vết từ vai trò, đ�
 | [V8](../nckh-demo/src/main/resources/db/migration/V8__research_topic_messages.sql) | Tạo `research_topic_messages` với FK tới đề tài và người gửi, cùng chỉ mục `(topic_id, message_id)` để đọc lịch sử theo đề tài. |
 | [V9](../nckh-demo/src/main/resources/db/migration/V9__chat_attachments_and_notifications.sql) | Bổ sung loại tệp chat, FK từ tin nhắn tới metadata tệp và FK từ thông báo tới tin nhắn. |
 | [V10](../nckh-demo/src/main/resources/db/migration/V10__software_modeling_demo_topics.sql) | Nạp ba đề tài mẫu mô hình hóa phần mềm. |
+| [V11](../nckh-demo/src/main/resources/db/migration/V11__align_legacy_demo_registration_identity.sql) | Sửa tên và MSSV demo cũ trong `topic_registrations.profile_snapshot_json` cho các tài khoản được chuyển ở `V7`. Hai trường định danh được cập nhật, các dữ liệu khác của bản chụp được giữ. |
 
 Compose cấu hình `innodb_flush_log_at_trx_commit=1` và `sync_binlog=1`, lưu MySQL và tệp trên volume bền vững. Tài liệu kiến trúc thực thi còn mô tả `BackupProcess` định kỳ và kho sao lưu độc lập. Phần sao lưu thuộc thiết kế vận hành, hiện chưa có dịch vụ sao lưu trong Compose demo. [Kiến trúc thực thi, mục 3.3.6](../../Reports/assignment%2003/Thiết%20kế%20kiến%20trúc/Tài%20liệu%20mô%20tả%20kiến%20trúc%20thực%20thi.docx) · [Docker Compose](../nckh-demo/docker-compose.yml)
 

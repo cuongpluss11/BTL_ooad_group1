@@ -20,7 +20,7 @@
 | :--- | :--- | :--- |
 | **Ngôn ngữ & Build** | Java 21 (Eclipse Temurin), Maven 3.9 | Biên dịch, đóng gói `nckh-demo-1.0.0.jar`, chạy JUnit 5 / Mockito |
 | **Backend Framework** | Spring Boot `3.3.13` (`Web`, `Security`, `Data JPA`, `Mail`, `Actuator`) | REST API (15 controllers), xác thực phiên mờ + CSRF, SSE, gửi email, `/actuator/health` |
-| **Truy cập dữ liệu** | MySQL `8.0` (InnoDB, `utf8mb4`), HikariCP (`pool=30`), Flyway `10`, JDBC + JPA `@Version` | 28 bảng, khóa bi quan/lạc quan, migration `V1`–`V10`, trigger bất biến `audit_logs` |
+| **Truy cập dữ liệu** | MySQL `8.0` (InnoDB, `utf8mb4`), HikariCP (`pool=30`), Flyway `10`, JDBC + JPA `@Version` | 28 bảng, khóa bi quan/lạc quan, migration `V1`–`V11`, trigger bất biến `audit_logs` |
 | **Quét mã độc & Lưu trữ** | ClamAV (`clamav/clamav:stable`, cổng `3310`) + Local Storage (`SHA-256`) | Quét `zINSTREAM` fail-closed, kiểm tra magic bytes, đối soát checksum định kỳ |
 | **Tích hợp & Giả lập** | WireMock `3.13.2`, Mailpit `v1.27` | Giả lập `UniversityAPI` (`8091`), `FacultyAPI` (`8092`) và SMTP inbox (`8025`) |
 | **Giao diện Web** | HTML5, CSS3, Vanilla JavaScript (ES Modules), Fetch API, `EventSource` SSE | SPA phân vai trò (VI/EN), thu gọn sidebar, nhận thông báo & thu hồi phiên thời gian thực |
@@ -45,7 +45,7 @@ docker compose ps
 | **Mock Nhà trường** | `http://localhost:8091/university/students/24020052/academic` | WireMock trả dữ liệu học vụ mô phỏng cho năm tài khoản nhóm |
 | **Mock Khoa** | `http://localhost:8092/faculty/sync` | WireMock nhận payload đồng bộ cuối ca |
 
-Lần chạy đầu, Compose tải image, đợi `mysql` và `clamav` sẵn sàng rồi khởi động `backend`. Flyway tự động áp dụng các migration `V1`–`V10`.
+Lần chạy đầu, Compose đợi `mysql`, `clamav` và `external-mock` sẵn sàng rồi khởi động `backend`. Flyway tự động áp dụng các migration `V1`–`V11`.
 
 - **V1**: Tạo 27 bảng nghiệp vụ InnoDB, khóa ngoại, ràng buộc chỉ tiêu, khóa duy nhất thành viên đang hoạt động (`uq_active_student_period`) và trigger chống `UPDATE`/`DELETE` trên `audit_logs`.
 - **V2**: Nạp 11 tài khoản mẫu, 6 đề tài và 5 đợt NCKH ở các giai đoạn khác nhau (tính theo giờ UTC+7 tại thời điểm chạy để demo song song mọi luồng).
@@ -57,8 +57,9 @@ Lần chạy đầu, Compose tải image, đợi `mysql` và `clamav` sẵn sàn
 - **V8**: Thêm bảng `research_topic_messages` để lưu lịch sử trao đổi trong từng đề tài.
 - **V9**: Thêm đính kèm tin nhắn và liên kết giữa thông báo và tin nhắn.
 - **V10**: Nạp ba đề tài mẫu về mô hình hóa phần mềm (`NCKH-007`–`NCKH-009`).
+- **V11**: Đồng bộ tên và MSSV trong bản chụp đăng ký cũ của ba tài khoản được đổi danh tính ở `V7`. Điểm, CV, thời điểm nộp và trạng thái đã lưu được giữ để phản ánh hồ sơ tại lúc đăng ký.
 
-Khi cập nhật stack đang chạy, dùng `docker compose up -d --build` để áp dụng migration. Sau đó chạy `docker compose restart external-mock` để WireMock nạp cấu hình năm MSSV mới.
+Khi cập nhật stack đang chạy, dùng `docker compose up -d --build` để áp dụng migration và cập nhật WireMock. Docker đóng gói cấu hình Nhà trường và Khoa trong image `nckh-demo-external-mock`, nên mỗi lần thay đổi mapping thì lần build tiếp theo sẽ tạo image mới để Compose nạp cấu hình.
 
 ### Các lệnh vận hành thường dùng
 

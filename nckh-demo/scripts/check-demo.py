@@ -303,6 +303,12 @@ def run(args):
     gv.call("PUT", f"/reports/{report}/evaluation", {"score": 8.5, "comment": "Good progress"})
     assert any(r["process_score"] == 8.5 for r in sv.call("GET", "/reports"))
     meeting = datetime.now(VIETNAM) + timedelta(days=1)
+    slot_start = meeting.strftime("%Y-%m-%dT09:00:00")
+    slot_end = meeting.strftime("%Y-%m-%dT10:30:00")
+    gv.call("PUT", "/appointments/schedule-note", {"note": "Morning office hours", "slots": [{"startTime": slot_start, "endTime": slot_end}]})
+    assert len(gv.call("GET", "/appointments/schedule-note")["slots"]) == 1
+    sv_note = sv.call("GET", "/appointments/schedule-note/gv01")
+    assert sv_note["general_schedule_note"] == "Morning office hours" and sv_note["slots"][0]["start_time"] == slot_start
     appointment_data = {"topicId": "topic-report", "lecturerId": "gv01", "startTime": meeting.strftime("%Y-%m-%dT%H:%M:%S"),
         "endTime": (meeting + timedelta(minutes=40)).strftime("%Y-%m-%dT%H:%M:%S"),
         "meetingMode": "OFFLINE", "location": "Room 302", "content": "Discuss report"}

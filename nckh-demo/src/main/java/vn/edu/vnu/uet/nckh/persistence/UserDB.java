@@ -136,14 +136,15 @@ public class UserDB extends SqlStore {
     }
 
     public Map<String,Object> findStaffScheduleNote(String lecturerId) {
-        return one("SELECT general_schedule_note FROM staff_profiles WHERE account_id=?", lecturerId);
+        return optional("SELECT general_schedule_note,available_slots_json FROM staff_profiles WHERE account_id=?", lecturerId);
     }
 
-    public void upsertStaffScheduleNote(String staffProfileId, String lecturerId, String note) {
+    public void upsertStaffScheduleNote(String staffProfileId, String lecturerId, String note, String slotsJson) {
         run("""
-            INSERT INTO staff_profiles(staff_profile_id,account_id,general_schedule_note) VALUES(?,?,?)
-            ON DUPLICATE KEY UPDATE general_schedule_note=VALUES(general_schedule_note)
-            """, staffProfileId, lecturerId, note);
+            INSERT INTO staff_profiles(staff_profile_id,account_id,general_schedule_note,available_slots_json) VALUES(?,?,?,?)
+            ON DUPLICATE KEY UPDATE general_schedule_note=VALUES(general_schedule_note),
+            available_slots_json=VALUES(available_slots_json)
+            """, staffProfileId, lecturerId, note, slotsJson);
     }
 
     public void saveSession(String tokenHash, String accountId, List<String> roles, LocalDateTime lastAccessedAt) {

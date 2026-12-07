@@ -353,6 +353,19 @@ dialog:has(.chat-preview-frame, .chat-document-preview) { width: min(940px, calc
 .chat-upload input { width: auto; max-width: 100%; padding: 5px; font-size: .85rem; }
 .chat-status { color: var(--red); margin: 4px 0 0; }
 .chat-status:empty { display: none; }
+.slot-section { margin: 10px 0 14px; padding: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 9px; }
+.slot-heading { font-size: .88rem; font-weight: 650; margin: 0 0 8px; color: var(--deep); }
+.slot-list { display: grid; gap: 6px; margin-bottom: 10px; }
+.slot-empty { margin: 0; font-size: .85rem; }
+.slot-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 10px;
+  background: white; border: 1px solid var(--line); border-radius: 7px; font-size: .88rem; }
+.slot-picker-grid { display: grid; grid-template-columns: 1.2fr .9fr .9fr auto; gap: 8px; align-items: end; }
+.slot-picker-grid .field { margin: 0; }
+.slot-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.slot-chip { padding: 6px 11px; border-radius: 8px; border: 1px solid var(--line); background: white;
+  color: var(--ink); font-size: .85rem; font-weight: 600; transition: background .15s, border-color .15s; }
+.slot-chip:hover { border-color: var(--blue); background: var(--sky); }
+.slot-chip.active { background: var(--blue); border-color: var(--blue); color: white; }
 @media (max-width: 720px) {
   .guest-layout { max-width: 490px; grid-template-columns: minmax(0, 1fr); padding-block: 32px; }
   .guest-intro h1 { max-width: none; }
@@ -364,5 +377,6 @@ dialog:has(.chat-preview-frame, .chat-document-preview) { width: min(940px, calc
   .guest-footer { padding-inline: 14px; }
   .chat-composer { grid-template-columns: 1fr; row-gap: 6px; }
   .chat-composer button { justify-self: end; }
+  .slot-picker-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
