@@ -49,6 +49,13 @@ public class InteractionDB extends SqlStore {
             """, lecturerId, studentId, until, from) != null;
     }
 
+    public boolean existsPendingOverlap(String studentId, LocalDateTime from, LocalDateTime until) {
+        return optional("""
+            SELECT appointment_id FROM appointments WHERE student_id=? AND status='PENDING'
+            AND start_time<? AND end_time>? LIMIT 1
+            """, studentId, until, from) != null;
+    }
+
     public void markAppointmentReminderSent(String appointmentId) {
         run("UPDATE appointments SET is_reminder_sent=TRUE WHERE appointment_id=?", appointmentId);
     }

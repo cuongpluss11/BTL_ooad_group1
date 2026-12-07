@@ -402,6 +402,9 @@ def run(args):
         "endTime": (meeting + timedelta(minutes=40)).strftime("%Y-%m-%dT%H:%M:%S"),
         "meetingMode": "OFFLINE", "location": "Room 302", "content": "Discuss report"}
     appointment = sv.call("POST", "/appointments", appointment_data)["id"]
+    sv.call("POST", "/appointments", appointment_data, expected=409)
+    notice = next(n for n in gv.call("GET", "/notifications") if n["title"] == "Yêu cầu lịch hẹn mới")
+    assert meeting.strftime("%H:%M %d/%m/%Y") in notice["content"]
     gv2.call("POST", f"/appointments/{appointment}/confirm", expected=403)
     gv.call("POST", f"/appointments/{appointment}/confirm")
     sv.call("POST", "/appointments", appointment_data, expected=409)
