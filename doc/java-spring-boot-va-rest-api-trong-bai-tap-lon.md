@@ -4,7 +4,7 @@
 
 Tài liệu đối chiếu bốn nhóm nguồn trong **Assignment 03** gồm *Tài liệu về xác định các cơ chế thiết kế*, *Kiến trúc thực thi và phân tán*, *Thiết kế chi tiết* và *Kế hoạch chi tiết cài đặt Demo*. Phần mô tả công nghệ lấy ví dụ từ mã `nckh-demo`. Các mục 2.4.1–2.4.7 trong tài liệu thiết kế là mốc tra cứu cho bảy cơ chế bên dưới. [Baseline về cơ chế thiết kế](../baseline-logs/05-DESIGN-MECHANISMS-AND-VIEWS.md) · [Baseline về kế hoạch demo](../baseline-logs/16-DEMO-IMPLEMENTATION-PLAN.md)
 
-[DTO và Web API](#42-dto-spring-mvc-và-web-api) · [Security](#43-spring-security-và-bảo-mật-tệp) · [JDBC và JPA](#44-spring-jdbc-jpa-hibernate-và-mysql) · [Giao dịch](#45-giao-dịch-đồng-thời-và-tính-lặp-an-toàn) · [Đồng bộ thiết kế với demo](#411-khi-nào-cần-đồng-bộ-thiết-kế-và-demo)
+[DTO và Web API](#42-dto-spring-mvc-và-web-api) · [Security](#43-spring-security-và-bảo-mật-tệp) · [JDBC và JPA](#44-spring-jdbc-jpa-hibernate-và-mysql) · [Giao dịch](#45-giao-dịch-đồng-thời-và-tính-lặp-an-toàn) · [Process, thread và worker](#process-thread-worker-và-job) · [Đồng bộ thiết kế với demo](#411-khi-nào-cần-đồng-bộ-thiết-kế-và-demo)
 
 ## 1. Java, Spring Framework và Spring Boot
 
@@ -175,6 +175,21 @@ Nguồn mã cho các ví dụ giao dịch gồm [TopicRegistrationManager](../nc
 - **`JavaMailSender` và `SimpleMailMessage`** là API của Spring Mail để dựng và gửi email qua SMTP. `EmailNotificationChannel` dùng hai thành phần này. Mailpit là dịch vụ nhận email mẫu để quan sát trong môi trường demo. [EmailNotificationChannel](../nckh-demo/src/main/java/vn/edu/vnu/uet/nckh/subsystem/notification/EmailNotificationChannel.java) · [Docker Compose](../nckh-demo/docker-compose.yml)
 
 ### 4.7. Spring Scheduling và công việc chạy nền
+
+#### Process, thread, worker và job
+
+| Thuật ngữ | Định nghĩa | Ví dụ trong bài tập lớn |
+| --- | --- | --- |
+| **Process (tiến trình)** | Một chương trình đang chạy, có không gian bộ nhớ và tài nguyên do hệ điều hành quản lý. Một tiến trình có thể chứa nhiều luồng. | `ApplicationServerProcess` chạy JVM chứa Spring Boot. `MySQLServerProcess` là tiến trình CSDL riêng và backend kết nối với nó qua JDBC. |
+| **Thread (luồng)** | Một luồng thực thi bên trong tiến trình. Mỗi luồng có ngăn xếp lời gọi riêng và chia sẻ bộ nhớ của tiến trình với các luồng khác. **Thread pool** là nhóm luồng có thể tái sử dụng để thực thi nhiều công việc. | Tomcat dùng các luồng để xử lý request HTTP. Spring Scheduling dùng các luồng lập lịch để chạy các phương thức `@Scheduled`. |
+| **Worker (thành phần thực thi công việc)** | Vai trò nhận và xử lý việc đã được giao hoặc lấy từ hàng đợi. Trong demo, worker là lớp Java, còn phương thức của nó chạy trên luồng do hạ tầng cung cấp. | `NotificationWorker` lấy sự kiện outbox và gửi thông báo. `FacultySyncWorker` lấy tác vụ đồng bộ và gọi API Khoa. |
+| **Job (tác vụ)** | Một đơn vị công việc cần thực hiện, thường có loại, đối tượng đích, thời điểm chạy và trạng thái. Job có thể được ghi vào CSDL để xử lý sau hoặc phục hồi khi ứng dụng khởi động lại. | Nhắc một lịch hẹn trước 30 phút là một job. `ScheduledJobHandler` đọc và xử lý job đến hạn. |
+
+Assignment 03 dùng ba **vai trò luồng** bên trong `ApplicationServerProcess`. `HttpRequestThread` xử lý một request, `TaskSchedulerThread` quét công việc đến hạn, còn `AsyncWorkerThread` là vai trò thực thi nền mà thiết kế giao việc cho. Một lớp worker có thể phục vụ nhiều job qua nhiều lượt chạy. Mô hình còn phân biệt các tiến trình trình duyệt người dùng, trình duyệt Admin, MySQL, ClamAV và sao lưu. [Khung nhìn thực thi Assignment 03](../baseline-logs/05-DESIGN-MECHANISMS-AND-VIEWS.md) · [Giải thích sáu tiến trình và ba nhóm luồng](tai-lieu-bao-ve-thiet-ke-kien-truc.md#31-vì-sao-chia-đúng-6-tiến-trình-và-3-nhóm-luồng-như-vậy)
+
+**Ví dụ xác nhận lịch hẹn.** Một luồng HTTP trong tiến trình backend lưu lịch `CONFIRMED` và tạo job nhắc lịch. Đến thời điểm nhắc, luồng scheduler trong cùng tiến trình gọi handler để xử lý job. Hệ thống con thông báo ghi sự kiện outbox, rồi `NotificationWorker` lấy sự kiện và gửi qua kênh phù hợp. Lời gọi HTTP ban đầu có thể hoàn tất sau khi lưu lịch và job, trước khi thông báo đến người nhận. [AppointmentCoordinator](../nckh-demo/src/main/java/vn/edu/vnu/uet/nckh/service/AppointmentCoordinator.java) · [NotificationWorker](../nckh-demo/src/main/java/vn/edu/vnu/uet/nckh/subsystem/notification/NotificationWorker.java)
+
+#### Cách Spring kích hoạt công việc nền
 
 `@EnableScheduling` bật hỗ trợ lập lịch. `@Scheduled` đăng ký phương thức cho bộ lập lịch Spring. `fixedDelay` đặt khoảng chờ tính từ lúc lượt chạy trước kết thúc. `initialDelay` đặt khoảng chờ trước lượt chạy đầu. `TaskScheduler` là abstraction của Spring cho lập lịch, còn bảng `scheduled_jobs` lưu công việc nghiệp vụ bền vững. [Tài liệu Spring Scheduling](https://docs.spring.io/spring-framework/reference/integration/scheduling.html) · [Cấu hình bộ lập lịch](../nckh-demo/src/main/resources/application.yml)
 
