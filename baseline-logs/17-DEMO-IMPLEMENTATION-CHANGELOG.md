@@ -177,9 +177,18 @@ So với hình mẫu ở Log `10a`:
 - 3b và 5b có dependency từ `ReportTrackingManager` đến `ProgressReport`.
 - `submitReport` nhận `FileData` ở bước 1 đến 3 và `File` ở bước 4, 5.
 
-Tên phương thức giữ theo tài liệu thiết kế; `createWithDeadlineTag` tương ứng `markSubmitted` trong Thiết kế lớp (Log `14`) và mã nguồn. Endpoint, chữ ký ba giao diện hệ thống con và mã trả về trên hình theo thiết kế, khác mã Java hiện tại; khóa chống nộp trùng, khóa bản ghi và cửa sổ nộp trong mã chưa thể hiện trên hình. VOPC không hiện nhãn `(from ...)` theo cấu hình Visual Paradigm trong [Phân chia công việc, mục 3.1](../doc/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md).
+Bổ sung cùng ngày sau khi đối chiếu với mã nguồn (không sửa mã):
 
-Kiểm chứng: plugin xuất đủ 10 ảnh và lưu `.vpp`. Đối chiếu tự động trên mã dựng hình cho thấy mọi đường đời có lớp trong VOPC cùng bước và mọi thông điệp gọi thao tác đều có thao tác khớp tên, số tham số trên lớp nhận. Thông điệp HTTP được xem là giao thức nên các thao tác controller tương ứng không xuất hiện dưới dạng lời gọi ở 4a. Lời gọi đi qua `SecurityFilterChain` ở 2a, 5a không có quan hệ trực tiếp trên VOPC (chỉ ghi `protected by`). 5b gộp cả luồng lấy biểu mẫu đã vẽ ở 4a. Chưa mở `.vpp` bằng giao diện Visual Paradigm. Ảnh có dòng chữ của bản Community.
+- 3a, 5a thêm `verifySubmissionWindow`: chỉ nhận báo cáo khi đề tài `IN_PROGRESS` hoặc `UNDER_EVALUATION` và trước `defenseDate`.
+- 3a, 5a thêm chống nộp trùng bằng `Idempotency-Key` và khóa đề tài (`findTopicByIdForUpdate`, `findReportByIdempotencyKey`, `saveIdempotencyRecord`); khóa đi trong `dto.idempotencyKey` nên chữ ký `submitProgressReport` giữ nguyên.
+- 2a, 2b, 5a, 5b chuyển nhật ký 403 sang `ApiExceptionHandler` → `SecurityIntrusionRecorder` → `recordRejectedLog` (`REQUIRES_NEW`).
+- `submitReport` thêm tham số `reportType`; `ProgressReport` thêm `progressNote`, `submittedBy`.
+
+Các điểm này khác hình mẫu `10a` và bảng chữ ký chuẩn ở Log `10`; phần mô tả trong tài liệu thiết kế cần cập nhật theo.
+
+Tên phương thức giữ theo tài liệu thiết kế; `createWithDeadlineTag` tương ứng `markSubmitted` trong Thiết kế lớp (Log `14`) và mã nguồn. Endpoint, chữ ký ba giao diện hệ thống con và mã trả về trên hình theo thiết kế, khác mã Java hiện tại; VOPC không hiện nhãn `(from ...)` theo cấu hình Visual Paradigm trong [Phân chia công việc, mục 3.1](../doc/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md).
+
+Kiểm chứng: plugin xuất đủ 10 ảnh và lưu `.vpp`. Đối chiếu tự động trên mã dựng hình cho thấy mọi đường đời có lớp trong VOPC cùng bước và mọi thông điệp gọi thao tác đều có thao tác khớp tên, số tham số trên lớp nhận. Thông điệp HTTP được xem là giao thức nên các thao tác controller tương ứng không xuất hiện dưới dạng lời gọi ở 4a. Lời gọi đi qua `SecurityFilterChain` (kể cả đến `ApiExceptionHandler` ở 2a) ở 2a, 5a không có quan hệ trực tiếp trên VOPC (chỉ ghi `protected by`). 5b gộp cả luồng lấy biểu mẫu đã vẽ ở 4a. Chưa mở `.vpp` bằng giao diện Visual Paradigm. Ảnh có dòng chữ của bản Community.
 
 ## 5. Cách cập nhật log khi sửa mã
 

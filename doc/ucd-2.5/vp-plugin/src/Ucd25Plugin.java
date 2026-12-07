@@ -112,8 +112,8 @@ public class Ucd25Plugin implements VPPlugin, VPPluginCommandLineSupport {
         String form = "ReportSubmissionForm";
         type("Presentation", form, false);
         operation(form, "getReportForm", "+getReportForm(topicId:String):void");
-        operation(form, "submitReport", "+submitReport(topicId:String, summary:String, file:FileData):void");
-        operation(form, "submitReport#File", "+submitReport(topicId:String, summary:String, file:File):void");
+        operation(form, "submitReport", "+submitReport(topicId:String, reportType:ReportTypeEnum, summary:String, file:FileData):void");
+        operation(form, "submitReport#File", "+submitReport(topicId:String, reportType:ReportTypeEnum, summary:String, file:File):void");
         operation(form, "displayReportForm", "+displayReportForm():void");
         operation(form, "displaySubmissionSuccess", "+displaySubmissionSuccess():void");
         operation(form, "displaySubmissionOutcome", "+displaySubmissionOutcome():void");
@@ -136,12 +136,16 @@ public class Ucd25Plugin implements VPPlugin, VPPluginCommandLineSupport {
         operation(manager, "submitProgressReport",
             "+submitProgressReport(studentId:String, topicId:String, dto:ReportSubmitDTO, file:FileData):ProgressReport");
         operation(manager, "verify", "-verifyStudentMembershipInTopic(studentId:String, topicId:String):void");
+        operation(manager, "window", "-verifySubmissionWindow(topic:ResearchTopic, period:ResearchPeriod):void");
         operation(manager, "validate",
             "-validateReportTypeAndMilestone(dto:ReportSubmitDTO, previousReports:List<ProgressReport>):void");
 
         String db = "ResearchTopicDB";
         type("Business Services::Persistence", db, false);
-        operation(db, "findTopicById", "+findTopicById(topicId:String):ResearchTopic");
+        operation(db, "findTopicByIdForUpdate", "+findTopicByIdForUpdate(topicId:String):ResearchTopic");
+        operation(db, "findReportByIdempotencyKey", "+findReportByIdempotencyKey(studentId:String, key:String):ProgressReport");
+        operation(db, "saveIdempotencyRecord",
+            "+saveIdempotencyRecord(studentId:String, key:String, topicId:String, reportId:String):void");
         operation(db, "findPeriodById", "+findPeriodById(periodId:String):ResearchPeriod");
         operation(db, "existsMembershipInTopic", "+existsMembershipInTopic(studentId:String, topicId:String):boolean");
         operation(db, "findReportsByTopic", "+findReportsByTopic(topicId:String):List<ProgressReport>");
@@ -150,10 +154,12 @@ public class Ucd25Plugin implements VPPlugin, VPPluginCommandLineSupport {
         type(domain, "ResearchPeriod", false);
         attribute("ResearchPeriod", "periodId", "String");
         attribute("ResearchPeriod", "reportDeadline", "DateTime");
+        attribute("ResearchPeriod", "defenseDate", "DateTime");
         type(domain, "ResearchTopic", false);
         attribute("ResearchTopic", "topicId", "String");
         attribute("ResearchTopic", "periodId", "String");
         attribute("ResearchTopic", "supervisorId", "String");
+        attribute("ResearchTopic", "status", "TopicStatusEnum");
 
         String report = "ProgressReport";
         type(domain, report, false);
@@ -161,6 +167,8 @@ public class Ucd25Plugin implements VPPlugin, VPPluginCommandLineSupport {
         attribute(report, "reportType", "ReportTypeEnum");
         attribute(report, "phaseNumber", "int");
         attribute(report, "versionNo", "int");
+        attribute(report, "progressNote", "String");
+        attribute(report, "submittedBy", "String");
         attribute(report, "submissionStatus", "ReportStatusEnum");
         attribute(report, "submittedAt", "DateTime");
         attribute(report, "attachmentFileId", "String");
@@ -180,6 +188,12 @@ public class Ucd25Plugin implements VPPlugin, VPPluginCommandLineSupport {
             "+sendUserNotification(recipient:Account, notification:Notification):void");
         type(external, "IAuditLogSystem", true);
         operation("IAuditLogSystem", "recordImmutableLog", "+recordImmutableLog(event:AuditEvent):AuditLog");
+        operation("IAuditLogSystem", "recordRejectedLog", "+recordRejectedLog(event:AuditEvent):void");
+        type("Application::Web API", "ApiExceptionHandler", false);
+        operation("ApiExceptionHandler", "status",
+            "+status(error:ResponseStatusException, request:HttpServletRequest):ResponseEntity<ErrorDTO>");
+        type(middleware, "SecurityIntrusionRecorder", false);
+        operation("SecurityIntrusionRecorder", "record", "+record(request:HttpServletRequest, action:String, reason:String):void");
     }
 
     // ============================== BIỂU ĐỒ TUẦN TỰ ==============================
@@ -429,13 +443,15 @@ public class Ucd25Plugin implements VPPlugin, VPPluginCommandLineSupport {
     }
 
     private static final String FORM = "Form", SEC = "Sec", TOKEN = "Token", API = "Api", MGR = "Mgr", DB = "DB",
-        FILE = "File", REP = "Rep", NOTIF = "Notif", AUDIT = "Audit", S = "S";
+        FILE = "File", REP = "Rep", NOTIF = "Notif", AUDIT = "Audit", EXH = "Exh", RECORDER = "Recorder", S = "S";
 
     private Seq seq(String... ids) {
-        Map<String, String> names = Map.of(FORM, "ReportSubmissionForm", SEC, "SecurityFilterChain",
+        Map<String, String> names = new HashMap<>(Map.of(FORM, "ReportSubmissionForm", SEC, "SecurityFilterChain",
             TOKEN, "SessionTokenStore", API, "ProgressReportApiController", MGR, "ReportTrackingManager",
             DB, "ResearchTopicDB", FILE, "IFileSecurityAndStorageSystem", REP, "ProgressReport",
-            NOTIF, "INotificationSystem", AUDIT, "IAuditLogSystem");
+            NOTIF, "INotificationSystem", AUDIT, "IAuditLogSystem"));
+        names.put(EXH, "ApiExceptionHandler");
+        names.put(RECORDER, "SecurityIntrusionRecorder");
         Seq seq = new Seq();
         seq.actor(S);
         for (String id : ids) seq.object(id, names.get(id));
@@ -449,7 +465,7 @@ public class Ucd25Plugin implements VPPlugin, VPPluginCommandLineSupport {
 
     private void sequence1a() throws Exception {
         Seq s = seq(FORM, MGR, FILE, REP, NOTIF, AUDIT);
-        s.open(FORM); s.call(S, FORM, "submitReport(topicId, summary, file)");
+        s.open(FORM); s.call(S, FORM, "submitReport(topicId, reportType, summary, file)");
         s.open(MGR); s.call(FORM, MGR, "submitProgressReport(studentId, topicId, dto, file)");
         s.pair(MGR, FILE, UPLOAD, "attachmentMetadata");
         s.pair(MGR, REP, CREATE, "progressReport");
@@ -461,18 +477,23 @@ public class Ucd25Plugin implements VPPlugin, VPPluginCommandLineSupport {
     }
 
     private void sequence2a() throws Exception {
-        Seq s = seq(FORM, SEC, TOKEN, MGR, FILE, AUDIT);
-        s.open(FORM); s.call(S, FORM, "submitReport(topicId, summary, file)");
+        Seq s = seq(FORM, SEC, TOKEN, MGR, FILE, EXH, RECORDER, AUDIT);
+        s.open(FORM); s.call(S, FORM, "submitReport(topicId, reportType, summary, file)");
         s.open(SEC); s.call(FORM, SEC, "doFilterInternal(request, response, chain)");
         s.pair(SEC, TOKEN, "validate(opaqueToken)", "sessionContext(studentId, STUDENT)");
         s.open(MGR); s.call(SEC, MGR, "submitProgressReport(studentId, topicId, dto, file)");
         s.call(MGR, MGR, "verifyStudentMembershipInTopic(studentId, topicId)");
         s.y += 16;
         s.alt("sinh viên không thuộc đề tài", SEC, AUDIT);
-        s.open(AUDIT); s.call(MGR, AUDIT, "recordImmutableLog(forbiddenSubmitEvent)");
+        s.y += 20;
+        s.ret(MGR, SEC, "<<exception>> ResponseStatusException(403)");
+        s.open(EXH); s.call(SEC, EXH, "status(error, request)");
+        s.open(RECORDER); s.call(EXH, RECORDER, "record(request, OBJECT_ACCESS_DENIED, reason)");
+        s.open(AUDIT); s.call(RECORDER, AUDIT, "recordRejectedLog(rejectedEvent)");
         s.note(AUDIT, "REQUIRES_NEW");
-        s.ret(AUDIT, MGR, "auditLog"); s.close(AUDIT);
-        s.ret(MGR, SEC, "<<exception>> AccessDeniedException");
+        s.ret(AUDIT, RECORDER, "void"); s.close(AUDIT);
+        s.ret(RECORDER, EXH, "void"); s.close(RECORDER);
+        s.ret(EXH, SEC, "HTTP 403 Forbidden"); s.close(EXH);
         s.otherwise("là thành viên của đề tài");
         s.open(FILE); s.call(MGR, FILE, UPLOAD);
         s.note(FILE, "tối đa 50 MB, chặn tệp thực thi\nquét đồng bộ, fail-closed");
@@ -492,16 +513,23 @@ public class Ucd25Plugin implements VPPlugin, VPPluginCommandLineSupport {
 
     private void sequence3a() throws Exception {
         Seq s = seq(FORM, MGR, DB, FILE, REP, NOTIF, AUDIT);
-        s.open(FORM); s.call(S, FORM, "submitReport(topicId, summary, file)");
+        s.open(FORM); s.call(S, FORM, "submitReport(topicId, reportType, summary, file)");
         s.open(MGR); s.call(FORM, MGR, "submitProgressReport(studentId, topicId, dto, file)");
         s.note(MGR, "@Transactional (REQUIRED)");
-        s.pair(MGR, DB, "findTopicById(topicId)", "topic");
+        s.pair(MGR, DB, "findTopicByIdForUpdate(topicId)", "topic");
+        s.pair(MGR, DB, "findReportByIdempotencyKey(studentId, dto.idempotencyKey)", "previousResult");
+        s.note(MGR, "khóa đã xử lý: trả báo cáo cũ và dừng\n(đã dùng cho đề tài khác: 409)");
+        s.y += 10;
         s.pair(MGR, DB, "findPeriodById(topic.periodId)", "period");
+        s.call(MGR, MGR, "verifySubmissionWindow(topic, period)");
+        s.note(MGR, "chỉ nhận khi IN_PROGRESS / UNDER_EVALUATION\nvà trước defenseDate, sai thì 409");
+        s.y += 10;
         s.pair(MGR, FILE, UPLOAD, "attachmentMetadata");
         s.note(MGR, "serverNow so với period.reportDeadline\n-> ON_TIME / LATE");
         s.y += 10;
         s.pair(MGR, REP, CREATE, "progressReport");
         s.pair(MGR, DB, "saveProgressReport(progressReport)", "savedReport");
+        s.pair(MGR, DB, "saveIdempotencyRecord(studentId, dto.idempotencyKey, topicId, savedReport.reportId)", "void");
         s.pair(MGR, NOTIF, NOTIFY, "void");
         s.pair(MGR, AUDIT, LOG, "auditLog");
         s.ret(MGR, FORM, "savedReport"); s.close(MGR);
@@ -516,9 +544,10 @@ public class Ucd25Plugin implements VPPlugin, VPPluginCommandLineSupport {
         s.pair(API, MGR, "getSubmissionContext(studentId, topicId)", "reportContextDTO");
         s.ret(API, FORM, "HTTP 200 OK (ReportContextDTO)"); s.close(API);
         s.ret(FORM, S, "displayReportForm()"); s.close(FORM);
-        s.open(FORM); s.call(S, FORM, "submitReport(topicId, summary, file)");
-        s.open(API); s.call(FORM, API, "POST /api/topics/{topicId}/reports (multipart/form-data + Cookie + CSRF)");
-        s.note(API, "MultipartFile -> FileData");
+        s.open(FORM); s.call(S, FORM, "submitReport(topicId, reportType, summary, file)");
+        s.open(API); s.call(FORM, API, "POST /api/topics/{topicId}/reports (multipart/form-data + Cookie + CSRF + Idempotency-Key)");
+        s.note(API, "MultipartFile -> FileData\nIdempotency-Key -> dto.idempotencyKey");
+        s.y += 10;
         s.pair(API, MGR, "submitProgressReport(studentId, topicId, dto, fileData)", "progressReport");
         s.ret(API, FORM, "HTTP 201 Created (ProgressReportDTO)"); s.close(API);
         s.ret(FORM, S, "displaySubmissionSuccess()"); s.close(FORM);
@@ -526,25 +555,36 @@ public class Ucd25Plugin implements VPPlugin, VPPluginCommandLineSupport {
     }
 
     private void sequence5a() throws Exception {
-        Seq s = seq(FORM, SEC, TOKEN, API, MGR, DB, FILE, REP, NOTIF, AUDIT);
-        s.open(FORM); s.call(S, FORM, "submitReport(topicId, summary, file)");
-        s.open(SEC); s.call(FORM, SEC, "POST /api/topics/{topicId}/reports (multipart/form-data + Cookie + CSRF)");
+        Seq s = seq(FORM, SEC, TOKEN, API, MGR, DB, FILE, REP, NOTIF, EXH, RECORDER, AUDIT);
+        s.open(FORM); s.call(S, FORM, "submitReport(topicId, reportType, summary, file)");
+        s.open(SEC); s.call(FORM, SEC, "POST /api/topics/{topicId}/reports (multipart/form-data + Cookie + CSRF + Idempotency-Key)");
         s.pair(SEC, TOKEN, "validate(opaqueToken)", "sessionContext(studentId, STUDENT)");
         s.open(API); s.call(SEC, API, "postProgressReport(topicId, dto, multipartFile)");
+        s.note(API, "MultipartFile -> FileData\nIdempotency-Key -> dto.idempotencyKey");
+        s.y += 10;
         s.open(MGR); s.call(API, MGR, "submitProgressReport(studentId, topicId, dto, fileData)");
         s.note(MGR, "@Transactional (REQUIRED)");
         s.call(MGR, MGR, "verifyStudentMembershipInTopic(studentId, topicId)");
         s.pair(MGR, DB, "existsMembershipInTopic(studentId, topicId)", "isMember");
         s.y += 16;
         s.alt("sinh viên không thuộc đề tài", SEC, AUDIT);
-        s.open(AUDIT); s.call(MGR, AUDIT, "recordImmutableLog(forbiddenSubmitEvent)");
+        s.ret(MGR, API, "<<exception>> ResponseStatusException(403)");
+        s.open(EXH); s.call(API, EXH, "status(error, request)");
+        s.open(RECORDER); s.call(EXH, RECORDER, "record(request, OBJECT_ACCESS_DENIED, reason)");
+        s.open(AUDIT); s.call(RECORDER, AUDIT, "recordRejectedLog(rejectedEvent)");
         s.note(AUDIT, "REQUIRES_NEW");
-        s.ret(AUDIT, MGR, "auditLog"); s.close(AUDIT);
-        s.ret(MGR, API, "<<exception>> AccessDeniedException");
-        s.ret(API, SEC, "HTTP 403 Forbidden");
+        s.ret(AUDIT, RECORDER, "void"); s.close(AUDIT);
+        s.ret(RECORDER, EXH, "void"); s.close(RECORDER);
+        s.ret(EXH, SEC, "HTTP 403 Forbidden"); s.close(EXH);
         s.otherwise("là thành viên của đề tài");
-        s.pair(MGR, DB, "findTopicById(topicId)", "topic");
+        s.pair(MGR, DB, "findTopicByIdForUpdate(topicId)", "topic");
+        s.pair(MGR, DB, "findReportByIdempotencyKey(studentId, dto.idempotencyKey)", "previousResult");
+        s.note(MGR, "khóa đã xử lý: trả báo cáo cũ và dừng\n(đã dùng cho đề tài khác: 409)");
+        s.y += 10;
         s.pair(MGR, DB, "findPeriodById(topic.periodId)", "period");
+        s.call(MGR, MGR, "verifySubmissionWindow(topic, period)");
+        s.note(MGR, "chỉ nhận khi IN_PROGRESS / UNDER_EVALUATION\nvà trước defenseDate, sai thì 409");
+        s.y += 10;
         s.pair(MGR, DB, "findReportsByTopic(topicId)", "previousReports");
         s.call(MGR, MGR, "validateReportTypeAndMilestone(dto, previousReports)");
         s.note(MGR, "nộp lại: versionNo + 1, giữ bản cũ");
@@ -558,6 +598,7 @@ public class Ucd25Plugin implements VPPlugin, VPPluginCommandLineSupport {
         s.y += 10;
         s.pair(MGR, REP, CREATE, "progressReport");
         s.pair(MGR, DB, "saveProgressReport(progressReport)", "savedReport");
+        s.pair(MGR, DB, "saveIdempotencyRecord(studentId, dto.idempotencyKey, topicId, savedReport.reportId)", "void");
         s.pair(MGR, NOTIF, NOTIFY, "void");
         s.pair(MGR, AUDIT, LOG, "auditLog");
         s.ret(MGR, API, "savedReport");
@@ -670,10 +711,10 @@ public class Ucd25Plugin implements VPPlugin, VPPluginCommandLineSupport {
     private static final String F = "ReportSubmissionForm", C = "ProgressReportApiController",
         M = "ReportTrackingManager", D = "ResearchTopicDB", SF = "SecurityFilterChain", ST = "SessionTokenStore",
         IF = "IFileSecurityAndStorageSystem", IN = "INotificationSystem", IA = "IAuditLogSystem",
-        PR = "ProgressReport", RP = "ResearchPeriod", RT = "ResearchTopic", AM = "AttachmentMetadata";
+        EH = "ApiExceptionHandler", SR = "SecurityIntrusionRecorder", PR = "ProgressReport", RP = "ResearchPeriod", RT = "ResearchTopic", AM = "AttachmentMetadata";
 
     private static final String[] REPORT_MEMBERS = {"reportId", "reportType", "phaseNumber", "versionNo",
-        "submissionStatus", "submittedAt", "attachmentFileId", "createWithDeadlineTag"};
+        "progressNote", "submittedBy", "submissionStatus", "submittedAt", "attachmentFileId", "createWithDeadlineTag"};
 
     private void vopc1b() throws Exception {
         Vopc v = new Vopc("2_5_1b", "VOPC UC 2.5 (Giao dien he thong con)");
@@ -694,18 +735,23 @@ public class Ucd25Plugin implements VPPlugin, VPPluginCommandLineSupport {
 
     private void vopc2b() throws Exception {
         Vopc v = new Vopc("2_5_2b", "VOPC UC 2.5 (Bao mat)");
-        int c = 740;
+        int c = 900;
         v.box(F, c, 30, "submitReport", "displaySubmissionOutcome");
         v.box(M, c, 200, "submitProgressReport", "verify");
         v.box(SF, 360, 390, "doFilterInternal");
-        v.box(ST, 360, 550, "validate");
-        v.box(IF, 1110, 390, "uploadSecureAttachment");
-        v.box(IA, 1060, 550, "recordImmutableLog");
+        v.box(ST, 360, 650, "validate"); // đặt thấp để dòng chữ Community không đè lên hộp
+        v.box(EH, 1040, 390, "status");
+        v.box(SR, 1040, 560, "record");
+        v.box(IF, 1700, 390, "uploadSecureAttachment");
+        v.box(IA, 1700, 560, "recordRejectedLog");
         v.association(F, M, "1", "1", true, null, v.down(F, M, c));
-        v.dependency(M, SF, "protected by", v.down(M, SF, 520));
+        v.dependency(M, SF, "protected by", v.down(M, SF, 640));
         v.association(SF, ST, "1", "1", true, null, v.down(SF, ST, 360));
-        v.dependency(M, IF, null, v.down(M, IF, 980));
-        v.dependency(M, IA, null, v.elbow(M, IA, 760));
+        v.dependency(M, EH, "exception handled by", v.down(M, EH, 1040));
+        v.association(EH, SR, "1", "1", true, null, v.down(EH, SR, 1040));
+        v.dependency(M, IF, null, new Point(v.right(M), v.middle(M)), new Point(1700, v.middle(M)),
+            new Point(1700, v.of(IF).y));
+        v.dependency(SR, IA, null, new Point(v.right(SR), v.middle(SR)), new Point(v.of(IA).x, v.middle(SR)));
         v.build();
     }
 
@@ -713,10 +759,11 @@ public class Ucd25Plugin implements VPPlugin, VPPluginCommandLineSupport {
         Vopc v = new Vopc("2_5_3b", "VOPC UC 2.5 (Persistence va Transaction)");
         int c = 740;
         v.box(F, c, 30, "submitReport", "displaySubmissionSuccess");
-        v.box(M, c, 200, "submitProgressReport");
-        v.box(D, 340, 360, "findTopicById", "findPeriodById", "saveProgressReport");
-        v.box(RT, 120, 560, "topicId", "periodId", "supervisorId");
-        v.box(RP, 560, 560, "periodId", "reportDeadline");
+        v.box(M, c, 200, "submitProgressReport", "window");
+        v.box(D, 340, 360, "findTopicByIdForUpdate", "findReportByIdempotencyKey", "findPeriodById",
+            "saveProgressReport", "saveIdempotencyRecord");
+        v.box(RT, 120, 560, "topicId", "periodId", "supervisorId", "status");
+        v.box(RP, 560, 560, "periodId", "reportDeadline", "defenseDate");
         v.box(PR, 340, 750, REPORT_MEMBERS);
         v.box(IF, 1140, 360, "uploadSecureAttachment");
         v.box(IN, 1140, 500, "sendUserNotification");
@@ -751,16 +798,23 @@ public class Ucd25Plugin implements VPPlugin, VPPluginCommandLineSupport {
         v.box(C, c, 220, "getSubmissionContext", "postProgressReport");
         v.box(SF, 350, 220, "doFilterInternal");
         v.box(ST, 350, 380, "validate");
-        v.box(M, c, 390, "getSubmissionContext", "submitProgressReport", "verify", "validate");
-        v.box(D, 900, 600, "findTopicById", "findPeriodById", "existsMembershipInTopic", "findReportsByTopic",
-            "saveProgressReport");
-        v.box(RP, 350, 820, "periodId", "reportDeadline");
-        v.box(RT, 700, 820, "topicId", "periodId", "supervisorId");
+        v.box(M, c, 390, "getSubmissionContext", "submitProgressReport", "verify", "window", "validate");
+        v.box(D, 900, 600, "findTopicByIdForUpdate", "findReportByIdempotencyKey", "findPeriodById",
+            "existsMembershipInTopic", "findReportsByTopic", "saveProgressReport", "saveIdempotencyRecord");
+        v.box(RP, 350, 820, "periodId", "reportDeadline", "defenseDate");
+        v.box(RT, 700, 820, "topicId", "periodId", "supervisorId", "status");
         v.box(PR, 1370, 820, REPORT_MEMBERS);
         v.box(AM, 1370, 1090, "fileId", "storageKey", "scanStatus");
         v.box(IF, 1960, 480, "uploadSecureAttachment");
         v.box(IN, 1960, 620, "sendUserNotification");
-        v.box(IA, 1960, 760, "recordImmutableLog");
+        v.box(IA, 1960, 760, "recordImmutableLog", "recordRejectedLog");
+        v.box(EH, 1960, 220, "status");
+        v.box(SR, 1960, 360, "record");
+        v.dependency(C, EH, "exception handled by",
+            new Point(v.right(C), v.middle(EH)), new Point(v.of(EH).x, v.middle(EH)));
+        v.association(EH, SR, "1", "1", true, null, v.down(EH, SR, 1960));
+        v.dependency(SR, IA, null, new Point(v.right(SR), v.middle(SR)), new Point(2340, v.middle(SR)),
+            new Point(2340, v.middle(IA)), new Point(v.right(IA), v.middle(IA)));
 
         v.dependency(F, C, "HTTPS / multipart/form-data", v.down(F, C, c));
         v.dependency(C, SF, "protected by",
