@@ -5,6 +5,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.time.Clock;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -24,6 +25,7 @@ import static vn.edu.vnu.uet.nckh.domain.model.Rules.*;
 @Service
 public class AppointmentCoordinator {
     private static final TypeReference<List<ScheduleSlot>> SLOT_LIST = new TypeReference<>() {};
+    private static final DateTimeFormatter NOTICE_TIME = DateTimeFormatter.ofPattern("HH:mm dd/MM/yyyy");
     private final InteractionDB db;
     private final ResearchTopicDB topics;
     private final UserDB users;
@@ -108,11 +110,14 @@ public class AppointmentCoordinator {
         require(lecturer.equals(topic.get("supervisor_id")) && topics.member(student, topicId),
             HttpStatus.FORBIDDEN, "Chỉ được đặt hẹn với giảng viên hướng dẫn của nhóm.");
         checkOverlap(student, lecturer, dto.startTime(), dto.endTime());
+        require(!db.existsPendingOverlap(student, dto.startTime(), dto.endTime()), HttpStatus.CONFLICT,
+            "Bạn đã có yêu cầu đang chờ phản hồi trùng khung giờ này.");
         String appointment = id();
         db.saveAppointment(appointment, topicId, student, lecturer, dto.startTime(), dto.endTime(), dto.meetingMode(),
             text(dto.location(), 255, "Địa điểm hoặc đường dẫn"), text(dto.content(), 5000, "Nội dung"));
         notify.sendLinked(student, List.of(lecturer), "Yêu cầu lịch hẹn mới",
-            LocalDateTime.now(clock).toLocalDate() + " · Mở Lịch hẹn để phản hồi.", "WEB", "#appointments");
+            NOTICE_TIME.format(dto.startTime()) + " – " + NOTICE_TIME.format(dto.endTime()) + " · Mở Lịch hẹn để phản hồi.",
+            "WEB", "#appointments");
         return appointment;
     }
 
