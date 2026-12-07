@@ -407,8 +407,18 @@ def run(args):
     assert meeting.strftime("%H:%M %d/%m/%Y") in notice["content"]
     gv2.call("POST", f"/appointments/{appointment}/confirm", expected=403)
     gv.call("POST", f"/appointments/{appointment}/confirm")
+    meeting_time = meeting.strftime("%H:%M %d/%m/%Y")
+    notice = next(n for n in sv.call("GET", "/notifications") if n["title"] == "Lịch hẹn đã được xác nhận")
+    assert meeting_time in notice["content"]
     sv.call("POST", "/appointments", appointment_data, expected=409)
     sv.call("POST", f"/appointments/{appointment}/cancel", {"reason": "Timetable updated"})
+    notice = next(n for n in gv.call("GET", "/notifications") if n["title"] == "Lịch hẹn đã bị hủy")
+    assert meeting_time in notice["content"] and "Lý do: Timetable updated" in notice["content"]
+    expired = sv.call("POST", "/appointments", appointment_data)["id"]
+    mysql(args.project, f"UPDATE appointments SET start_time=NOW(3) - INTERVAL 2 HOUR, end_time=NOW(3) - INTERVAL 1 HOUR WHERE appointment_id='{expired}'")
+    gv.call("POST", f"/appointments/{expired}/confirm", expected=409)
+    gv.call("POST", f"/appointments/{expired}/reject", {"reason": "Request expired"})
+    assert mysql(args.project, f"SELECT status FROM appointments WHERE appointment_id='{expired}'").strip() == "REJECTED"
     print("PASS reports and appointments: repeat uploads, object authorization, calendar conflict", flush=True)
 
     # DS-05
