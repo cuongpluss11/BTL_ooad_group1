@@ -210,6 +210,33 @@ Maven đạt 11/11 kiểm thử. Spring Boot và MySQL kiểm tra tải và xem 
 
 [UC 2.5 và 2.9](../doc/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md) · [Migration V14](../nckh-demo/src/main/resources/db/migration/V14__cancel_pending_after_topic_approval.sql) · [Migration V15](../nckh-demo/src/main/resources/db/migration/V15__workspace_report_assignments.sql) · [Kiểm chứng tích hợp](../nckh-demo/scripts/check-demo.py)
 
+### 4.16. 07/12/2026 UTC+7 — Sơ đồ thiết kế UC 2.5 dựng bằng Visual Paradigm (Hoàng Xuân Lực)
+
+Phạm vi là tài liệu Thiết kế ca sử dụng; mã nguồn, cấu hình và phụ thuộc của `nckh-demo` giữ nguyên. Gồm đủ 10 hình 2.5.1a đến 2.5.5b (a: tuần tự, b: VOPC) cho năm bước giao diện hệ thống con, bảo mật, lưu trữ và giao tác, phân tán Web API, thiết kế tích hợp. Hình do plugin [Ucd25Plugin.java](../doc/ucd-2.5/vp-plugin/src/Ucd25Plugin.java) dựng trong Visual Paradigm CE 18.1 từ một mô hình lớp dùng chung, lưu tại [UC2.5-Nop-bao-cao.vpp](../doc/ucd-2.5/UC2.5-Nop-bao-cao.vpp), ảnh xuất ở `doc/ucd-2.5/png/`. Mỗi VOPC chỉ hiện thao tác của bước tương ứng. Plugin chỉ dùng khi vẽ, đặt trong thư mục plugin `nckh.ucd25` của Visual Paradigm trên máy người vẽ và không tham gia bản build.
+
+So với hình mẫu ở Log `10a`:
+
+- `ProgressReport` khai báo `createWithDeadlineTag` và có `reportType`, `phaseNumber`, `versionNo`, `submissionStatus : ReportStatusEnum`.
+- Kiểm tra thành viên dùng `existsMembershipInTopic(studentId, topicId)` để xét đúng đề tài thay vì đợt. Thao tác này chưa có trong bảng chuẩn.
+- Thêm `findReportsByTopic`, `validateReportTypeAndMilestone` và các thao tác hiển thị trên `ReportSubmissionForm`.
+- 3b và 5b có dependency từ `ReportTrackingManager` đến `ProgressReport`.
+- `submitReport` nhận `FileData` ở bước 1 đến 3 và `File` ở bước 4, 5.
+
+Bổ sung cùng ngày sau khi đối chiếu với mã nguồn (không sửa mã):
+
+- 3a, 5a thêm `verifySubmissionWindow`: chỉ nhận báo cáo khi đề tài `IN_PROGRESS` hoặc `UNDER_EVALUATION` và trước `defenseDate`.
+- 3a, 5a thêm chống nộp trùng bằng `Idempotency-Key` và khóa đề tài (`findTopicByIdForUpdate`, `findReportByIdempotencyKey`, `saveIdempotencyRecord`); khóa đi trong `dto.idempotencyKey` nên chữ ký `submitProgressReport` giữ nguyên.
+- 2a, 2b, 5a, 5b chuyển nhật ký 403 sang `ApiExceptionHandler` → `SecurityIntrusionRecorder` → `recordRejectedLog` (`REQUIRES_NEW`).
+- `submitReport` thêm tham số `reportType`; `ProgressReport` thêm `progressNote`, `submittedBy`.
+
+Các điểm này khác hình mẫu `10a` và bảng chữ ký chuẩn ở Log `10`; phần mô tả trong tài liệu thiết kế cần cập nhật theo.
+
+Tên phương thức giữ theo tài liệu thiết kế; `createWithDeadlineTag` tương ứng `markSubmitted` trong Thiết kế lớp (Log `14`) và mã nguồn. Endpoint, chữ ký ba giao diện hệ thống con và mã trả về trên hình theo thiết kế, khác mã Java hiện tại; VOPC không hiện nhãn `(from ...)` theo cấu hình Visual Paradigm trong [Phân chia công việc, mục 3.1](../doc/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md).
+
+Kiểm chứng: plugin xuất đủ 10 ảnh và lưu `.vpp`. Đối chiếu tự động trên mã dựng hình cho thấy mọi đường đời có lớp trong VOPC cùng bước và mọi thông điệp gọi thao tác đều có thao tác khớp tên, số tham số trên lớp nhận. Thông điệp HTTP được xem là giao thức nên các thao tác controller tương ứng không xuất hiện dưới dạng lời gọi ở 4a. Lời gọi đi qua `SecurityFilterChain` (kể cả đến `ApiExceptionHandler` ở 2a) ở 2a, 5a không có quan hệ trực tiếp trên VOPC (chỉ ghi `protected by`). 5b gộp cả luồng lấy biểu mẫu đã vẽ ở 4a. Chưa mở `.vpp` bằng giao diện Visual Paradigm. Ảnh có dòng chữ của bản Community.
+
+`Hinh_2_5_5a_docs.png` là bản thu nhỏ 5600x4311 của Hình 2.5.5a để chèn vào Google Docs, nơi ảnh bị giới hạn 25 megapixel; ảnh gốc giữ nguyên.
+
 ## 5. Cách cập nhật log khi sửa mã
 
 Mỗi đợt thay đổi mã hoặc cấu hình cần một mục mới trong phần 4, hoặc một dòng bổ sung vào mục đang thực hiện nếu cùng một thay đổi. Ghi ngày theo UTC+7, chức năng hoặc lỗi, tệp chính, ảnh hưởng đến bản build/dữ liệu và kết quả kiểm chứng thực tế. Khi có phụ thuộc, image, cổng hoặc migration mới, cập nhật thêm mục 2 hoặc 3. Có thể ghi mã commit khi đã tạo commit.
