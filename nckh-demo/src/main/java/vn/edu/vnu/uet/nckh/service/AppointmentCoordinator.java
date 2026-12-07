@@ -131,7 +131,8 @@ public class AppointmentCoordinator {
         var entry = db.findAppointmentByIdForUpdate(appointment);
         var start = time(entry, "start_time");
         var now = LocalDateTime.now(clock);
-        require(start.isAfter(now), HttpStatus.CONFLICT, "Lịch hẹn đã quá giờ.");
+        // Yêu cầu chờ đã quá giờ vẫn từ chối được để không bị treo ở PENDING.
+        require(action.equals("reject") || start.isAfter(now), HttpStatus.CONFLICT, "Lịch hẹn đã quá giờ.");
         String newStatus;
         long version = ((Number) entry.get("schedule_version")).longValue() + 1;
         if (action.equals("confirm")) {
@@ -155,8 +156,9 @@ public class AppointmentCoordinator {
             case "REJECTED" -> "Lịch hẹn bị từ chối";
             default -> "Lịch hẹn đã bị hủy";
         };
+        String when = NOTICE_TIME.format(start) + " – " + NOTICE_TIME.format(time(entry, "end_time"));
         notify.sendLinked(actor, List.of(actor.equals(lecturer) ? student : lecturer), label,
-            reason == null ? start.toString() : reason, "BOTH", actor.equals(lecturer) ? "#booking" : "#appointments");
+            action.equals("confirm") ? when : when + " · Lý do: " + reason, "BOTH", actor.equals(lecturer) ? "#booking" : "#appointments");
         audit.record(actor, "APPOINTMENT_" + newStatus, "Appointment", appointment, Map.of());
     }
 
