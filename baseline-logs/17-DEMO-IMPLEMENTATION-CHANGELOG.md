@@ -165,6 +165,15 @@ Thêm log 17 vào chỉ mục baseline và ghi quy tắc cập nhật trong `AGE
 
 Maven đạt 11/11 kiểm thử. Spring Boot và MySQL kiểm tra tải và xem trước ảnh/PDF, trích chữ DOCX/PPTX, liệt kê ZIP và từ chối yêu cầu xem từ người ngoài nhóm. Chrome mở được từng dạng xem ngay trong hội thoại. Kịch bản tích hợp trong `scripts/check-demo.py` kiểm tra tiêu đề MIME, quyền và dữ liệu trả về. [Báo cáo kỹ thuật, mục 2.5](../doc/BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md) · [Kịch bản kiểm chứng](../nckh-demo/scripts/check-demo.py)
 
+### 4.13. 07/12/2026 UTC+7 — Sơ đồ thiết kế UC 2.5 dựng bằng Visual Paradigm (Hoàng Xuân Lực)
+
+Phạm vi là tài liệu Thiết kế ca sử dụng; mã nguồn, cấu hình và phụ thuộc của `nckh-demo` giữ nguyên. Đợt đầu gồm Hình 2.5.1a (tuần tự) và 2.5.1b (VOPC), do plugin [Ucd25Plugin.java](../doc/ucd-2.5/vp-plugin/src/Ucd25Plugin.java) dựng trong Visual Paradigm CE 18.1 và lưu tại [UC2.5-Nop-bao-cao.vpp](../doc/ucd-2.5/UC2.5-Nop-bao-cao.vpp), ảnh xuất ở `doc/ucd-2.5/png/`. Plugin chỉ dùng khi vẽ, đặt trong `%APPDATA%\VisualParadigm\plugins
+ckh.ucd25` và không tham gia bản build.
+
+So với hình mẫu ở Log `10a`: `ProgressReport` khai báo `createWithDeadlineTag` và có `reportType`, `phaseNumber`, `versionNo`, `submissionStatus : ReportStatusEnum`; `ReportSubmissionForm` khai báo `displaySubmissionSuccess`. Tên phương thức giữ theo tài liệu thiết kế; `createWithDeadlineTag` tương ứng `markSubmitted` trong Thiết kế lớp (Log `14`) và mã nguồn. Chữ ký ba giao diện hệ thống con trên hình theo thiết kế, khác chữ ký Java hiện tại. VOPC không hiện nhãn `(from ...)` theo cấu hình Visual Paradigm trong [Phân chia công việc, mục 3.1](../doc/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md).
+
+Kiểm chứng: plugin xuất đủ ảnh và lưu `.vpp`; các thông điệp gọi trên 2.5.1a đều có thao tác tương ứng trên lớp nhận ở 2.5.1b. Chưa mở `.vpp` bằng giao diện Visual Paradigm. Ảnh có dòng chữ của bản Community.
+
 ## 5. Cách cập nhật log khi sửa mã
 
 Mỗi đợt thay đổi mã hoặc cấu hình cần một mục mới trong phần 4, hoặc một dòng bổ sung vào mục đang thực hiện nếu cùng một thay đổi. Ghi ngày theo UTC+7, chức năng hoặc lỗi, tệp chính, ảnh hưởng đến bản build/dữ liệu và kết quả kiểm chứng thực tế. Khi có phụ thuộc, image, cổng hoặc migration mới, cập nhật thêm mục 2 hoặc 3. Có thể ghi mã commit khi đã tạo commit.
