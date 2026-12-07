@@ -255,6 +255,31 @@ Kiểm chứng: plugin xuất đủ 10 ảnh và lưu `.vpp`. Đối chiếu t�
 
 `Hinh_2_9_5a_docs.png` là bản thu nhỏ 3930x5980 của Hình 2.9.5a để chèn vào Google Docs (giới hạn 25 megapixel); ảnh gốc giữ nguyên.
 
+### 4.18. 07/12/2026 UTC+7 — Sơ đồ thiết kế UC 2.16 dựng bằng Visual Paradigm (Hoàng Xuân Lực)
+
+Gồm tài liệu Thiết kế ca sử dụng và hai sửa đổi mã đặt lịch hẹn; cấu hình, phụ thuộc, cổng và migration giữ nguyên. Gồm đủ 10 hình 2.16.1a đến 2.16.5b (a: tuần tự, b: VOPC) của UC Đặt lịch hẹn. Hình do plugin [Ucd216Plugin.java](../doc/ucd-2.16/vp-plugin/src/Ucd216Plugin.java) dựng trong Visual Paradigm CE 18.1, lưu tại [UC2.16-Dat-lich-hen.vpp](../doc/ucd-2.16/UC2.16-Dat-lich-hen.vpp), ảnh xuất ở `doc/ucd-2.16/png/`. Plugin chỉ dùng khi vẽ (thư mục plugin `nckh.ucd216`).
+
+So với hình mẫu ở Log `10d` và bảng chữ ký chuẩn ở Log `10` (chỉnh theo hành vi của mã):
+
+- Hình 5a có cả luồng xem lịch biểu; `getLecturerScheduleNote` nhận thêm `studentId` để kiểm tra quyền và trả ghi chú kèm khung giờ rảnh chưa kết thúc (`ScheduleNoteDTO`, mẫu ghi `String`).
+- Ghi chú lịch rảnh nằm ở `StaffProfile` (mẫu đặt ở `Account`).
+- Đặt lịch khóa hai tài khoản (`findByIdForUpdate`) thay cho `findById` giảng viên; kiểm tra đúng đề tài bằng `findTopicById` và `existsActiveMembership`.
+- `existsConfirmedOverlap` nhận cả sinh viên, giảng viên, giờ bắt đầu và kết thúc (mẫu: `lecturerId`, `scheduledAt`).
+- `Appointment` dùng `startTime`, `endTime`, `meetingMode`, `locationOrMeetingLink`, `discussionContent` như bảng dữ liệu.
+- Dữ liệu sai trả 400 (mẫu ghi 422); 403 được ghi nhật ký qua `SecurityIntrusionRecorder`.
+
+Tên trên hình khác tên trong mã (tên hình -> tên mã): `bookAppointment` -> `book`; `getLecturerScheduleNote` -> `scheduleNote` (service), `note` (controller); `postAppointment` -> `book` (controller); `filterFutureSlots` -> `parseFutureSlots`; `verifyStudentSupervision` và `validateAppointmentRequest` -> các `require` trong `book`; `existsMembershipWithSupervisor` -> `isStudentSupervisedBy`; `findTopicById` -> `findTopicSupervisor`; `existsActiveMembership` -> `member`; `findByIdForUpdate` -> `lock`; `sendUserNotification` -> `sendLinked`. Endpoint theo thiết kế (mã dùng `/api/v1/appointments` và `/api/v1/appointments/schedule-note/{lecturer}`); thành công khi đặt lịch là 201 `AppointmentDTO` theo thiết kế, mã trả 200 kèm `id`.
+
+Sửa mã cùng đợt:
+
+- [AppointmentCoordinator.java](../nckh-demo/src/main/java/vn/edu/vnu/uet/nckh/service/AppointmentCoordinator.java): thông báo yêu cầu lịch hẹn mới ghi giờ bắt đầu và kết thúc của lịch hẹn (`HH:mm dd/MM/yyyy`) thay cho ngày gửi yêu cầu.
+- Cùng tệp trên và [InteractionDB.java](../nckh-demo/src/main/java/vn/edu/vnu/uet/nckh/persistence/InteractionDB.java) (`existsPendingOverlap`): sinh viên đã có yêu cầu `PENDING` trùng giờ, với bất kỳ giảng viên nào, thì yêu cầu mới trả 409. Hình 2.16.3 và 2.16.5 có bước kiểm tra này (mẫu thiết kế chỉ kiểm tra lịch `CONFIRMED`).
+- [check-demo.py](../nckh-demo/scripts/check-demo.py): thêm kiểm tra gửi trùng yêu cầu đang chờ và giờ hẹn trong thông báo.
+
+Ảnh hưởng vận hành: cần build lại image backend; dữ liệu đã có giữ nguyên, kể cả các yêu cầu `PENDING` trùng nhau tạo trước đó.
+
+Kiểm chứng: plugin xuất đủ 10 ảnh, lưu `.vpp`; đã xem cả 10 ảnh. Đối chiếu tự động: không thông điệp nào thiếu thao tác khớp tên và số tham số; ngoại lệ giống UC 2.5, 2.9 (thông điệp HTTP ở 4a, 5a; lời gọi qua `SecurityFilterChain` ở 2a, 5a; lớp dữ liệu không có đường đời ở 3b, 5b). Chưa mở `.vpp` bằng giao diện Visual Paradigm. Mã: `mvn -B test` trong container Maven 3.9 / Temurin 21 đạt 11/11; `check-demo.py --project nckh-qa` trên stack QA mới (cổng 8180) đạt toàn bộ kịch bản; đã xóa stack và volume QA sau khi chạy. Hình 2.16.5a lớn hơn 25 megapixel nên cần bản thu nhỏ nếu chèn vào Google Docs.
+
 ## 5. Cách cập nhật log khi sửa mã
 
 Mỗi đợt thay đổi mã hoặc cấu hình cần một mục mới trong phần 4, hoặc một dòng bổ sung vào mục đang thực hiện nếu cùng một thay đổi. Ghi ngày theo UTC+7, chức năng hoặc lỗi, tệp chính, ảnh hưởng đến bản build/dữ liệu và kết quả kiểm chứng thực tế. Khi có phụ thuộc, image, cổng hoặc migration mới, cập nhật thêm mục 2 hoặc 3. Có thể ghi mã commit khi đã tạo commit.
