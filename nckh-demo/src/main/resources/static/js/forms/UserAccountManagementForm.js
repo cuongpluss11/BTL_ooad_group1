@@ -41,7 +41,8 @@ const auditLabels = {
   FACULTY_SYNC_COMPLETED: "Đồng bộ Khoa thành công", FACULTY_SYNC_FAILED: "Lỗi đồng bộ Khoa",
   ERROR_REPORT_SUBMITTED: "Gửi báo cáo lỗi", ERROR_REPORT_TAKEN: "Tiếp nhận báo cáo lỗi",
   ERROR_REPORT_RESOLVED: "Giải quyết báo cáo lỗi", ERROR_REPORT_REJECTED: "Từ chối báo cáo lỗi",
-  SYSTEM_CONFIG_UPDATED: "Cập nhật cấu hình hệ thống", PERIOD_SUMMARIZED: "Tổng hợp đợt NCKH"
+  SYSTEM_CONFIG_UPDATED: "Cập nhật cấu hình hệ thống", PERIOD_SUMMARIZED: "Tổng hợp đợt NCKH",
+  REPORT_ASSIGNMENT_CREATED: "Tạo mục báo cáo", REPORT_ASSIGNMENT_SUBMITTED: "Nộp tệp báo cáo"
 };
 
 export async function renderAccountAudit({ arg = "" } = {}) {

@@ -168,15 +168,20 @@ def run(args):
     assert sv.call("PUT", "/profile", file=EICAR, expected=422)["message"]
     assert sv.call("GET", "/profile")["cv_file_id"] == profile["cv_file_id"]
     assert any(row["action_name"] == "FILE_MALWARE_BLOCKED" for row in admin.call("GET", "/admin/audit"))
-    for name in STUDENT_USERNAMES[3:]:
-        teammate = Client(base)
+    teammates = {name: Client(base) for name in STUDENT_USERNAMES[3:]}
+    for name, teammate in teammates.items():
         assert teammate.login(name)["roles"] == ["STUDENT"]
         assert teammate.call("POST", "/profile/sync")["student_code"] == name
     print("PASS DS-02: read-only academic sync and real ClamAV blocking", flush=True)
 
     # DS-03
-    proposed = gv.call("POST", "/topics", {"periodId": "period-proposal", "title": "NCKH demo approval",
-        "researchArea": "Data", "description": "Research objective", "maxQuota": 1}, file=FILE)["id"]
+    proposal = {"periodId": "period-proposal", "title": "NCKH demo approval",
+        "researchArea": "Data", "description": "Research objective", "maxQuota": 1}
+    gv.call("POST", "/topics", proposal, multipart=True, expected=400)
+    gv.call("POST", "/topics", {**proposal, "admissionCriteria": {"minimumGpa": 3.2, "studyYears": []}},
+        multipart=True, expected=400)
+    proposed = gv.call("POST", "/topics", {**proposal, "admissionCriteria": {"minimumGpa": 3.2, "studyYears": [1, 2, 3]}},
+        file=FILE)["id"]
     gv.call("POST", f"/evaluations/topics/{proposed}/approve", expected=403)
     hd1.call("POST", f"/evaluations/topics/{proposed}/approve")
     gv.call("PUT", f"/topics/{proposed}", {"selectionCriteria": "GPA >= 3.2", "expectedProducts": "1 paper + demo"}, multipart=True)
@@ -184,51 +189,67 @@ def run(args):
     public = anonymous.call("GET", f"/topics/{proposed}")
     assert public["is_core_locked"] and public["max_quota"] == 1
     assert public["selection_criteria"] == "GPA >= 3.2" and public["expected_products"] == "1 paper + demo"
+    assert public["minimum_gpa"] == 3.2 and json.loads(public["eligible_study_years"]) == [1, 2, 3]
     print("PASS DS-03: proposal, role and ownership, core fields locked with NS-05 whitelist", flush=True)
 
     # DS-04
     criteria = "/registrations/topics/topic-slot/eligibility"
-    assert not sv.call("GET", criteria)["warnings"]
-    year = sv.call("GET", criteria)["studyYear"]
+    assert sv.call("GET", criteria)["blockedReason"]
+    sv.call("POST", "/registrations/topics/topic-slot", key=uuid4().hex, expected=409)
+    applicant_name = STUDENT_USERNAMES[3]
+    registration_student = teammates[applicant_name]
+    registration_student.call("PUT", "/profile", {"phoneNumber": "0900000001", "skills": ["Data analysis"],
+        "experiences": "Prior project", "researchInterests": ["IoT"]}, file=FILE)
+    assert not registration_student.call("GET", criteria)["warnings"]
+    year = registration_student.call("GET", criteria)["studyYear"]
     allowed_year = next(candidate for candidate in (1, 2, 3) if candidate != year)
     gv.call("PUT", "/topics/topic-slot", {"admissionCriteria": {"minimumGpa": 5, "studyYears": [1]}},
         multipart=True, expected=400)
     gv.call("PUT", "/topics/topic-slot", {"admissionCriteria": {"studyYears": [4]}}, multipart=True, expected=400)
     gv.call("PUT", "/topics/topic-slot", {"admissionCriteria": {"minimumGpa": 4, "studyYears": [allowed_year]}},
         multipart=True)
-    assert len(sv.call("GET", criteria)["warnings"]) == 2
-    sv.call("POST", "/registrations/topics/topic-slot", key=uuid4().hex, expected=422)
-    sv.call("POST", "/registrations/topics/topic-slot", {"exceptionReason": "   "}, key=uuid4().hex, expected=422)
-    assert not any(row["topic_id"] == "topic-slot" for row in sv.call("GET", "/registrations"))
+    assert len(registration_student.call("GET", criteria)["warnings"]) == 2
+    registration_student.call("POST", "/registrations/topics/topic-slot", key=uuid4().hex, expected=422)
+    registration_student.call("POST", "/registrations/topics/topic-slot", {"exceptionReason": "   "}, key=uuid4().hex, expected=422)
+    assert not any(row["topic_id"] == "topic-slot" for row in registration_student.call("GET", "/registrations"))
     reason = "I want to explore optimization and can commit time to the prerequisites."
     submitted_key = uuid4().hex
-    exception = sv.call("POST", "/registrations/topics/topic-slot", {"exceptionReason": reason}, key=submitted_key)
-    assert sv.call("POST", "/registrations/topics/topic-slot", key=submitted_key) == exception
+    exception = registration_student.call("POST", "/registrations/topics/topic-slot", {"exceptionReason": reason}, key=submitted_key)
+    assert registration_student.call("POST", "/registrations/topics/topic-slot", key=submitted_key) == exception
     submitted_id = exception["registrationId"]
     target_notification = next(row for row in gv.call("GET", "/notifications") if row.get("target_path") == f"#applicants/{submitted_id}")
-    assert target_notification["title"] == "Có đăng ký đề tài mới"
-    sv.call("PUT", "/profile", {"phoneNumber": "0900000002", "skills": ["Different skill"]}, multipart=True)
+    assert target_notification["title"] == "Có đăng ký đề tài ngoại lệ"
+    registration_student.call("PUT", "/profile", {"phoneNumber": "0900000002", "skills": ["Different skill"]}, multipart=True)
     applicant = next(row for row in gv.call("GET", "/registrations/applicants") if row["registration_id"] == submitted_id)
     snapshot = json.loads(applicant["profile_snapshot_json"])
     assert applicant["exception_reason"] == reason and snapshot["study_year"] == year
     assert snapshot["phone_number"] == "0900000001" and snapshot["gpa"] == 3.72 and snapshot["cpa"] == 3.61
-    assert snapshot["email"].startswith(STUDENT_USERNAMES[0]) and snapshot["academic_year"] and snapshot["experiences"] == "Prior project"
+    assert snapshot["email"].startswith(applicant_name) and snapshot["academic_year"] and snapshot["experiences"] == "Prior project"
     assert "Data analysis" in snapshot["skills_json"] and "IoT" in snapshot["research_interests_json"]
     cv = f"/registrations/{submitted_id}/files/{snapshot['cv_file_id']}/preview"
     with gv.opener.open(base + cv, timeout=18) as response:
         assert response.headers["X-Frame-Options"] == "SAMEORIGIN" and response.read() == FILE
     gv2.call("GET", cv, expected=403)
     gv.call("PUT", "/topics/topic-slot", {"admissionCriteria": {"minimumGpa": None, "studyYears": []}}, multipart=True)
-    assert not sv.call("GET", criteria)["warnings"]
+    assert registration_student.call("GET", criteria)["blockedReason"]
     assert next(row for row in gv.call("GET", "/registrations/applicants") if row["registration_id"] == submitted_id)["exception_reason"] == reason
     print("PASS extension: eligibility, required exception, historical snapshot, CV scope and applicant link", flush=True)
     ids = []
-    for student in (sv, sv2):
-        key = submitted_key if student is sv else uuid4().hex
+    # Exercise cancellation on another period with an overlapping registration window.
+    mysql(args.project, f"""
+        UPDATE research_periods SET registration_start_date=NOW(3) - INTERVAL 1 DAY,
+            registration_end_date=NOW(3) + INTERVAL 1 DAY WHERE period_id='period-proposal';
+        INSERT INTO registration_shifts(shift_id,period_id,shift_name,open_time,close_time,status)
+        VALUES('shift-overlap-qa','period-proposal','Cross-period QA',NOW(3) - INTERVAL 1 DAY,NOW(3) + INTERVAL 1 DAY,'OPEN');
+        INSERT INTO shift_topics(shift_id,topic_id) VALUES('shift-overlap-qa','{proposed}');
+        """)
+    for student in (registration_student, sv2):
+        key = submitted_key if student is registration_student else uuid4().hex
         result = student.call("POST", "/registrations/topics/topic-slot", key=key)
         assert student.call("POST", "/registrations/topics/topic-slot", key=key) == result
         student.call("POST", "/registrations/topics/topic-other", key=key, expected=409)
         student.call("POST", "/registrations/topics/topic-other", key=uuid4().hex)
+        student.call("POST", f"/registrations/topics/{proposed}", {"exceptionReason": reason}, key=uuid4().hex)
         ids.append(result["registrationId"])
     gv2.call("POST", f"/registrations/{ids[0]}/approve", expected=403)
     with ThreadPoolExecutor(max_workers=20) as pool:
@@ -237,14 +258,17 @@ def run(args):
     assert results.count(200) == 1, results
     winner = None
     outsider = None
-    for student in (sv, sv2):
+    for student in (registration_student, sv2):
         records = {row["topic_id"]: row["status"] for row in student.call("GET", "/registrations")}
         if records["topic-slot"] == "APPROVED":
             assert records["topic-other"] == "CANCELLED"
+            assert records[proposed] == "CANCELLED"
             winner = student
         else:
             outsider = student
     assert winner is not None and outsider is not None
+    assert winner.call("GET", f"/registrations/topics/{proposed}/eligibility")["blockedReason"]
+    winner.call("POST", f"/registrations/topics/{proposed}", {"exceptionReason": reason}, key=uuid4().hex, expected=409)
     approved = next(row for row in winner.call("GET", "/registrations") if row["topic_id"] == "topic-slot")
     assert approved["review_note"] == "Please prepare a brief reading plan."
     approval_notice = next(row for row in winner.call("GET", "/notifications")
@@ -263,6 +287,29 @@ def run(args):
     gv2.call("GET", workspace, expected=403)
     gv2.call("POST", workspace + "/files", file=FILE, expected=403)
     winner.call("POST", "/registrations/topics/topic-other", key=uuid4().hex, expected=409)
+    assignments = workspace + "/report-assignments"
+    assignment = {"title": "Bản thảo mô hình", "requirements": "Nộp bản PDF có kết quả kiểm thử.",
+        "dueAt": (datetime.now(VIETNAM) + timedelta(hours=1)).replace(tzinfo=None).isoformat(timespec="seconds")}
+    gv2.call("POST", assignments, assignment, expected=403)
+    gv.call("POST", assignments, {**assignment, "requirements": ""}, expected=400)
+    assignment_id = gv.call("POST", assignments, assignment)["id"]
+    pending = winner.call("GET", workspace)["reportAssignments"][0]
+    assert pending["id"] == assignment_id and pending["requirements"] == assignment["requirements"] and not pending["submissions"]
+    submissions = f"{assignments}/{assignment_id}/submissions"
+    outsider.call("POST", submissions, file=FILE, expected=403)
+    report_key = uuid4().hex
+    first = winner.call("POST", submissions, file=FILE, key=report_key)["id"]
+    assert winner.call("POST", submissions, file=FILE, key=report_key)["id"] == first
+    assert winner.call("GET", f"{submissions}/{first}/file") == FILE
+    outsider.call("GET", f"{submissions}/{first}/file", expected=403)
+    mysql(args.project, f"UPDATE report_assignments SET due_at=NOW(3) - INTERVAL 1 MINUTE WHERE assignment_id='{assignment_id}'")
+    second = winner.call("POST", submissions, file=FILE, key=uuid4().hex)["id"]
+    entries = gv.call("GET", workspace)["reportAssignments"][0]["submissions"]
+    assert [(row["id"], row["status"]) for row in entries] == [(second, "LATE"), (first, "ON_TIME")]
+    assert gv.call("GET", f"{submissions}/{second}/file") == FILE
+    for action, entity in (("REPORT_ASSIGNMENT_CREATED", assignment_id), ("REPORT_ASSIGNMENT_SUBMITTED", second)):
+        assert any(row["target_entity_id"] == entity for row in admin.call("GET", "/admin/audit?action=" + action))
+    print("PASS extension: assigned reports, authorized uploads, on-time and late submissions, idempotency and audit", flush=True)
     file = gv.call("POST", workspace + "/files", file=FILE)["id"]
     outsider.call("GET", workspace + "/files/" + file, expected=403)
     winner.call("GET", "/topics/topic-slot/files/" + file, expected=404)
@@ -466,8 +513,8 @@ def run(args):
     assert "append-only" in mysql(args.project, "UPDATE audit_logs SET outcome='EDITED' LIMIT 1", allowed=1)
     assert "append-only" in mysql(args.project, "DELETE FROM audit_logs LIMIT 1", allowed=1)
     count = mysql(args.project, "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name<>'flyway_schema_history'")
-    assert count.strip() == "28"
-    print("PASS DS-10: masked audit, immutable triggers, 28 business tables", flush=True)
+    assert count.strip() == "30"
+    print("PASS DS-10: masked audit, immutable triggers, 30 business tables", flush=True)
 
     now = datetime.now(VIETNAM)
     milestones = ("proposalStart", "proposalEnd", "approvalEnd", "registrationStart", "registrationEnd",

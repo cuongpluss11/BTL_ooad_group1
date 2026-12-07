@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 import vn.edu.vnu.uet.nckh.api.dto.TopicDetailDTO.GuidanceFileDTO;
 import vn.edu.vnu.uet.nckh.service.ResearchWorkspaceManager.Workspace;
 import static vn.edu.vnu.uet.nckh.api.dto.RowValues.*;
@@ -16,7 +17,9 @@ public record WorkspaceDTO(
     List<String> members,
     List<GuidanceFileDTO> materials,
     List<NotificationDTO> announcements,
-    List<ProgressReportDTO> reports
+    List<ProgressReportDTO> reports,
+    boolean reportAssignmentsOpen,
+    List<ReportAssignmentDTO> reportAssignments
 ) {
     public record MessageAttachmentDTO(String name, String contentType, long sizeBytes) {}
 
@@ -59,6 +62,8 @@ public record WorkspaceDTO(
     }
 
     public static WorkspaceDTO from(Workspace workspace) {
+        var submissions = workspace.assignmentSubmissions().stream().collect(Collectors.groupingBy(
+            row -> str(row, "assignment_id"), Collectors.mapping(ReportAssignmentDTO.Submission::from, Collectors.toList())));
         return new WorkspaceDTO(
             WorkspaceTopicDTO.from(workspace.topic()),
             workspace.supervisor(),
@@ -66,7 +71,10 @@ public record WorkspaceDTO(
             workspace.members(),
             workspace.materials().stream().map(GuidanceFileDTO::from).toList(),
             workspace.announcements().stream().map(NotificationDTO::from).toList(),
-            workspace.reports().stream().map(ProgressReportDTO::from).toList()
+            workspace.reports().stream().map(ProgressReportDTO::from).toList(),
+            workspace.reportAssignmentsOpen(),
+            workspace.reportAssignments().stream().map(row ->
+                ReportAssignmentDTO.from(row, submissions.getOrDefault(str(row, "assignment_id"), List.of()))).toList()
         );
     }
 }

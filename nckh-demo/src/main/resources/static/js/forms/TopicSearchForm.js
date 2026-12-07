@@ -2,7 +2,7 @@ import { t } from "../i18n.js";
 import { h, url, state, topicBadge, statusOptions, page, panel, info, inline, btnLink, action, form,
   field, select, inputValues, empty, downloadLink } from "../ui.js";
 import { renderTopicCard } from "../components/topicDisplay.js";
-import { renderAdmissionCriteria, renderEligibilityWarning, renderRegistrationAction } from "./TopicRegistrationForm.js";
+import { renderAdmissionCriteria, renderEligibilityWarning, renderRegistrationAction, renderRegistrationNotice } from "./TopicRegistrationForm.js";
 
 export function renderTopicSearch({ arg, data: [catalog, periods] }) {
   const search = new URLSearchParams(arg);
@@ -30,7 +30,8 @@ export function renderTopicDetail({ arg, login, data: detail }) {
     [t("Giảng viên hướng dẫn"), h(detail.supervisor_name)], [t("Đợt nghiên cứu"), h(detail.period_name)],
     [t("Trạng thái"), topicBadge(detail)], [t("Số lượng đăng ký đã duyệt"), h(detail.current_approved_students + " / " + detail.max_quota)],
     ...(detail.final_defense_score == null ? [] : [[t("Điểm nghiệm thu"), h(detail.final_defense_score) + " / 10"]])
-  ])) + panel('<h2>' + h(t("Mô tả và mục tiêu")) + '</h2><p>' + h(detail.description_and_objectives) + '</p>' +
+  ])) + renderRegistrationNotice(detail.eligibility) +
+    panel('<h2>' + h(t("Mô tả và mục tiêu")) + '</h2><p>' + h(detail.description_and_objectives) + '</p>' +
     (detail.selection_criteria ? '<h3>' + h(t("Tiêu chí tuyển chọn")) + '</h3><p>' + h(detail.selection_criteria) + '</p>' : "") +
     renderAdmissionCriteria(detail) +
     renderEligibilityWarning(detail.eligibility) +

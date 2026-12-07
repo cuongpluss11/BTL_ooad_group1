@@ -12,8 +12,8 @@ import vn.edu.vnu.uet.nckh.api.dto.Actions.Reason;
 import vn.edu.vnu.uet.nckh.api.dto.RegistrationDTO;
 import vn.edu.vnu.uet.nckh.api.dto.RegistrationDTO.ReceiptDTO;
 import vn.edu.vnu.uet.nckh.security.PrincipalAccount;
-import vn.edu.vnu.uet.nckh.service.TopicEligibility;
 import vn.edu.vnu.uet.nckh.service.TopicRegistrationManager;
+import vn.edu.vnu.uet.nckh.service.TopicRegistrationManager.RegistrationEligibility;
 import static vn.edu.vnu.uet.nckh.domain.model.Rules.require;
 
 @RestController
@@ -37,7 +37,7 @@ class TopicRegistrationApiController {
     }
 
     @GetMapping("/topics/{topic}/eligibility") @PreAuthorize("hasRole('STUDENT')")
-    TopicEligibility.Result eligibility(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String topic) {
+    RegistrationEligibility eligibility(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String topic) {
         return registrations.eligibility(actor.id(), topic);
     }
 

@@ -25,7 +25,8 @@ public class ResearchTopicDB extends SqlStore {
         """;
     private static final String WORKSPACE_TOPIC = """
         SELECT t.topic_id,t.topic_code,t.title,t.research_area,t.description_and_objectives,t.expected_products,
-        t.status,t.is_core_locked,p.period_id,p.period_name,p.report_deadline,p.defense_date,a.full_name AS supervisor_name,t.supervisor_id
+        t.status,t.is_core_locked,p.period_id,p.period_name,p.status AS period_status,p.report_deadline,p.defense_date,
+        a.full_name AS supervisor_name,t.supervisor_id
         FROM research_topics t JOIN research_periods p USING(period_id) JOIN accounts a ON a.account_id=t.supervisor_id
         """;
 
@@ -330,15 +331,24 @@ public class ResearchTopicDB extends SqlStore {
             """, id, student, operation, key, target, encode(response));
     }
 
-    public boolean existsActiveMembershipForPeriod(String studentId, String periodId) {
-        return optional("SELECT membership_id FROM student_period_memberships WHERE student_id=? AND period_id=? AND is_active FOR UPDATE",
-            studentId, periodId) != null;
+    public boolean hasAcceptedTopic(String studentId) {
+        return count("""
+            SELECT EXISTS (
+                SELECT 1 FROM student_period_memberships m JOIN research_periods p USING(period_id)
+                WHERE m.student_id=? AND m.is_active AND p.status<>'SUMMARIZED'
+            ) OR EXISTS (
+                SELECT 1 FROM topic_registrations r JOIN research_periods p USING(period_id)
+                WHERE r.student_id=? AND r.status='APPROVED' AND p.status<>'SUMMARIZED'
+            )
+            """, studentId, studentId) > 0;
     }
 
     public boolean existsActiveRegistrationForTopic(String topicId, String studentId) {
-        return optional("""
-            SELECT registration_id FROM topic_registrations WHERE topic_id=? AND student_id=? AND status IN ('PENDING','APPROVED') FOR UPDATE
-            """, topicId, studentId) != null;
+        return count("""
+            SELECT EXISTS (
+                SELECT 1 FROM topic_registrations WHERE topic_id=? AND student_id=? AND status IN ('PENDING','APPROVED')
+            )
+            """, topicId, studentId) > 0;
     }
 
     public void insertRegistration(String registrationId, String topicId, String studentId, String periodId,
@@ -399,12 +409,12 @@ public class ResearchTopicDB extends SqlStore {
         run("UPDATE student_period_memberships SET is_active=FALSE WHERE student_id=? AND topic_id=? AND is_active", studentId, topicId);
     }
 
-    public void cancelOtherPendingRegistrations(String studentId, String periodId, String keepRegistrationId) {
+    public void cancelOtherPendingRegistrations(String studentId) {
         run("""
             UPDATE topic_registrations SET status='CANCELLED',approved_or_rejected_at=CURRENT_TIMESTAMP(3),
-            rejection_or_cancel_reason='Sinh viên đã được duyệt vào đề tài khác trong đợt'
-            WHERE student_id=? AND period_id=? AND status='PENDING' AND registration_id<>?
-            """, studentId, periodId, keepRegistrationId);
+            rejection_or_cancel_reason='Sinh viên đã được duyệt vào đề tài khác.'
+            WHERE student_id=? AND status='PENDING'
+            """, studentId);
     }
 
     public List<String> findPendingStudentsForTopicForUpdate(String topicId) {
@@ -530,6 +540,52 @@ public class ResearchTopicDB extends SqlStore {
     }
 
     // --- Progress Reports ---
+    public List<Map<String,Object>> findReportAssignments(String topicId) {
+        return list("""
+            SELECT assignment_id,title,requirements,due_at FROM report_assignments
+            WHERE topic_id=? ORDER BY due_at,assignment_id
+            """, topicId);
+    }
+
+    public List<Map<String,Object>> findReportAssignmentSubmissions(String topicId) {
+        return list("""
+            SELECT s.submission_id,s.assignment_id,s.submitted_at,s.submission_status,a.full_name AS submitted_name,f.original_file_name
+            FROM report_assignment_submissions s JOIN report_assignments r USING(assignment_id)
+            JOIN accounts a ON a.account_id=s.submitted_by JOIN attachment_metadata f ON f.file_id=s.attachment_file_id
+            WHERE r.topic_id=? ORDER BY s.submitted_at DESC,s.submission_id DESC
+            """, topicId);
+    }
+
+    public void insertReportAssignment(String assignmentId, String topicId, String title, String requirements, LocalDateTime dueAt) {
+        run("INSERT INTO report_assignments(assignment_id,topic_id,title,requirements,due_at) VALUES(?,?,?,?,?)",
+            assignmentId, topicId, title, requirements, dueAt);
+    }
+
+    public Map<String,Object> findReportAssignment(String topicId, String assignmentId) {
+        return one("SELECT title,due_at FROM report_assignments WHERE topic_id=? AND assignment_id=?", topicId, assignmentId);
+    }
+
+    public Map<String,Object> findReportAssignmentSubmissionByKey(String assignmentId, String studentId, String key) {
+        return optional("""
+            SELECT submission_id FROM report_assignment_submissions WHERE assignment_id=? AND submitted_by=? AND request_key=?
+            """, assignmentId, studentId, key);
+    }
+
+    public void insertReportAssignmentSubmission(String submissionId, String assignmentId, String studentId, String fileId,
+                                                 LocalDateTime submittedAt, String status, String key) {
+        run("""
+            INSERT INTO report_assignment_submissions(submission_id,assignment_id,submitted_by,attachment_file_id,
+            submitted_at,submission_status,request_key) VALUES(?,?,?,?,?,?,?)
+            """, submissionId, assignmentId, studentId, fileId, submittedAt, status, key);
+    }
+
+    public String findReportAssignmentSubmissionFile(String topicId, String assignmentId, String submissionId) {
+        return (String) one("""
+            SELECT s.attachment_file_id FROM report_assignment_submissions s JOIN report_assignments r USING(assignment_id)
+            WHERE r.topic_id=? AND s.assignment_id=? AND s.submission_id=?
+            """, topicId, assignmentId, submissionId).get("attachment_file_id");
+    }
+
     public List<Map<String,Object>> findStudentActiveTopics(String studentId) {
         return list("""
             SELECT t.topic_id,t.topic_code,t.title,t.status,t.supervisor_id,a.full_name AS supervisor_name,

@@ -32,7 +32,7 @@ export function renderApplicantApproval({ arg, data: rows }) {
     return '<section class="eligibility-warning"><h3>' + h(t("Đăng ký ngoại lệ")) + '</h3>' +
       renderAdmissionCriteria(record) +
       (warnings.length ? '<ul>' + warnings.map(item => '<li>' + h(t(item)) + '</li>').join("") + '</ul>' : "") +
-      '<p class="workspace-text">' + h(row.exception_reason) + '</p></section>';
+      '<h4>' + h(t("Nguyện vọng đăng ký ngoại lệ")) + '</h4><p class="workspace-text">' + h(row.exception_reason) + '</p></section>';
   }
   function snapshot(row) {
     const record = parseJson(row.profile_snapshot_json, {});

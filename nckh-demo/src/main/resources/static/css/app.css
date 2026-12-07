@@ -192,6 +192,7 @@ summary { cursor: pointer; font-weight: 650; }
 .workspace-header-meta { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: .85rem; color: #e2f0fa; margin-bottom: 10px; }
 .workspace-layout { display: grid; grid-template-columns: 170px minmax(0, 1fr); align-items: start; gap: 17px; }
 .workspace-content { min-width: 0; }
+.workspace-report-sections { display: grid; gap: 24px; }
 .workspace-nav { display: grid; gap: 3px; padding: 8px; border: 1px solid var(--line); background: white; border-radius: 9px; }
 .workspace-nav a { display: flex; align-items: center; gap: 7px; padding: 9px 8px; min-height: 41px; color: var(--muted); border-radius: 5px;
   border-left: 3px solid transparent; font-weight: 650; font-size: .87rem; }

@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 import java.util.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 import vn.edu.vnu.uet.nckh.domain.enums.RegistrationStatusEnum;
 import vn.edu.vnu.uet.nckh.domain.enums.TopicStatusEnum;
@@ -16,6 +17,8 @@ import static vn.edu.vnu.uet.nckh.domain.model.Rules.*;
 @Service
 public class TopicRegistrationManager {
     private static final String REGISTER_TOPIC = "REGISTER_TOPIC";
+    private static final String ALREADY_APPROVED = "Bạn đã được duyệt vào một đề tài đang tham gia.";
+    private static final String ALREADY_APPLIED = "Bạn đã gửi đăng ký đề tài này.";
     private final ResearchTopicDB db;
     private final UserDB users;
     private final INotificationSystem notify;
@@ -30,11 +33,17 @@ public class TopicRegistrationManager {
         this.eligibility = eligibility;
     }
 
-    public TopicEligibility.Result eligibility(String student, String topicId) {
-        return eligibility.check(db.findVisibleTopicDetail(topicId), users.findStudentProfileByAccountId(student));
+    public record RegistrationEligibility(Integer studyYear, List<String> warnings, String blockedReason) {}
+
+    public RegistrationEligibility eligibility(String student, String topicId) {
+        var topic = db.findVisibleTopicDetail(topicId);
+        String blockedReason = registrationBlock(student, topicId);
+        if (blockedReason != null) return new RegistrationEligibility(null, List.of(), blockedReason);
+        var result = eligibility.check(topic, users.findStudentProfileByAccountId(student));
+        return new RegistrationEligibility(result.studyYear(), result.warnings(), null);
     }
 
-    @Transactional
+    @Transactional(isolation = Isolation.READ_COMMITTED)
     public Map<String,Object> register(String student, String topicId, String rawKey, String explanation) {
         String key = text(rawKey, 128, "Idempotency-Key");
         users.lock(student);
@@ -43,13 +52,13 @@ public class TopicRegistrationManager {
             require(topicId.equals(saved.get("target_resource_id")), HttpStatus.CONFLICT, "Khóa yêu cầu đã dùng cho đề tài khác.");
             return Map.of("registrationId", str(saved, "response_id"), "status", RegistrationStatusEnum.PENDING.name());
         }
+        String blockedReason = registrationBlock(student, topicId);
+        require(blockedReason == null, HttpStatus.CONFLICT, blockedReason);
         ensureShift(topicId);
         var topic = db.lockTopic(topicId);
         String period = str(topic, "period_id");
         require(TopicStatusEnum.APPROVED.name().equals(topic.get("status")) && number(topic, "current_approved_students") < number(topic, "max_quota"),
             HttpStatus.CONFLICT, "Đề tài chưa nhận đăng ký hoặc đã đủ chỉ tiêu.");
-        require(!db.existsActiveMembershipForPeriod(student, period), HttpStatus.CONFLICT, "Bạn đã thuộc một nhóm trong đợt này.");
-        require(!db.existsActiveRegistrationForTopic(topicId, student), HttpStatus.CONFLICT, "Bạn đã gửi đăng ký đề tài này.");
         var snapshot = users.findStudentProfileSnapshot(student);
         var result = eligibility.check(topic, snapshot);
         boolean exception = !result.warnings().isEmpty();
@@ -63,10 +72,17 @@ public class TopicRegistrationManager {
         String registered = id();
         db.insertRegistration(registered, topicId, student, period, snapshot, exceptionReason);
         db.saveIdempotencyRecord(id(), student, REGISTER_TOPIC, key, topicId, registered);
-        notify.sendLinked(student, List.of(str(topic, "supervisor_id")), "Có đăng ký đề tài mới",
+        notify.sendLinked(student, List.of(str(topic, "supervisor_id")),
+            exception ? "Có đăng ký đề tài ngoại lệ" : "Có đăng ký đề tài mới",
             topicLabel(topic), "WEB", "#applicants/" + registered);
         audit.record(student, "TOPIC_REGISTERED", "TopicRegistration", registered, Map.of("topicId", topicId, "exception", exception));
         return Map.of("registrationId", registered, "status", RegistrationStatusEnum.PENDING.name());
+    }
+
+    private String registrationBlock(String student, String topicId) {
+        if (db.hasAcceptedTopic(student)) return ALREADY_APPROVED;
+        if (db.existsActiveRegistrationForTopic(topicId, student)) return ALREADY_APPLIED;
+        return null;
     }
 
     public List<Map<String,Object>> mine(String student) {
@@ -84,7 +100,7 @@ public class TopicRegistrationManager {
         return files.load("PROFILE", str(row, "profile_id"), file);
     }
 
-    @Transactional
+    @Transactional(isolation = Isolation.READ_COMMITTED)
     public void decide(String lecturer, String registration, String action, String reason) {
         var reference = db.findRegistrationRef(registration);
         String student = str(reference, "student_id"), topicId = str(reference, "topic_id");
@@ -118,11 +134,11 @@ public class TopicRegistrationManager {
                          Map<String,Object> topic, String review) {
         int next = number(topic, "current_approved_students") + 1, max = number(topic, "max_quota");
         require(TopicStatusEnum.APPROVED.name().equals(topic.get("status")) && next <= max, HttpStatus.CONFLICT, "Đề tài đã đủ chỉ tiêu.");
-        require(!db.existsActiveMembershipForPeriod(student, period), HttpStatus.CONFLICT, "Sinh viên đã thuộc một nhóm trong đợt.");
+        require(!db.hasAcceptedTopic(student), HttpStatus.CONFLICT, "Sinh viên đã được duyệt vào một đề tài đang tham gia.");
         db.saveMembership(id(), student, period, topicId);
         setStatus(registration, RegistrationStatusEnum.APPROVED.name(), null);
         if (review != null && !review.isBlank()) db.saveRegistrationReview(registration, review.strip());
-        db.cancelOtherPendingRegistrations(student, period, registration);
+        db.cancelOtherPendingRegistrations(student);
         db.updateTopicApprovedCountAndStatus(topicId, next, (next == max ? TopicStatusEnum.FULL_QUOTA : TopicStatusEnum.APPROVED).name());
         if (next == max) {
             List<String> remaining = db.findPendingStudentsForTopicForUpdate(topicId);

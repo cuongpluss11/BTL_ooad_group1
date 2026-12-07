@@ -32,8 +32,7 @@ const liveDataLoaders = {
   topics: ({ arg }) => Promise.all([get("/topics?" + new URLSearchParams(arg)), get("/periods")]),
   topic: async ({ arg }) => {
     const detail = await get("/topics/" + url(arg));
-    const eligibility = has("STUDENT") && detail.is_registration_open && detail.status === "APPROVED" &&
-      (detail.minimum_gpa != null || detail.eligible_study_years)
+    const eligibility = has("STUDENT") && detail.is_registration_open && detail.status === "APPROVED"
       ? await get("/registrations/topics/" + url(arg) + "/eligibility") : null;
     return { ...detail, eligibility };
   },

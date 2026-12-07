@@ -1,6 +1,7 @@
 import { t } from "../i18n.js";
 import { h, url, date, badge, page, panel, info, inline, btnLink, icon, description } from "../ui.js";
 import { renderReportSubmissionAction } from "../forms/ReportSubmissionForm.js";
+import { renderReportAssignments } from "../forms/ReportAssignmentForm.js";
 import { renderWorkspaceMaterials, renderWorkspaceAnnouncements } from "../forms/TopicSupervisionForm.js";
 import { renderReportTable } from "../components/ReportTable.js";
 import { renderResearchChat } from "./ResearchChatView.js";
@@ -38,8 +39,9 @@ export function renderResearchWorkspace({ arg, secondary, data }) {
   if (active === "chat") return renderResearchChat(endpoint + "/messages").then(layout);
   if (active === "reports") {
     const submit = submissionsOpen ? renderReportSubmissionAction(arg) : "";
-    return layout('<div class="section-bar"><div><h2>' + h(t("Báo cáo của đề tài")) + '</h2><p class="subtle">' + h(t("Hạn nộp ·")) + ' ' +
-      date(topic.report_deadline) + '</p></div>' + submit + '</div>' + renderReportTable(entries, null, true));
+    return layout('<div class="workspace-report-sections">' + renderReportAssignments(endpoint, data) +
+      '<section><div class="section-bar"><div><h2>' + h(t("Báo cáo theo đợt")) + '</h2><p class="subtle">' + h(t("Hạn nộp ·")) + ' ' +
+      date(topic.report_deadline) + '</p></div>' + submit + '</div>' + renderReportTable(entries, null, true) + '</section></div>');
   }
   if (active === "members") {
     const person = (name, role) => '<li>' + icon("user") + '<div><strong>' + h(name) + '</strong><small>' + role + '</small></div></li>';
