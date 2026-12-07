@@ -313,6 +313,34 @@ Kiểm chứng: plugin xuất đủ 10 ảnh, lưu `.vpp`; đã xem cả 10 ản
 
 `Hinh_2_18_5a_docs.png` là bản thu nhỏ 4400x5528 của Hình 2.18.5a để chèn vào Google Docs (giới hạn 25 megapixel); ảnh gốc giữ nguyên.
 
+### 4.20. 08/12/2026 UTC+7 — Dựng lại 40 sơ đồ UC 2.5, 2.9, 2.16, 2.18 cho chữ to hơn (Hoàng Xuân Lực)
+
+Lý do: giảng viên yêu cầu chữ trong hình tối thiểu bằng 70% chữ văn bản (Arial 13, tức 9,1pt trên trang), hình quá lớn được châm chước. Mỗi hình giữ nguyên một khối, không tách.
+
+Thay đổi, chỉ ở cách trình bày (lớp, thao tác, thông điệp, quan hệ và bội số giữ nguyên):
+
+- Chữ trong hình đổi sang Arial 14px.
+- Biểu đồ tuần tự: tự xuống dòng nhãn và tên đường đời, thu khoảng cách giữa các đường đời và thông điệp, chọn cách ngắt dòng cho cỡ chữ lớn nhất khi đặt vừa một trang.
+- Biểu đồ lớp VOPC: xếp lớp theo lưới, ngắt dòng thành viên trong khung, đường nối vuông góc được định tuyến tự động để không đè lên nhau.
+
+Tệp chính: bốn plugin `doc/ucd-*/vp-plugin/src/Ucd*Plugin.java`, `doc/ucd-*/png/`, bốn tệp `.vpp`. Bản `_docs` của 2.9.5a, 2.16.5a, 2.18.5a được tạo lại theo ảnh mới; `Hinh_2_5_5a_docs.png` bị xóa vì ảnh gốc đã dưới 25 megapixel.
+
+Cỡ chữ khi đặt vừa trang 468x625pt:
+
+| Hình | UC 2.5 | UC 2.9 | UC 2.16 | UC 2.18 |
+| --- | --- | --- | --- | --- |
+| 1a / 1b | 9,4 / 11,1 | 7,0 / 9,8 | 9,2 / 11,0 | 6,3 / 10,3 |
+| 2a / 2b | 5,9 / 10,7 | 6,0 / 10,8 | 6,9 / 11,1 | 7,0 / 11,0 |
+| 3a / 3b | 6,6 / 7,6 | 4,9 / 7,7 | 5,5 / 7,2 | 4,1 / 6,7 |
+| 4a / 4b | 11,2 / 13,0 | 8,4 / 13,0 | 11,7 / 13,0 | 7,5 / 13,0 |
+| 5a / 5b | 3,5 / 5,9 | 2,3 / 5,7 | 3,0 / 6,0 | 2,8 / 5,7 |
+
+16/40 hình đạt từ 9,1pt. Chữ trong ghi chú (note) nhỏ hơn chữ còn lại khoảng 14% vì Visual Paradigm không nhận phông đặt cho note.
+
+Ảnh hưởng vận hành: không (không đổi mã ứng dụng, image, thư viện, cổng hay migration).
+
+Kiểm chứng: bốn plugin biên dịch, xuất đủ 40 ảnh và lưu `.vpp`; đã xem ảnh xuất ra. Chưa mở `.vpp` bằng giao diện Visual Paradigm. Đã thay 40 hình trong Google Docs "Thiết kế ca sử dụng" bằng ảnh của commit `80c49fa` (rộng tối đa 468pt, cao tối đa 620pt, chữ không quá 13pt; đoạn chứa hình đặt giãn dòng 1.0). Đọc lại tài liệu: 40/40 hình đúng nguồn, kích thước và chú thích. Chưa kiểm tra được ngắt trang vì bản PDF vượt giới hạn xuất của công cụ.
+
 ## 5. Cách cập nhật log khi sửa mã
 
 Mỗi đợt thay đổi mã hoặc cấu hình cần một mục mới trong phần 4, hoặc một dòng bổ sung vào mục đang thực hiện nếu cùng một thay đổi. Ghi ngày theo UTC+7, chức năng hoặc lỗi, tệp chính, ảnh hưởng đến bản build/dữ liệu và kết quả kiểm chứng thực tế. Khi có phụ thuộc, image, cổng hoặc migration mới, cập nhật thêm mục 2 hoặc 3. Có thể ghi mã commit khi đã tạo commit.
