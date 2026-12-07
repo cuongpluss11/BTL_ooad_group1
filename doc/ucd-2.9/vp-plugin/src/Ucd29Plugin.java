@@ -1,4 +1,7 @@
+import java.awt.Color;
+import java.awt.Font;
 import java.awt.Point;
+import java.awt.font.FontRenderContext;
 import java.awt.Rectangle;
 import java.io.File;
 import java.util.*;
@@ -195,7 +198,80 @@ public class Ucd29Plugin implements VPPlugin, VPPluginCommandLineSupport {
     }
 
     // ============================== BIỂU ĐỒ TUẦN TỰ ==============================
-    private static final int CHAR = 5; // bề ngang trung bình một ký tự (px)
+    private static final int FONT = 14, LINE = 17;
+    private static final double PAGE_WIDTH = 468, PAGE_HEIGHT = 625; // vùng đặt hình trong trang (pt)
+    private static final Font MEASURE = new Font("Arial", Font.PLAIN, FONT);
+
+    /** Bề ngang một đoạn chữ ở cỡ FONT (px). */
+    private static int textWidth(String text) {
+        return (int) Math.ceil(MEASURE.getStringBounds(text, new FontRenderContext(null, true, true)).getWidth());
+    }
+
+    /** Đoạn dài hơn giới hạn này được ngắt tiếp tại chữ hoa. */
+    private static int tokenLimit = 999;
+
+    /** Các đoạn không được ngắt: tách tại dấu cách, sau "(", "." và "/". */
+    private static List<String> tokens(String text) {
+        List<String> result = new ArrayList<>();
+        for (String word : text.split(" ")) {
+            String[] parts = word.split("(?<=\\()(?!\\))|(?<=[./])(?=.)");
+            for (int i = 0; i < parts.length; i++) {
+                List<String> pieces = textWidth(parts[i]) > tokenLimit
+                    ? nameRows(parts[i], tokenLimit) : Collections.singletonList(parts[i]);
+                for (int j = 0; j < pieces.size(); j++) result.add((i == 0 && j == 0 ? " " : "") + pieces.get(j));
+            }
+        }
+        return result;
+    }
+
+    private static List<String> wrap(String text, int limit) {
+        List<String> rows = new ArrayList<>();
+        String row = "";
+        for (String token : tokens(text)) {
+            String next = row.isEmpty() ? token.trim() : row + token;
+            if (!row.isEmpty() && textWidth(next) > limit) {
+                rows.add(row);
+                row = token.trim();
+            } else {
+                row = next;
+            }
+        }
+        rows.add(row);
+        return rows;
+    }
+
+    private static int widest(List<String> rows) {
+        int result = 0;
+        for (String row : rows) result = Math.max(result, textWidth(row));
+        return result;
+    }
+
+    private static int longestToken(String text) {
+        int result = 0;
+        for (String token : tokens(text)) result = Math.max(result, textWidth(token.trim()));
+        return result;
+    }
+
+    /** Ngắt tên lớp tại chữ hoa để hộp đường đời hẹp lại; tên trong mô hình giữ nguyên. */
+    private static List<String> nameRows(String name, int limit) {
+        List<String> rows = new ArrayList<>();
+        String row = "";
+        for (String part : name.split("(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])")) {
+            if (part.equals("I") && row.isEmpty()) { row = part; continue; }
+            if (!row.isEmpty() && !row.equals("I") && textWidth(row + part) > limit) {
+                rows.add(row);
+                row = part;
+            } else {
+                row += part;
+            }
+        }
+        rows.add(row);
+        return rows;
+    }
+
+    private static void font(IDiagramElement element) {
+        element.getElementFont().setValues("Arial", Font.PLAIN, FONT, Color.BLACK);
+    }
 
     private static final class Line {
         String id, name;
@@ -210,15 +286,16 @@ public class Ucd29Plugin implements VPPlugin, VPPluginCommandLineSupport {
             for (int i = 0; i < spans.size(); i++) if (y >= spans.get(i)[0] && y <= spans.get(i)[1]) return i;
             return -1;
         }
-        int half() { return isActor ? 25 : (name.length() * 6 + 36) / 2; }
+        List<String> rows;
+        int half() { return isActor ? 28 : (widest(rows) + 18) / 2; }
     }
 
     private static final class Msg {
-        Line from, to; String text; int y; boolean isReturn; Object operand;
+        Line from, to; String text, label; int y, rows = 1; boolean isReturn; Object operand;
     }
 
     private static final class Note {
-        Line at; String[] rows; int y;
+        Line at; String[] source; List<String> rows; int y;
     }
 
     private static final class Operand {
@@ -235,7 +312,7 @@ public class Ucd29Plugin implements VPPlugin, VPPluginCommandLineSupport {
         final List<Note> notes = new ArrayList<>();
         final List<Fragment> fragments = new ArrayList<>();
         final Deque<Fragment> stack = new ArrayDeque<>();
-        int y = 130, last = 130;
+        int y = 112, last = 112;
 
         Seq actor(String id) { return line(id, "Lecturer", true); }
         Seq object(String id, String className) { return line(id, className, false); }
@@ -259,10 +336,10 @@ public class Ucd29Plugin implements VPPlugin, VPPluginCommandLineSupport {
         }
         void call(String from, String to, String text) {
             add(from, to, text, false);
-            y += from.equals(to) ? 56 : 44;
-            if (from.equals(to)) last += 22;
+            y += from.equals(to) ? 44 : 27;
+            if (from.equals(to)) last += 18;
         }
-        void ret(String from, String to, String text) { add(from, to, text, true); y += 44; }
+        void ret(String from, String to, String text) { add(from, to, text, true); y += 27; }
         /** Lời gọi kèm trả về, bên nhận chỉ hoạt động trong khoảng đó. */
         void pair(String from, String to, String text, String result) {
             open(to); call(from, to, text); ret(to, from, result); close(to);
@@ -277,30 +354,30 @@ public class Ucd29Plugin implements VPPlugin, VPPluginCommandLineSupport {
         }
         void note(String at, String text) {
             Note note = new Note();
-            note.at = lines.get(at); note.rows = text.split("\n"); note.y = y - 22;
+            note.at = lines.get(at); note.source = text.split("\n"); note.y = y - 14;
             notes.add(note);
-            y += note.rows.length * 14 + 12;
+            y += note.source.length * LINE + 12;
         }
         void alt(String guard, String first, String end) {
             Fragment fragment = new Fragment();
-            fragment.top = y - 24; fragment.first = lines.get(first); fragment.last = lines.get(end);
+            fragment.top = y - 18; fragment.first = lines.get(first); fragment.last = lines.get(end);
             fragment.depth = stack.size();
             fragments.add(fragment);
             stack.push(fragment);
             operand(fragment, guard, fragment.top);
-            y += 24;
+            y += 44;
         }
         void otherwise(String guard) {
             Fragment fragment = stack.peek();
             fragment.operands.get(fragment.operands.size() - 1).bottom = y - 18;
             operand(fragment, guard, y - 18);
-            y += 50;
+            y += 38;
         }
         void end() {
             Fragment fragment = stack.pop();
-            fragment.bottom = y - 18;
+            fragment.bottom = y - 16;
             fragment.operands.get(fragment.operands.size() - 1).bottom = fragment.bottom;
-            y += 20;
+            y += 14;
         }
         private void operand(Fragment fragment, String guard, int top) {
             Operand operand = new Operand();
@@ -308,54 +385,141 @@ public class Ucd29Plugin implements VPPlugin, VPPluginCommandLineSupport {
             fragment.operands.add(operand);
         }
 
-        /** Giãn các đường đời vừa đủ cho nhãn thông điệp và ghi chú. */
-        private void place() {
+        /** Đặt đường đời; nhãn được phép rộng tới target, rộng hơn thì xuống dòng. */
+        private void place(int target, int nameLimit) {
             List<Line> order = new ArrayList<>(lines.values());
-            order.get(0).x = 60;
+            for (Line line : order) line.rows = nameRows(line.name, nameLimit);
+            order.get(0).x = 30;
             for (int k = 1; k < order.size(); k++) {
                 Line line = order.get(k), previous = order.get(k - 1);
-                int x = previous.x + previous.half() + line.half() + 20;
+                int x = previous.x + previous.half() + line.half() + 4;
                 for (int number = 1; number <= messages.size(); number++) {
                     Msg message = messages.get(number - 1);
-                    int width = (message.text.length() + 4) * CHAR + 30;
-                    if (message.from == message.to) {
-                        if (order.indexOf(message.from) == k - 1) x = Math.max(x, previous.x + width + 20);
-                        continue;
-                    }
+                    String text = number + ":\u00a0" + message.text;
+                    int need = Math.max(longestToken(text) + 6, Math.min(textWidth(text) + 16, target));
                     int a = order.indexOf(message.from), b = order.indexOf(message.to);
-                    if (Math.max(a, b) == k) x = Math.max(x, order.get(Math.min(a, b)).x + width);
-                }
-                for (Note note : notes) {
-                    if (order.indexOf(note.at) == k - 1) x = Math.max(x, previous.x + noteWidth(note) + 30);
+                    if (a == b) {
+                        if (a == k - 1) x = Math.max(x, previous.x + need + 24);
+                    } else if (Math.max(a, b) == k) {
+                        x = Math.max(x, order.get(Math.min(a, b)).x + need);
+                    }
                 }
                 line.x = x;
             }
+            for (int number = 1; number <= messages.size(); number++) {
+                Msg message = messages.get(number - 1);
+                String text = number + ":\u00a0" + message.text;
+                int span = message.from == message.to ? room(message.from, target) : Math.abs(message.to.x - message.from.x) - 12;
+                List<String> rows = wrap(text, span);
+                message.rows = rows.size();
+                String joined = String.join("\n", rows);
+                message.label = joined.substring(joined.indexOf('\u00a0') + 1);
+            }
+            for (Note note : notes) {
+                List<String> rows = new ArrayList<>();
+                for (String source : note.source) rows.addAll(wrap(source, Math.max(room(note.at, target) - 30, 210)));
+                note.rows = rows;
+            }
         }
 
-        private int noteWidth(Note note) {
-            int longest = 0;
-            for (String row : note.rows) longest = Math.max(longest, row.length());
-            return longest * 7 + 40;
+        /** Chỗ trống bên phải một đường đời. */
+        private int room(Line line, int target) {
+            List<Line> order = new ArrayList<>(lines.values());
+            int index = order.indexOf(line);
+            return index < order.size() - 1 ? order.get(index + 1).x - line.x - 12 : Math.max(target, 150);
+        }
+
+        /** Độ dãn thêm tại toạ độ gốc v do nhãn và ghi chú xuống dòng. */
+        private int shift(int v) {
+            int result = 0;
+            for (Msg message : messages) if (message.y <= v) result += (message.rows - 1) * LINE;
+            for (Note note : notes) if (note.y < v) result += (note.rows.size() - note.source.length) * LINE;
+            return result;
+        }
+
+        private int noteWidth(Note note) { return widest(note.rows) + 22; }
+
+        private int totalWidth() {
+            int result = 0;
+            for (Line line : lines.values()) result = Math.max(result, line.x + line.half());
+            for (Note note : notes) result = Math.max(result, note.at.x + 10 + noteWidth(note));
+            for (Fragment fragment : fragments) result = Math.max(result, fragment.last.x + fragment.last.half() + 10);
+            return result + 4;
+        }
+
+        /** Số dòng đầu hộp cần thêm so với hai dòng mặc định. */
+        private int head() {
+            int rows = 1;
+            for (Line line : lines.values()) if (!line.isActor) rows = Math.max(rows, line.rows.size() + 1);
+            return Math.max(rows - 2, 0) * LINE;
+        }
+
+        private int totalHeight() { return y + shift(y) + head() + 10; }
+
+        /** Chọn cách xuống dòng cho cỡ chữ lớn nhất khi đặt vừa một trang. */
+        private void arrange(String figure) {
+            int best = 70, bestName = 999;
+            double bestSize = 0;
+            int bestToken = 999;
+            for (int limit : new int[] {999, 180, 140, 110}) for (int nameLimit : new int[] {999, 150, 120, 100, 80, 65}) {
+                for (int target = 70; target <= 420; target += 10) {
+                    tokenLimit = limit;
+                    place(target, nameLimit);
+                    double size = Math.min(PAGE_WIDTH / totalWidth(), PAGE_HEIGHT / (double) totalHeight()) * FONT;
+                    if (size > bestSize * (limit == bestToken ? 1.005 : 1.06)) {
+                        bestSize = size; best = target; bestName = nameLimit; bestToken = limit;
+                    }
+                }
+            }
+            tokenLimit = bestToken;
+            place(best, bestName);
+            System.out.println("size " + figure + " " + String.format("%.1f", bestSize) + "pt "
+                + totalWidth() + "x" + totalHeight());
         }
 
         void build(String figure, String title) throws Exception {
-            place();
+            arrange(figure);
+            // dời toạ độ theo số dòng thực tế
+            int[] moved = new int[messages.size()];
+            for (int i = 0; i < messages.size(); i++) moved[i] = messages.get(i).y + shift(messages.get(i).y);
+            for (Line line : lines.values()) for (int[] span : line.spans) {
+                span[0] += shift(span[0]); span[1] += shift(span[1]);
+            }
+            for (Fragment fragment : fragments) {
+                fragment.top += shift(fragment.top); fragment.bottom += shift(fragment.bottom);
+                for (Operand operand : fragment.operands) {
+                    operand.top += shift(operand.top); operand.bottom += shift(operand.bottom);
+                }
+            }
+            int[] noteY = new int[notes.size()];
+            for (int i = 0; i < notes.size(); i++) noteY[i] = notes.get(i).y + shift(notes.get(i).y);
+            int down = head();
+            int height = y + shift(y) + down - 24;
+            for (int i = 0; i < notes.size(); i++) notes.get(i).y = noteY[i];
+            for (int i = 0; i < messages.size(); i++) messages.get(i).y = moved[i] + down;
+            for (Line line : lines.values()) for (int[] span : line.spans) { span[0] += down; span[1] += down; }
+            for (Note note : notes) note.y += down;
+            for (Fragment fragment : fragments) {
+                fragment.top += down; fragment.bottom += down;
+                for (Operand operand : fragment.operands) { operand.top += down; operand.bottom += down; }
+            }
+
             IInteractionDiagramUIModel diagram = (IInteractionDiagramUIModel)
                 diagrams.createDiagram(IDiagramTypeConstants.DIAGRAM_TYPE_INTERACTION_DIAGRAM);
             diagram.setName("Hinh " + figure.replace('_', '.') + " - " + title);
             diagram.setShowSequenceNumbers(true);
             diagram.setShowActivations(true);
-            int height = y - 20;
 
             // khung alt vẽ trước để nằm dưới các thanh kích hoạt và thông điệp
             Map<Operand, IInteractionOperand> operandModels = new HashMap<>();
             for (Fragment fragment : fragments) {
                 ICombinedFragment combined = factory.createCombinedFragment();
                 combined.setInteractionOperator("alt");
-                int left = fragment.first.x - 40 + fragment.depth * 20;
-                int right = fragment.last.x + 140 - fragment.depth * 20;
+                int left = Math.max(fragment.first.x - 30, 4) + fragment.depth * 12;
+                int right = fragment.last.x + fragment.last.half() + 6 - fragment.depth * 12;
                 IShapeUIModel frame = (IShapeUIModel) diagrams.createDiagramElement(diagram, combined);
                 frame.setBounds(left, fragment.top, right - left, fragment.bottom - fragment.top);
+                font(frame);
                 for (Operand operand : fragment.operands) {
                     IInteractionOperand model = combined.createInteractionOperand();
                     IInteractionConstraint guard = factory.createInteractionConstraint();
@@ -363,7 +527,11 @@ public class Ucd29Plugin implements VPPlugin, VPPluginCommandLineSupport {
                     model.setGuard(guard);
                     operandModels.put(operand, model);
                     IShapeUIModel shape = (IShapeUIModel) diagrams.createDiagramElement(diagram, model);
-                    shape.setBounds(left, operand.top, right - left, operand.bottom - operand.top);
+                    int index = fragment.operands.indexOf(operand);
+                    int top = index == 0 ? operand.top : operand.top - 20;
+                    int bottom = index == fragment.operands.size() - 1 ? operand.bottom : operand.bottom - 20;
+                    shape.setBounds(left, top, right - left, bottom - top);
+                    font(shape);
                     frame.addChild(shape);
                 }
             }
@@ -377,17 +545,19 @@ public class Ucd29Plugin implements VPPlugin, VPPluginCommandLineSupport {
                 } else {
                     IInteractionLifeLine lifeLine = factory.createInteractionLifeLine();
                     lifeLine.setName("");
+                    classes.get(line.name).setName(String.join("\n", line.rows));
                     lifeLine.setBaseClassifier(classes.get(line.name));
                     line.model = lifeLine;
                     line.shape = diagrams.createDiagramElement(diagram, lifeLine);
                 }
-                line.shape.setBounds(line.x - line.half(), 40, line.half() * 2, height);
+                line.shape.setBounds(line.x - line.half(), 20, line.half() * 2, height);
+                font(line.shape);
                 for (int[] span : line.spans) {
                     if (line.isActor) continue;
                     IActivation activation = factory.createActivation();
                     ((IInteractionLifeLine) line.model).addActivation(activation);
                     IDiagramElement bar = diagrams.createDiagramElement(diagram, activation);
-                    bar.setBounds(line.x - 5, span[0], 10, Math.max(span[1] - span[0], 20));
+                    bar.setBounds(line.x - 5, span[0], 10, Math.max(span[1] - span[0], 16));
                     line.activations.add(activation);
                     line.bars.add(bar);
                 }
@@ -407,15 +577,17 @@ public class Ucd29Plugin implements VPPlugin, VPPluginCommandLineSupport {
                 model.setName("");
                 model.setDescription(String.join("\n", note.rows));
                 IShapeUIModel shape = (IShapeUIModel) diagrams.createDiagramElement(diagram, model);
-                shape.setBounds(note.at.x + 12, note.y, noteWidth(note), note.rows.length * 14 + 10);
+                shape.setBounds(note.at.x + 8, note.y, noteWidth(note), note.rows.size() * LINE + 8);
                 shape.resetCaption();
+                font(shape);
             }
             export(diagram, figure);
+            for (Line line : lines.values()) if (!line.isActor) classes.get(line.name).setName(line.name);
         }
 
         private IMessage draw(IDiagramUIModel diagram, int number, Msg row) {
             IMessage message = factory.createMessage();
-            message.setName(row.text);
+            message.setName(row.label);
             message.setSequenceNumber(String.valueOf(number));
             message.setActionType(row.isReturn ? factory.createActionTypeReturn() : factory.createActionTypeCall());
             message.setFrom(row.from.model);
@@ -428,19 +600,21 @@ public class Ucd29Plugin implements VPPlugin, VPPluginCommandLineSupport {
             Point[] points;
             if (row.from == row.to) {
                 int x = row.from.x + 5;
-                points = new Point[] {new Point(x, row.y), new Point(x + 40, row.y),
-                    new Point(x + 40, row.y + 22), new Point(x, row.y + 22)};
+                points = new Point[] {new Point(x, row.y), new Point(x + 24, row.y),
+                    new Point(x + 24, row.y + 18), new Point(x, row.y + 18)};
             } else {
                 int direction = row.to.x > row.from.x ? 1 : -1;
                 points = new Point[] {new Point(row.from.x + (source >= 0 ? 5 * direction : 0), row.y),
                     new Point(row.to.x - (target >= 0 ? 5 * direction : 0), row.y)};
             }
-            diagrams.createConnector(diagram, message, from, to, points).resetCaption();
+            IDiagramElement arrow = diagrams.createConnector(diagram, message, from, to, points);
+            font(arrow);
+            arrow.resetCaption();
             return message;
         }
     }
 
-    private static final String FORM = "Form", SEC = "Sec", TOKEN = "Token", API = "Api", MGR = "Mgr", DB = "DB",
+private static final String FORM = "Form", SEC = "Sec", TOKEN = "Token", API = "Api", MGR = "Mgr", DB = "DB",
         ADMIN = "Admin", FILE = "File", REP = "Rep", NOTIF = "Notif", AUDIT = "Audit", EXH = "Exh",
         RECORDER = "Recorder", S = "S";
 
@@ -472,9 +646,9 @@ public class Ucd29Plugin implements VPPlugin, VPPluginCommandLineSupport {
         s.open(FORM); s.call(S, FORM, "viewTopicReports(topicId)");
         s.pair(FORM, MGR, LIST, "progressReports");
         s.ret(FORM, S, "displayReportList()"); s.close(FORM);
-        s.y += 16;
+        s.y += 5;
         s.alt("tải tệp báo cáo", S, AUDIT);
-        s.y += 20;
+        s.y += 6;
         s.open(FORM); s.call(S, FORM, "downloadReportFile(reportId, fileId)");
         s.open(MGR); s.call(FORM, MGR, DOWNLOAD);
         s.pair(MGR, FILE, RETRIEVE, "fileData");
@@ -506,9 +680,9 @@ public class Ucd29Plugin implements VPPlugin, VPPluginCommandLineSupport {
         s.pair(SEC, TOKEN, "validate(opaqueToken)", "sessionContext(lecturerId, LECTURER)");
         s.open(MGR); s.call(SEC, MGR, DOWNLOAD);
         s.call(MGR, MGR, "verifyLecturerSupervisesReport(lecturerId, reportId)");
-        s.y += 16;
+        s.y += 5;
         s.alt("không hướng dẫn đề tài của báo cáo", SEC, AUDIT);
-        s.y += 20;
+        s.y += 6;
         s.ret(MGR, SEC, "<<exception>> ResponseStatusException(403)");
         s.open(EXH); s.call(SEC, EXH, "status(error, request)");
         s.open(RECORDER); s.call(EXH, RECORDER, "record(request, OBJECT_ACCESS_DENIED, reason)");
@@ -519,9 +693,9 @@ public class Ucd29Plugin implements VPPlugin, VPPluginCommandLineSupport {
         s.ret(EXH, SEC, "HTTP 403 Forbidden"); s.close(EXH);
         s.otherwise("là giảng viên hướng dẫn");
         s.note(MGR, "fileId phải trùng report.attachmentFileId\nsai thì 404");
-        s.y += 12;
+        s.y += 4;
         s.open(FILE); s.call(MGR, FILE, RETRIEVE);
-        s.y += 12;
+        s.y += 4;
         s.alt("tệp còn và đã quét sạch", SEC, FILE);
         s.ret(FILE, MGR, "fileData");
         s.ret(MGR, SEC, "fileData");
@@ -542,12 +716,12 @@ public class Ucd29Plugin implements VPPlugin, VPPluginCommandLineSupport {
         s.call(MGR, MGR, "verifyLecturerSupervisesTopic(lecturerId, topic)");
         s.call(MGR, MGR, "verifyEvaluationAllowed(topic, report)");
         s.note(MGR, "đề tài IN_PROGRESS / UNDER_EVALUATION và\nbáo cáo đã nộp, sai thì 409; điểm 0..10 và\nnhận xét bắt buộc, sai thì 400");
-        s.y += 10;
+        s.y += 3;
         s.pair(MGR, REP, RECORD, "void");
         s.pair(MGR, DB, "saveProgressReport(report)", "savedReport");
         s.pair(MGR, AUDIT, SCORE_LOG, "auditLog");
         s.note(MGR, "nhật ký giữ điểm cũ và điểm mới");
-        s.y += 10;
+        s.y += 3;
         s.pair(MGR, DB, "findActiveMembers(topic.topicId)", "groupMembers");
         s.pair(MGR, NOTIF, SCORE_NOTIFY, "void");
     }
@@ -561,7 +735,7 @@ public class Ucd29Plugin implements VPPlugin, VPPluginCommandLineSupport {
         s.pair(MGR, ADMIN, "countRecentReminders(topicId, serverNow - cooldownHours)", "recentReminders");
         s.call(MGR, MGR, "verifyReminderAllowed(period, reports, recentReminders)");
         s.note(MGR, "đã quá reportDeadline, chưa nộp báo cáo định kỳ\nvà chưa nhắc trong cooldown, sai thì 409");
-        s.y += 10;
+        s.y += 3;
         s.pair(MGR, DB, "findActiveMembers(topicId)", "groupMembers");
         s.pair(MGR, NOTIF, REMIND_NOTIFY, "void");
         s.pair(MGR, AUDIT, REMIND_LOG, "auditLog");
@@ -570,7 +744,7 @@ public class Ucd29Plugin implements VPPlugin, VPPluginCommandLineSupport {
     private void sequence3a() throws Exception {
         Seq s = seq(FORM, MGR, DB, ADMIN, REP, NOTIF, AUDIT);
         s.alt("chấm điểm quá trình", S, AUDIT);
-        s.y += 20;
+        s.y += 6;
         s.open(FORM); s.call(S, FORM, "submitProcessScore(reportId, score, comment)");
         s.open(MGR); s.call(FORM, MGR, EVALUATE);
         s.note(MGR, "@Transactional (REQUIRED)");
@@ -628,7 +802,7 @@ public class Ucd29Plugin implements VPPlugin, VPPluginCommandLineSupport {
     private void sequence5a() throws Exception {
         Seq s = seq(FORM, SEC, TOKEN, API, MGR, DB, ADMIN, FILE, REP, NOTIF, EXH, RECORDER, AUDIT);
         s.alt("xem danh sách báo cáo", S, AUDIT);
-        s.y += 20;
+        s.y += 6;
         s.open(FORM); s.call(S, FORM, "viewTopicReports(topicId)");
         request(s, "GET /api/topics/{topicId}/reports (Cookie)", "getTopicReports(topicId)");
         s.open(MGR); s.call(API, MGR, LIST);
@@ -646,7 +820,7 @@ public class Ucd29Plugin implements VPPlugin, VPPluginCommandLineSupport {
         s.call(MGR, MGR, "verifyLecturerSupervisesReport(lecturerId, reportId)");
         s.pair(MGR, DB, "findReportById(reportId)", "report");
         s.pair(MGR, DB, "findTopicById(report.topicId)", "topic");
-        s.y += 16;
+        s.y += 5;
         s.alt("không hướng dẫn đề tài của báo cáo", SEC, AUDIT);
         s.ret(MGR, API, "<<exception>> ResponseStatusException(403)");
         s.open(EXH); s.call(API, EXH, "status(error, request)");
@@ -658,17 +832,17 @@ public class Ucd29Plugin implements VPPlugin, VPPluginCommandLineSupport {
         s.ret(EXH, SEC, "HTTP 403 Forbidden"); s.close(EXH);
         s.otherwise("là giảng viên hướng dẫn");
         s.note(MGR, "fileId phải trùng report.attachmentFileId\nsai thì 404");
-        s.y += 12;
+        s.y += 4;
         s.pair(MGR, FILE, RETRIEVE, "fileData");
         s.note(MGR, "tệp mất hoặc chưa sạch: 404");
-        s.y += 10;
+        s.y += 3;
         s.ret(MGR, API, "fileData"); s.close(MGR);
         s.ret(API, SEC, "HTTP 200 OK (tệp đính kèm)"); s.close(API);
         s.end();
         s.ret(SEC, FORM, "response"); s.close(SEC);
-        s.y += 16;
+        s.y += 5;
         s.alt("HTTP 200", S, FORM);
-        s.y += 20;
+        s.y += 6;
         s.ret(FORM, S, "saveFile()");
         s.otherwise("403 hoặc 404");
         s.ret(FORM, S, "displayOutcome()"); s.close(FORM);
@@ -680,7 +854,7 @@ public class Ucd29Plugin implements VPPlugin, VPPluginCommandLineSupport {
             "putReportEvaluation(reportId, dto)");
         s.open(MGR); s.call(API, MGR, "evaluateProgressReport(lecturerId, reportId, dto.score, dto.comment)");
         s.note(MGR, "@Transactional (REQUIRED)\nsai quyền: 403 như nhánh tải tệp");
-        s.y += 10;
+        s.y += 3;
         evaluation(s);
         s.ret(MGR, API, "savedReport"); s.close(MGR);
         respond(s, "HTTP 200 OK (ProgressReportDTO)");
@@ -691,7 +865,7 @@ public class Ucd29Plugin implements VPPlugin, VPPluginCommandLineSupport {
         request(s, "POST /api/topics/{topicId}/reports/remind (Cookie + CSRF)", "postOverdueReminder(topicId)");
         s.open(MGR); s.call(API, MGR, REMIND);
         s.note(MGR, "@Transactional (REQUIRED)\nsai quyền: 403 như nhánh tải tệp");
-        s.y += 10;
+        s.y += 3;
         reminder(s);
         s.ret(MGR, API, "void"); s.close(MGR);
         respond(s, "HTTP 204 No Content");
@@ -701,11 +875,54 @@ public class Ucd29Plugin implements VPPlugin, VPPluginCommandLineSupport {
     }
 
     // ============================== BIỂU ĐỒ LỚP VOPC ==============================
+    /** Mỗi dòng là một hàng của lưới; "." là ô trống. */
+    private static final Map<String, String[]> GRID = Map.of(
+        "2_9_1b", new String[] {"ReportTrackingForm .", "ReportTrackingManager IFileSecurityAndStorageSystem", "ProgressReport INotificationSystem", ". IAuditLogSystem"},
+        "2_9_2b", new String[] {"ReportTrackingForm .", "ReportTrackingManager IFileSecurityAndStorageSystem", "SecurityFilterChain ApiExceptionHandler", "SessionTokenStore SecurityIntrusionRecorder", ". IAuditLogSystem"},
+        "2_9_3b", new String[] {"ReportTrackingForm . .", "ReportTrackingManager AdminDB INotificationSystem", "ResearchTopicDB ProgressReport IAuditLogSystem", "ResearchPeriod ResearchTopic ."},
+        "2_9_4b", new String[] {"ReportTrackingForm", "ProgressReportApiController", "ReportTrackingManager"},
+        "2_9_5b", new String[] {"SessionTokenStore SecurityFilterChain ReportTrackingForm", "AdminDB ProgressReportApiController ApiExceptionHandler", "IFileSecurityAndStorageSystem ReportTrackingManager SecurityIntrusionRecorder", "INotificationSystem ResearchTopicDB IAuditLogSystem", "ResearchPeriod ResearchTopic ProgressReport"});
+
+    private static final class Box {
+        String name;
+        final List<String> attributeTexts = new ArrayList<>(), operationTexts = new ArrayList<>();
+        final List<IAttribute> hiddenAttributes = new ArrayList<>();
+        final List<IOperation> hiddenOperations = new ArrayList<>();
+        int width, height, x, y;
+
+        /** Bề ngang theo giới hạn dòng, nhưng không cắt ngang một từ. */
+        void size(int limit, boolean isInterface) {
+            int natural = textWidth(name) * 11 / 10 + 22, minimum = natural;
+            List<String> members = new ArrayList<>(attributeTexts);
+            members.addAll(operationTexts);
+            for (String member : members) {
+                natural = Math.max(natural, textWidth(member) + 16);
+                for (String word : member.split(" ")) minimum = Math.max(minimum, textWidth(word) + 16);
+            }
+            width = Math.max(minimum, Math.min(limit, natural));
+            height = 22 + (isInterface ? LINE : 0) + compartment(attributeTexts) + compartment(operationTexts) + 2;
+        }
+
+        private int compartment(List<String> members) {
+            int rows = 0;
+            for (String member : members) rows += wrap(member, width - 12).size();
+            return Math.max(rows * LINE + 4, 14);
+        }
+    }
+
+    private static final class Edge {
+        String from, to, label;
+        IModelElement model;
+        List<Point> path;
+    }
+
     private final class Vopc {
         final IClassDiagramUIModel diagram;
         final String figure;
-        final Map<String, IDiagramElement> shapes = new HashMap<>();
-        final Map<String, Rectangle> bounds = new HashMap<>();
+        final Map<String, Box> boxes = new LinkedHashMap<>();
+        final List<Edge> edges = new ArrayList<>();
+        private static final int GAP_X = 48, GAP_Y = 44;
+        private static final int STEP = 6, CLEAR = 2; // ô lưới định tuyến và khoảng cách tối thiểu tới hộp (số ô)
 
         Vopc(String figure, String title) {
             this.figure = figure;
@@ -714,62 +931,32 @@ public class Ucd29Plugin implements VPPlugin, VPPluginCommandLineSupport {
             diagram.setShowClassEmptyCompartments(IClassDiagramUIModel.SHOW_CLASS_EMPTY_COMPARTMENTS_YES);
         }
 
-        /** Đặt lớp theo tâm ngang và mép trên; members là các khóa thành viên được hiện. */
+        /** members là các khóa thành viên được hiện; vị trí lấy từ GRID. */
         void box(String name, int centre, int top, String... members) {
             Set<String> shown = new HashSet<>(Arrays.asList(members));
-            List<IAttribute> hiddenAttributes = new ArrayList<>();
-            List<IOperation> hiddenOperations = new ArrayList<>();
-            int longest = name.length() + 4, rows = 0;
+            Box box = new Box();
+            box.name = name;
             for (Map.Entry<String, IAttribute> entry : attributes.get(name).entrySet()) {
-                if (!shown.contains(entry.getKey())) { hiddenAttributes.add(entry.getValue()); continue; }
-                longest = Math.max(longest, texts.get(name + "." + entry.getKey()).length());
-                rows++;
+                if (shown.contains(entry.getKey())) box.attributeTexts.add(texts.get(name + "." + entry.getKey()));
+                else box.hiddenAttributes.add(entry.getValue());
             }
             for (Map.Entry<String, IOperation> entry : operations.get(name).entrySet()) {
-                if (!shown.contains(entry.getKey())) { hiddenOperations.add(entry.getValue()); continue; }
-                longest = Math.max(longest, texts.get(name + "." + entry.getKey()).length());
-                rows++;
+                if (shown.contains(entry.getKey())) box.operationTexts.add(texts.get(name + "." + entry.getKey()));
+                else box.hiddenOperations.add(entry.getValue());
             }
-            int width = Math.max((int) (longest * 5.7) + 20, 200);
-            int height = 55 + rows * 15 + (name.startsWith("I") && Character.isUpperCase(name.charAt(1)) ? 15 : 0);
-
-            IClassUIModel shape = (IClassUIModel) diagrams.createDiagramElement(diagram, classes.get(name));
-            shape.setShowEmptyCompartments(IClassDiagramUIModel.SHOW_CLASS_EMPTY_COMPARTMENTS_YES);
-            shape.setShowOperationSignature(true);
-            shape.setShowParameterNameInOperationSignature(true);
-            shape.setShowOperationParameterDirection(false);
-            shape.setShowClassMemberMultiplicity(false);
-            shape.setShowReceptionType(0); // 0 = Hide all
-            shape.setShowEllipsisForUnshownMembers(2); // 2 = không hiện dấu ...
-            // VP chỉ áp dụng danh sách ẩn khi chế độ hiển thị là "tùy chỉnh"
-            shape.setShowAttributeType(IClassUIModel.ATTR_SHOW_TYPE_CUSTOMIZED);
-            shape.setShowOperationType(IClassUIModel.OP_SHOW_TYPE_CUSTOMIZED);
-            shape.setHiddenAttributeModels(hiddenAttributes.toArray(new IAttribute[0]));
-            shape.setHiddenOperationModels(hiddenOperations.toArray(new IOperation[0]));
-            Rectangle area = new Rectangle(centre - width / 2, top, width, height);
-            shape.setBounds(area.x, area.y, area.width, area.height);
-            shape.resetCaption();
-            shapes.put(name, shape);
-            bounds.put(name, area);
+            boxes.put(name, box);
         }
 
-        Rectangle of(String name) { return bounds.get(name); }
-        int middle(String name) { return of(name).y + of(name).height / 2; }
-        int right(String name) { return of(name).x + of(name).width; }
-        int bottom(String name) { return of(name).y + of(name).height; }
-
-        /** Đường thẳng đứng tại x từ đáy lớp trên xuống đỉnh lớp dưới. */
-        Point[] down(String from, String to, int x) {
-            return new Point[] {new Point(x, bottom(from)), new Point(x, of(to).y)};
-        }
-        /** Đi xuống tại x rồi rẽ ngang vào cạnh bên của lớp đích. */
-        Point[] elbow(String from, String to, int x) {
-            int end = x < of(to).x ? of(to).x : right(to);
-            return new Point[] {new Point(x, bottom(from)), new Point(x, middle(to)), new Point(end, middle(to))};
-        }
+        // Toạ độ cũ của đường nối không còn dùng; đường được định tuyến sau khi xếp lưới.
+        Rectangle of(String name) { return new Rectangle(0, 0, 10, 10); }
+        int middle(String name) { return 0; }
+        int right(String name) { return 0; }
+        int bottom(String name) { return 0; }
+        Point[] down(String from, String to, int x) { return new Point[0]; }
+        Point[] elbow(String from, String to, int x) { return new Point[0]; }
 
         void association(String from, String to, String fromMultiplicity, String toMultiplicity, boolean directed,
-                         String name, Point... points) {
+                         String name, Point... ignored) {
             IAssociation association = factory.createAssociation();
             if (name != null) association.setName(name);
             association.setFrom(classes.get(from));
@@ -780,21 +967,299 @@ public class Ucd29Plugin implements VPPlugin, VPPluginCommandLineSupport {
             target.setMultiplicity(toMultiplicity);
             source.setNavigable(IAssociationEnd.NAVIGABLE_NAV_UNSPECIFIED);
             target.setNavigable(directed ? IAssociationEnd.NAVIGABLE_NAV_NAVIGABLE : IAssociationEnd.NAVIGABLE_NAV_UNSPECIFIED);
-            diagrams.createConnector(diagram, association, shapes.get(from), shapes.get(to), points).resetCaption();
+            edge(from, to, name, association);
         }
 
-        void dependency(String from, String to, String name, Point... points) {
+        void dependency(String from, String to, String name, Point... ignored) {
             IDependency dependency = factory.createDependency();
             if (name != null) dependency.setName(name);
             dependency.setFrom(classes.get(from));
             dependency.setTo(classes.get(to));
-            diagrams.createConnector(diagram, dependency, shapes.get(from), shapes.get(to), points).resetCaption();
+            edge(from, to, name, dependency);
         }
 
-        void build() throws Exception { export(diagram, figure); }
+        private void edge(String from, String to, String label, IModelElement model) {
+            Edge edge = new Edge();
+            edge.from = from; edge.to = to; edge.label = label; edge.model = model;
+            edges.add(edge);
+        }
+
+        private boolean isInterface(String name) { return name.startsWith("I") && Character.isUpperCase(name.charAt(1)); }
+
+        /** Đặt các hộp theo lưới với giới hạn bề ngang cho trước, trả về kích thước toàn hình. */
+        private int[] place(String[][] grid, int limit) {
+            for (Box box : boxes.values()) box.size(limit, isInterface(box.name));
+            int columns = 0;
+            for (String[] row : grid) columns = Math.max(columns, row.length);
+            int[] widths = new int[columns];
+            for (String[] row : grid) for (int c = 0; c < row.length; c++) {
+                if (!row[c].equals(".")) widths[c] = Math.max(widths[c], boxes.get(row[c]).width);
+            }
+            int[] gaps = new int[columns];
+            Arrays.fill(gaps, GAP_X);
+            for (String[] row : grid) for (int c = 0; c + 1 < row.length; c++) {
+                for (Edge edge : edges) {
+                    if (edge.label == null) continue;
+                    boolean pair = edge.from.equals(row[c]) && edge.to.equals(row[c + 1])
+                        || edge.to.equals(row[c]) && edge.from.equals(row[c + 1]);
+                    if (pair) gaps[c] = Math.max(gaps[c], textWidth(edge.label) * 6 / 5 + 36);
+                }
+            }
+            int y = 20, total = 20;
+            for (String[] row : grid) {
+                int x = 20, tallest = 0;
+                for (int c = 0; c < row.length; c++) {
+                    if (!row[c].equals(".")) {
+                        Box box = boxes.get(row[c]);
+                        box.x = x + (widths[c] - box.width) / 2;
+                        box.y = y;
+                        tallest = Math.max(tallest, box.height);
+                    }
+                    x += widths[c] + gaps[c];
+                }
+                y += tallest + GAP_Y;
+            }
+            for (int c = 0; c < columns; c++) total += widths[c] + (c + 1 < columns ? gaps[c] : 0);
+            // chừa chỗ cho dòng chữ bản quyền của VP ở góc dưới phải, để nó không đè lên nội dung hộp
+            int bottom = y - GAP_Y, lowest = bottom;
+            for (Box box : boxes.values()) {
+                if (box.y + box.height > bottom - 26 && box.x + box.width > total + 20 - 330) box.height += 26;
+                lowest = Math.max(lowest, box.y + box.height);
+            }
+            return new int[] {total + 20, lowest + 20};
+        }
+
+        // ---------- định tuyến vuông góc: tìm đường ngắn, ít gấp khúc, không đè lên nhau ----------
+        private final int[][] STEPS = {{1, 0}, {0, 1}, {-1, 0}, {0, -1}};
+
+        /** Các ô xuất phát quanh một hộp: {x, y, hướng đi ra, điểm trên cạnh x, y, độ lệch khỏi giữa cạnh}. */
+        private List<int[]> ports(Box box) {
+            List<int[]> ports = new ArrayList<>();
+            int left = box.x / STEP - CLEAR, right = (box.x + box.width + STEP - 1) / STEP + CLEAR;
+            int top = box.y / STEP - CLEAR, bottom = (box.y + box.height + STEP - 1) / STEP + CLEAR;
+            for (int x = (box.x + 14) / STEP + 1; x * STEP <= box.x + box.width - 14; x++) {
+                int off = Math.abs(x * STEP - (box.x + box.width / 2));
+                ports.add(new int[] {x, top, 3, x * STEP, box.y, off});
+                ports.add(new int[] {x, bottom, 1, x * STEP, box.y + box.height, off});
+            }
+            for (int y = (box.y + 12) / STEP + 1; y * STEP <= box.y + box.height - 12; y++) {
+                int off = Math.abs(y * STEP - (box.y + box.height / 2));
+                ports.add(new int[] {left, y, 2, box.x, y * STEP, off});
+                ports.add(new int[] {right, y, 0, box.x + box.width, y * STEP, off});
+            }
+            return ports;
+        }
+
+        private int portPenalty(int[] port, List<Point> taken) {
+            int penalty = port[5] / 4;
+            for (Point point : taken) {
+                int distance = Math.abs(point.x - port[3]) + Math.abs(point.y - port[4]);
+                if (distance < 24) penalty += 600;
+                else if (distance < 36) penalty += 60;
+            }
+            return penalty;
+        }
+
+        private void route(int width, int height) {
+            int nx = width / STEP + CLEAR + 2, ny = height / STEP + CLEAR + 2;
+            boolean[][] blocked = new boolean[nx][ny];
+            for (Box box : boxes.values()) {
+                for (int x = 0; x < nx; x++) for (int y = 0; y < ny; y++) {
+                    if (x * STEP > box.x - CLEAR * STEP && x * STEP < box.x + box.width + CLEAR * STEP
+                        && y * STEP > box.y - CLEAR * STEP && y * STEP < box.y + box.height + CLEAR * STEP) blocked[x][y] = true;
+                }
+            }
+            int[][] used = new int[nx][ny]; // bit 1: có nét ngang, bit 2: có nét dọc
+            List<Point> taken = new ArrayList<>();
+            List<Edge> order = new ArrayList<>(edges);
+            order.sort(java.util.Comparator.comparingInt(edge -> {
+                Box a = boxes.get(edge.from), b = boxes.get(edge.to);
+                return Math.abs(a.x + a.width / 2 - b.x - b.width / 2) + Math.abs(a.y + a.height / 2 - b.y - b.height / 2);
+            }));
+            for (Edge edge : order) {
+                Map<Integer, int[]> goals = new HashMap<>();
+                for (int[] port : ports(boxes.get(edge.to))) {
+                    if (port[0] >= 0 && port[1] >= 0 && port[0] < nx && port[1] < ny && !blocked[port[0]][port[1]]) {
+                        goals.put((port[0] * ny + port[1]) * 4 + (port[2] + 2) % 4, port);
+                    }
+                }
+                int states = nx * ny * 4;
+                int[] cost = new int[states + 1], previous = new int[states + 1];
+                Arrays.fill(cost, Integer.MAX_VALUE);
+                Map<Integer, int[]> starts = new HashMap<>();
+                java.util.PriorityQueue<int[]> queue = new java.util.PriorityQueue<>((a, b) -> Integer.compare(a[0], b[0]));
+                for (int[] port : ports(boxes.get(edge.from))) {
+                    if (port[0] < 0 || port[1] < 0 || port[0] >= nx || port[1] >= ny || blocked[port[0]][port[1]]) continue;
+                    int state = (port[0] * ny + port[1]) * 4 + port[2];
+                    cost[state] = portPenalty(port, taken);
+                    previous[state] = -1;
+                    starts.put(state, port);
+                    queue.add(new int[] {cost[state], state});
+                }
+                int last = -1;
+                while (!queue.isEmpty()) {
+                    int[] head = queue.poll();
+                    int state = head[1];
+                    if (state == states) { last = previous[states]; break; }
+                    if (head[0] > cost[state]) continue;
+                    int x = state / 4 / ny, y = state / 4 % ny, direction = state % 4;
+                    int[] goal = goals.get(state);
+                    if (goal != null) {
+                        int total = cost[state] + portPenalty(goal, taken);
+                        if (total < cost[states]) {
+                            cost[states] = total;
+                            previous[states] = state;
+                            queue.add(new int[] {total, states});
+                        }
+                    }
+                    for (int turn : new int[] {0, 1, 3}) {
+                        int next = (direction + turn) % 4;
+                        int a = x + STEPS[next][0], b = y + STEPS[next][1];
+                        if (a < 0 || b < 0 || a >= nx || b >= ny || blocked[a][b]) continue;
+                        int axis = next % 2 == 0 ? 1 : 2;
+                        int step = STEP;
+                        if (turn != 0) step += 40 + (used[x][y] != 0 ? 80 : 0);
+                        if ((used[a][b] & axis) != 0) step += 400;
+                        if ((used[a][b] & (3 - axis)) != 0) step += 30;
+                        for (int near = -2; near <= 2; near++) {
+                            if (near == 0) continue;
+                            int c = a + (axis == 2 ? near : 0), d = b + (axis == 1 ? near : 0);
+                            if (c >= 0 && d >= 0 && c < nx && d < ny && (used[c][d] & axis) != 0) step += 18 / Math.abs(near);
+                        }
+                        int target = (a * ny + b) * 4 + next;
+                        if (cost[state] + step < cost[target]) {
+                            cost[target] = cost[state] + step;
+                            previous[target] = state;
+                            queue.add(new int[] {cost[target], target});
+                        }
+                    }
+                }
+                if (last < 0) throw new IllegalStateException(figure + " no route " + edge.from + " -> " + edge.to);
+                List<int[]> cells = new ArrayList<>();
+                for (int state = last; state >= 0; state = previous[state]) {
+                    cells.add(0, new int[] {state / 4 / ny, state / 4 % ny, state});
+                }
+                int[] start = starts.get(cells.get(0)[2]), end = goals.get(last);
+                for (int i = 0; i < cells.size(); i++) {
+                    int[] cell = cells.get(i);
+                    for (int j = Math.max(0, i - 1); j < Math.min(cells.size() - 1, i + 1); j++) {
+                        used[cell[0]][cell[1]] |= cells.get(j)[1] == cells.get(j + 1)[1] ? 1 : 2;
+                    }
+                }
+                taken.add(new Point(start[3], start[4]));
+                taken.add(new Point(end[3], end[4]));
+                List<Point> path = new ArrayList<>();
+                path.add(new Point(start[3], start[4]));
+                for (int i = 1; i + 1 < cells.size(); i++) {
+                    int[] a = cells.get(i - 1), b = cells.get(i), c = cells.get(i + 1);
+                    if ((b[0] - a[0]) != (c[0] - b[0]) || (b[1] - a[1]) != (c[1] - b[1])) {
+                        path.add(new Point(b[0] * STEP, b[1] * STEP));
+                    }
+                }
+                path.add(new Point(end[3], end[4]));
+                edge.path = path;
+            }
+        }
+
+        /** Chỗ đặt nhãn: sát một đoạn của đường, không đè lên hộp, nét khác hay nhãn khác. */
+        private Rectangle label(Edge edge, List<Rectangle> placed, int width, int height) {
+            int w = textWidth(edge.label) * 6 / 5 + 16, h = LINE + 2;
+            Rectangle best = null;
+            double bestScore = Double.MAX_VALUE;
+            for (int i = 0; i + 1 < edge.path.size(); i++) {
+                Point a = edge.path.get(i), b = edge.path.get(i + 1);
+                for (int t = 1; t <= 9; t++) {
+                    int x = a.x + (b.x - a.x) * t / 10, y = a.y + (b.y - a.y) * t / 10;
+                    Rectangle[] spots = a.y == b.y
+                        ? new Rectangle[] {new Rectangle(x - w / 2, y - h - 2, w, h), new Rectangle(x - w / 2, y + 2, w, h)}
+                        : new Rectangle[] {new Rectangle(x + 4, y - h / 2, w, h), new Rectangle(x - w - 4, y - h / 2, w, h)};
+                    for (Rectangle spot : spots) {
+                        double score = Math.abs(t - 5);
+                        if (spot.x < 0 || spot.y < 0 || spot.x + w > width || spot.y + h > height) score += 5000;
+                        for (Box box : boxes.values()) {
+                            if (spot.intersects(new Rectangle(box.x, box.y, box.width, box.height))) score += 1000;
+                        }
+                        for (Rectangle other : placed) if (spot.intersects(other)) score += 1000;
+                        for (Edge line : edges) {
+                            for (int j = 0; j + 1 < line.path.size(); j++) {
+                                Point c = line.path.get(j), d = line.path.get(j + 1);
+                                Rectangle segment = new Rectangle(Math.min(c.x, d.x), Math.min(c.y, d.y),
+                                    Math.abs(c.x - d.x) + 1, Math.abs(c.y - d.y) + 1);
+                                if (spot.intersects(segment)) score += 200;
+                            }
+                            for (Point end : new Point[] {line.path.get(0), line.path.get(line.path.size() - 1)}) {
+                                if (spot.intersects(new Rectangle(end.x - 16, end.y - 16, 32, 32))) score += 100;
+                            }
+                        }
+                        if (score < bestScore) { bestScore = score; best = spot; }
+                    }
+                }
+            }
+            if (bestScore >= 200) System.out.println("label " + figure + " '" + edge.label + "' score " + (int) bestScore);
+            return best;
+        }
+
+        void build() throws Exception {
+            tokenLimit = 999;
+            String[] rows = GRID.get(figure);
+            String[][] grid = new String[rows.length][];
+            for (int i = 0; i < rows.length; i++) grid[i] = rows[i].split(" ");
+            Set<String> placed = new HashSet<>();
+            for (String[] row : grid) placed.addAll(Arrays.asList(row));
+            placed.remove(".");
+            if (!placed.equals(boxes.keySet())) throw new IllegalStateException(figure + " grid " + placed + " / " + boxes.keySet());
+
+            int best = 0;
+            double bestSize = 0;
+            for (int limit = 160; limit <= 520; limit += 10) {
+                int[] size = place(grid, limit);
+                double points = Math.min(PAGE_WIDTH / size[0], PAGE_HEIGHT / size[1]) * FONT;
+                if (points > bestSize + 0.02) { bestSize = points; best = limit; }
+            }
+            int[] size = place(grid, best);
+            System.out.println("size " + figure + " " + String.format("%.1f", Math.min(bestSize, 13)) + "pt "
+                + size[0] + "x" + size[1]);
+
+            Map<String, IDiagramElement> shapes = new HashMap<>();
+            for (Box box : boxes.values()) {
+                IClassUIModel shape = (IClassUIModel) diagrams.createDiagramElement(diagram, classes.get(box.name));
+                shape.setShowEmptyCompartments(IClassDiagramUIModel.SHOW_CLASS_EMPTY_COMPARTMENTS_YES);
+                shape.setShowOperationSignature(true);
+                shape.setShowParameterNameInOperationSignature(true);
+                shape.setShowOperationParameterDirection(false);
+                shape.setShowClassMemberMultiplicity(false);
+                shape.setShowReceptionType(0); // 0 = Hide all
+                shape.setShowEllipsisForUnshownMembers(2); // 2 = không hiện dấu ...
+                // VP chỉ áp dụng danh sách ẩn khi chế độ hiển thị là "tùy chỉnh"
+                shape.setShowAttributeType(IClassUIModel.ATTR_SHOW_TYPE_CUSTOMIZED);
+                shape.setShowOperationType(IClassUIModel.OP_SHOW_TYPE_CUSTOMIZED);
+                shape.setHiddenAttributeModels(box.hiddenAttributes.toArray(new IAttribute[0]));
+                shape.setHiddenOperationModels(box.hiddenOperations.toArray(new IOperation[0]));
+                shape.setWrapMembers(true);
+                shape.setBounds(box.x, box.y, box.width, box.height);
+                shape.resetCaption();
+                font(shape);
+                shapes.put(box.name, shape);
+            }
+            route(size[0], size[1]);
+            List<Rectangle> labels = new ArrayList<>();
+            for (Edge edge : edges) {
+                IDiagramElement connector = diagrams.createConnector(diagram, edge.model, shapes.get(edge.from),
+                    shapes.get(edge.to), edge.path.toArray(new Point[0]));
+                font(connector);
+                connector.resetCaption();
+                if (edge.label != null) {
+                    Rectangle spot = label(edge, labels, size[0], size[1]);
+                    labels.add(spot);
+                    connector.getCaptionUIModel().setBounds(spot.x, spot.y, spot.width, spot.height);
+                    connector.setRequestResetCaption(false);
+                }
+            }
+            export(diagram, figure);
+        }
     }
 
-    private static final String[] REPORT_MEMBERS = {"reportId", "reportType", "submissionStatus", "attachmentFileId",
+private static final String[] REPORT_MEMBERS = {"reportId", "reportType", "submissionStatus", "attachmentFileId",
         "processScore", "lecturerComment", "recordProcessEvaluation"};
     private static final String[] TOPIC_MEMBERS = {"topicId", "periodId", "supervisorId", "status"};
 
