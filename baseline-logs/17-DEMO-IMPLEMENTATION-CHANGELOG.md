@@ -339,7 +339,7 @@ Cỡ chữ khi đặt vừa trang 468x625pt:
 
 Ảnh hưởng vận hành: không (không đổi mã ứng dụng, image, thư viện, cổng hay migration).
 
-Kiểm chứng: bốn plugin biên dịch, xuất đủ 40 ảnh và lưu `.vpp`; đã xem ảnh xuất ra. Chưa mở `.vpp` bằng giao diện Visual Paradigm. Hình trong Google Docs chưa thay.
+Kiểm chứng: bốn plugin biên dịch, xuất đủ 40 ảnh và lưu `.vpp`; đã xem ảnh xuất ra. Chưa mở `.vpp` bằng giao diện Visual Paradigm. Đã thay 40 hình trong Google Docs "Thiết kế ca sử dụng" bằng ảnh của commit `80c49fa` (rộng tối đa 468pt, cao tối đa 620pt, chữ không quá 13pt; đoạn chứa hình đặt giãn dòng 1.0). Đọc lại tài liệu: 40/40 hình đúng nguồn, kích thước và chú thích. Chưa kiểm tra được ngắt trang vì bản PDF vượt giới hạn xuất của công cụ.
 
 ## 5. Cách cập nhật log khi sửa mã
 
