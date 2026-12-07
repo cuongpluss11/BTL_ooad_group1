@@ -61,6 +61,7 @@ class FileValidationPolicy {
             case GUIDANCE_DOC -> Set.of("pdf", "docx", "pptx", "rar", "zip");
             case APPEAL_EVIDENCE -> Set.of("pdf", "docx", "zip");
             case ERROR_ATTACHMENT -> Set.of("pdf", "png", "jpg", "jpeg", "zip");
+            case CHAT_ATTACHMENT -> Set.of("png", "jpg", "jpeg", "pdf", "docx", "pptx", "zip");
         };
     }
 

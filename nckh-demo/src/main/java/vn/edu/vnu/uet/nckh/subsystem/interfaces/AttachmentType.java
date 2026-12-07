@@ -5,7 +5,8 @@ public enum AttachmentType {
     PROGRESS_REPORT(50),
     GUIDANCE_DOC(50),
     APPEAL_EVIDENCE(50),
-    ERROR_ATTACHMENT(10);
+    ERROR_ATTACHMENT(10),
+    CHAT_ATTACHMENT(10);
 
     private final int maxMb;
 

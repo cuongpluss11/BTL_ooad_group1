@@ -1,19 +1,32 @@
 """Run against a fresh, isolated NCKH Docker Compose stack."""
 import argparse
+from base64 import b64decode
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from http.cookiejar import CookieJar
+from io import BytesIO
 import json
 import subprocess
 import time
 from urllib.error import HTTPError
 from urllib.request import HTTPCookieProcessor, Request, build_opener
 from uuid import uuid4
+from zipfile import ZipFile
 
 DEMO_PASSWORD = "Demo@123456"
+STUDENT_USERNAMES = ("24020052", "24020196", "24020214", "24020097", "24020025")
 FILE = b"%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Count 0 /Kids [] >>\nendobj\n%%EOF\n"
+PNG = b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jB9sAAAAASUVORK5CYII=")
 EICAR = b"X5O!P%@AP[4\\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*"
 VIETNAM = timezone(timedelta(hours=7))
+
+
+def archive(entries):
+    output = BytesIO()
+    with ZipFile(output, "w") as fixture:
+        for name, content in entries.items():
+            fixture.writestr(name, content)
+    return output.getvalue()
 
 
 class Client:
@@ -26,7 +39,7 @@ class Client:
     def login(self, name, password=DEMO_PASSWORD, expected=200):
         return self.call("POST", "/auth/login", {"username": name, "password": password}, expected=expected)
 
-    def call(self, method, path, data=None, *, expected=200, key=None, file=None, multipart=False):
+    def call(self, method, path, data=None, *, expected=200, key=None, file=None, filename=None, multipart=False):
         headers = {"Accept": "application/json"}
         body = None
         if method != "GET" and self.csrf_required:
@@ -44,8 +57,8 @@ class Client:
                 parts.extend([marker, b'Content-Disposition: form-data; name="data"', b"Content-Type: application/json",
                               b"", json.dumps(data).encode()])
             if file is not None:
-                filename = b"demo.txt" if file == EICAR else b"demo.pdf"
-                parts.extend([marker, b'Content-Disposition: form-data; name="file"; filename="' + filename + b'"',
+                name = (filename or ("demo.txt" if file == EICAR else "demo.pdf")).encode()
+                parts.extend([marker, b'Content-Disposition: form-data; name="file"; filename="' + name + b'"',
                               b"Content-Type: application/octet-stream", b"", file])
             parts.extend([marker + b"--", b""])
             body = b"\r\n".join(parts)
@@ -110,16 +123,18 @@ def mysql(project, sql, allowed=0):
 def run(args):
     base = args.url.rstrip("/") + "/api/v1"
     anonymous = Client(base)
-    assert anonymous.call("GET", "/topics")["total"] == 5, "Use a fresh demo DB."
+    catalog = anonymous.call("GET", "/topics")
+    assert catalog["total"] == 8, "Use a fresh demo DB."
+    assert {row["topic_code"] for row in catalog["items"]} >= {"NCKH-007", "NCKH-008", "NCKH-009"}
     assert anonymous.call("GET", "/periods/current")["period_id"] == "period-registration"
-    accounts = {name: Client(base) for name in ("sv01", "sv02", "gv01", "gv02", "hd01", "hd02", "hd03", "dean01", "admin01", "admin02")}
+    accounts = {name: Client(base) for name in (*STUDENT_USERNAMES[:2], "gv01", "gv02", "hd01", "hd02", "hd03", "dean01", "admin01", "admin02")}
     for name, client in accounts.items():
         client.login(name)
     sv, sv2, gv, gv2, hd1, hd2, hd3, dean, admin, admin2 = accounts.values()
     sv.call("GET", "/admin/accounts", expected=403)
     anonymous.call("GET", "/profile", expected=401)
     denied_logs = admin.call("GET", "/admin/audit?action=ACCESS_DENIED")
-    assert any(row.get("actor_id") == "sv01" and row.get("username") == "sv01" and row.get("outcome") == "REJECTED"
+    assert any(row.get("actor_id") == "sv01" and row.get("username") == STUDENT_USERNAMES[0] and row.get("outcome") == "REJECTED"
                for row in denied_logs), denied_logs
     unauth_logs = admin.call("GET", "/admin/audit?action=UNAUTHENTICATED_ACCESS")
     assert any(row.get("actor_type") == "UNAUTHENTICATED" and row.get("outcome") == "REJECTED"
@@ -129,11 +144,11 @@ def run(args):
     # DS-01
     bad = Client(base)
     for _ in range(5):
-        failed = bad.login("sv03", "invalid", expected=401)
-    assert bad.login("sv03", expected=401) == failed
+        failed = bad.login(STUDENT_USERNAMES[2], "invalid", expected=401)
+    assert bad.login(STUDENT_USERNAMES[2], expected=401) == failed
     for _ in range(5):
         assert bad.login("unknown_test_user", "invalid", expected=401) == failed
-    lock = mysql(args.project, "SELECT failed_login_attempts, TIMESTAMPDIFF(MINUTE,NOW(),locked_until) FROM accounts WHERE username='sv03'")
+    lock = mysql(args.project, "SELECT failed_login_attempts, TIMESTAMPDIFF(MINUTE,NOW(),locked_until) FROM accounts WHERE account_id='sv03'")
     assert lock.strip().split("\t")[0] == "5" and int(lock.strip().split("\t")[1]) in (29, 30), lock
     assert any("đăng nhập" in row["title"] for row in admin.call("GET", "/notifications"))
     print("PASS DS-01: common 401, five attempts, 30-minute lock and alert", flush=True)
@@ -142,9 +157,20 @@ def run(args):
     sv.call("PUT", "/profile", {"skills": ["Data analysis"], "researchInterests": ["IoT"]}, file=FILE)
     profile = sv.call("POST", "/profile/sync")
     assert profile["gpa"] == 3.72 and "Data analysis" in profile["skills_json"]
+    preview = "/profile/cv/" + profile["cv_file_id"] + "/preview"
+    with sv.opener.open(base + preview, timeout=18) as response:
+        assert response.headers.get_content_type() == "application/pdf"
+        assert response.headers["Content-Disposition"].startswith("inline")
+        assert response.headers["X-Frame-Options"] == "SAMEORIGIN" and response.read() == FILE
+    sv2.call("GET", preview, expected=404)
+    anonymous.call("GET", preview, expected=401)
     assert sv.call("PUT", "/profile", file=EICAR, expected=422)["message"]
     assert sv.call("GET", "/profile")["cv_file_id"] == profile["cv_file_id"]
     assert any(row["action_name"] == "FILE_MALWARE_BLOCKED" for row in admin.call("GET", "/admin/audit"))
+    for name in STUDENT_USERNAMES[3:]:
+        teammate = Client(base)
+        assert teammate.login(name)["roles"] == ["STUDENT"]
+        assert teammate.call("POST", "/profile/sync")["student_code"] == name
     print("PASS DS-02: read-only academic sync and real ClamAV blocking", flush=True)
 
     # DS-03
@@ -212,7 +238,60 @@ def run(args):
     assert all(row["notification_id"] != notice for row in outsider.call("GET", "/notifications"))
     gv.call("DELETE", workspace + "/files/" + file)
     winner.call("GET", workspace + "/files/" + file, expected=404)
-    print("PASS workspace: one current topic, member-only materials, group-only announcements", flush=True)
+    chat = workspace + "/messages"
+    anonymous.call("GET", chat, expected=401)
+    outsider.call("GET", chat, expected=403)
+    gv2.call("POST", chat, {"body": "Outside the group"}, expected=403)
+    gv.call("POST", chat, {"body": "  "}, expected=400)
+    gv.call("POST", chat, {"body": "Check the revised constraints."}, expected=204)
+    winner.call("POST", chat, {"body": "I checked them with the solver."}, expected=204)
+    history = gv.call("GET", chat)
+    assert [message["body"] for message in history] == ["Check the revised constraints.", "I checked them with the solver."]
+    assert winner.call("GET", chat + "?before=" + str(history[-1]["id"])) == history[:1]
+    gv.call("POST", chat, file=FILE, filename="invalid.png", expected=422)
+    assert gv.call("GET", chat) == history
+    with winner.sse() as stream:
+        event(stream, "ready")
+        gv.call("POST", chat, file=PNG, filename="model.png", expected=204)
+        image = winner.call("GET", chat)[-1]
+        assert image["body"] == "" and image["attachment"]["contentType"] == "image/png"
+        notice = next(row for row in winner.call("GET", "/notifications") if row.get("research_chat_message_id") == image["id"])
+        event(stream, "notification", notice["notification_id"])
+    image_path = chat + "/" + str(image["id"]) + "/file"
+    with winner.opener.open(base + image_path, timeout=18) as response:
+        assert response.headers.get_content_type() == "image/png" and response.read() == PNG
+        assert response.headers["Content-Disposition"].startswith("inline")
+    assert winner.call("GET", image_path + "?download=true") == PNG
+    outsider.call("GET", image_path, expected=403)
+    gv.call("GET", "/workspaces/topic-report/messages/" + str(image["id"]) + "/file", expected=404)
+    assert all(row["notification_id"] != notice["notification_id"] for row in gv.call("GET", "/notifications"))
+    assert all(row["notification_id"] != notice["notification_id"] for row in outsider.call("GET", "/notifications"))
+    assert all(row["notification_id"] != notice["notification_id"] for row in winner.call("GET", workspace)["announcements"])
+    assert any(row.get("research_chat_message_id") == history[-1]["id"] for row in gv.call("GET", "/notifications"))
+
+    gv.call("POST", chat, file=FILE, filename="design.pdf", expected=204)
+    pdf_message = winner.call("GET", chat)[-1]
+    pdf_preview = chat + "/" + str(pdf_message["id"]) + "/file/preview"
+    with winner.opener.open(base + pdf_preview, timeout=18) as response:
+        assert response.headers.get_content_type() == "application/pdf" and response.read() == FILE
+        assert response.headers["Content-Disposition"].startswith("inline")
+        assert response.headers["X-Frame-Options"] == "SAMEORIGIN"
+    outsider.call("GET", pdf_preview, expected=403)
+    word = '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' \
+           '<w:body><w:p><w:r><w:t>Class diagram</w:t></w:r></w:p></w:body></w:document>'
+    slide = '<a:p xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:r><a:t>State machine</a:t></a:r></a:p>'
+    documents = {
+        "design.docx": (archive({"[Content_Types].xml": "<Types/>", "word/document.xml": word}), "Class diagram"),
+        "design.pptx": (archive({"[Content_Types].xml": "<Types/>", "ppt/presentation.xml": "<presentation/>",
+                                 "ppt/slides/slide1.xml": slide}), "State machine"),
+        "design.zip": (archive({"diagram.puml": "@startuml"}), "diagram.puml"),
+    }
+    for name, (data, sample) in documents.items():
+        gv.call("POST", chat, file=data, filename=name, expected=204)
+        message = winner.call("GET", chat)[-1]
+        preview = winner.call("GET", chat + "/" + str(message["id"]) + "/file/preview")
+        assert preview["sections"][0]["text"] == sample and not preview["truncated"]
+    print("PASS workspace: group materials and announcements, chat attachments, previews and SSE", flush=True)
 
     # UC 2.5, 2.9, 2.16 and 2.18
     report_input = {"reportType": "PERIODIC", "phaseNumber": 1, "note": "Progress"}
@@ -329,7 +408,7 @@ def run(args):
     admin.call("POST", "/admin/accounts/admin01/lock", {"reason": "Must fail"}, expected=409)
     admin2.call("GET", "/admin/accounts", expected=401)
     admin.call("POST", "/admin/accounts/sv02/unlock", {"reason": "Restore after lock test"})
-    sv2.login("sv02")
+    sv2.login(STUDENT_USERNAMES[1])
     print("PASS DS-09: revoke persisted session and SSE, keep one active admin", flush=True)
 
     # DS-10
@@ -339,8 +418,8 @@ def run(args):
     assert "append-only" in mysql(args.project, "UPDATE audit_logs SET outcome='EDITED' LIMIT 1", allowed=1)
     assert "append-only" in mysql(args.project, "DELETE FROM audit_logs LIMIT 1", allowed=1)
     count = mysql(args.project, "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name<>'flyway_schema_history'")
-    assert count.strip() == "27"
-    print("PASS DS-10: masked audit, immutable triggers, 27 business tables", flush=True)
+    assert count.strip() == "28"
+    print("PASS DS-10: masked audit, immutable triggers, 28 business tables", flush=True)
 
     now = datetime.now(VIETNAM)
     milestones = ("proposalStart", "proposalEnd", "approvalEnd", "registrationStart", "registrationEnd",

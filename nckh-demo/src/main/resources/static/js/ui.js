@@ -1,4 +1,5 @@
 import { getLocale, t } from "./i18n.js";
+import { fileLink } from "./api.js";
 export const h = (value) => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 export const url = encodeURIComponent;
@@ -107,6 +108,10 @@ export function field(label, name, { type = "text", value = "", required = true,
   return '<label class="field"><span>' + h(label) + "</span>" + input + "</label>";
 }
 
+export const dateField = (label, name, required = true) => field(label, name, { type: "datetime-local", required });
+export const numberField = (label, name, value, min, max, required = true) =>
+  field(label, name, { type: "number", value, min, max, required });
+
 export function textarea(label, name, value = "", required = true) {
   return '<label class="field"><span>' + h(label) + '</span><textarea name="' + h(name) + '" maxlength="10000"' +
     (required ? " required" : "") + ">" + h(value) + "</textarea></label>";
@@ -135,6 +140,7 @@ export const info = (items) => '<dl class="details">' + items.map(([name, value]
   "<div><dt>" + h(name) + "</dt><dd>" + value + "</dd></div>").join("") + "</dl>";
 export const btnLink = (label, href, tone = "secondary small") =>
   '<a class="button ' + h(tone) + '" href="' + h(href) + '">' + h(label) + "</a>";
+export const downloadLink = (label, path) => btnLink(label, fileLink(path));
 export const topicLink = (row) => '<a href="#topic/' + url(row.topic_id) + '">' + h(row.title) + '</a>';
 export const description = (value) => '<p class="subtle">' + h(value) + '</p>';
 

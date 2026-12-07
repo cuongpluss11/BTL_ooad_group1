@@ -21,7 +21,7 @@ public class AttachmentDB extends SqlStore {
 
     public Map<String,Object> findAvailableByIdAndEntity(String fileId, String entityType, String entityId) {
         return one("""
-            SELECT original_file_name,storage_key FROM attachment_metadata WHERE file_id=? AND linked_entity_type=?
+            SELECT original_file_name,storage_key,content_type FROM attachment_metadata WHERE file_id=? AND linked_entity_type=?
             AND linked_entity_id=? AND scan_status='CLEAN' AND storage_status='AVAILABLE'
             """, fileId, entityType, entityId);
     }

@@ -54,9 +54,12 @@ public class InteractionDB extends SqlStore {
     }
 
     // --- Notifications & Outbox ---
-    public void saveNotification(String notificationId, String senderId, String title, String content, String channel, String topicId) {
-        run("INSERT INTO notifications(notification_id,sender_id,title,content,notification_type,research_topic_id) VALUES(?,?,?,?,?,?)",
-            notificationId, senderId, title, content, channel, topicId);
+    public void saveNotification(String notificationId, String senderId, String title, String content, String channel,
+                                 String topicId, Long chatMessageId) {
+        run("""
+            INSERT INTO notifications(notification_id,sender_id,title,content,notification_type,research_topic_id,research_chat_message_id)
+            VALUES(?,?,?,?,?,?,?)
+            """, notificationId, senderId, title, content, channel, topicId, chatMessageId);
     }
 
     public void saveNotificationRecipient(String recipientId, String notificationId, String accountId, String webStatus, String emailStatus) {
@@ -75,25 +78,36 @@ public class InteractionDB extends SqlStore {
         return list("""
             SELECT n.notification_id,n.title,n.content,n.sent_at,a.full_name AS sender_name
             FROM notifications n JOIN accounts a ON a.account_id=n.sender_id
-            WHERE n.research_topic_id=? AND n.is_revoked=FALSE ORDER BY n.sent_at DESC,n.notification_id LIMIT 100
+            WHERE n.research_topic_id=? AND n.research_chat_message_id IS NULL AND n.is_revoked=FALSE
+            ORDER BY n.sent_at DESC,n.notification_id LIMIT 100
             """, topicId);
     }
 
     public List<Map<String,Object>> findInboxByAccount(String accountId) {
         return list("""
-            SELECT n.notification_id,n.title,n.content,n.sent_at,r.read_at,n.research_topic_id FROM notifications n
+            SELECT n.notification_id,n.title,n.content,n.sent_at,r.read_at,n.research_topic_id,n.research_chat_message_id FROM notifications n
             JOIN notification_recipients r USING(notification_id)
             WHERE r.account_id=? AND n.is_revoked=FALSE AND n.notification_type<>'EMAIL'
             AND (n.research_topic_id IS NULL OR EXISTS(
                 SELECT 1 FROM student_period_memberships m
                 WHERE m.topic_id=n.research_topic_id AND m.student_id=r.account_id AND m.is_active
-            )) ORDER BY n.sent_at DESC LIMIT 100
+                    AND (n.research_chat_message_id IS NULL OR EXISTS(
+                        SELECT 1 FROM account_roles ar JOIN roles ro USING(role_id)
+                        WHERE ar.account_id=r.account_id AND ro.role_code='STUDENT'
+                    ))
+            ) OR (n.research_chat_message_id IS NOT NULL AND EXISTS(
+                SELECT 1 FROM research_topics t JOIN account_roles ar ON ar.account_id=t.supervisor_id
+                JOIN roles ro ON ro.role_id=ar.role_id AND ro.role_code='LECTURER'
+                WHERE t.topic_id=n.research_topic_id AND t.supervisor_id=r.account_id
+            ))) ORDER BY n.sent_at DESC,n.notification_id DESC LIMIT 100
             """, accountId);
     }
 
     public List<Map<String,Object>> findSentBySender(String senderId) {
-        return list("SELECT notification_id,title,content,sent_at,is_revoked FROM notifications WHERE sender_id=? ORDER BY sent_at DESC LIMIT 100",
-            senderId);
+        return list("""
+            SELECT notification_id,title,content,sent_at,is_revoked FROM notifications
+            WHERE sender_id=? AND research_chat_message_id IS NULL ORDER BY sent_at DESC LIMIT 100
+            """, senderId);
     }
 
     public boolean markRecipientRead(String accountId, String notificationId) {

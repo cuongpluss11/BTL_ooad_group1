@@ -47,6 +47,36 @@ public class ResearchWorkspaceManager {
             notifications.researchGroupAnnouncements(id), reports.list(actor.id(), supervisor, id));
     }
 
+    @Transactional(readOnly = true)
+    public List<Map<String, Object>> messages(PrincipalAccount actor, String topic, long before) {
+        authorize(actor, db.findTopicSupervisor(topic));
+        return db.findMessages(topic, before).reversed();
+    }
+
+    @Transactional
+    public void sendMessage(PrincipalAccount actor, String topic, String body, IFileSecurityAndStorageSystem.Upload upload) {
+        var record = db.lockTopic(topic);
+        authorize(actor, record);
+        String message = upload != null && (body == null || body.isBlank()) ? "" : text(body, 2000, "Tin nhắn");
+        String file = upload == null ? null : files.store(actor.id(), "RESEARCH_CHAT", topic,
+            IFileSecurityAndStorageSystem.Purpose.CHAT_ATTACHMENT, upload);
+        long messageId = db.insertMessage(topic, actor.id(), message, file);
+        var recipients = db.findChatRecipients(topic, actor.id());
+        if (!recipients.isEmpty()) {
+            notifications.sendResearchChatNotification(topic, messageId, actor.id(), recipients,
+                str(record, "topic_code") + " · " + str(record, "title"));
+        }
+    }
+
+    public IFileSecurityAndStorageSystem.Download messageAttachment(PrincipalAccount actor, String topic, long messageId) {
+        authorize(actor, db.findTopicSupervisor(topic));
+        return files.load("RESEARCH_CHAT", topic, db.findMessageAttachmentId(topic, messageId));
+    }
+
+    public IFileSecurityAndStorageSystem.DocumentPreview previewChatDocument(IFileSecurityAndStorageSystem.Download file) {
+        return files.previewChatDocument(file);
+    }
+
     @Transactional
     public String announce(PrincipalAccount actor, String id, String title, String content) {
         var topic = db.lockTopic(id);

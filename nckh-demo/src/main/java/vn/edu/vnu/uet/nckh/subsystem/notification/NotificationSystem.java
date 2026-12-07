@@ -26,22 +26,28 @@ public class NotificationSystem implements INotificationSystem {
 
     @Override @Transactional
     public String sendUserNotification(String sender, Collection<String> recipients, String title, String content, String channel) {
-        return stageNotification(null, sender, recipients, title, content, channel);
+        return stageNotification(null, null, sender, recipients, title, content, channel);
     }
 
     @Override @Transactional
     public String broadcastNotification(String sender, Collection<String> recipients, String title, String content, String channel) {
-        return stageNotification(null, sender, recipients, title, content, channel);
+        return stageNotification(null, null, sender, recipients, title, content, channel);
     }
 
     @Override @Transactional
     public String sendToResearchGroup(String topic, String sender, Collection<String> recipients, String title, String content) {
-        return stageNotification(topic, sender, recipients, title, content, "WEB");
+        return stageNotification(topic, null, sender, recipients, title, content, "WEB");
     }
 
-    private String stageNotification(String topic, String sender, Collection<String> recipients, String title, String content, String channel) {
+    @Override @Transactional
+    public void sendResearchChatNotification(String topic, long message, String sender, Collection<String> recipients, String topicLabel) {
+        stageNotification(topic, message, sender, recipients, "Tin nhắn mới trong đề tài", topicLabel, "WEB");
+    }
+
+    private String stageNotification(String topic, Long message, String sender, Collection<String> recipients,
+                                     String title, String content, String channel) {
         String notification = id();
-        db.saveNotification(notification, sender, title, content, channel, topic);
+        db.saveNotification(notification, sender, title, content, channel, topic, message);
         for (String account : recipients.stream().distinct().toList()) {
             String webStatus = "EMAIL".equals(channel) ? DeliveryStatusEnum.SKIPPED.name() : DeliveryStatusEnum.PENDING.name();
             String emailStatus = "WEB".equals(channel) ? DeliveryStatusEnum.SKIPPED.name() : DeliveryStatusEnum.PENDING.name();

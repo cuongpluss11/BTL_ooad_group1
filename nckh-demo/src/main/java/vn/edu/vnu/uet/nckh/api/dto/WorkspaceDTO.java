@@ -1,5 +1,6 @@
 package vn.edu.vnu.uet.nckh.api.dto;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -17,6 +18,19 @@ public record WorkspaceDTO(
     List<NotificationDTO> announcements,
     List<ProgressReportDTO> reports
 ) {
+    public record MessageAttachmentDTO(String name, String contentType, long sizeBytes) {}
+
+    public record MessageDTO(long id, String senderId, String senderName, String body, LocalDateTime sentAt,
+                             @JsonInclude(JsonInclude.Include.NON_NULL) MessageAttachmentDTO attachment) {
+        public static MessageDTO from(Map<String, Object> row) {
+            String name = str(row, "original_file_name");
+            var attachment = name == null ? null : new MessageAttachmentDTO(name,
+                str(row, "content_type"), longVal(row, "size_bytes"));
+            return new MessageDTO(longVal(row, "message_id"), str(row, "sender_id"),
+                str(row, "sender_name"), str(row, "body"), time(row, "sent_at"), attachment);
+        }
+    }
+
     public record WorkspaceTopicDTO(
         @JsonProperty("topic_id") String topicId,
         @JsonProperty("topic_code") String topicCode,

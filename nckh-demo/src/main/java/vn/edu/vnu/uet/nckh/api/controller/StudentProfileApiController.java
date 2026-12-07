@@ -42,4 +42,9 @@ class StudentProfileApiController {
     ResponseEntity<Resource> cv(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String file) {
         return HttpFiles.download(profiles.cv(actor.id(), file));
     }
+
+    @GetMapping("/cv/{file}/preview")
+    ResponseEntity<Resource> previewCv(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String file) {
+        return HttpFiles.previewCv(profiles.cv(actor.id(), file));
+    }
 }

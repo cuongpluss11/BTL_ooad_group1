@@ -1,8 +1,11 @@
-import { getLanguage, getLocale, readPreference, savePreference, setLanguage, t } from "./i18n.js";
+import { getLanguage, readPreference, savePreference, setLanguage, t } from "./i18n.js";
 import { ApiError, get, post } from "./api.js";
-import { h, url, state, has, roleNames, main, onRefresh, resetActions, toast, modal, form, field, select, inputValues,
-  action, btnLink, topicBadge, empty, page, icon, parseDate } from "./ui.js";
-import { periodMilestones, periodBadges, researchViews } from "./research.js";
+import { h, url, state, has, roleNames, main, onRefresh, resetActions, toast, action, empty, page, icon } from "./ui.js";
+import { bindSignInForm, openSignInForm } from "./forms/SignInForm.js";
+import { renderGuestLanding } from "./views/GuestLandingView.js";
+import { bindResearchChat } from "./views/ResearchChatView.js";
+import { renderHome, loadHome } from "./views/HomeView.js";
+import { researchViews } from "./research.js";
 import { oversightViews } from "./oversight.js";
 
 const links = [
@@ -21,7 +24,7 @@ const links = [
   ["Thông báo", [["notifications", "bell", "Hộp thông báo", []]]]
 ];
 const routes = Object.fromEntries(links.flatMap(([, items]) => items.map(item => [item[0], item])));
-const views = { ...researchViews, ...oversightViews, home };
+const views = { ...researchViews, ...oversightViews, home: renderHome };
 const liveDataLoaders = {
   home: loadHome,
   periods: () => get("/periods/current"),
@@ -118,6 +121,7 @@ document.querySelector(".skip").addEventListener("click", (event) => {
 
 function navigation(current, arg) {
   const currentStudentTopic = studentTopic && arg === url(studentTopic.topic_id);
+  const studentWorkspace = currentStudentTopic || (has("STUDENT") && !has("LECTURER"));
   const focusedRoute = nav.contains(document.activeElement) ? document.activeElement.dataset.route : null;
   nav.innerHTML = links.map(([group, items]) => {
     const visible = items.filter(([, , , roles]) => can(roles));
@@ -126,7 +130,7 @@ function navigation(current, arg) {
       const topic = path === "reports" ? studentTopic : null;
       const href = topic ? "#workspace/" + url(topic.topic_id) : "#" + path;
       const isCurrent = current === path || (current === "topic" && path === "topics") ||
-        (current === "workspace" && path === (currentStudentTopic ? "reports" : "supervision"));
+        (current === "workspace" && path === (studentWorkspace ? "reports" : "supervision"));
       const routeLabel = t(path === "periods" && has("DEAN") ? "Lịch và công bố đợt" : label);
       const accessibleLabel = topic ? topic.topic_code + " · " + topic.title : routeLabel;
       const text = topic ? '<span class="nav-course-text"><strong>' + h(topic.topic_code) + '</strong><small>' +
@@ -190,6 +194,7 @@ async function updateInbox() {
     if (state.actor?.id !== actor) return;
     state.unread = inbox.filter(row => !row.read_at).length;
     updateUnreadIndicator();
+    return inbox;
   } catch (error) {
     if (error.status === 401 && state.actor?.id === actor) await endSession(t("Phiên đăng nhập đã hết hạn."));
   }
@@ -200,14 +205,25 @@ function startStream() {
   if (!state.actor) return;
   stream = new EventSource("/api/v1/notifications/stream");
   stream.addEventListener("ready", updateInbox);
-  stream.addEventListener("notification", async () => {
-    await updateInbox();
+  stream.addEventListener("notification", async (event) => {
+    const inbox = await updateInbox();
+    if (!inbox) return;
+    const notification = inbox.find(row => row.notification_id === event.data);
+    if (notification?.research_chat_message_id) {
+      const [path, arg, tab] = route();
+      if (path === "notifications") await render();
+      if (path === "workspace" && arg === url(notification.research_topic_id) && tab === "chat") {
+        main.querySelector("[data-chat-endpoint]")?.dispatchEvent(new Event("research-chat-notification"));
+      }
+      toast(t("Bạn vừa nhận một tin nhắn mới."));
+      return;
+    }
     const changed = has("STUDENT") && await loadStudentTopic().catch(() => false);
     const [path, arg, tab] = route();
     if (path === "notifications" || (path === "workspace" && (changed || tab === "announcements")) ||
       (path === "reports" && changed)) await render();
     else if (changed) navigation(path, arg);
-    toast(t("Bạn vừa nhận một thông báo mới."));
+    if (notification) toast(t("Bạn vừa nhận một thông báo mới."));
   });
   stream.addEventListener("revoked", async () => {
     await updateInbox();
@@ -229,83 +245,14 @@ async function endSession(message) {
   await render();
 }
 
+async function signedIn(actor) {
+  state.actor = actor;
+  startStream();
+  await render();
+}
+
 function login() {
-  modal(t("Đăng nhập UET"), () => {
-    const preset = select(t("Tài khoản mẫu"), "demo", [
-      ["sv01", t("sv01 · Sinh viên")], ["sv02", t("sv02 · Sinh viên")], ["sv03", t("sv03 · Sinh viên")], ["gv01", t("gv01 · Giảng viên / Hội đồng")],
-      ["gv02", t("gv02 · Giảng viên / Hội đồng")], ["hd01", t("hd01 · Hội đồng")], ["hd02", t("hd02 · Hội đồng")],
-      ["hd03", t("hd03 · Hội đồng")], ["dean01", t("dean01 · Trưởng khoa")], ["admin01", t("admin01 · Quản trị viên")],
-      ["admin02", t("admin02 · Quản trị viên")]
-    ], { required: false, placeholder: t("Chọn tài khoản demo") });
-    return form(field(t("Tên đăng nhập"), "username", { max: 64 }) + field(t("Mật khẩu"), "password", { type: "password" }),
-      t("Đăng nhập"), async (element) => {
-        const { username, password } = inputValues(element);
-        state.actor = await post("/auth/login", { username, password });
-        document.querySelector("#dialog").close();
-        startStream();
-        await render();
-        toast(t("Đã đăng nhập."));
-      }) + '<details class="demo-accounts"><summary>' + h(t("Tài khoản trình diễn")) + '</summary>' + preset + '</details>';
-  });
-  const content = document.querySelector("#dialog-content");
-  content.querySelector('input[name="username"]').autocomplete = "username";
-  content.querySelector('input[name="password"]').autocomplete = "current-password";
-  content.querySelector("select").onchange = (event) => {
-    if (!event.target.value) return;
-    content.querySelector('input[name="username"]').value = event.target.value;
-    content.querySelector('input[name="password"]').value = "Demo@123456";
-  };
-}
-
-export function topicCard(topic) {
-  return '<article class="topic-card"><div class="card-top"><span>' + icon("book") + h(topic.topic_code) + '</span>' + topicBadge(topic) +
-    '</div><div class="card-content"><p class="card-area">' + h(topic.research_area) + '</p>' +
-    '<h3><a href="#topic/' + url(topic.topic_id) + '">' + h(topic.title) + '</a></h3><p class="card-supervisor">' +
-    icon("user") + h(topic.supervisor_name) + '</p></div><div class="card-bottom"><span>' +
-    h(topic.period_name) + '</span><span>' + h(topic.current_approved_students) + '/' + h(topic.max_quota) + ' ' + h(t("sinh viên")) + '</span></div></article>';
-}
-
-function calendarPreview(period) {
-  const milestones = period ? periodMilestones.map(([key, label]) => ({ label, when: parseDate(period[key]) }))
-    .filter(({ when }) => when).sort((a, b) => a.when - b.when) : [];
-  const now = Date.now();
-  const upcoming = milestones.filter(({ when }) => when.getTime() >= now);
-  const visible = upcoming.length ? upcoming.slice(0, 3) : milestones.slice(-3);
-  const title = visible.length && !upcoming.length ? t("Mốc gần nhất") : t("Mốc sắp tới");
-  const formatDay = new Intl.DateTimeFormat(getLocale(), { day: "2-digit", month: "2-digit", timeZone: "Asia/Ho_Chi_Minh" });
-  const formatTime = new Intl.DateTimeFormat(getLocale(), { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Ho_Chi_Minh" });
-  const entries = visible.map(({ label, when }) => '<li><time class="milestone-date" datetime="' + when.toISOString() + '">' +
-    h(formatDay.format(when)) + '</time><div><strong>' + h(t(label)) + '</strong><small>' + h(formatTime.format(when)) + '</small></div></li>');
-  return '<aside class="calendar-preview panel" aria-labelledby="calendar-heading"><div class="calendar-title">' +
-    icon("calendar") + '<h2 id="calendar-heading">' + title + '</h2></div>' +
-    (entries.length ? '<ul class="milestones">' + entries.join("") + '</ul>' : '<p class="subtle">' + h(t("Chưa có mốc được công bố.")) + '</p>') +
-    '<a class="calendar-link" href="#periods">' + h(t("Xem lịch NCKH")) + icon("arrow") + '</a></aside>';
-}
-
-async function loadHome() {
-  const period = await get("/periods/current");
-  const filter = period ? "?period=" + url(period.period_id) : "?period=none";
-  const [catalog, open] = await Promise.all([get("/topics" + filter), get("/topics" + filter + "&status=APPROVED")]);
-  return { period, catalog, open };
-}
-
-function home({ data: { period, catalog, open } }) {
-  const metric = (symbol, number, label) => '<div class="metric"><span class="metric-icon">' + icon(symbol) +
-    '</span><div><strong>' + h(number) + '</strong><small>' + h(label) + '</small></div></div>';
-  const featured = [...catalog.items].sort((a, b) => Number(b.is_registration_open) - Number(a.is_registration_open)).slice(0, 3);
-  const introduction = state.actor ? t("Xin chào, {name}.", { name: state.actor.fullName }) :
-    t("Tìm đề tài và theo dõi các mốc nghiên cứu khoa học tại UET.");
-  const periodSummary = period ? '<div class="hero-meta">' + h(t("Năm học")) + ' ' + h(period.academic_year) + periodBadges(period) + '</div>' : "";
-
-  return '<div class="page-heading"><div><h1>' + h(t("Tổng quan")) + '</h1><p class="subtle">' + h(introduction) + '</p></div></div>' +
-    '<div class="home-columns"><section class="hero" aria-labelledby="period-heading"><p class="hero-label">' + h(t("Đợt nghiên cứu hiện hành")) + '</p>' +
-    '<h2 id="period-heading">' + h(period?.period_name ?? t("Chưa có đợt được công bố")) + '</h2>' + periodSummary +
-    btnLink(t("Tra cứu đề tài"), "#topics", "") + '</section><div class="metrics">' +
-    metric("book", catalog.total, t("Đề tài đã công bố")) + metric("check", open.total, t("Đề tài còn chỉ tiêu")) + '</div>' +
-    calendarPreview(period) + '<section class="home-topics" aria-labelledby="topics-heading"><div class="section-bar">' +
-    '<h2 id="topics-heading">' + h(t("Đề tài trong đợt")) + '</h2><a class="text-link" href="#topics">' + h(t("Tất cả đề tài")) + icon("arrow") + '</a></div>' +
-    (featured.length ? '<div class="topic-grid">' + featured.map(topicCard).join("") + '</div>' :
-      empty(t("Chưa có đề tài được công bố."))) + '</section></div>';
+  openSignInForm(signedIn);
 }
 
 const formFieldSelector = "form input[name], form select[name], form textarea[name]";
@@ -357,9 +304,18 @@ async function render({ retainFormFields = false } = {}) {
   let [path, arg, secondary] = route();
   let current = views[path] ? path : "home";
   openMenu(false);
+  const guestLanding = current === "home" && !state.actor;
+  shell.classList.toggle("guest-shell", guestLanding);
+  resetActions();
+  if (guestLanding) {
+    accountActions.replaceChildren();
+    main.innerHTML = renderGuestLanding(signedIn);
+    bindSignInForm(main);
+    if (previous.length) restoreFormFields(previous);
+    return;
+  }
   navigation(current, arg);
   accountHeader();
-  resetActions();
   main.innerHTML = '<div class="loading" role="status">' + h(t("Đang tải dữ liệu…")) + '</div>';
   const roles = current === "workspace" ? ["STUDENT", "LECTURER"] : routes[current]?.[3];
   if (!can(roles)) {
@@ -386,13 +342,14 @@ async function render({ retainFormFields = false } = {}) {
       });
     }
     const view = views[current];
-    const context = { arg: arg ? decodeURIComponent(arg) : "", secondary: secondary ?? "", login, topicCard };
+    const context = { arg: arg ? decodeURIComponent(arg) : "", secondary: secondary ?? "", login };
     const load = liveDataLoaders[current];
     const data = load ? await load(context) : undefined;
     if (id !== renderId) return;
     const result = await view({ ...context, data });
     if (id === renderId) {
       main.innerHTML = result;
+      if (current === "workspace" && secondary === "chat") bindResearchChat(main);
       if (previous.length) restoreFormFields(previous);
       if (load) watchLiveView(id, view, context, load, data);
     }

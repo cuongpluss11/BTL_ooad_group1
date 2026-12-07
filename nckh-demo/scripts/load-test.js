@@ -35,7 +35,7 @@ export function setup() {
 
   const loginRes = http.post(
     `${BASE_URL}/api/v1/auth/login`,
-    JSON.stringify({ username: "sv01", password: __ENV.DEMO_PASSWORD || "Demo@123456" }),
+    JSON.stringify({ username: "24020052", password: __ENV.DEMO_PASSWORD || "Demo@123456" }),
     {
       headers: {
         "Content-Type": "application/json",

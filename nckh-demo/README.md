@@ -1,4 +1,4 @@
-# Cổng nghiên cứu sinh viên UET (`nckh-demo`)
+# Nghiên cứu khoa học UET (`nckh-demo`)
 
 ![Java](https://img.shields.io/badge/Java-21-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3.13-6DB33F?style=flat-square&logo=springboot&logoColor=white)
@@ -20,7 +20,7 @@
 | :--- | :--- | :--- |
 | **Ngôn ngữ & Build** | Java 21 (Eclipse Temurin), Maven 3.9 | Biên dịch, đóng gói `nckh-demo-1.0.0.jar`, chạy JUnit 5 / Mockito |
 | **Backend Framework** | Spring Boot `3.3.13` (`Web`, `Security`, `Data JPA`, `Mail`, `Actuator`) | REST API (15 controllers), xác thực phiên mờ + CSRF, SSE, gửi email, `/actuator/health` |
-| **Truy cập dữ liệu** | MySQL `8.0` (InnoDB, `utf8mb4`), HikariCP (`pool=30`), Flyway `10`, JDBC + JPA `@Version` | 27 bảng nghiệp vụ, khóa bi quan/lạc quan, migration `V1`–`V5`, trigger bất biến `audit_logs` |
+| **Truy cập dữ liệu** | MySQL `8.0` (InnoDB, `utf8mb4`), HikariCP (`pool=30`), Flyway `10`, JDBC + JPA `@Version` | 28 bảng, khóa bi quan/lạc quan, migration `V1`–`V10`, trigger bất biến `audit_logs` |
 | **Quét mã độc & Lưu trữ** | ClamAV (`clamav/clamav:stable`, cổng `3310`) + Local Storage (`SHA-256`) | Quét `zINSTREAM` fail-closed, kiểm tra magic bytes, đối soát checksum định kỳ |
 | **Tích hợp & Giả lập** | WireMock `3.13.2`, Mailpit `v1.27` | Giả lập `UniversityAPI` (`8091`), `FacultyAPI` (`8092`) và SMTP inbox (`8025`) |
 | **Giao diện Web** | HTML5, CSS3, Vanilla JavaScript (ES Modules), Fetch API, `EventSource` SSE | SPA phân vai trò (VI/EN), thu gọn sidebar, nhận thông báo & thu hồi phiên thời gian thực |
@@ -42,16 +42,23 @@ docker compose ps
 | **Cổng NCKH (Web + API)** | [http://localhost:8080](http://localhost:8080) | Giao diện người dùng & REST API `/api/v1/**` |
 | **Health check** | [http://localhost:8080/actuator/health](http://localhost:8080/actuator/health) | Trả về `{"status":"UP"}` khi hệ thống sẵn sàng |
 | **Mailpit (Email giả lập)** | [http://localhost:8025](http://localhost:8025) | Xem email thông báo, nhắc hạn, cảnh báo bảo mật |
-| **Mock Nhà trường** | `http://localhost:8091/university/students/24020001/academic` | WireMock trả dữ liệu học vụ chỉ đọc |
+| **Mock Nhà trường** | `http://localhost:8091/university/students/24020052/academic` | WireMock trả dữ liệu học vụ mô phỏng cho năm tài khoản nhóm |
 | **Mock Khoa** | `http://localhost:8092/faculty/sync` | WireMock nhận payload đồng bộ cuối ca |
 
-Lần chạy đầu, Compose sẽ tải image và đợi `mysql` (`--innodb-flush-log-at-trx-commit=1 --sync-binlog=1`) cùng `clamav` khỏe rồi mới khởi động `backend`. Flyway tự động chạy 05 bản migration:
+Lần chạy đầu, Compose tải image, đợi `mysql` và `clamav` sẵn sàng rồi khởi động `backend`. Flyway tự động áp dụng các migration `V1`–`V10`.
 
 - **V1**: Tạo 27 bảng nghiệp vụ InnoDB, khóa ngoại, ràng buộc chỉ tiêu, khóa duy nhất thành viên đang hoạt động (`uq_active_student_period`) và trigger chống `UPDATE`/`DELETE` trên `audit_logs`.
 - **V2**: Nạp 11 tài khoản mẫu, 6 đề tài và 5 đợt NCKH ở các giai đoạn khác nhau (tính theo giờ UTC+7 tại thời điểm chạy để demo song song mọi luồng).
 - **V3**: Bổ sung phạm vi hội đồng theo từng đơn phúc khảo (`appeal_id`, `round_scope`) và số phiên bản nộp báo cáo (`version_no`). Giữ nguyên 27 bảng.
 - **V4**: Cấu hình đợt hiện hành (`current_research_period`) và thông báo gắn theo đề tài (`research_topic_id`).
 - **V5**: Nạp 3 tham số cấu hình khóa đăng nhập động (`auth_max_failed_attempts`, `auth_failed_window_minutes`, `auth_lockout_minutes`) vào `system_configs`.
+- **V6**: Đổi tên ca mẫu thành `Ca đăng ký mẫu`.
+- **V7**: Dùng MSSV của năm thành viên làm tên đăng nhập sinh viên demo, thay nội dung sáu đề tài mẫu bằng các chủ đề LLM và giữ khóa chính của dữ liệu mẫu đã có.
+- **V8**: Thêm bảng `research_topic_messages` để lưu lịch sử trao đổi trong từng đề tài.
+- **V9**: Thêm đính kèm tin nhắn và liên kết giữa thông báo và tin nhắn.
+- **V10**: Nạp ba đề tài mẫu về mô hình hóa phần mềm (`NCKH-007`–`NCKH-009`).
+
+Khi cập nhật stack đang chạy, dùng `docker compose up -d --build` để áp dụng migration. Sau đó chạy `docker compose restart external-mock` để WireMock nạp cấu hình năm MSSV mới.
 
 ### Các lệnh vận hành thường dùng
 
@@ -88,13 +95,17 @@ Bấm **Đăng nhập → Tài khoản trình diễn** để điền nhanh tài 
 | Vai trò | Tài khoản | Luồng trên web |
 | :--- | :--- | :--- |
 | Mọi người dùng | Tất cả / Khách | Đăng nhập, tra cứu đề tài đã duyệt (`UC 2.1`–`2.2`) và gửi báo cáo lỗi (`UC 3.4`) |
-| Sinh viên | `sv01`, `sv02`, `sv03` | Hồ sơ, đồng bộ học vụ, đăng ký, nộp báo cáo, khiếu nại (`UC 2.3`–`2.6`), đặt lịch hẹn (`UC 2.16`) |
+| Sinh viên | `24020052`, `24020196`, `24020214`, `24020097`, `24020025` | Hồ sơ, đồng bộ học vụ, xem trước CV, đăng ký, nộp báo cáo, khiếu nại (`UC 2.3`–`2.6`), đặt lịch hẹn (`UC 2.16`) và trao đổi trong đề tài đã tham gia |
 | Giảng viên | `gv01`, `gv02` | Đề xuất, duyệt hồ sơ sinh viên, theo dõi báo cáo (`UC 2.7`–`2.9`), quản lý đề tài & lịch hẹn (`UC 2.17`–`2.18`) |
 | Thành viên Hội đồng | `hd01`, `hd02`, `hd03` | Duyệt đề tài, chấm nghiệm thu và chấm phúc khảo (`UC 2.10`–`2.12`) |
 | Trưởng khoa | `dean01` | Công bố lịch, phân công hội đồng (`UC 2.13`–`2.14`) và tổng hợp kết thúc đợt `SUMMARIZED` (`UC 3.23`) |
 | Quản trị viên | `admin01`, `admin02` | Ca đăng ký & đồng bộ Khoa (`UC 2.15`), tài khoản/RBAC/audit (`UC 2.19`), thông báo (`UC 3.3`/`3.16`), cấu hình động (`NFR 6`), xử lý báo cáo lỗi (`UC 3.27`) |
 
 `dean01` kiêm nhiệm vai trò giảng viên và hội đồng; `gv01`, `gv02` kiêm nhiệm hội đồng. Có thể dùng 2 cửa sổ trình duyệt độc lập để kiểm tra SSE thời gian thực giữa các vai trò. Nút cạnh tiêu đề thu gọn thanh điều hướng, bộ chọn **Tiếng Việt / English** chuyển ngôn ngữ tức thời.
+
+Để thử chat ngay với dữ liệu mẫu, đăng nhập `24020052`, vào **Đề tài của tôi** và mở **Sửa mô hình tối ưu do LLM sinh bằng phản hồi từ bộ giải**. Dùng `gv01` ở cửa sổ riêng để mở cùng đề tài qua **Đề tài hướng dẫn**, rồi chọn tab **Trao đổi đề tài**. Mỗi tin có thể đính kèm một tệp tối đa 10 MB. Nút **Xem trước** mở ảnh PNG/JPEG, PDF, phần chữ của DOCX/PPTX hoặc danh sách mục trong ZIP. Người nhận có thông báo trong hộp thư và toast khi đang mở ứng dụng. Tệp CV PDF, PNG hoặc JPEG đã tải lên có thể xem trực tiếp trong **Hồ sơ cá nhân**.
+
+Trang khách, xem trước CV, chat và dữ liệu mới được ghi trong phạm vi **mở rộng demo ngoài Assignment 03**. Giao diện tiếng Việt dùng tên **Nghiên cứu khoa học**, còn giao diện English dùng **Student Research Portal**. [Baseline Log 17](../baseline-logs/17-DEMO-IMPLEMENTATION-CHANGELOG.md)
 
 ---
 
@@ -145,7 +156,7 @@ docker compose -p nckh-qa down -v
 | `DS-07` | Outbox đẩy SSE `< 1s`, gửi email Mailpit và thu hồi thông báo tức thời |
 | `DS-08` | Đóng ca tự động, lỗi `503` retry, lỗi `422` chuyển `FAILED_INTERVENTION_REQUIRED` + cảnh báo Admin + retry giữ `idempotency_key` |
 | `DS-09` | Thu hồi phiên DB & đóng SSE tức thời khi khóa tài khoản, bảo vệ Admin hoạt động cuối cùng |
-| `DS-10` | Admin thấy `[MASKED]` ở nhật ký, trigger MySQL chặn `UPDATE`/`DELETE`, giữ đúng 27 bảng nghiệp vụ |
+| `DS-10` | Admin thấy `[MASKED]` ở nhật ký, trigger MySQL chặn `UPDATE`/`DELETE`, lược đồ có 28 bảng |
 | Mở rộng & B3 | Không gian nhóm (`workspace`), báo cáo/lịch hẹn, chuyển đợt hiện hành, `UC 3.4` & `UC 3.27`, `NFR 6` (`system_configs`), `UC 3.23` (`SUMMARIZED`) và **Startup Recovery B3** |
 
 ### 3. Đo tải SLA bằng Grafana `k6` (100–150 CCU)

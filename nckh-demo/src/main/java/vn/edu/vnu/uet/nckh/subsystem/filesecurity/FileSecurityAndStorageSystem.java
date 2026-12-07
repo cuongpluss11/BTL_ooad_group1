@@ -80,7 +80,12 @@ public class FileSecurityAndStorageSystem implements IFileSecurityAndStorageSyst
             attachments.markUnavailable(fileId);
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy tệp.");
         }
-        return new Download(str(stored, "original_file_name"), new FileSystemResource(path));
+        return new Download(str(stored, "original_file_name"), str(stored, "content_type"), new FileSystemResource(path));
+    }
+
+    @Override
+    public DocumentPreview previewChatDocument(Download file) {
+        return ChatDocumentPreview.read(file);
     }
 
     @Override

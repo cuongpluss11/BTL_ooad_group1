@@ -49,6 +49,7 @@ Dockerfile chép `pom.xml` và chạy `mvn -B dependency:go-offline` trước kh
 | --- | --- |
 | Khởi động và cấu hình | `NckhApplication.java`, `application.yml`, `Dockerfile`, `docker-compose.yml` và các cấu hình TLS, ClamAV mô phỏng. Spring Boot phục vụ API và tài nguyên web tĩnh. |
 | CSDL | Flyway `V1` tạo 27 bảng nghiệp vụ, khóa ngoại, khóa thành viên đang hoạt động và trigger bảo vệ nhật ký. `V2` nạp 11 tài khoản demo, 6 đề tài, 5 đợt và dữ liệu trình diễn. `V3` bổ sung phạm vi vòng phúc khảo và phiên bản báo cáo. `V4` thêm đợt hiện hành và thông báo theo đề tài. `V5` nạp 3 tham số động khóa đăng nhập vào `system_configs`. `V6` đổi tên ca mẫu thành `Ca đăng ký mẫu`. |
+| CSDL sau khi cập nhật demo | `V7` dùng 5 MSSV làm tên đăng nhập mẫu và thay nội dung 6 đề tài mẫu sang chủ đề LLM. `V8` thêm `research_topic_messages`, nâng tổng số bảng do ứng dụng tạo lên 28. `V9` bổ sung liên kết tệp và thông báo chat. `V10` nạp ba đề tài mô hình hóa phần mềm. |
 | API và phân quyền | Các lớp dưới `api/controller` nhận yêu cầu, các manager trong `service` kiểm tra nghiệp vụ. Xác thực DB với BCrypt, token phiên trong cookie, CSRF, kiểm tra quyền theo vai trò và theo đối tượng, nhật ký kiểm toán. |
 | Luồng sinh viên và giảng viên | Tra cứu đề tài, hồ sơ và đồng bộ học vụ, đề xuất, đăng ký, duyệt/hủy phân công, đặt hẹn, quản lý nhóm, tài liệu, thông báo, nộp và theo dõi báo cáo. |
 | Hội đồng và điều phối | Duyệt đề tài, công bố đợt, phân công hội đồng, chấm nghiệm thu, phúc khảo, ca đăng ký, quản lý tài khoản, nhật ký và thông báo chung. |
@@ -115,6 +116,55 @@ Thêm log 17 vào chỉ mục baseline và ghi quy tắc cập nhật trong `AGE
 - Tệp chính gồm `ScheduleAndCouncilApiController.java`, `ResearchPeriodDTO.java`, `ResearchTopicDB.java`, `ScheduleAndCouncilManager.java`, `static/js/{app,ui,research,oversight,messages-en}.js` và `scripts/check-demo.py`.
 - Maven chạy đạt 11/11 kiểm thử. Kiểm tra cú pháp JavaScript và Python thành công. Chromium với Spring Boot và MySQL riêng xác nhận trạng thái Việt/Anh, đóng thủ công trước hạn, cập nhật trên trang đang mở, ẩn nút đăng ký và đổi hồ sơ đang chờ sang đã từ chối. API công khai cũng trả đúng trạng thái khi tạo, hủy, mở tự động và đóng tự động. Bước `mvn package` dừng ở plugin đóng gói JAR do lỗi tải phụ thuộc từ Maven Central.
 
+### 4.9. 07/12/2026 UTC+7 — Hiện thực Form và View theo Assignment 03
+
+| Hạng mục | Thay đổi và tệp chính |
+| --- | --- |
+| Ánh xạ 21 Form/View | Tạo 20 mô-đun mang đúng tên Form UML trong `static/js/forms/`. `static/js/views/PeriodReportStatisticalView.js` hiện thực bảng tổng hợp đợt. Hai tài liệu trong `doc/` chứa liên kết tới mô-đun của đủ 19 UC và hai Form/View mở rộng. |
+| Điểm tích hợp | `research.js` và `oversight.js` khai báo ánh xạ route. `app.js` điều phối phiên, điều hướng, SSE và tải dữ liệu định kỳ. `TopicSearchForm` gọi `TopicRegistrationForm` ở trang chi tiết. `TopicSupervisionForm` gọi `TopicProposalForm`. `ResearchWorkspaceView` gọi `ReportSubmissionForm` ở tab báo cáo và các phần quản lý tài liệu, thông báo ở `TopicSupervisionForm`. |
+| Thành phần dùng chung | `HomeView`, `ResearchWorkspaceView` và `NotificationView` chứa các màn hình tổng hợp hoặc dùng chung. `components/` chứa bảng báo cáo, bảng lịch hẹn, biểu mẫu nhập điểm và phần trình bày đề tài. `api.js` và `ui.js` dùng chung thao tác multipart, xử lý JSON, trường ngày/số và liên kết tải tệp. |
+| Ảnh hưởng vận hành | Thay đổi nằm ở tài nguyên tĩnh Spring Boot. Các route, quyền hiển thị, nhãn Việt/Anh, payload API và cơ chế CSRF/idempotency dùng hợp đồng hiện có. Bản build ứng dụng đóng gói thêm các mô-đun ES, theo quy trình Docker Compose hiện có. |
+| Kiểm chứng | `node --check` đạt trên 35 mô-đun. Node VM so sánh HTML của 32 route và tab với phiên bản trước, kiểm tra giới hạn theo vai trò và các luồng đăng nhập, đăng ký, tải báo cáo, đề xuất, nhập điểm nghiệm thu và thông báo workspace với API mô phỏng. Đối chiếu đủ 19 UC, 21 Form/View và liên kết trong tài liệu. Chrome headless không khởi tạo được trang trong môi trường kiểm tra, nên kết quả đợt này ở mức mô-đun giao diện và API mô phỏng. |
+
+[Báo cáo kỹ thuật kiến trúc NCKH](../doc/BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md) · [Phân chia công việc thiết kế ca sử dụng](../doc/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md)
+
+### 4.10. 07/12/2026 UTC+7 — Trang khách, dữ liệu nhóm, xem trước CV và trao đổi đề tài
+
+**Mở rộng demo ngoài Assignment 03.** Phạm vi này được kiểm chứng theo demo. Các điểm tích hợp với xác thực, hồ sơ, workspace và dữ liệu mẫu dùng lại thành phần đã có. Nguồn truy vết của trang khách mới, preview CV và chat là mục này và mục 4.11.
+
+| Hạng mục | Thay đổi và tệp chính |
+| --- | --- |
+| Trang khách | Đổi tên hiển thị thành **Nghiên cứu khoa học**. `GuestLandingView.js` đưa `SignInForm.js` lên trang khách, dùng bố cục hai cột, tông xanh UET và liên kết công khai tới tra cứu, lịch và báo cáo lỗi. `index.html`, `app.js`, `app.css` và `messages-en.js` hỗ trợ giao diện khách và hiển thị song ngữ. |
+| Tài khoản và đề tài mẫu | `V7__group_demo_accounts_and_llm_topics.sql` chuyển ba tài khoản sinh viên mẫu sang MSSV 24020052, 24020196, 24020214 và thêm 24020097, 24020025. Sáu đề tài mẫu chuyển sang LLM trong tối ưu hóa toán học, đánh giá LLM và mô hình hóa yêu cầu. Khóa chính cũ giữ liên kết với các tình huống đã nạp. `mock-server/mappings/university.json`, `check-demo.py` và `load-test.js` dùng mã mới. |
+| Xem trước CV | `StudentProfileForm.js` mở PDF, PNG và JPEG trong hộp xem trước, cạnh nút tải xuống. `StudentProfileApiController` sử dụng cùng kiểm tra chủ tệp với đường tải xuống. `HttpFiles` sử dụng MIME đã được xác định khi quét. `SecurityConfig` cho phép nhúng cùng origin tại endpoint xem trước và giữ chính sách hiện có ở các route khác. |
+| Trao đổi đề tài | `ResearchChatView.js` thêm tab trao đổi cho giảng viên hướng dẫn và sinh viên thuộc đề tài. `ResearchWorkspaceApiController` và `ResearchWorkspaceManager` kiểm tra quyền theo đề tài. `ResearchTopicDB` đọc/ghi `research_topic_messages` do `V8__research_topic_messages.sql` tạo. Tin nhắn cập nhật mỗi 2,5 giây và có tải lịch sử. **Đề tài của tôi** hiển thị các nhóm đã tham gia khi thiếu đề tài trong đợt hiện hành. |
+| Vận hành | Build lại backend để Flyway áp dụng `V7` và `V8` trên volume hiện có. Khởi động lại `external-mock` trên stack đã chạy để WireMock nạp năm mã sinh viên. Tài khoản sinh viên demo dùng MSSV và mật khẩu demo chung. Tệp CV đã tải và dữ liệu người dùng liên kết qua các ID hiện có. |
+| Kiểm chứng | Maven đạt 11/11 kiểm thử. `node --check` đạt trên 37 mô-đun và Python kiểm tra cú pháp `check-demo.py` thành công. MySQL 8.4 độc lập áp dụng `V1`–`V8`, xác nhận 5 MSSV, 6 đề tài LLM, thành viên mẫu và 28 bảng. Kiểm tra Spring Boot xác nhận năm lượt đăng nhập/đồng bộ, xem trước CV đúng MIME và quyền, chặn người ngoài nhóm, gửi tin hai chiều và tải lịch sử. Chrome kiểm tra trang khách ở 1440 px và 390 px, đăng nhập bằng preset, mở hộp xem CV và nhận tin khi tab chat đang mở. |
+
+[Hướng dẫn chạy và tài khoản demo](../nckh-demo/README.md) · [Báo cáo kỹ thuật](../doc/BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md) · [Phân chia công việc](../doc/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md)
+
+### 4.11. 07/12/2026 UTC+7 — Tệp chat, thông báo tin nhắn và đề tài mô hình hóa phần mềm
+
+**Mở rộng demo ngoài Assignment 03.** Khi đối soát, dùng bộ 19 UC, 192 sơ đồ, sáu subsystem và 27 bảng cho baseline thiết kế. Các endpoint, DTO, giá trị enum, cột và bảng được liệt kê ở mục 4.10–4.11 có nguồn truy vết ở mã demo, migration và bài kiểm chứng dưới đây. Việc dùng lại subsystem và bảng lõi thể hiện điểm tích hợp của demo. Số bảng của ứng dụng sau `V10` là **28**, gồm 27 bảng baseline và một bảng mở rộng `research_topic_messages`. [Báo cáo kỹ thuật, mục 2.5 và 5.4](../doc/BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md) · [Phân chia công việc](../doc/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md)
+
+| Hạng mục | Thay đổi, ánh xạ và ảnh hưởng vận hành |
+| --- | --- |
+| Gửi tệp trong hội thoại | `ResearchChatView.js` gửi một tệp tối đa 10 MB, kèm chữ hoặc gửi riêng tệp. `POST /api/v1/workspaces/{id}/messages` giữ JSON cho tin chữ và thêm multipart gồm `file` và phần JSON `data` tùy chọn. `ResearchWorkspaceApiController` chuyển yêu cầu vào `ResearchWorkspaceManager`, lớp này kiểm tra quyền theo đề tài và dùng `IFileSecurityAndStorageSystem` với `CHAT_ATTACHMENT`. File Security kiểm dung lượng, định dạng thực và quét ClamAV. Ảnh PNG/JPEG hiển thị trực tiếp. PDF, DOCX, PPTX, ZIP có liên kết tải xuống. |
+| Lưu và đọc tệp | `ResearchTopicDB` nối tin nhắn với metadata tệp. `WorkspaceDTO.MessageDTO` có dữ liệu đính kèm tùy chọn gồm tên, MIME và kích thước. `GET /api/v1/workspaces/{id}/messages/{message}/file` kiểm tra cả đề tài lẫn ID tin. `HttpFiles` trả ảnh với MIME đã xác minh, `?download=true` dùng đường tải xuống. Tệp dùng volume hiện có và được dọn nếu giao dịch gửi bị rollback. |
+| Thông báo mới | `ResearchWorkspaceManager` lấy các tài khoản sinh viên thuộc nhóm và giảng viên phụ trách đang hoạt động, kiểm tra vai trò và bỏ người gửi. `INotificationSystem.sendResearchChatNotification()` ghi thông báo web, người nhận và outbox cùng giao dịch với tin nhắn. Worker SSE phát sau commit. `InteractionDB` lọc thông báo chat theo quyền đang có và loại chúng khỏi thông báo chung của đề tài. `NotificationDTO` có `research_chat_message_id`; `NotificationView.js` liên kết **Mở hội thoại**. `app.js` cập nhật số chưa đọc và hiện toast tin nhắn ngay khi người nhận đang đăng nhập. Trang hội thoại giữ polling để cập nhật dự phòng. |
+| Migration `V9` | Mở rộng `chk_att_type` với `CHAT_ATTACHMENT`. Thêm `research_topic_messages.attachment_file_id` và `notifications.research_chat_message_id` dạng nullable, có khóa ngoại. Khóa duy nhất của `research_chat_message_id` bảo đảm một bản ghi thông báo cho mỗi tin. Tin chữ và thông báo trước `V9` vẫn đọc được. Không phát thông báo hồi tố. |
+| Migration `V10` và tên theo ngôn ngữ | `V10__software_modeling_demo_topics.sql` nạp `NCKH-007` về biểu đồ trạng thái UML, `NCKH-008` về đối soát biểu đồ UML với LLM và `NCKH-009` về chuyển BPMN sang mô hình miền. Các đề tài gắn ca mẫu nếu ca còn mở hoặc sắp mở. `messages-en.js` dùng lại **Student Research Portal** trong English. Nhãn tiếng Việt là **Nghiên cứu khoa học**. |
+| Vận hành | Build lại backend để áp dụng `V9` và `V10` trên volume hiện có. Phần mở rộng dùng MySQL, ClamAV, SSE, outbox và thư mục tệp hiện tại. |
+| Kiểm chứng | Maven đạt 11/11 kiểm thử. Spring Boot và MySQL 8.4 cục bộ xác nhận ba đề tài mới, gửi ảnh riêng và tài liệu kèm chữ, chặn tệp sai định dạng, chặn người ngoài nhóm hoặc truy cập chéo đề tài, MIME/tải xuống và phân trang. Kiểm tra thông báo ở cả hai vai trò, SSE, đánh dấu đã đọc, loại người gửi và giữ luồng thông báo chung. Ca nâng cấp MySQL từ `V8` qua `V9`–`V10` giữ tin chữ cũ, thông báo cũ và trạng thái ca đã đóng. Chrome xác nhận chuyển ngôn ngữ, tải ảnh lên từ form, ảnh hiển thị, toast mới và mở hội thoại từ hộp thư. `scripts/check-demo.py` bổ sung các kịch bản hồi quy tương ứng. |
+
+### 4.12. 07/12/2026 UTC+7 — Xem trước tệp đính kèm trong chat
+
+**Mở rộng demo ngoài Assignment 03.** `ResearchChatView.js` thêm nút **Xem trước** cạnh **Tải tệp** cho các định dạng chat hỗ trợ. PNG/JPEG mở ảnh và PDF mở trình xem trong hộp thoại. DOCX và PPTX hiển thị phần chữ trích xuất. ZIP liệt kê các mục trong gói.
+
+`GET /api/v1/workspaces/{id}/messages/{message}/file/preview` đi qua `ResearchWorkspaceApiController` và `ResearchWorkspaceManager`, dùng cùng quyền với đường tải tệp. `HttpFiles` trả ảnh và PDF theo MIME đã xác định khi quét. `SecurityConfig` cho phép nhúng cùng origin ở đúng đường dẫn xem trước. File Security dùng `ChatDocumentPreview` để đọc XML với thực thể ngoài bị tắt, giới hạn 512 KiB XML mỗi phần, 12.000 ký tự mỗi phần, 20 slide hoặc 200 mục ZIP. Bản xem trước có nhãn nếu bị cắt theo giới hạn. Luồng này dùng bảng, volume và quyền tệp của `V9`.
+
+Maven đạt 11/11 kiểm thử. Spring Boot và MySQL kiểm tra tải và xem trước ảnh/PDF, trích chữ DOCX/PPTX, liệt kê ZIP và từ chối yêu cầu xem từ người ngoài nhóm. Chrome mở được từng dạng xem ngay trong hội thoại. Kịch bản tích hợp trong `scripts/check-demo.py` kiểm tra tiêu đề MIME, quyền và dữ liệu trả về. [Báo cáo kỹ thuật, mục 2.5](../doc/BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md) · [Kịch bản kiểm chứng](../nckh-demo/scripts/check-demo.py)
+
 ## 5. Cách cập nhật log khi sửa mã
 
 Mỗi đợt thay đổi mã hoặc cấu hình cần một mục mới trong phần 4, hoặc một dòng bổ sung vào mục đang thực hiện nếu cùng một thay đổi. Ghi ngày theo UTC+7, chức năng hoặc lỗi, tệp chính, ảnh hưởng đến bản build/dữ liệu và kết quả kiểm chứng thực tế. Khi có phụ thuộc, image, cổng hoặc migration mới, cập nhật thêm mục 2 hoặc 3. Có thể ghi mã commit khi đã tạo commit.
@@ -151,7 +201,7 @@ Mẫu ngắn cho mục tiếp theo
 4. **Tầng Persistence (`persistence/`):**
    - Toàn bộ truy vấn SQL tập trung trong 6 lớp: `UserDB`, `ResearchTopicDB`, `EvaluationDB`, `InteractionDB`, `AdminDB`, `AttachmentDB` (cùng `EvaluationRecordRepository` JPA cho `@Version`).
    - Các phương thức SQL thô trong `SqlStore` để `protected` — trình biên dịch sẽ báo lỗi ngay nếu lớp ngoài gói `persistence` gọi SQL trực tiếp.
-   - Giữ đúng **27 bảng nghiệp vụ** (kiểm tra tự động ở `DS-10`); không tạo bảng mới cho tham số cấu hình mà lưu trong `system_configs`.
+   - Baseline đối soát Assignment 03 có **27 bảng**. `DS-10` kiểm tra **28 bảng** của demo, tính thêm `research_topic_messages`. Tham số cấu hình tiếp tục lưu trong `system_configs`.
 5. **Tầng Subsystem (`subsystem/`):**
    - 6 facade `public` tương ứng 6 interface `I*System` (`UniversityDBSystem`, `FacultyManagementSystem`, `NotificationSystem`, `FileSecurityAndStorageSystem`, `BackgroundJobSchedulerSystem`, `AuditLogSystem`).
    - Mọi lớp trợ giúp bên trong (`*Adapter`, `*Client`, `*Worker`, `*Handler`, `*Policy`, `*Sanitizer`, `*Filter`, `*Registry`) để **package-private** (`Zero Public Internal Visibility`).

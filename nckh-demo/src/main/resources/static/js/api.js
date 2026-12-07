@@ -34,6 +34,18 @@ export function multipart(data, file) {
   return form;
 }
 
+export function requestMultipart(path, data, file, method = "POST", key = null) {
+  return api(path, { method, body: multipart(data, file), key });
+}
+
+export function parseJson(value, fallback) {
+  try {
+    return JSON.parse(value) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 export const get = (path) => api(path);
 export const post = (path, body) => api(path, { method: "POST", body });
 export const put = (path, body) => api(path, { method: "PUT", body });

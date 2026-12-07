@@ -2,10 +2,13 @@ package vn.edu.vnu.uet.nckh.persistence;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.math.BigDecimal;
+import java.sql.Statement;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.stereotype.Repository;
 
 @Repository
@@ -453,6 +456,51 @@ public class ResearchTopicDB extends SqlStore {
 
     public boolean member(String account, String topic) {
         return count("SELECT COUNT(*) FROM student_period_memberships WHERE student_id=? AND topic_id=? AND is_active", account, topic) > 0;
+    }
+
+    public List<Map<String, Object>> findMessages(String topicId, long before) {
+        return list("""
+            SELECT m.message_id,m.sender_id,a.full_name AS sender_name,m.body,m.sent_at,
+                f.original_file_name,f.content_type,f.size_bytes
+            FROM research_topic_messages m JOIN accounts a ON a.account_id=m.sender_id
+            LEFT JOIN attachment_metadata f ON f.file_id=m.attachment_file_id
+              AND f.scan_status='CLEAN' AND f.storage_status='AVAILABLE'
+            WHERE m.topic_id=? AND m.message_id<? ORDER BY m.message_id DESC LIMIT 50
+            """, topicId, before);
+    }
+
+    public long insertMessage(String topicId, String senderId, String body, String fileId) {
+        var key = new GeneratedKeyHolder();
+        jdbc.update(connection -> {
+            var insert = connection.prepareStatement("""
+                INSERT INTO research_topic_messages(topic_id,sender_id,body,attachment_file_id) VALUES(?,?,?,?)
+                """, Statement.RETURN_GENERATED_KEYS);
+            insert.setString(1, topicId);
+            insert.setString(2, senderId);
+            insert.setString(3, body);
+            insert.setString(4, fileId);
+            return insert;
+        }, key);
+        return Objects.requireNonNull(key.getKey()).longValue();
+    }
+
+    public String findMessageAttachmentId(String topicId, long messageId) {
+        return (String) one("""
+            SELECT attachment_file_id FROM research_topic_messages
+            WHERE topic_id=? AND message_id=? AND attachment_file_id IS NOT NULL
+            """, topicId, messageId).get("attachment_file_id");
+    }
+
+    public List<String> findChatRecipients(String topicId, String senderId) {
+        return strings("""
+            SELECT DISTINCT a.account_id FROM (
+                SELECT supervisor_id AS account_id,'LECTURER' AS role_code FROM research_topics WHERE topic_id=?
+                UNION ALL
+                SELECT student_id,'STUDENT' FROM student_period_memberships WHERE topic_id=? AND is_active
+            ) participants JOIN accounts a USING(account_id) JOIN account_roles ar USING(account_id)
+            JOIN roles r ON r.role_id=ar.role_id AND r.role_code=participants.role_code
+            WHERE a.status='ACTIVE' AND a.account_id<>?
+            """, topicId, topicId, senderId);
     }
 
     public boolean isStudentSupervisedBy(String studentId, String lecturerId) {

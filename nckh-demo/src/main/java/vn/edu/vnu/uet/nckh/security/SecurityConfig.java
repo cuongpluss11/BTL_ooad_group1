@@ -19,6 +19,7 @@ import org.springframework.security.web.authentication.AnonymousAuthenticationFi
 import org.springframework.security.web.context.NullSecurityContextRepository;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
+import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 import vn.edu.vnu.uet.nckh.persistence.UserDB;
 
 @Configuration
@@ -44,12 +45,19 @@ class SecurityConfig {
         var csrf = new CookieCsrfTokenRepository();
         csrf.setHeaderName("X-CSRF-TOKEN");
         csrf.setCookieCustomizer(cookie -> cookie.path("/").secure(secure).sameSite("Lax"));
+        var cvPreview = new AntPathRequestMatcher("/api/v1/profile/cv/*/preview", "GET");
+        var chatPreview = new AntPathRequestMatcher("/api/v1/workspaces/*/messages/*/file/preview", "GET");
         return http
             .sessionManagement(c -> c.disable())
             .securityContext(c -> c.securityContextRepository(new NullSecurityContextRepository()))
             .requestCache(c -> c.disable()).formLogin(c -> c.disable()).httpBasic(c -> c.disable()).logout(c -> c.disable())
-            .headers(c -> c.contentSecurityPolicy(p ->
-                p.policyDirectives("default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'")))
+            .headers(c -> c.frameOptions(frame -> frame.disable()).addHeaderWriter((request, response) -> {
+                boolean preview = cvPreview.matches(request) || chatPreview.matches(request);
+                response.setHeader("X-Frame-Options", preview ? "SAMEORIGIN" : "DENY");
+                response.setHeader("Content-Security-Policy", preview
+                    ? "script-src 'none'; base-uri 'none'; frame-ancestors 'self'; form-action 'none'"
+                    : "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
+            }))
             .csrf(c -> c.csrfTokenRepository(csrf).csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler()))
             .authorizeHttpRequests(c -> c
                 .dispatcherTypeMatchers(DispatcherType.ASYNC, DispatcherType.ERROR).permitAll()
