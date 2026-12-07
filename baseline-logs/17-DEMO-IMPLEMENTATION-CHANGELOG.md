@@ -280,6 +280,8 @@ Sửa mã cùng đợt:
 
 Kiểm chứng: plugin xuất đủ 10 ảnh, lưu `.vpp`; đã xem cả 10 ảnh. Đối chiếu tự động: không thông điệp nào thiếu thao tác khớp tên và số tham số; ngoại lệ giống UC 2.5, 2.9 (thông điệp HTTP ở 4a, 5a; lời gọi qua `SecurityFilterChain` ở 2a, 5a; lớp dữ liệu không có đường đời ở 3b, 5b). Chưa mở `.vpp` bằng giao diện Visual Paradigm. Mã: `mvn -B test` trong container Maven 3.9 / Temurin 21 đạt 11/11; `check-demo.py --project nckh-qa` trên stack QA mới (cổng 8180) đạt toàn bộ kịch bản; đã xóa stack và volume QA sau khi chạy. Hình 2.16.5a lớn hơn 25 megapixel nên cần bản thu nhỏ nếu chèn vào Google Docs.
 
+`Hinh_2_16_5a_docs.png` là bản thu nhỏ 4600x5215 của Hình 2.16.5a để chèn vào Google Docs (giới hạn 25 megapixel); ảnh gốc giữ nguyên.
+
 ## 5. Cách cập nhật log khi sửa mã
 
 Mỗi đợt thay đổi mã hoặc cấu hình cần một mục mới trong phần 4, hoặc một dòng bổ sung vào mục đang thực hiện nếu cùng một thay đổi. Ghi ngày theo UTC+7, chức năng hoặc lỗi, tệp chính, ảnh hưởng đến bản build/dữ liệu và kết quả kiểm chứng thực tế. Khi có phụ thuộc, image, cổng hoặc migration mới, cập nhật thêm mục 2 hoặc 3. Có thể ghi mã commit khi đã tạo commit.
