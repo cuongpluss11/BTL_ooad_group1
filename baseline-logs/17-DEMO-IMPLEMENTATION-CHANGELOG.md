@@ -282,6 +282,35 @@ Kiểm chứng: plugin xuất đủ 10 ảnh, lưu `.vpp`; đã xem cả 10 ản
 
 `Hinh_2_16_5a_docs.png` là bản thu nhỏ 4600x5215 của Hình 2.16.5a để chèn vào Google Docs (giới hạn 25 megapixel); ảnh gốc giữ nguyên.
 
+### 4.19. 07/12/2026 UTC+7 — Sơ đồ thiết kế UC 2.18 dựng bằng Visual Paradigm (Hoàng Xuân Lực)
+
+Gồm tài liệu Thiết kế ca sử dụng và hai sửa đổi mã xử lý lịch hẹn; cấu hình, phụ thuộc, cổng và migration giữ nguyên. Gồm đủ 10 hình 2.18.1a đến 2.18.5b (a: tuần tự, b: VOPC) của UC Quản lý lịch hẹn. Hình do plugin [Ucd218Plugin.java](../doc/ucd-2.18/vp-plugin/src/Ucd218Plugin.java) dựng trong Visual Paradigm CE 18.1, lưu tại [UC2.18-Quan-ly-lich-hen.vpp](../doc/ucd-2.18/UC2.18-Quan-ly-lich-hen.vpp), ảnh xuất ở `doc/ucd-2.18/png/`. Plugin chỉ dùng khi vẽ (thư mục plugin `nckh.ucd218`).
+
+So với hình mẫu ở Log `10d` (chỉnh theo hành vi của mã):
+
+- Thêm luồng xem lịch hẹn vào hình tuần tự; danh sách trả lịch ở mọi trạng thái (cần để hủy lịch đã xác nhận), mới nhất trước, tối đa 100.
+- Thứ tự xử lý: đọc lịch hẹn và kiểm tra đúng giảng viên (403) trước, rồi khóa hai tài khoản, rồi khóa bản ghi lịch hẹn. Mẫu chỉ khóa bản ghi và kiểm tra quyền sau khi khóa.
+- Giờ hẹn đã qua trả 409 khi xác nhận hoặc hủy (từ chối vẫn được), lý do trống trả 400 (mẫu ghi 422). Kiểm tra giờ và trạng thái chạy trước kiểm tra lý do.
+- `existsConfirmedOverlap` nhận sinh viên, giảng viên, giờ bắt đầu và kết thúc (mẫu: `lecturerId`, `scheduledAt`).
+- Đặt hoặc hủy lịch nhắc chạy trước khi lưu trạng thái mới (mẫu: sau).
+- Thêm ghi nhật ký `recordImmutableLog` sau mỗi quyết định và `recordRejectedLog` khi bị 403 (mẫu không có).
+- `Appointment` dùng `startTime`, `endTime`, `scheduleVersion` như bảng dữ liệu.
+- Hình 1a dùng `rejectAppointment` và `cancelAppointment` riêng (mẫu có thông điệp `rejectOrCancelAppointment` không nằm trong lớp nào).
+- Sinh viên cũng hủy được lịch đã xác nhận trong mã; UC này chỉ vẽ tác nhân Giảng viên.
+
+Tên trên hình khác tên trong mã (tên hình -> tên mã): `getPendingAppointments` -> `list` (service), `supervision` (controller); `confirmAppointment`, `rejectAppointment`, `cancelAppointment` -> `decide`; `postConfirm`, `postReject`, `postCancel` -> `decide` (controller); `findAppointmentsByLecturerAndStatus` -> `findAppointmentsByParticipant`; `findAppointmentById` -> `findAppointmentParticipants`; `saveAppointment` -> `updateAppointmentDecision`; `markConfirmed`, `markRejectedOrCancelled` -> đổi `newStatus` trong `decide`; `findByIdForUpdate` -> `lock`; `scheduleAppointmentReminder`, `cancelAppointmentReminder` -> `schedule`, `cancel`; `sendUserNotification` -> `sendLinked`; `recordImmutableLog` -> `record`. Endpoint theo thiết kế (mã dùng `/api/v1/appointments/supervision` và `/api/v1/appointments/{id}/{action}`); thành công là 200 `AppointmentDTO` theo thiết kế, mã trả 200 không có nội dung.
+
+Sửa mã cùng đợt:
+
+- [AppointmentCoordinator.java](../nckh-demo/src/main/java/vn/edu/vnu/uet/nckh/service/AppointmentCoordinator.java): thông báo xác nhận, từ chối, hủy ghi giờ bắt đầu và kết thúc (`HH:mm dd/MM/yyyy`), từ chối và hủy kèm lý do (trước đó: giờ dạng ISO khi xác nhận, chỉ có lý do khi từ chối hoặc hủy).
+- Cùng tệp: yêu cầu `PENDING` đã quá giờ từ chối được để đóng lại; xác nhận và hủy sau giờ hẹn vẫn trả 409.
+- [AppointmentTable.js](../nckh-demo/src/main/resources/static/js/components/AppointmentTable.js): ẩn nút "Xác nhận" khi giờ hẹn đã qua.
+- [check-demo.py](../nckh-demo/scripts/check-demo.py): thêm kiểm tra nội dung thông báo và từ chối yêu cầu quá giờ.
+
+Ảnh hưởng vận hành: cần build lại image backend; dữ liệu giữ nguyên, yêu cầu quá giờ cũ còn `PENDING` đến khi giảng viên từ chối.
+
+Kiểm chứng: plugin xuất đủ 10 ảnh, lưu `.vpp`; đã xem cả 10 ảnh. Đối chiếu tự động: không thông điệp nào thiếu thao tác khớp tên và số tham số; ngoại lệ giống UC 2.5, 2.9, 2.16 (thông điệp HTTP ở 4a, 5a; lời gọi qua `SecurityFilterChain` ở 2a, 5a; lớp dữ liệu `Account` không có đường đời ở 3b, 5b). Chưa mở `.vpp` bằng giao diện Visual Paradigm. Mã: `mvn -B test` trong container Maven 3.9 / Temurin 21 đạt 11/11; `check-demo.py --project nckh-qa` trên stack QA mới (cổng 8180) đạt toàn bộ kịch bản; gọi `renderAppointmentsTable` trên stack đó: lịch tương lai có "Xác nhận" và "Từ chối", lịch đã qua chỉ có "Từ chối". Đã xóa stack và volume QA. Hình 2.18.5a lớn hơn 25 megapixel nên cần bản thu nhỏ nếu chèn vào Google Docs.
+
 ## 5. Cách cập nhật log khi sửa mã
 
 Mỗi đợt thay đổi mã hoặc cấu hình cần một mục mới trong phần 4, hoặc một dòng bổ sung vào mục đang thực hiện nếu cùng một thay đổi. Ghi ngày theo UTC+7, chức năng hoặc lỗi, tệp chính, ảnh hưởng đến bản build/dữ liệu và kết quả kiểm chứng thực tế. Khi có phụ thuộc, image, cổng hoặc migration mới, cập nhật thêm mục 2 hoặc 3. Có thể ghi mã commit khi đã tạo commit.
