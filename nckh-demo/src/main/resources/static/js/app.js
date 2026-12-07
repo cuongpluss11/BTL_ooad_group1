@@ -5,6 +5,7 @@ import { bindSignInForm, openSignInForm } from "./forms/SignInForm.js";
 import { renderGuestLanding } from "./views/GuestLandingView.js";
 import { bindResearchChat } from "./views/ResearchChatView.js";
 import { renderHome, loadHome } from "./views/HomeView.js";
+import { notificationTarget } from "./views/NotificationView.js";
 import { researchViews } from "./research.js";
 import { oversightViews } from "./oversight.js";
 
@@ -29,9 +30,29 @@ const liveDataLoaders = {
   home: loadHome,
   periods: () => get("/periods/current"),
   topics: ({ arg }) => Promise.all([get("/topics?" + new URLSearchParams(arg)), get("/periods")]),
-  topic: ({ arg }) => get("/topics/" + url(arg)),
+  topic: async ({ arg }) => {
+    const detail = await get("/topics/" + url(arg));
+    const eligibility = has("STUDENT") && detail.is_registration_open && detail.status === "APPROVED"
+      ? await get("/registrations/topics/" + url(arg) + "/eligibility") : null;
+    return { ...detail, eligibility };
+  },
   registrations: () => get("/registrations"),
   applicants: () => get("/registrations/applicants"),
+  reports: () => get("/reports/groups"),
+  workspace: ({ arg }) => get("/workspaces/" + url(arg)),
+  supervision: () => Promise.all([get("/topics/supervision"), get("/periods")]),
+  tracking: () => get("/reports/tracking"),
+  booking: () => Promise.all([get("/appointments"), get("/reports/groups")]),
+  appointments: () => get("/appointments/supervision"),
+  approvals: () => get("/evaluations/pending"),
+  defense: () => get("/evaluations/assigned"),
+  review: () => get("/appeals/assigned"),
+  appeals: () => Promise.all([get("/appeals"), get("/reports/groups")]),
+  councils: ({ arg }) => get("/councils/candidates?type=" + (arg === "APPEAL" ? "APPEAL" : "DEFENSE")),
+  errorReports: ({ arg }) => {
+    const status = new URLSearchParams(arg).get("status");
+    return get("/admin/error-reports" + (status ? "?status=" + url(status) : ""));
+  },
   shifts: () => Promise.all([get("/admin/shifts"), get("/periods"), get("/admin/faculty-sync")])
 };
 const accountActions = document.querySelector("#account-actions");
@@ -143,9 +164,11 @@ function navigation(current, arg) {
   if (focusedRoute) nav.querySelector('[data-route="' + focusedRoute + '"]')?.focus({ preventScroll: true });
 }
 
-function loadStudentTopic() {
+async function loadStudentTopic(afterEvent = false) {
   const actor = state.actor;
-  studentTopicRequest ??= get("/workspaces/current").then(topic => {
+  if (afterEvent && studentTopicRequest) await studentTopicRequest.catch(() => {});
+  if (state.actor !== actor) return false;
+  studentTopicRequest ??= get("/workspaces/shortcut").then(topic => {
     if (state.actor !== actor) return false;
     const changed = studentTopic?.topic_id !== topic?.topic_id || studentTopic?.topic_code !== topic?.topic_code ||
       studentTopic?.title !== topic?.title;
@@ -155,6 +178,14 @@ function loadStudentTopic() {
     if (state.actor === actor) studentTopicRequest = undefined;
   });
   return studentTopicRequest;
+}
+
+async function syncStudentShortcut(afterEvent = false) {
+  if (!has("STUDENT")) return;
+  if (await loadStudentTopic(afterEvent).catch(() => false)) {
+    const [path, arg] = route();
+    navigation(path, arg);
+  }
 }
 
 function accountHeader() {
@@ -200,37 +231,37 @@ async function updateInbox() {
   }
 }
 
+async function syncSessionPanels(afterEvent = false) {
+  const [inbox] = await Promise.all([updateInbox(), syncStudentShortcut(afterEvent)]);
+  if (inbox && route()[0] === "notifications" && !dialog.open) await render();
+  return inbox;
+}
+
 function startStream() {
   stream?.close();
   if (!state.actor) return;
   stream = new EventSource("/api/v1/notifications/stream");
-  stream.addEventListener("ready", updateInbox);
+  stream.addEventListener("ready", () => syncSessionPanels(true));
   stream.addEventListener("notification", async (event) => {
-    const inbox = await updateInbox();
+    const inbox = await syncSessionPanels(true);
     if (!inbox) return;
     const notification = inbox.find(row => row.notification_id === event.data);
+    if (!notification) return;
+    const target = notificationTarget(notification);
     if (notification?.research_chat_message_id) {
       const [path, arg, tab] = route();
-      if (path === "notifications") await render();
       if (path === "workspace" && arg === url(notification.research_topic_id) && tab === "chat") {
         main.querySelector("[data-chat-endpoint]")?.dispatchEvent(new Event("research-chat-notification"));
       }
-      toast(t("Bạn vừa nhận một tin nhắn mới."));
-      return;
     }
-    const changed = has("STUDENT") && await loadStudentTopic().catch(() => false);
-    const [path, arg, tab] = route();
-    if (path === "notifications" || (path === "workspace" && (changed || tab === "announcements")) ||
-      (path === "reports" && changed)) await render();
-    else if (changed) navigation(path, arg);
-    if (notification) toast(t("Bạn vừa nhận một thông báo mới."));
+    const chat = notification.research_chat_message_id;
+    toast(t(chat ? "Bạn vừa nhận một tin nhắn mới." : "Bạn vừa nhận một thông báo mới."), false, {
+      href: target, label: t(chat ? "Mở hội thoại" : target.startsWith("#notifications/") ? "Xem nội dung" : "Mở mục liên quan")
+    });
   });
-  stream.addEventListener("revoked", async () => {
-    await updateInbox();
-    if (location.hash === "#notifications" || /^#workspace\/[^/]+\/announcements$/.test(location.hash)) await render();
-  });
+  stream.addEventListener("revoked", () => syncSessionPanels(true));
   stream.addEventListener("session-ended", () => endSession(t("Phiên đăng nhập đã được thu hồi.")));
-  stream.addEventListener("error", updateInbox);
+  stream.addEventListener("error", () => syncSessionPanels());
 }
 
 async function endSession(message) {
@@ -284,12 +315,18 @@ function watchLiveView(id, view, context, load, initialData) {
       const fields = [...main.querySelectorAll(formFieldSelector)];
       const focused = fields.indexOf(document.activeElement);
       resetActions();
-      main.innerHTML = view({ ...context, data });
+      const content = view({ ...context, data });
+      main.innerHTML = content;
       restoreFormFields(fields, focused);
+      updateUnreadIndicator();
       snapshot = next;
     } catch (error) {
       if (id === renderId && error instanceof ApiError && error.status === 401 && state.actor)
         await endSession(t("Phiên đăng nhập đã hết hạn."));
+      else if (id === renderId && error.status === 403 && route()[0] === "workspace" && has("STUDENT")) {
+        await syncStudentShortcut(true);
+        if (id === renderId) location.hash = "#reports";
+      }
     } finally {
       if (id === renderId) liveRefreshTimer = setTimeout(poll, 5000);
     }
@@ -301,8 +338,8 @@ async function render({ retainFormFields = false } = {}) {
   const id = ++renderId;
   clearTimeout(liveRefreshTimer);
   const previous = retainFormFields ? [...main.querySelectorAll(formFieldSelector)] : [];
-  let [path, arg, secondary] = route();
-  let current = views[path] ? path : "home";
+  const [path, arg, secondary] = route();
+  const current = views[path] ? path : "home";
   openMenu(false);
   const guestLanding = current === "home" && !state.actor;
   shell.classList.toggle("guest-shell", guestLanding);
@@ -324,26 +361,10 @@ async function render({ retainFormFields = false } = {}) {
     return;
   }
   try {
-    if (current === "reports") {
-      await loadStudentTopic();
-      if (id !== renderId) return;
-      if (studentTopic) {
-        current = "workspace";
-        arg = url(studentTopic.topic_id);
-        secondary = "";
-        history.replaceState(history.state, "", "#workspace/" + arg);
-      }
-      navigation(current, arg);
-    } else if (has("STUDENT")) {
-      loadStudentTopic().then(changed => {
-        if (changed && id === renderId) navigation(current, arg);
-      }).catch(() => {
-        // The course shortcut can fall back to the dedicated page if its lookup fails.
-      });
-    }
+    syncStudentShortcut();
     const view = views[current];
     const context = { arg: arg ? decodeURIComponent(arg) : "", secondary: secondary ?? "", login };
-    const load = liveDataLoaders[current];
+    const load = current === "notifications" ? () => get("/notifications") : liveDataLoaders[current];
     const data = load ? await load(context) : undefined;
     if (id !== renderId) return;
     const result = await view({ ...context, data });
@@ -351,7 +372,8 @@ async function render({ retainFormFields = false } = {}) {
       main.innerHTML = result;
       if (current === "workspace" && secondary === "chat") bindResearchChat(main);
       if (previous.length) restoreFormFields(previous);
-      if (load) watchLiveView(id, view, context, load, data);
+      updateUnreadIndicator();
+      if (load && !(current === "workspace" && secondary === "chat")) watchLiveView(id, view, context, load, data);
     }
   } catch (error) {
     if (id !== renderId) return;
@@ -366,6 +388,14 @@ window.addEventListener("hashchange", () => {
   render();
   main.focus({ preventScroll: true });
 });
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && state.actor) syncSessionPanels(true);
+});
+setInterval(() => {
+  if (document.hidden || !state.actor) return;
+  syncStudentShortcut();
+  if (stream?.readyState !== EventSource.OPEN) updateInbox();
+}, 5000);
 try { state.actor = await get("/auth/me"); } catch (error) {
   if (!(error instanceof ApiError && error.status === 401)) toast(error.message, true);
 }

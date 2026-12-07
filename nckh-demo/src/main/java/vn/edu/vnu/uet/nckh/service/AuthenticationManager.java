@@ -81,8 +81,8 @@ public class AuthenticationManager {
     }
 
     private void alert(String ip, LockoutPolicy policy) {
-        notify.send(null,db.activeWithRole("ADMIN"),"Cảnh báo đăng nhập",
+        notify.sendLinked(null,db.activeWithRole("ADMIN"),"Cảnh báo đăng nhập",
             "Phát hiện %d lần đăng nhập sai trong %d phút từ %s. Tạm khóa %d phút."
-                .formatted(policy.maxAttempts(), policy.windowMinutes(), ip, policy.lockoutMinutes()),"BOTH");
+                .formatted(policy.maxAttempts(), policy.windowMinutes(), ip, policy.lockoutMinutes()),"BOTH", "#audit");
     }
 }

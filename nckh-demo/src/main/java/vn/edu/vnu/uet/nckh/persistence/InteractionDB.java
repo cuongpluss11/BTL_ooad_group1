@@ -55,11 +55,11 @@ public class InteractionDB extends SqlStore {
 
     // --- Notifications & Outbox ---
     public void saveNotification(String notificationId, String senderId, String title, String content, String channel,
-                                 String topicId, Long chatMessageId) {
+                                 String topicId, Long chatMessageId, String target) {
         run("""
-            INSERT INTO notifications(notification_id,sender_id,title,content,notification_type,research_topic_id,research_chat_message_id)
-            VALUES(?,?,?,?,?,?,?)
-            """, notificationId, senderId, title, content, channel, topicId, chatMessageId);
+            INSERT INTO notifications(notification_id,sender_id,title,content,notification_type,research_topic_id,research_chat_message_id,target_path)
+            VALUES(?,?,?,?,?,?,?,?)
+            """, notificationId, senderId, title, content, channel, topicId, chatMessageId, target);
     }
 
     public void saveNotificationRecipient(String recipientId, String notificationId, String accountId, String webStatus, String emailStatus) {
@@ -85,7 +85,7 @@ public class InteractionDB extends SqlStore {
 
     public List<Map<String,Object>> findInboxByAccount(String accountId) {
         return list("""
-            SELECT n.notification_id,n.title,n.content,n.sent_at,r.read_at,n.research_topic_id,n.research_chat_message_id FROM notifications n
+            SELECT n.notification_id,n.title,n.content,n.sent_at,r.read_at,n.research_topic_id,n.research_chat_message_id,n.target_path FROM notifications n
             JOIN notification_recipients r USING(notification_id)
             WHERE r.account_id=? AND n.is_revoked=FALSE AND n.notification_type<>'EMAIL'
             AND (n.research_topic_id IS NULL OR EXISTS(

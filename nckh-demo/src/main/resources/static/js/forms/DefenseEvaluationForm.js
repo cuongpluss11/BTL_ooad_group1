@@ -4,8 +4,7 @@ import { h, url, date, badge, page, table, inline, action, modal, empty, downloa
 import { renderScoreAction } from "../components/EvaluationScoreForm.js";
 import { topicHeading } from "../components/topicDisplay.js";
 
-export async function renderDefenseEvaluation() {
-  const rows = await get("/evaluations/assigned");
+export function renderDefenseEvaluation({ data: rows }) {
   return page(t("Chấm nghiệm thu"), t("Đề tài được chốt điểm sau khi tất cả thành viên được phân công đã chấm.")) +
     table([t("Đề tài"), t("Trạng thái"), t("Lịch bảo vệ"), t("Phiếu của tôi"), t("Thao tác")], rows.map(row => [
       topicHeading(row), badge(row.status), date(row.defense_time ?? row.defense_date) + '<br>' + h(row.defense_room_or_link ?? ""),

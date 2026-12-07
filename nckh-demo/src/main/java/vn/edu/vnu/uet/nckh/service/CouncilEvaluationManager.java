@@ -45,8 +45,8 @@ public class CouncilEvaluationManager {
         require(LocalDateTime.now(clock).isBefore(time(period, "approval_end_date")), HttpStatus.CONFLICT, "Đã quá hạn phê duyệt.");
         String rejection = approved ? null : text(reason, 1000, "Lý do");
         topics.updateTopicDecision(topicId, (approved ? TopicStatusEnum.APPROVED : TopicStatusEnum.REJECTED).name(), approved, rejection);
-        notify.send(actor, List.of(str(topic, "supervisor_id")), approved ? "Đề tài đã được phê duyệt" : "Đề tài bị từ chối",
-            approved ? str(topic, "title") : rejection, "BOTH");
+        notify.sendLinked(actor, List.of(str(topic, "supervisor_id")), approved ? "Đề tài đã được phê duyệt" : "Đề tài bị từ chối",
+            approved ? str(topic, "title") : rejection, "BOTH", "#supervision");
         audit.record(actor, approved ? "TOPIC_APPROVED" : "TOPIC_REJECTED", "ResearchTopic", topicId, Map.of("coreLocked", approved));
     }
 

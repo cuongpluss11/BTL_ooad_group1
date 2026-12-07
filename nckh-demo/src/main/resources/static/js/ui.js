@@ -76,13 +76,20 @@ export function onRefresh(handler) { refreshPage = handler; }
 export function refresh() { return refreshPage?.(); }
 export function resetActions() { pageActions.clear(); active = pageActions; }
 
-export function toast(message, error = false) {
+export function toast(message, error = false, link) {
   const node = document.querySelector("#toast");
   node.textContent = message;
+  if (link) {
+    const anchor = document.createElement("a");
+    anchor.href = link.href;
+    anchor.textContent = link.label;
+    anchor.addEventListener("click", () => { node.hidden = true; });
+    node.append(" ", anchor);
+  }
   node.dataset.error = String(error);
   node.hidden = false;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { node.hidden = true; }, 4200);
+  toastTimer = setTimeout(() => { node.hidden = true; }, link ? 8000 : 4200);
 }
 
 function register(callback) {
@@ -112,8 +119,8 @@ export const dateField = (label, name, required = true) => field(label, name, { 
 export const numberField = (label, name, value, min, max, required = true) =>
   field(label, name, { type: "number", value, min, max, required });
 
-export function textarea(label, name, value = "", required = true) {
-  return '<label class="field"><span>' + h(label) + '</span><textarea name="' + h(name) + '" maxlength="10000"' +
+export function textarea(label, name, value = "", required = true, max = 10000) {
+  return '<label class="field"><span>' + h(label) + '</span><textarea name="' + h(name) + '" maxlength="' + h(max) + '"' +
     (required ? " required" : "") + ">" + h(value) + "</textarea></label>";
 }
 

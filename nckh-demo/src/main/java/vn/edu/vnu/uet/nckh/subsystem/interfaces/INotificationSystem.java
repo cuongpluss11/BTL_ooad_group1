@@ -7,6 +7,7 @@ import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 public interface INotificationSystem {
     String sendUserNotification(String sender, Collection<String> recipients, String title, String content, String channel);
+    String sendLinked(String sender, Collection<String> recipients, String title, String content, String channel, String target);
     String broadcastNotification(String sender, Collection<String> recipients, String title, String content, String channel);
     void revokeNotification(String actor, String notificationId);
     void markAsRead(String account, String notificationId);

@@ -3,8 +3,7 @@ import { get, requestMultipart } from "../api.js";
 import { h, url, date, badge, page, info, table, action, modal, form, textarea, select, upload,
   inputValues, done, description } from "../ui.js";
 
-export async function renderGradeAppealSubmission() {
-  const [rows, groups] = await Promise.all([get("/appeals"), get("/reports/groups")]);
+export function renderGradeAppealSubmission({ data: [rows, groups] }) {
   const eligible = groups.filter(row => row.status === "EVALUATED");
   const button = eligible.length ? action(t("Gửi khiếu nại"), () => modal(t("Chọn đề tài cần phúc khảo"), () => form(
     select(t("Đề tài"), "topic", eligible.map(row => [row.topic_id, row.title])), t("Kiểm tra thời hạn"), async (element) => {

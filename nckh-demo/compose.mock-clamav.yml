@@ -6,7 +6,7 @@ services:
       mysql:
         condition: service_healthy
       external-mock:
-        condition: service_started
+        condition: service_healthy
       mailpit:
         condition: service_started
   clamav:

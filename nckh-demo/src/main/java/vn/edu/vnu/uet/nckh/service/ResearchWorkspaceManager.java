@@ -1,10 +1,15 @@
 package vn.edu.vnu.uet.nckh.service;
 
+import java.time.Clock;
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import vn.edu.vnu.uet.nckh.domain.enums.PeriodStatusEnum;
+import vn.edu.vnu.uet.nckh.domain.enums.ReportStatusEnum;
 import vn.edu.vnu.uet.nckh.domain.enums.TopicStatusEnum;
 import vn.edu.vnu.uet.nckh.persistence.AttachmentDB;
 import vn.edu.vnu.uet.nckh.persistence.ResearchTopicDB;
@@ -16,25 +21,33 @@ import static vn.edu.vnu.uet.nckh.domain.model.Rules.*;
 
 @Service
 public class ResearchWorkspaceManager {
+    private static final String REPORT_ASSIGNMENT_SUBMISSION = "REPORT_ASSIGNMENT_SUBMISSION";
     private final ResearchTopicDB db;
     private final AttachmentDB attachments;
     private final ReportTrackingManager reports;
     private final IFileSecurityAndStorageSystem files;
     private final INotificationSystem notifications;
     private final IAuditLogSystem audit;
+    private final Clock clock;
 
     ResearchWorkspaceManager(ResearchTopicDB db, AttachmentDB attachments, ReportTrackingManager reports,
-                             IFileSecurityAndStorageSystem files, INotificationSystem notifications, IAuditLogSystem audit) {
+                             IFileSecurityAndStorageSystem files, INotificationSystem notifications, IAuditLogSystem audit, Clock clock) {
         this.db = db; this.attachments = attachments; this.reports = reports;
-        this.files = files; this.notifications = notifications; this.audit = audit;
+        this.files = files; this.notifications = notifications; this.audit = audit; this.clock = clock;
     }
 
     public record Workspace(Map<String,Object> topic, boolean supervisor, boolean submissionsOpen, List<String> members,
                             List<Map<String,Object>> materials, List<Map<String,Object>> announcements,
-                            List<Map<String,Object>> reports) {}
+                            List<Map<String,Object>> reports, boolean reportAssignmentsOpen, List<Map<String,Object>> reportAssignments,
+                            List<Map<String,Object>> assignmentSubmissions) {}
+    public record ReportAssignmentInput(String title, String requirements, LocalDateTime dueAt) {}
 
     public Map<String,Object> currentTopic(String student) {
         return db.findCurrentWorkspaceTopic(student);
+    }
+
+    public Map<String,Object> shortcut(String student) {
+        return db.findWorkspaceShortcut(student);
     }
 
     @Transactional(readOnly = true)
@@ -44,7 +57,77 @@ public class ResearchWorkspaceManager {
         var members = db.findActiveMemberNames(id);
         boolean canSubmit = !supervisor && reports.submissionsOpen(topic, time(topic, "defense_date"));
         return new Workspace(topic, supervisor, canSubmit, members, attachments.findGuidanceFilesByTopic(id, true),
-            notifications.researchGroupAnnouncements(id), reports.list(actor.id(), supervisor, id));
+            notifications.researchGroupAnnouncements(id), reports.list(actor.id(), supervisor, id),
+            reportAssignmentsOpen(topic, str(topic, "period_status")), db.findReportAssignments(id), db.findReportAssignmentSubmissions(id));
+    }
+
+    @Transactional
+    public String createReportAssignment(PrincipalAccount actor, String topicId, ReportAssignmentInput input) {
+        var topic = db.lockTopic(topicId);
+        requireSupervisor(actor, topic);
+        ensureReportAssignmentsOpen(topic);
+        String title = text(input.title(), 255, "Tên mục báo cáo");
+        String requirements = text(input.requirements(), 8000, "Yêu cầu báo cáo");
+        var dueAt = input.dueAt() == null ? null : input.dueAt().truncatedTo(ChronoUnit.MILLIS);
+        require(dueAt != null && dueAt.isAfter(LocalDateTime.now(clock)),
+            HttpStatus.BAD_REQUEST, "Hạn nộp báo cáo phải ở tương lai.");
+        String assignmentId = id();
+        db.insertReportAssignment(assignmentId, topicId, title, requirements, dueAt);
+        var students = db.findActiveMemberIdsForActiveAccounts(topicId);
+        if (!students.isEmpty()) {
+            notifications.sendLinked(actor.id(), students, "Có mục báo cáo cần nộp", title, "WEB", reportsPath(topicId));
+        }
+        audit.record(actor.id(), "REPORT_ASSIGNMENT_CREATED", "ReportAssignment", assignmentId,
+            Map.of("topicId", topicId, "title", title, "dueAt", dueAt));
+        return assignmentId;
+    }
+
+    @Transactional
+    public String submitReportAssignment(PrincipalAccount actor, String topicId, String assignmentId,
+                                         IFileSecurityAndStorageSystem.Upload upload, String rawKey) {
+        var submittedAt = LocalDateTime.now(clock).truncatedTo(ChronoUnit.MILLIS);
+        var topic = db.lockTopic(topicId);
+        require(actor.has("STUDENT") && db.member(actor.id(), topicId),
+            HttpStatus.FORBIDDEN, "Bạn không thuộc nhóm nghiên cứu này.");
+        var assignment = db.findReportAssignment(topicId, assignmentId);
+        String key = rawKey == null ? null : text(rawKey, 128, "Idempotency-Key");
+        if (key != null) {
+            var existing = db.findReportAssignmentSubmissionByKey(assignmentId, actor.id(), key);
+            if (existing != null) return str(existing, "submission_id");
+        }
+        ensureReportAssignmentsOpen(topic);
+        require(upload != null, HttpStatus.BAD_REQUEST, "Chọn tệp báo cáo.");
+        String submissionId = id();
+        String fileId = files.store(actor.id(), REPORT_ASSIGNMENT_SUBMISSION, submissionId,
+            IFileSecurityAndStorageSystem.Purpose.PROGRESS_REPORT, upload);
+        String status = (submittedAt.isAfter(time(assignment, "due_at")) ? ReportStatusEnum.LATE : ReportStatusEnum.ON_TIME).name();
+        db.insertReportAssignmentSubmission(submissionId, assignmentId, actor.id(), fileId, submittedAt, status, key);
+        notifications.sendLinked(actor.id(), List.of(str(topic, "supervisor_id")), "Có bài nộp cho mục báo cáo",
+            str(assignment, "title"), "WEB", reportsPath(topicId));
+        audit.record(actor.id(), "REPORT_ASSIGNMENT_SUBMITTED", "ReportAssignmentSubmission", submissionId,
+            Map.of("topicId", topicId, "assignmentId", assignmentId, "fileId", fileId, "timing", status, "submittedAt", submittedAt));
+        return submissionId;
+    }
+
+    public IFileSecurityAndStorageSystem.Download reportAssignmentFile(PrincipalAccount actor, String topicId, String assignmentId,
+                                                                        String submissionId) {
+        authorize(actor, db.findTopicSupervisor(topicId));
+        String fileId = db.findReportAssignmentSubmissionFile(topicId, assignmentId, submissionId);
+        return files.load(REPORT_ASSIGNMENT_SUBMISSION, submissionId, fileId);
+    }
+
+    private void ensureReportAssignmentsOpen(Map<String,Object> topic) {
+        var period = db.findPeriodById(str(topic, "period_id"));
+        require(reportAssignmentsOpen(topic, str(period, "status")), HttpStatus.CONFLICT,
+            "Mục báo cáo chỉ mở cho đề tài đã duyệt thuộc đợt chưa tổng kết.");
+    }
+
+    private static boolean reportAssignmentsOpen(Map<String,Object> topic, String periodStatus) {
+        return flag(topic, "is_core_locked") && !PeriodStatusEnum.SUMMARIZED.name().equals(periodStatus);
+    }
+
+    private static String reportsPath(String topicId) {
+        return "#workspace/" + topicId + "/reports";
     }
 
     @Transactional(readOnly = true)

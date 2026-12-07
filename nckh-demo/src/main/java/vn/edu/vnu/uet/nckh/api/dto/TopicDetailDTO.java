@@ -15,6 +15,8 @@ public record TopicDetailDTO(
     @JsonProperty("research_area") String researchArea,
     @JsonProperty("description_and_objectives") String descriptionAndObjectives,
     @JsonProperty("selection_criteria") String selectionCriteria,
+    @JsonProperty("minimum_gpa") BigDecimal minimumGpa,
+    @JsonProperty("eligible_study_years") String eligibleStudyYears,
     @JsonProperty("expected_products") String expectedProducts,
     String status,
     @JsonProperty("is_core_locked") Boolean coreLocked,
@@ -50,7 +52,8 @@ public record TopicDetailDTO(
         BigDecimal score = row.containsKey("final_defense_score") ? decimal(row, "final_defense_score") : null;
         return new TopicDetailDTO(
             str(row, "topic_id"), str(row, "topic_code"), str(row, "title"), str(row, "research_area"),
-            str(row, "description_and_objectives"), str(row, "selection_criteria"), str(row, "expected_products"),
+            str(row, "description_and_objectives"), str(row, "selection_criteria"), decimal(row, "minimum_gpa"),
+            str(row, "eligible_study_years"), str(row, "expected_products"),
             str(row, "status"), bool(row, "is_core_locked"), integer(row, "max_quota"),
             integer(row, "current_approved_students"), str(row, "period_id"), str(row, "period_name"),
             time(row, "result_publish_date"), str(row, "supervisor_id"), str(row, "supervisor_name"),

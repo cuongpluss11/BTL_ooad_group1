@@ -13,6 +13,7 @@ import vn.edu.vnu.uet.nckh.api.dto.RegistrationDTO;
 import vn.edu.vnu.uet.nckh.api.dto.RegistrationDTO.ReceiptDTO;
 import vn.edu.vnu.uet.nckh.security.PrincipalAccount;
 import vn.edu.vnu.uet.nckh.service.TopicRegistrationManager;
+import vn.edu.vnu.uet.nckh.service.TopicRegistrationManager.RegistrationEligibility;
 import static vn.edu.vnu.uet.nckh.domain.model.Rules.require;
 
 @RestController
@@ -22,6 +23,8 @@ class TopicRegistrationApiController {
 
     TopicRegistrationApiController(TopicRegistrationManager registrations) { this.registrations = registrations; }
 
+    record ApplicationInput(String exceptionReason) {}
+
     @GetMapping @PreAuthorize("hasRole('STUDENT')")
     List<RegistrationDTO> mine(@AuthenticationPrincipal PrincipalAccount actor) {
         return registrations.mine(actor.id()).stream().map(RegistrationDTO::from).toList();
@@ -29,8 +32,13 @@ class TopicRegistrationApiController {
 
     @PostMapping("/topics/{topic}") @PreAuthorize("hasRole('STUDENT')")
     ReceiptDTO register(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String topic,
-                        @RequestHeader("Idempotency-Key") String key) {
-        return ReceiptDTO.from(registrations.register(actor.id(), topic, key));
+                        @RequestHeader("Idempotency-Key") String key, @RequestBody(required = false) ApplicationInput input) {
+        return ReceiptDTO.from(registrations.register(actor.id(), topic, key, input == null ? null : input.exceptionReason()));
+    }
+
+    @GetMapping("/topics/{topic}/eligibility") @PreAuthorize("hasRole('STUDENT')")
+    RegistrationEligibility eligibility(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String topic) {
+        return registrations.eligibility(actor.id(), topic);
     }
 
     @GetMapping("/applicants") @PreAuthorize("hasRole('LECTURER')")
@@ -41,6 +49,11 @@ class TopicRegistrationApiController {
     @GetMapping("/{id}/files/{file}") @PreAuthorize("hasRole('LECTURER')")
     ResponseEntity<Resource> cv(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String id, @PathVariable String file) {
         return HttpFiles.download(registrations.applicantCv(actor.id(), id, file));
+    }
+
+    @GetMapping("/{id}/files/{file}/preview") @PreAuthorize("hasRole('LECTURER')")
+    ResponseEntity<Resource> previewCv(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String id, @PathVariable String file) {
+        return HttpFiles.previewCv(registrations.applicantCv(actor.id(), id, file));
     }
 
     @PostMapping("/{id}/{action}") @PreAuthorize("hasRole('LECTURER')")

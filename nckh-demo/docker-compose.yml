@@ -22,7 +22,7 @@ services:
       mysql:
         condition: service_healthy
       external-mock:
-        condition: service_started
+        condition: service_healthy
       mailpit:
         condition: service_started
       clamav:
@@ -52,12 +52,11 @@ services:
     ports:
       - "127.0.0.1:${NCKH_MAILPIT_PORT:-8025}:8025"
   external-mock:
-    image: wiremock/wiremock:3.13.2
+    build: ./mock-server
+    image: nckh-demo-external-mock:latest
     ports:
       - "127.0.0.1:${NCKH_UNIVERSITY_PORT:-8091}:8080"
       - "127.0.0.1:${NCKH_FACULTY_PORT:-8092}:8080"
-    volumes:
-      - ./mock-server:/home/wiremock:ro
 volumes:
   mysql-data:
   clamav-data:

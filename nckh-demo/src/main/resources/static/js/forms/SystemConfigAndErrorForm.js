@@ -38,10 +38,9 @@ export async function renderErrorReport() {
   return page(t("Báo cáo lỗi hệ thống"), t("Gửi phản ánh sự cố kỹ thuật (hỗ trợ cả người dùng chưa đăng nhập).")) + panel(submitForm);
 }
 
-export async function renderErrorReportManagement({ arg = "" } = {}) {
+export function renderErrorReportManagement({ arg, data: rows }) {
   const query = new URLSearchParams(arg);
   const statusFilter = query.get("status") ?? "";
-  const rows = await get("/admin/error-reports" + (statusFilter ? "?status=" + url(statusFilter) : ""));
   const filters = form(select(t("Trạng thái"), "status", statusOptions("NEW", "IN_PROGRESS", "RESOLVED", "REJECTED"),
     { value: statusFilter, placeholder: t("Tất cả"), required: false }), t("Lọc"), (element) => {
     const value = inputValues(element).status;

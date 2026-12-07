@@ -97,7 +97,7 @@ class ScheduledJobHandler {
         if (opening && ShiftStatusEnum.UPCOMING.name().equals(status) &&
             !now.isBefore(time(shift, "open_time")) && now.isBefore(time(shift, "close_time"))) {
             topics.openShift(shiftId);
-            notify.send(null, users.activeWithRole("STUDENT"), "Ca đăng ký đã mở", str(shift, "shift_name"), "WEB");
+            notify.sendLinked(null, users.activeWithRole("STUDENT"), "Ca đăng ký đã mở", str(shift, "shift_name"), "WEB", "#topics");
             audit.record(null, "SHIFT_OPENED", "RegistrationShift", shiftId, Map.of());
             return;
         }
@@ -120,7 +120,7 @@ class ScheduledJobHandler {
             topics.closeShift(shiftId, nextVersion);
             admin.cancelPendingJobs(shiftId);
             String task = faculty.exportApprovedTopicsAndGroups(shiftId, nextVersion, approved);
-            notify.send(null, users.activeWithRole("ADMIN"), "Ca đăng ký đã đóng", str(shift, "shift_name"), "WEB");
+            notify.sendLinked(null, users.activeWithRole("ADMIN"), "Ca đăng ký đã đóng", str(shift, "shift_name"), "WEB", "#shifts");
             audit.record(null, "SHIFT_CLOSED", "RegistrationShift", shiftId, Map.of("syncTaskId", task, "groups", approved.size()));
         }
     }
@@ -165,7 +165,8 @@ class ScheduledJobHandler {
             ((Number) row.get("schedule_version")).longValue() != version ||
             !LocalDateTime.now(clock).isBefore(time(row, "start_time"))) return;
         interactions.markAppointmentReminderSent(appointmentId);
-        notify.send(null, List.of(str(row, "student_id"), str(row, "lecturer_id")), "Lịch hẹn sắp bắt đầu",
-            "Giờ hẹn " + time(row, "start_time").toString().replace('T', ' '), "BOTH");
+        String content = "Giờ hẹn " + time(row, "start_time").toString().replace('T', ' ');
+        notify.sendLinked(null, List.of(str(row, "student_id")), "Lịch hẹn sắp bắt đầu", content, "BOTH", "#booking");
+        notify.sendLinked(null, List.of(str(row, "lecturer_id")), "Lịch hẹn sắp bắt đầu", content, "BOTH", "#appointments");
     }
 }

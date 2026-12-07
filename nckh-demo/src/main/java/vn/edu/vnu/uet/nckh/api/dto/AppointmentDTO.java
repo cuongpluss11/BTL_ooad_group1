@@ -2,7 +2,9 @@ package vn.edu.vnu.uet.nckh.api.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Map;
+import vn.edu.vnu.uet.nckh.api.dto.Actions.ScheduleSlot;
 import static vn.edu.vnu.uet.nckh.api.dto.RowValues.*;
 
 public record AppointmentDTO(
@@ -24,9 +26,25 @@ public record AppointmentDTO(
     @JsonProperty("student_name") String studentName,
     @JsonProperty("lecturer_name") String lecturerName
 ) {
-    public record ScheduleNoteDTO(@JsonProperty("general_schedule_note") String generalScheduleNote) {
-        public static ScheduleNoteDTO from(Map<String, Object> row) {
-            return new ScheduleNoteDTO(str(row, "general_schedule_note"));
+    public record ScheduleSlotDTO(
+        @JsonProperty("start_time") LocalDateTime startTime,
+        @JsonProperty("end_time") LocalDateTime endTime
+    ) {
+        public static ScheduleSlotDTO from(ScheduleSlot slot) {
+            return new ScheduleSlotDTO(slot.startTime(), slot.endTime());
+        }
+    }
+
+    public record ScheduleNoteDTO(
+        @JsonProperty("general_schedule_note") String generalScheduleNote,
+        List<ScheduleSlotDTO> slots
+    ) {
+        @SuppressWarnings("unchecked")
+        public static ScheduleNoteDTO from(Map<String, Object> data) {
+            var rawSlots = (List<ScheduleSlot>) data.get("slots");
+            var slots = rawSlots == null ? List.<ScheduleSlotDTO>of()
+                : rawSlots.stream().map(ScheduleSlotDTO::from).toList();
+            return new ScheduleNoteDTO(str(data, "general_schedule_note"), slots);
         }
     }
 

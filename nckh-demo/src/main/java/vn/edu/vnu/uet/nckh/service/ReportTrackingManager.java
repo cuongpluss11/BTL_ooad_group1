@@ -89,7 +89,7 @@ public class ReportTrackingManager {
                 optional(dto.note(), 8000), file, submitted, status, version);
         }
         if (key != null) topics.saveIdempotencyRecord(id(), actor, SUBMIT_REPORT, key, topicId, report);
-        notify.send(actor, List.of(str(topic, "supervisor_id")), "Có báo cáo nghiên cứu mới", str(topic, "title"), "WEB");
+        notify.sendLinked(actor, List.of(str(topic, "supervisor_id")), "Có báo cáo nghiên cứu mới", str(topic, "title"), "WEB", "#tracking/" + report);
         audit.record(actor, "REPORT_SUBMITTED", "ProgressReport", report, Map.of("topicId", topicId, "timing", status));
         return report;
     }
@@ -112,7 +112,8 @@ public class ReportTrackingManager {
         audit.recordChange(lecturer, "REPORT_EVALUATED", "ProgressReport", reportId, previous,
             Map.of("score", newScore, "status", ReportStatusEnum.EVALUATED.name()));
         var group = topics.findActiveMemberIds(str(topic, "topic_id"));
-        notify.send(lecturer, group, "Báo cáo đã được nhận xét", str(topic, "title"), "WEB");
+        notify.sendLinked(lecturer, group, "Báo cáo đã được nhận xét", str(topic, "title"), "WEB",
+            "#workspace/" + str(topic, "topic_id") + "/reports");
     }
 
     @Transactional
@@ -128,7 +129,7 @@ public class ReportTrackingManager {
         require(admin.countRecentReminders(topicId, since) == 0, HttpStatus.CONFLICT, "Đã có nhắc hạn trong thời gian gần đây.");
         var students = topics.findActiveMemberIds(topicId);
         require(!students.isEmpty(), HttpStatus.CONFLICT, "Đề tài chưa có nhóm sinh viên.");
-        notify.send(lecturer, students, "Nhắc nộp báo cáo quá hạn", str(topic, "title"), "BOTH");
+        notify.sendLinked(lecturer, students, "Nhắc nộp báo cáo quá hạn", str(topic, "title"), "BOTH", "#workspace/" + topicId + "/reports");
         audit.record(lecturer, "REPORT_REMINDER_SENT", "ResearchTopic", topicId, Map.of());
     }
 

@@ -63,7 +63,7 @@ public class ScheduleAndCouncilManager {
             input.registrationEnd(), input.resultPublishDate()), 0);
         jobs.scheduleReportDeadlineJob(period, input.reportDeadline(), 0);
         var recipients = users.activeAccountIds();
-        notify.send(dean, recipients, "Đã công bố đợt nghiên cứu", name, "WEB");
+        notify.sendLinked(dean, recipients, "Đã công bố đợt nghiên cứu", name, "WEB", "#periods");
         audit.record(dean, "PERIOD_PUBLISHED", "ResearchPeriod", period, Map.of("name", name));
         return period;
     }
@@ -116,7 +116,8 @@ public class ScheduleAndCouncilManager {
         }
         if (appeal == null) db.updateTopicStatus(topicId, TopicStatusEnum.UNDER_EVALUATION.name());
         else evaluations.markAppealUnderReview(str(appeal, "appeal_id"), first);
-        notify.send(dean, input.memberIds(), "Phân công hội đồng", str(topic, "title"), "BOTH");
+        notify.sendLinked(dean, input.memberIds(), "Phân công hội đồng", str(topic, "title"), "BOTH",
+            appeal == null ? "#defense" : "#review");
         audit.record(dean, "COUNCIL_ASSIGNED", "ResearchTopic", topicId, Map.of("type", type, "members", input.memberIds()));
     }
 
@@ -144,7 +145,7 @@ public class ScheduleAndCouncilManager {
         var recipients = new LinkedHashSet<>(users.activeWithRole("ADMIN"));
         recipients.addAll(users.activeWithRole("LECTURER"));
         if (!recipients.isEmpty()) {
-            notify.send(dean, recipients, "Đợt nghiên cứu đã tổng hợp", str(period, "period_name"), "WEB");
+            notify.sendLinked(dean, recipients, "Đợt nghiên cứu đã tổng hợp", str(period, "period_name"), "WEB", "#periods");
         }
         audit.recordChange(dean, "PERIOD_SUMMARIZED", "ResearchPeriod", periodId,
             Map.of("status", previousStatus), Map.of("status", PeriodStatusEnum.SUMMARIZED.name()));

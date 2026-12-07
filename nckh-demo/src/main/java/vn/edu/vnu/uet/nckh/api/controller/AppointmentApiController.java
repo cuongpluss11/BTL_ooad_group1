@@ -31,6 +31,11 @@ class AppointmentApiController {
         return appointments.list(actor.id(), true).stream().map(AppointmentDTO::from).toList();
     }
 
+    @GetMapping("/schedule-note") @PreAuthorize("hasRole('LECTURER')")
+    ScheduleNoteDTO ownNote(@AuthenticationPrincipal PrincipalAccount actor) {
+        return ScheduleNoteDTO.from(appointments.ownScheduleNote(actor.id()));
+    }
+
     @GetMapping("/schedule-note/{lecturer}") @PreAuthorize("hasRole('STUDENT')")
     ScheduleNoteDTO note(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String lecturer) {
         return ScheduleNoteDTO.from(appointments.scheduleNote(actor.id(), lecturer));
@@ -38,7 +43,7 @@ class AppointmentApiController {
 
     @PutMapping("/schedule-note") @PreAuthorize("hasRole('LECTURER')")
     void note(@AuthenticationPrincipal PrincipalAccount actor, @RequestBody ScheduleNote input) {
-        appointments.updateNote(actor.id(), input.note());
+        appointments.updateNote(actor.id(), input.note(), input.slots());
     }
 
     @PostMapping @PreAuthorize("hasRole('STUDENT')")

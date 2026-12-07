@@ -17,6 +17,7 @@ import vn.edu.vnu.uet.nckh.api.dto.WorkspaceDTO.MessageDTO;
 import vn.edu.vnu.uet.nckh.api.dto.WorkspaceDTO.WorkspaceTopicDTO;
 import vn.edu.vnu.uet.nckh.security.PrincipalAccount;
 import vn.edu.vnu.uet.nckh.service.ResearchWorkspaceManager;
+import vn.edu.vnu.uet.nckh.service.ResearchWorkspaceManager.ReportAssignmentInput;
 
 @RestController
 @RequestMapping("/api/v1/workspaces")
@@ -34,9 +35,36 @@ class ResearchWorkspaceApiController {
         return topic == null ? ResponseEntity.noContent().build() : ResponseEntity.ok(WorkspaceTopicDTO.from(topic));
     }
 
+    @GetMapping("/shortcut") @PreAuthorize("hasRole('STUDENT')")
+    ResponseEntity<WorkspaceTopicDTO> shortcut(@AuthenticationPrincipal PrincipalAccount actor) {
+        var topic = workspaces.shortcut(actor.id());
+        return topic == null ? ResponseEntity.noContent().build() : ResponseEntity.ok(WorkspaceTopicDTO.from(topic));
+    }
+
     @GetMapping("/{id}") @PreAuthorize("hasAnyRole('STUDENT','LECTURER')")
     WorkspaceDTO open(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String id) {
         return WorkspaceDTO.from(workspaces.open(actor, id));
+    }
+
+    @PostMapping("/{id}/report-assignments") @PreAuthorize("hasRole('LECTURER')")
+    Identifier createReportAssignment(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String id,
+                                      @RequestBody ReportAssignmentInput input) {
+        return new Identifier(workspaces.createReportAssignment(actor, id, input));
+    }
+
+    @PostMapping(path = "/{id}/report-assignments/{assignment}/submissions", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PreAuthorize("hasRole('STUDENT')")
+    Identifier submitReportAssignment(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String id,
+                                      @PathVariable String assignment, @RequestPart("file") MultipartFile file,
+                                      @RequestHeader(value = "Idempotency-Key", required = false) String key) throws IOException {
+        return new Identifier(workspaces.submitReportAssignment(actor, id, assignment, HttpFiles.upload(file), key));
+    }
+
+    @GetMapping("/{id}/report-assignments/{assignment}/submissions/{submission}/file")
+    @PreAuthorize("hasAnyRole('STUDENT','LECTURER')")
+    ResponseEntity<Resource> reportAssignmentFile(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String id,
+                                                 @PathVariable String assignment, @PathVariable String submission) {
+        return HttpFiles.download(workspaces.reportAssignmentFile(actor, id, assignment, submission));
     }
 
     @GetMapping("/{id}/messages") @PreAuthorize("hasAnyRole('STUDENT','LECTURER')")

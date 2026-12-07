@@ -1,7 +1,12 @@
 package vn.edu.vnu.uet.nckh.service;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import java.time.Clock;
 import java.time.LocalDateTime;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -9,6 +14,7 @@ import java.util.stream.Stream;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import vn.edu.vnu.uet.nckh.api.dto.Actions.ScheduleSlot;
 import vn.edu.vnu.uet.nckh.domain.enums.AppointmentStatusEnum;
 import vn.edu.vnu.uet.nckh.domain.enums.MeetingModeEnum;
 import vn.edu.vnu.uet.nckh.persistence.*;
@@ -17,6 +23,7 @@ import static vn.edu.vnu.uet.nckh.domain.model.Rules.*;
 
 @Service
 public class AppointmentCoordinator {
+    private static final TypeReference<List<ScheduleSlot>> SLOT_LIST = new TypeReference<>() {};
     private final InteractionDB db;
     private final ResearchTopicDB topics;
     private final UserDB users;
@@ -24,10 +31,12 @@ public class AppointmentCoordinator {
     private final INotificationSystem notify;
     private final IAuditLogSystem audit;
     private final Clock clock;
+    private final ObjectMapper json;
 
     AppointmentCoordinator(InteractionDB db, ResearchTopicDB topics, UserDB users, IBackgroundJobSchedulerSystem jobs,
-                           INotificationSystem notify, IAuditLogSystem audit, Clock clock) {
-        this.db = db; this.topics = topics; this.users = users; this.jobs = jobs; this.notify = notify; this.audit = audit; this.clock = clock;
+                           INotificationSystem notify, IAuditLogSystem audit, Clock clock, ObjectMapper json) {
+        this.db = db; this.topics = topics; this.users = users; this.jobs = jobs;
+        this.notify = notify; this.audit = audit; this.clock = clock; this.json = json;
     }
 
     public record AppointmentInput(String topicId, String lecturerId, LocalDateTime startTime, LocalDateTime endTime,
@@ -37,13 +46,54 @@ public class AppointmentCoordinator {
         return db.findAppointmentsByParticipant(account, lecturer);
     }
 
-    public Map<String,Object> scheduleNote(String student, String lecturer) {
-        require(topics.isStudentSupervisedBy(student, lecturer), HttpStatus.FORBIDDEN, "Bạn không thuộc nhóm của giảng viên.");
-        return users.findStaffScheduleNote(lecturer);
+    public Map<String,Object> ownScheduleNote(String lecturer) {
+        return buildSchedulePayload(lecturer);
     }
 
-    public void updateNote(String lecturer, String note) {
-        users.upsertStaffScheduleNote(id(), lecturer, optional(note, 5000));
+    public Map<String,Object> scheduleNote(String student, String lecturer) {
+        require(topics.isStudentSupervisedBy(student, lecturer), HttpStatus.FORBIDDEN, "Bạn không thuộc nhóm của giảng viên.");
+        return buildSchedulePayload(lecturer);
+    }
+
+    public void updateNote(String lecturer, String note, List<ScheduleSlot> rawSlots) {
+        List<ScheduleSlot> slots = rawSlots == null ? List.of() : rawSlots;
+        require(slots.size() <= 30, HttpStatus.BAD_REQUEST, "Tối đa 30 khung giờ rảnh.");
+        var now = LocalDateTime.now(clock);
+        List<ScheduleSlot> normalized = slots.stream().map(slot -> {
+            require(slot != null && slot.startTime() != null && slot.endTime() != null
+                && slot.endTime().isAfter(slot.startTime()) && slot.endTime().isAfter(now),
+                HttpStatus.BAD_REQUEST, "Khung giờ rảnh phải hợp lệ, kết thúc sau bắt đầu và chưa qua.");
+            return slot;
+        }).distinct().sorted(Comparator.comparing(ScheduleSlot::startTime).thenComparing(ScheduleSlot::endTime)).toList();
+        String slotsJson;
+        try {
+            slotsJson = json.writeValueAsString(normalized);
+        } catch (JsonProcessingException error) {
+            throw new IllegalStateException("Không thể mã hóa khung giờ rảnh.", error);
+        }
+        users.upsertStaffScheduleNote(id(), lecturer, optional(note, 5000), slotsJson);
+    }
+
+    private Map<String,Object> buildSchedulePayload(String lecturer) {
+        var row = users.findStaffScheduleNote(lecturer);
+        var result = new LinkedHashMap<String,Object>();
+        result.put("general_schedule_note", row == null ? null : row.get("general_schedule_note"));
+        result.put("slots", parseFutureSlots(row == null ? null : row.get("available_slots_json")));
+        return result;
+    }
+
+    private List<ScheduleSlot> parseFutureSlots(Object rawJson) {
+        if (rawJson == null) return List.of();
+        try {
+            var now = LocalDateTime.now(clock);
+            return json.readValue(rawJson.toString(), SLOT_LIST).stream()
+                .filter(slot -> slot != null && slot.startTime() != null && slot.endTime() != null
+                    && slot.endTime().isAfter(slot.startTime()) && slot.endTime().isAfter(now))
+                .sorted(Comparator.comparing(ScheduleSlot::startTime).thenComparing(ScheduleSlot::endTime))
+                .toList();
+        } catch (JsonProcessingException error) {
+            return List.of();
+        }
     }
 
     @Transactional
@@ -61,7 +111,8 @@ public class AppointmentCoordinator {
         String appointment = id();
         db.saveAppointment(appointment, topicId, student, lecturer, dto.startTime(), dto.endTime(), dto.meetingMode(),
             text(dto.location(), 255, "Địa điểm hoặc đường dẫn"), text(dto.content(), 5000, "Nội dung"));
-        notify.send(student, List.of(lecturer), "Yêu cầu lịch hẹn mới", LocalDateTime.now(clock).toLocalDate() + " · Mở Lịch hẹn để phản hồi.", "WEB");
+        notify.sendLinked(student, List.of(lecturer), "Yêu cầu lịch hẹn mới",
+            LocalDateTime.now(clock).toLocalDate() + " · Mở Lịch hẹn để phản hồi.", "WEB", "#appointments");
         return appointment;
     }
 
@@ -99,7 +150,8 @@ public class AppointmentCoordinator {
             case "REJECTED" -> "Lịch hẹn bị từ chối";
             default -> "Lịch hẹn đã bị hủy";
         };
-        notify.send(actor, List.of(actor.equals(lecturer) ? student : lecturer), label, reason == null ? start.toString() : reason, "BOTH");
+        notify.sendLinked(actor, List.of(actor.equals(lecturer) ? student : lecturer), label,
+            reason == null ? start.toString() : reason, "BOTH", actor.equals(lecturer) ? "#booking" : "#appointments");
         audit.record(actor, "APPOINTMENT_" + newStatus, "Appointment", appointment, Map.of());
     }
 

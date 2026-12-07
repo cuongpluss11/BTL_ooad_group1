@@ -87,6 +87,10 @@ Tạo **01 Project / Package chung** trước khi vẽ sơ đồ đầu tiên đ
 
 - **Tên đối tượng trên Sequence Diagram bắt buộc có dấu hai chấm (`:`):** ví dụ `:AuthApiController`, `:AuthenticationManager`, `:UserDB`, `:IAuditLogSystem` (không viết trần `AuthenticationManager` thiếu dấu `:`).
 - **Thông điệp phải là phương thức thiết kế thực (`camelCase`):** tuyệt đối không giữ `// responsibility()` của Report 2. Mỗi thông điệp ghi đúng dạng `tenPhuongThuc(thamSo : Kieu) : KieuTraVe` hoặc khớp tên phương thức canonical trong `Bảng 3.1` - `3.2` của `10-USE-CASE-DESIGN-TEMPLATE-AND-UNIFICATION.md`.
+- **Quy tắc dung sai tên phương thức giữa Mã nguồn và Sơ đồ (Chấp nhận alias nhưng bắt buộc đúng hành vi):** Cho phép chấp nhận một số tên phương thức lệnh khác nhau nhẹ về cách đặt tên giữa mã nguồn `nckh-demo` và sơ đồ thiết kế (ví dụ: `register` vs `registerForTopic`, `decide` vs `approveRegistration`/`rejectRegistration`, `edit` vs `updateTopic`, `store`/`load` vs `uploadSecureAttachment`/`retrieveAttachment`, `schedule` vs `scheduleShiftJobs`) **với điều kiện bắt buộc**:
+  1. **Đúng hành vi thiết kế trong sơ đồ:** thứ tự gọi, cơ chế bảo mật/kiểm quyền (`@PreAuthorize`, ownership), cơ chế khóa bi quan/lạc quan (`Account -> Topic`, `@Version`), trạng thái chuyển đổi, thông báo và ghi `AuditLog` phải khớp 100% với diễn giải và Sequence trong tài liệu.
+  2. **Nhất quán giữa Sequence và VOPC/Phần 3 trong cùng tài liệu:** tên phương thức xuất hiện trên Sequence (`Hình 2.x.ka`) phải có mặt đúng tên đó trong ngăn thao tác của VOPC (`Hình 2.x.kb`) và `Hình 3.1`/`Bảng 3.1`–`3.2` (không viết một tên ở Sequence, tên khác ở VOPC).
+  3. **Ghi chú ánh xạ nếu khác tên:** nếu tên phương thức trên sơ đồ là tên canonical từ `10a–10d` nhưng khác tên hàm thực thi trong `nckh-demo`, ghi chú rõ cặp ánh xạ (`tenSoDo -> tenMaNguon`) ở bảng kiểm chuẩn Phần 3 để người chấm đối chiếu được ngay.
 - **Không đặt đồng thời giao diện và lớp cài đặt của Subsystem trên cùng một Sequence:** trong `Thiết kế ca sử dụng`, tầng Application chỉ gọi tới đường đời `:I*System` (ví dụ `:IFileSecurityAndStorageSystem`, `:INotificationSystem`, `:IAuditLogSystem`) và **không vẽ đường đời lớp nội bộ** (`:FileSecurityAndStorageSystem`, `:ClamAvScanClient`...) hay thông điệp đi ra từ `:I*System`.
 - **Không đưa lớp `Database` vật lý vào Sequence của UC:** tầng `Application` gọi tới 06 lớp Persistence (`:UserDB`, `:ResearchTopicDB`, `:EvaluationDB`, `:InteractionDB`, `:AdminDB`); riêng `AttachmentDB` đóng gói trong `FileSecurityAndStorageSystem` nên không đưa vào VOPC của 19 UC.
 - **Trình tự bắt buộc cho mỗi bước (1 đến 5) trong từng UC:** Biểu đồ Tuần tự (`Hình 2.x.ka`) -> Biểu đồ Lớp tham gia VOPC (`Hình 2.x.kb`) đặt ngay liền sau -> Đoạn văn diễn giải rõ cơ chế thiết kế vừa tích hợp.
@@ -98,7 +102,7 @@ Tạo **01 Project / Package chung** trước khi vẽ sơ đồ đầu tiên đ
 
 Tầng Presentation có 20 mô-đun trong `static/js/forms/` và `PeriodReportStatisticalView.js` trong `static/js/views/` theo tên Assignment 03. `research.js` và `oversight.js` ánh xạ route tới các mô-đun. Khi tra cứu sơ đồ, dùng tên Form và hàm export trong bảng dưới đây. Form đăng ký được gọi trên trang chi tiết đề tài, Form đề xuất được gọi trên trang đề tài hướng dẫn, còn Form nộp báo cáo được gọi ở tab Báo cáo của workspace. [Báo cáo kỹ thuật kiến trúc NCKH](BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md)
 
-**Phạm vi đối soát Assignment 03** gồm 19 UC và 192 sơ đồ trong bảng phân công. Trang khách, tên hiển thị theo ngôn ngữ, dữ liệu mẫu theo MSSV, đề tài mẫu mới, xem trước CV, chat, đính kèm và xem trước tệp chat, cùng thông báo tin nhắn được ghi dưới nhãn **Mở rộng demo ngoài Assignment 03**. Các Form, Controller hoặc subsystem dùng lại trong những luồng này là điểm tích hợp của bản demo. Danh mục mở rộng và chênh lệch schema được đối chiếu theo mục 4.10–4.12 của Baseline Log 17 và mục 2.5, 5.4 của báo cáo kỹ thuật. [Baseline Log 17](../baseline-logs/17-DEMO-IMPLEMENTATION-CHANGELOG.md) · [Báo cáo kỹ thuật](BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md)
+**Phạm vi đối soát Assignment 03** gồm 19 UC và 192 sơ đồ trong bảng phân công. Trang khách, tên hiển thị theo ngôn ngữ, dữ liệu mẫu theo MSSV, đề tài mẫu mới, xem trước CV, chat, đính kèm và xem trước tệp chat, cùng thông báo tin nhắn được ghi dưới nhãn **Mở rộng demo ngoài Assignment 03**. Các Form, Controller hoặc subsystem dùng lại trong những luồng này là điểm tích hợp của bản demo. Danh mục mở rộng, sửa dữ liệu demo và chênh lệch schema được đối chiếu theo mục 4.10–4.13 của Baseline Log 17 và mục 2.5, 5.3–5.4 của báo cáo kỹ thuật. [Baseline Log 17](../baseline-logs/17-DEMO-IMPLEMENTATION-CHANGELOG.md) · [Báo cáo kỹ thuật](BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md)
 
 > **Quy ước tra cứu mã PlantUML mẫu cho từng hình:**
 > - Trong gói nén `diagrams-ucd-192-png-and-puml.zip` (Google Drive `assignment 03/Thiết kế chi tiết`), mỗi UC `2.X` có đúng **10 tệp** đặt trong thư mục `puml/`:
@@ -188,6 +192,16 @@ Tầng Presentation có 20 mô-đun trong `static/js/forms/` và `PeriodReportSt
 
 ---
 
+### 4.6. Căn cứ đối soát bổ sung ngày 07/12/2026
+
+| Phạm vi rà soát | Phân loại để đối chiếu Assignment 03 |
+| --- | --- |
+| UC 2.3, UC 2.4 và UC 2.8 | Hồ sơ tại thời điểm gửi nằm trong luồng chính. `TopicRegistrationManager`, `UserDB` và `ApplicantApprovalForm` lấy và hiển thị đủ trường đã lưu. Giảng viên hướng dẫn đọc bản chụp của đúng đề tài. |
+| UC 2.2, UC 2.4, UC 2.7 và UC 2.8 | `[Mở rộng Demo/UX]` Tiêu chí GPA/năm học, nhánh có lý do ngoại lệ, xem trước CV đã nộp và nhận xét duyệt. Ánh xạ bổ sung qua `TopicEligibility`, các form đề xuất, đăng ký, duyệt và migration `V13`. |
+| Thông báo và không gian đề tài | `[Mở rộng Demo/UX]` Liên kết theo tác nhân và đối tượng, lối tắt mã đề tài, làm mới màn hình sau cập nhật từ phiên khác. Dùng `NotificationView`, `NotificationSystem`, `ResearchWorkspaceManager` và `app.js`. |
+
+Khi rà sơ đồ, dùng 19 UC và 192 sơ đồ trong phân công làm mốc. Các nhóm mở rộng ở bảng trên được truy vết qua nhật ký triển khai mục 4.14 và bảng migration báo cáo kỹ thuật. [Nhật ký triển khai](../baseline-logs/17-DEMO-IMPLEMENTATION-CHANGELOG.md) · [Báo cáo kỹ thuật](BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md)
+
 ## 5. Ma trận Chống chồng lấn Tệp Dùng chung (Git / PR Rules)
 
 Khi cần chỉnh sửa mã nguồn `nckh-demo` trong lúc đối chiếu ánh xạ, bắt buộc tuân thủ bảng phân quyền tệp dùng chung dưới đây:
@@ -213,7 +227,7 @@ Mỗi thành viên tự rà soát đủ 07 mục sau cho toàn bộ UC mình ph�
 - [ ] **Sạch stereotype phân tích:** Không còn bất kỳ `<<boundary>>`, `<<control>>`, `<<entity>>`, `<<Abstract>>` hay stereotype khung công nghệ tự chế nào trên cả 192 sơ đồ.
 - [ ] **Chuẩn cú pháp Sequence UML 2.5:** Đường đời đối tượng có dấu `:` ở đầu (`:TenLop`), lời gọi là phương thức thiết kế `camelCase` khớp `Bảng 3.1`-`3.2`, không vẽ cả `:I*System` và lớp cài đặt Subsystem trên cùng một hình.
 - [ ] **Đủ văn bản diễn giải tích hợp cơ chế:** Mỗi bước có đoạn diễn giải rõ cơ chế thiết kế đã tích hợp (Bảo mật, Lưu trữ/Khóa giao dịch, Phân tán DTO, Outbox/Scheduler/Audit) khớp với hành vi chạy thật trong `nckh-demo`.
-- [ ] **Khớp ánh xạ mã nguồn `nckh-demo`:** Đối chiếu tên Form/View, Controller, Manager, `*DB`, `I*System` và DTO trên sơ đồ với các tệp ở Mục 4. Kiểm tra điểm gắn Form vào màn hình nếu UC dùng chung route.
+- [ ] **Khớp ánh xạ mã nguồn `nckh-demo` & đúng hành vi:** Đối chiếu tên Form/View, Controller, Manager, `*DB`, `I*System` và DTO trên sơ đồ với các tệp ở Mục 4; kiểm tra điểm gắn Form vào màn hình nếu UC dùng chung route. Nếu tên phương thức trên sơ đồ khác nhẹ so với mã nguồn (theo quy tắc dung sai tại Mục 3.3), bắt buộc phải đảm bảo **đúng 100% hành vi trong sơ đồ**, thống nhất giữa Sequence với VOPC và có ghi chú ánh xạ ở Phần 3.
 - [ ] **Kiểm chứng xanh nếu có sửa code:** Chạy `mvn test` đạt 100% PASS và `python scripts/check-demo.py` không lỗi hồi quy trên nhánh riêng trước khi mở PR.
 
 ---
@@ -235,7 +249,7 @@ docker compose ps
 | Dịch vụ / Giao diện | Địa chỉ truy cập | Mục đích đối chiếu |
 | :--- | :--- | :--- |
 | **Cổng NCKH (Web + API)** | [http://localhost:8080](http://localhost:8080) | Đăng nhập các vai trò để đối chiếu luồng `UC 2.1`–`UC 2.19` |
-| **Health check** | [http://localhost:8080/actuator/health](http://localhost:8080/actuator/health) | Kiểm tra trạng thái `{"status":"UP"}` sau khi Flyway `V1`–`V5` hoàn tất |
+| **Health check** | [http://localhost:8080/actuator/health](http://localhost:8080/actuator/health) | Kiểm tra trạng thái `{"status":"UP"}` sau khi Flyway áp dụng migration đến `V13` |
 | **Mailpit (Email giả lập)** | [http://localhost:8025](http://localhost:8025) | Kiểm tra email gửi ra từ `NotificationWorker` (`UC 2.18`, `DS-07`) |
 | **Mock Nhà trường (`UniversityAPI`)** | `http://localhost:8091/university/students/24020001/academic` | Kiểm tra JSON phản hồi học vụ cho `UC 2.3` |
 | **Mock Khoa (`FacultyAPI`)** | `http://localhost:8092/faculty/sync` | Kiểm tra endpoint nhận đồng bộ cuối ca cho `UC 2.15` |
