@@ -728,3 +728,7 @@ Trong quá trình rà soát 4 tài liệu mới nhất trên Google Drive, có 3
 1. **Mũi tên `AdminBrowserProcess -> ApplicationServerProcess` trong RA:** trên sơ đồ tổng quan RA Hình 3.1.1, 3.1.2 (và DM 4.1, DA 2.1) đã ghi đầy đủ `HTTPS / SSE` cùng mũi tên `dispatches` từ `TaskSchedulerThread` sang `AsyncWorkerThread`. Riêng ở các lát cắt UC lẻ (như Hình 2.15, 2.19) mũi tên ghi `HTTPS` vì lát cắt chỉ tập trung vào luồng gửi lệnh quản trị của UC đó; thực tế kết nối SSE cảnh báo an ninh của Admin được thể hiện ở mô hình tổng quan.
 2. **Cách diễn đạt `scheduleShiftJobs` ở DM Mục 2.4.5:** bảng operation ghi gộp thao tác chỉnh sửa và hủy ca cùng làm tăng `scheduleVersion`. Khi trình bày miệng, cần tách rõ hai tình huống đúng như mô tả ở IDE Mục 2.5.2: *chỉnh sửa ca* tăng `scheduleVersion`, vô hiệu hóa job cũ và tạo job mới; *hủy ca* (`CANCELLED`) chỉ vô hiệu hóa job cũ và **không** tạo job mở/đóng ca mới.
 3. **Đồng bộ giữa 2 tab trong file DM trên Drive và file UML 2.5 bổ sung:** file Google Docs DM hiện có bản cập nhật các hình UML 2.5 (đã thay khung `group` bằng `alt`/`opt`/`loop`/`note` chuẩn UML 2.5 cho 7 khung nhìn động và đồng bộ `2.4.4a` với Composition `Notification 1 ◆-- 0..* NotificationRecipient`). Khi chiếu bảo vệ, sử dụng đúng bộ hình chuẩn UML 2.5 để tránh bị hỏi về cú pháp `group` của PlantUML.
+
+### 5.4. Ánh xạ API trên biểu đồ thiết kế với API của demo
+
+[Ánh xạ API](anh-xa-api-thiet-ke-va-demo.md).
