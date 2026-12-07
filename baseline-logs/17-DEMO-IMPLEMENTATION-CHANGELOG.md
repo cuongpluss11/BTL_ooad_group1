@@ -237,6 +237,22 @@ Kiểm chứng: plugin xuất đủ 10 ảnh và lưu `.vpp`. Đối chiếu t�
 
 `Hinh_2_5_5a_docs.png` là bản thu nhỏ 5600x4311 của Hình 2.5.5a để chèn vào Google Docs, nơi ảnh bị giới hạn 25 megapixel; ảnh gốc giữ nguyên.
 
+### 4.17. 07/12/2026 UTC+7 — Sơ đồ thiết kế UC 2.9 dựng bằng Visual Paradigm (Hoàng Xuân Lực)
+
+Phạm vi là tài liệu Thiết kế ca sử dụng; mã nguồn, cấu hình và phụ thuộc của `nckh-demo` giữ nguyên. Gồm đủ 10 hình 2.9.1a đến 2.9.5b (a: tuần tự, b: VOPC) của UC Theo dõi báo cáo, theo cùng năm bước như UC 2.5. Hình do plugin [Ucd29Plugin.java](../doc/ucd-2.9/vp-plugin/src/Ucd29Plugin.java) dựng trong Visual Paradigm CE 18.1, lưu tại [UC2.9-Theo-doi-bao-cao.vpp](../doc/ucd-2.9/UC2.9-Theo-doi-bao-cao.vpp), ảnh xuất ở `doc/ucd-2.9/png/`. Plugin chỉ dùng khi vẽ (thư mục plugin `nckh.ucd29`), không tham gia bản build.
+
+So với hình mẫu ở Log `10b` và bảng chữ ký chuẩn ở Log `10`:
+
+- Thêm luồng xem danh sách (`viewTopicReports`, `displayReportList`).
+- `ReportTrackingManager` thêm các thao tác kiểm tra `verifyLecturerSupervisesTopic`, `verifyEvaluationAllowed`, `verifyReminderAllowed`; `ResearchTopicDB` thêm `findActiveMembers`; thêm đường đời `AdminDB`.
+- Nhật ký 403 đi qua `ApiExceptionHandler` → `SecurityIntrusionRecorder` → `recordRejectedLog` (`REQUIRES_NEW`) thay vì Manager gọi `recordImmutableLog`.
+- Nhắc hạn chỉ cho phép khi đã quá `reportDeadline`, chưa có báo cáo định kỳ và chưa nhắc trong khoảng `report_reminder_cooldown_hours`; mỗi lần nhắc được ghi nhật ký.
+- Điểm hoặc nhận xét không hợp lệ trả 400 (mẫu ghi 422).
+
+Endpoint, tên phương thức và mã trả về trên hình theo thiết kế, khác mã Java hiện tại: mã dùng `/api/v1/reports/...`, nhắc hạn trả 200 và cho phép sinh viên tải tệp. Phần mô tả trong tài liệu thiết kế cần theo hình.
+
+Kiểm chứng: plugin xuất đủ 10 ảnh và lưu `.vpp`. Đối chiếu tự động trên mã dựng hình cho thấy mọi đường đời có lớp trong VOPC cùng bước và mọi thông điệp gọi thao tác đều có thao tác khớp tên, số tham số. Ngoại lệ giống UC 2.5: thông điệp HTTP thay cho lời gọi controller ở 4a và lời gọi `doFilterInternal` ở 5a; lời gọi đi qua `SecurityFilterChain` ở 2a, 5a không có quan hệ trực tiếp trên VOPC. `ResearchTopic`, `ResearchPeriod` có trên VOPC 3b, 5b như dữ liệu trả về, không có đường đời. Đã xem ảnh và sửa nhãn điều kiện bị đè (1a, 3a, 5a), ghi chú bị khung cắt (2a, 5a), dòng chữ Community đè lên hộp (4b) và thiếu `saveFile` ở 5a; sau lần xuất cuối đã xem lại 1a, 2a, 3a, 4b, 5a. Chưa mở `.vpp` bằng giao diện Visual Paradigm. Hình 2.9.5a lớn hơn 25 megapixel nên cần bản thu nhỏ nếu chèn vào Google Docs.
+
 ## 5. Cách cập nhật log khi sửa mã
 
 Mỗi đợt thay đổi mã hoặc cấu hình cần một mục mới trong phần 4, hoặc một dòng bổ sung vào mục đang thực hiện nếu cùng một thay đổi. Ghi ngày theo UTC+7, chức năng hoặc lỗi, tệp chính, ảnh hưởng đến bản build/dữ liệu và kết quả kiểm chứng thực tế. Khi có phụ thuộc, image, cổng hoặc migration mới, cập nhật thêm mục 2 hoặc 3. Có thể ghi mã commit khi đã tạo commit.
