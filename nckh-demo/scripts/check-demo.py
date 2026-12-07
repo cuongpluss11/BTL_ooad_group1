@@ -154,7 +154,8 @@ def run(args):
     print("PASS DS-01: common 401, five attempts, 30-minute lock and alert", flush=True)
 
     # DS-02
-    sv.call("PUT", "/profile", {"skills": ["Data analysis"], "researchInterests": ["IoT"]}, file=FILE)
+    sv.call("PUT", "/profile", {"phoneNumber": "0900000001", "skills": ["Data analysis"], "experiences": "Prior project",
+        "researchInterests": ["IoT"]}, file=FILE)
     profile = sv.call("POST", "/profile/sync")
     assert profile["gpa"] == 3.72 and "Data analysis" in profile["skills_json"]
     preview = "/profile/cv/" + profile["cv_file_id"] + "/preview"
@@ -186,9 +187,44 @@ def run(args):
     print("PASS DS-03: proposal, role and ownership, core fields locked with NS-05 whitelist", flush=True)
 
     # DS-04
+    criteria = "/registrations/topics/topic-slot/eligibility"
+    assert not sv.call("GET", criteria)["warnings"]
+    year = sv.call("GET", criteria)["studyYear"]
+    allowed_year = next(candidate for candidate in (1, 2, 3) if candidate != year)
+    gv.call("PUT", "/topics/topic-slot", {"admissionCriteria": {"minimumGpa": 5, "studyYears": [1]}},
+        multipart=True, expected=400)
+    gv.call("PUT", "/topics/topic-slot", {"admissionCriteria": {"studyYears": [4]}}, multipart=True, expected=400)
+    gv.call("PUT", "/topics/topic-slot", {"admissionCriteria": {"minimumGpa": 4, "studyYears": [allowed_year]}},
+        multipart=True)
+    assert len(sv.call("GET", criteria)["warnings"]) == 2
+    sv.call("POST", "/registrations/topics/topic-slot", key=uuid4().hex, expected=422)
+    sv.call("POST", "/registrations/topics/topic-slot", {"exceptionReason": "   "}, key=uuid4().hex, expected=422)
+    assert not any(row["topic_id"] == "topic-slot" for row in sv.call("GET", "/registrations"))
+    reason = "I want to explore optimization and can commit time to the prerequisites."
+    submitted_key = uuid4().hex
+    exception = sv.call("POST", "/registrations/topics/topic-slot", {"exceptionReason": reason}, key=submitted_key)
+    assert sv.call("POST", "/registrations/topics/topic-slot", key=submitted_key) == exception
+    submitted_id = exception["registrationId"]
+    target_notification = next(row for row in gv.call("GET", "/notifications") if row.get("target_path") == f"#applicants/{submitted_id}")
+    assert target_notification["title"] == "Có đăng ký đề tài mới"
+    sv.call("PUT", "/profile", {"phoneNumber": "0900000002", "skills": ["Different skill"]}, multipart=True)
+    applicant = next(row for row in gv.call("GET", "/registrations/applicants") if row["registration_id"] == submitted_id)
+    snapshot = json.loads(applicant["profile_snapshot_json"])
+    assert applicant["exception_reason"] == reason and snapshot["study_year"] == year
+    assert snapshot["phone_number"] == "0900000001" and snapshot["gpa"] == 3.72 and snapshot["cpa"] == 3.61
+    assert snapshot["email"].startswith(STUDENT_USERNAMES[0]) and snapshot["academic_year"] and snapshot["experiences"] == "Prior project"
+    assert "Data analysis" in snapshot["skills_json"] and "IoT" in snapshot["research_interests_json"]
+    cv = f"/registrations/{submitted_id}/files/{snapshot['cv_file_id']}/preview"
+    with gv.opener.open(base + cv, timeout=18) as response:
+        assert response.headers["X-Frame-Options"] == "SAMEORIGIN" and response.read() == FILE
+    gv2.call("GET", cv, expected=403)
+    gv.call("PUT", "/topics/topic-slot", {"admissionCriteria": {"minimumGpa": None, "studyYears": []}}, multipart=True)
+    assert not sv.call("GET", criteria)["warnings"]
+    assert next(row for row in gv.call("GET", "/registrations/applicants") if row["registration_id"] == submitted_id)["exception_reason"] == reason
+    print("PASS extension: eligibility, required exception, historical snapshot, CV scope and applicant link", flush=True)
     ids = []
     for student in (sv, sv2):
-        key = uuid4().hex
+        key = submitted_key if student is sv else uuid4().hex
         result = student.call("POST", "/registrations/topics/topic-slot", key=key)
         assert student.call("POST", "/registrations/topics/topic-slot", key=key) == result
         student.call("POST", "/registrations/topics/topic-other", key=key, expected=409)
@@ -196,7 +232,8 @@ def run(args):
         ids.append(result["registrationId"])
     gv2.call("POST", f"/registrations/{ids[0]}/approve", expected=403)
     with ThreadPoolExecutor(max_workers=20) as pool:
-        results = list(pool.map(lambda i: gv.call("POST", f"/registrations/{ids[i % 2]}/approve", expected=(200, 403, 409)), range(20)))
+        results = list(pool.map(lambda i: gv.call("POST", f"/registrations/{ids[i % 2]}/approve",
+            {"reason": "Please prepare a brief reading plan."}, expected=(200, 403, 409)), range(20)))
     assert results.count(200) == 1, results
     winner = None
     outsider = None
@@ -208,6 +245,11 @@ def run(args):
         else:
             outsider = student
     assert winner is not None and outsider is not None
+    approved = next(row for row in winner.call("GET", "/registrations") if row["topic_id"] == "topic-slot")
+    assert approved["review_note"] == "Please prepare a brief reading plan."
+    approval_notice = next(row for row in winner.call("GET", "/notifications")
+        if row.get("target_path") == "#registrations/" + approved["registration_id"])
+    assert approved["topic_code"] in approval_notice["content"]
     assert anonymous.call("GET", "/topics/topic-slot")["status"] == "FULL_QUOTA"
     assert mysql(args.project, "SELECT COUNT(*) FROM student_period_memberships WHERE topic_id='topic-slot' AND is_active").strip() == "1"
     print("PASS DS-04: idempotency, ownership, 20 approvals, one active membership", flush=True)
@@ -435,6 +477,9 @@ def run(args):
     new_period = dean.call("POST", "/periods", {"name": "Next research period", "academicYear": "2026–2027", **dates})["id"]
     assert anonymous.call("GET", "/periods/current")["period_id"] == new_period
     assert winner.call("GET", "/workspaces/current", expected=204) is None
+    assert winner.call("GET", "/workspaces/shortcut")["topic_id"] == "topic-slot"
+    other_shortcut = outsider.call("GET", "/workspaces/shortcut", expected=(200, 204))
+    assert other_shortcut is None or other_shortcut["topic_id"] != "topic-slot"
     assert winner.call("GET", workspace)["topic"]["topic_id"] == "topic-slot"
     print("PASS current period: publishing switches the calendar while enrolled members can still open the previous workspace", flush=True)
 

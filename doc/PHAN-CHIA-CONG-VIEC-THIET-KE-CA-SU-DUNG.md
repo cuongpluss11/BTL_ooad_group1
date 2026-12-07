@@ -192,6 +192,16 @@ Tầng Presentation có 20 mô-đun trong `static/js/forms/` và `PeriodReportSt
 
 ---
 
+### 4.6. Căn cứ đối soát bổ sung ngày 07/12/2026
+
+| Phạm vi rà soát | Phân loại để đối chiếu Assignment 03 |
+| --- | --- |
+| UC 2.3, UC 2.4 và UC 2.8 | Hồ sơ tại thời điểm gửi nằm trong luồng chính. `TopicRegistrationManager`, `UserDB` và `ApplicantApprovalForm` lấy và hiển thị đủ trường đã lưu. Giảng viên hướng dẫn đọc bản chụp của đúng đề tài. |
+| UC 2.2, UC 2.4, UC 2.7 và UC 2.8 | `[Mở rộng Demo/UX]` Tiêu chí GPA/năm học, nhánh có lý do ngoại lệ, xem trước CV đã nộp và nhận xét duyệt. Ánh xạ bổ sung qua `TopicEligibility`, các form đề xuất, đăng ký, duyệt và migration `V13`. |
+| Thông báo và không gian đề tài | `[Mở rộng Demo/UX]` Liên kết theo tác nhân và đối tượng, lối tắt mã đề tài, làm mới màn hình sau cập nhật từ phiên khác. Dùng `NotificationView`, `NotificationSystem`, `ResearchWorkspaceManager` và `app.js`. |
+
+Khi rà sơ đồ, dùng 19 UC và 192 sơ đồ trong phân công làm mốc. Các nhóm mở rộng ở bảng trên được truy vết qua nhật ký triển khai mục 4.14 và bảng migration báo cáo kỹ thuật. [Nhật ký triển khai](../baseline-logs/17-DEMO-IMPLEMENTATION-CHANGELOG.md) · [Báo cáo kỹ thuật](BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md)
+
 ## 5. Ma trận Chống chồng lấn Tệp Dùng chung (Git / PR Rules)
 
 Khi cần chỉnh sửa mã nguồn `nckh-demo` trong lúc đối chiếu ánh xạ, bắt buộc tuân thủ bảng phân quyền tệp dùng chung dưới đây:
@@ -239,7 +249,7 @@ docker compose ps
 | Dịch vụ / Giao diện | Địa chỉ truy cập | Mục đích đối chiếu |
 | :--- | :--- | :--- |
 | **Cổng NCKH (Web + API)** | [http://localhost:8080](http://localhost:8080) | Đăng nhập các vai trò để đối chiếu luồng `UC 2.1`–`UC 2.19` |
-| **Health check** | [http://localhost:8080/actuator/health](http://localhost:8080/actuator/health) | Kiểm tra trạng thái `{"status":"UP"}` sau khi Flyway `V1`–`V5` hoàn tất |
+| **Health check** | [http://localhost:8080/actuator/health](http://localhost:8080/actuator/health) | Kiểm tra trạng thái `{"status":"UP"}` sau khi Flyway áp dụng migration đến `V13` |
 | **Mailpit (Email giả lập)** | [http://localhost:8025](http://localhost:8025) | Kiểm tra email gửi ra từ `NotificationWorker` (`UC 2.18`, `DS-07`) |
 | **Mock Nhà trường (`UniversityAPI`)** | `http://localhost:8091/university/students/24020001/academic` | Kiểm tra JSON phản hồi học vụ cho `UC 2.3` |
 | **Mock Khoa (`FacultyAPI`)** | `http://localhost:8092/faculty/sync` | Kiểm tra endpoint nhận đồng bộ cuối ca cho `UC 2.15` |

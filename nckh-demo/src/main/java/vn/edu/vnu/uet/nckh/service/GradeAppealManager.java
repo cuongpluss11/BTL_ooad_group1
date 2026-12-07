@@ -63,7 +63,7 @@ public class GradeAppealManager {
         String file = files.store(student, "APPEAL", appeal, IFileSecurityAndStorageSystem.Purpose.APPEAL_EVIDENCE, evidence);
         db.insertGradeAppeal(appeal, topicId, student, text(input.reason(), 8000, "Lý do"), file, topic.get("final_defense_score"));
         topics.updateTopicStatus(topicId, TopicStatusEnum.UNDER_APPEAL.name());
-        notify.send(student, users.activeWithRole("DEAN"), "Có đơn phúc khảo mới", str(topic, "title"), "BOTH");
+        notify.sendLinked(student, users.activeWithRole("DEAN"), "Có đơn phúc khảo mới", str(topic, "title"), "BOTH", "#councils/APPEAL");
         audit.record(student, "APPEAL_SUBMITTED", "GradeAppeal", appeal, Map.of("topicId", topicId));
         return appeal;
     }
@@ -109,7 +109,8 @@ public class GradeAppealManager {
                 ? AppealStatusEnum.REJECTED : AppealStatusEnum.RESOLVED).name();
             db.resolveGradeAppeal(appealId, outcome, comment, now, status);
             topics.updateTopicFinalScore(topicId, outcome, TopicStatusEnum.EVALUATED.name());
-            notify.send(actor, List.of(str(appeal, "student_id")), "Đã có kết quả phúc khảo", "Mở mục Phúc khảo để xem kết quả.", "BOTH");
+            notify.sendLinked(actor, List.of(str(appeal, "student_id")), "Đã có kết quả phúc khảo",
+                "Mở mục Phúc khảo để xem kết quả.", "BOTH", "#appeals");
             audit.recordChange(actor, "APPEAL_FINALIZED", "GradeAppeal", appealId,
                 Map.of("score", appeal.get("old_score"), "status", str(appeal, "status")), Map.of("score", outcome, "status", status));
         }

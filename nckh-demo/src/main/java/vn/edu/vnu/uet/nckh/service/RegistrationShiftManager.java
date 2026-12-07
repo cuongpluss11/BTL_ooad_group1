@@ -65,7 +65,7 @@ public class RegistrationShiftManager {
                 attach(shift, periodId, min, new ShiftTopic(topic, null));
         }
         jobs.scheduleShiftJobs(shift, input.openTime(), input.closeTime(), 0);
-        notify.send(actor, users.activeWithRole("STUDENT"), "Đã lên lịch ca đăng ký", input.shiftName(), "WEB");
+        notify.sendLinked(actor, users.activeWithRole("STUDENT"), "Đã lên lịch ca đăng ký", input.shiftName(), "WEB", "#periods");
         audit.record(actor, "SHIFT_CREATED", "RegistrationShift", shift, Map.of("periodId", periodId));
         return shift;
     }
@@ -98,7 +98,7 @@ public class RegistrationShiftManager {
             if (capacity == count) {
                 var waiting = db.findPendingStudentsForTopicForUpdate(input.topicId());
                 db.rejectRemainingPendingForTopic(input.topicId(), "Đề tài đã đủ chỉ tiêu");
-                if (!waiting.isEmpty()) notify.send(null, waiting, "Đề tài đã đủ chỉ tiêu", str(topic, "title"), "BOTH");
+                if (!waiting.isEmpty()) notify.sendLinked(null, waiting, "Đề tài đã đủ chỉ tiêu", str(topic, "title"), "BOTH", "#registrations");
             }
         }
     }
@@ -114,9 +114,9 @@ public class RegistrationShiftManager {
         var affected = db.findPendingStudentsInShift(shiftId);
         db.cancelPendingRegistrationsInShift(shiftId, reason);
         var supervisors = db.findSupervisorsInShift(shiftId);
-        var recipients = new LinkedHashSet<>(affected);
-        recipients.addAll(supervisors);
-        notify.send(actor, recipients, "Ca đăng ký đã bị hủy", reason, "BOTH");
+        if (!affected.isEmpty()) notify.sendLinked(actor, affected, "Ca đăng ký đã bị hủy", reason, "BOTH", "#registrations");
+        var lecturerRecipients = supervisors.stream().filter(id -> !affected.contains(id)).toList();
+        if (!lecturerRecipients.isEmpty()) notify.sendLinked(actor, lecturerRecipients, "Ca đăng ký đã bị hủy", reason, "BOTH", "#applicants");
         audit.record(actor, "SHIFT_CANCELLED", "RegistrationShift", shiftId, Map.of("reason", reason));
     }
 
@@ -141,7 +141,7 @@ public class RegistrationShiftManager {
         db.closeShift(shiftId, version);
         jobs.cancel(shiftId);
         String task = faculty.exportApprovedTopicsAndGroups(shiftId, version, approved);
-        notify.send(actor, users.activeWithRole("ADMIN"), "Ca đăng ký đã đóng", str(shift, "shift_name"), "WEB");
+        notify.sendLinked(actor, users.activeWithRole("ADMIN"), "Ca đăng ký đã đóng", str(shift, "shift_name"), "WEB", "#shifts");
         audit.record(actor, "SHIFT_CLOSED", "RegistrationShift", shiftId, Map.of("syncTaskId", task, "groups", approved.size()));
         return task;
     }

@@ -1,6 +1,6 @@
 import { t } from "../i18n.js";
-import { requestMultipart } from "../api.js";
-import { action, modal, form, field, textarea, select, upload, inputValues, done } from "../ui.js";
+import { parseJson, requestMultipart } from "../api.js";
+import { h, action, modal, form, field, textarea, select, upload, inputValues, done, description } from "../ui.js";
 
 export function renderTopicProposalAction(periods) {
   const available = periods.filter(row => row.status === "PROPOSAL_OPEN");
@@ -8,7 +8,7 @@ export function renderTopicProposalAction(periods) {
     renderTopicFields(available.map(row => [row.period_id, row.period_name])) +
     upload(t("Tài liệu hướng dẫn (tùy chọn)"), false, ".pdf,.docx,.pptx,.zip,.rar"), t("Gửi đề xuất"),
     async (element) => {
-      const { file, ...data } = inputValues(element);
+      const { file, ...data } = topicFormValues(element);
       data.maxQuota = Number(data.maxQuota);
       await requestMultipart("/topics", data, file);
       await done(t("Đã gửi đề xuất cho hội đồng."));
@@ -21,6 +21,25 @@ export function renderTopicFields(periodOptions, row = {}) {
     '<div class="form-grid">' + field(t("Lĩnh vực"), "researchArea", { value: row.research_area, max: 150 }) +
     field(t("Chỉ tiêu"), "maxQuota", { type: "number", min: 1, max: 5, value: row.max_quota ?? 1 }) + '</div>' +
     textarea(t("Mô tả và mục tiêu"), "description", row.description_and_objectives) +
-    textarea(t("Tiêu chí tuyển chọn"), "selectionCriteria", row.selection_criteria, false) +
+    textarea(t("Tiêu chí tuyển chọn"), "selectionCriteria", row.selection_criteria, false) + renderAdmissionFields(row) +
     textarea(t("Sản phẩm dự kiến"), "expectedProducts", row.expected_products, false);
+}
+
+export function renderAdmissionFields(row) {
+  const years = parseJson(row.eligible_study_years, []);
+  return field(t("GPA tối thiểu"), "minimumGpa", { type: "number", value: row.minimum_gpa, required: false, min: 0, max: 4, step: 0.01 }) +
+    '<fieldset class="study-year-options"><legend>' + h(t("Năm học được tuyển")) + '</legend>' +
+    [1, 2, 3].map(year => '<label><input type="checkbox" name="studyYears" value="' + year + '"' +
+      (years.includes(year) ? " checked" : "") + '> ' + h(t("Năm {year}", { year })) + '</label>').join("") +
+    description(t("Bỏ trống để không giới hạn. Sinh viên chưa đủ điều kiện vẫn có thể nộp đơn ngoại lệ.")) + '</fieldset>';
+}
+
+export function topicFormValues(element) {
+  const values = new FormData(element);
+  const { minimumGpa, studyYears, ...data } = Object.fromEntries(values);
+  data.admissionCriteria = {
+    minimumGpa: minimumGpa === "" ? null : Number(minimumGpa),
+    studyYears: values.getAll("studyYears").map(Number)
+  };
+  return data;
 }

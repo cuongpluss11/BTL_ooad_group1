@@ -16,8 +16,7 @@ function defaultDate() {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date(Date.now() + 86400000));
 }
 
-export async function renderAppointmentManagement() {
-  const rows = await get("/appointments/supervision");
+export function renderAppointmentManagement({ data: rows }) {
   const note = action(t("Cập nhật lịch rảnh"), async () => {
     const current = await get("/appointments/schedule-note");
     const slots = (current.slots ?? []).map(s => ({ startTime: s.start_time, endTime: s.end_time }));

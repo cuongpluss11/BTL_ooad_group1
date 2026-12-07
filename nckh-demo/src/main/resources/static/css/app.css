@@ -380,3 +380,22 @@ dialog:has(.chat-preview-frame, .chat-document-preview) { width: min(940px, calc
   .slot-picker-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+.study-year-options {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin: 0 0 1rem;
+}
+.study-year-options label { display: inline-flex; align-items: center; gap: 0.4rem; margin-inline-end: 1.25rem; }
+.study-year-options input { width: auto; }
+.study-year-options p { margin: 0.5rem 0 0; }
+.eligibility-warning {
+  background: #fff6de;
+  border: 1px solid #e2bd65;
+  border-radius: 8px;
+  color: #583b03;
+  padding: 0.75rem 1rem;
+  margin-block: 0.75rem;
+}
+.eligibility-warning :last-child { margin-bottom: 0; }
+#toast a { color: inherit; font-weight: 700; text-decoration: underline; margin-inline-start: 0.35rem; }

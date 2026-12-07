@@ -13,8 +13,7 @@ function formatSlotLabel(slot) {
   return h(day + " · " + timeFmt.format(start) + " – " + timeFmt.format(end));
 }
 
-export async function renderAppointmentBooking({ arg }) {
-  const [rows, groups] = await Promise.all([get("/appointments"), get("/reports/groups")]);
+export function renderAppointmentBooking({ arg, data: [rows, groups] }) {
   const selected = groups.find(row => row.topic_id === arg);
   const book = groups.length ? action(t("Đặt lịch hẹn"), () => modal(t("Chọn nhóm nghiên cứu"), () => form(
     select(t("Nhóm đề tài"), "topic", groups.map(row => [row.topic_id, row.title]), { value: selected?.topic_id ?? "" }),

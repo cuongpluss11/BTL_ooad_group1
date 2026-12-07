@@ -49,7 +49,7 @@ Dockerfile chép `pom.xml` và chạy `mvn -B dependency:go-offline` trước kh
 | --- | --- |
 | Khởi động và cấu hình | `NckhApplication.java`, `application.yml`, `Dockerfile`, `docker-compose.yml` và các cấu hình TLS, ClamAV mô phỏng. Spring Boot phục vụ API và tài nguyên web tĩnh. |
 | CSDL | Flyway `V1` tạo 27 bảng nghiệp vụ, khóa ngoại, khóa thành viên đang hoạt động và trigger bảo vệ nhật ký. `V2` nạp 11 tài khoản demo, 6 đề tài, 5 đợt và dữ liệu trình diễn. `V3` bổ sung phạm vi vòng phúc khảo và phiên bản báo cáo. `V4` thêm đợt hiện hành và thông báo theo đề tài. `V5` nạp 3 tham số động khóa đăng nhập vào `system_configs`. `V6` đổi tên ca mẫu thành `Ca đăng ký mẫu`. |
-| CSDL sau khi cập nhật demo | `V7` dùng 5 MSSV làm tên đăng nhập mẫu và thay nội dung 6 đề tài mẫu sang chủ đề LLM. `V8` thêm `research_topic_messages`, nâng tổng số bảng do ứng dụng tạo lên 28. `V9` bổ sung liên kết tệp và thông báo chat. `V10` nạp ba đề tài mô hình hóa phần mềm. `V11` sửa danh tính demo cũ trong bản chụp đăng ký. |
+| CSDL sau khi cập nhật demo | `V7` dùng 5 MSSV làm tên đăng nhập mẫu và thay nội dung 6 đề tài mẫu sang chủ đề LLM. `V8` thêm `research_topic_messages`, nâng tổng số bảng do ứng dụng tạo lên 28. `V9` bổ sung liên kết tệp và thông báo chat. `V10` nạp ba đề tài mô hình hóa phần mềm. `V11` sửa danh tính demo cũ trong bản chụp đăng ký. `V12` thêm khung giờ rảnh của giảng viên. `V13` bổ sung tiêu chí, lý do ngoại lệ, nhận xét duyệt và đích thông báo trên ba bảng hiện có. |
 | API và phân quyền | Các lớp dưới `api/controller` nhận yêu cầu, các manager trong `service` kiểm tra nghiệp vụ. Xác thực DB với BCrypt, token phiên trong cookie, CSRF, kiểm tra quyền theo vai trò và theo đối tượng, nhật ký kiểm toán. |
 | Luồng sinh viên và giảng viên | Tra cứu đề tài, hồ sơ và đồng bộ học vụ, đề xuất, đăng ký, duyệt/hủy phân công, đặt hẹn, quản lý nhóm, tài liệu, thông báo, nộp và theo dõi báo cáo. |
 | Hội đồng và điều phối | Duyệt đề tài, công bố đợt, phân công hội đồng, chấm nghiệm thu, phúc khảo, ca đăng ký, quản lý tài khoản, nhật ký và thông báo chung. |
@@ -184,6 +184,19 @@ Maven đạt 11/11 kiểm thử. Spring Boot và MySQL kiểm tra tải và xem 
 
 [Docker Compose](../nckh-demo/docker-compose.yml) · [Migration V11](../nckh-demo/src/main/resources/db/migration/V11__align_legacy_demo_registration_identity.sql) · [Báo cáo kỹ thuật](../doc/BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md)
 
+### 4.14. 07/12/2026 UTC+7 — Hồ sơ ứng tuyển, tiêu chí ngoại lệ và đồng bộ nhiều vai trò
+
+| Loại thay đổi | Phạm vi triển khai và ánh xạ |
+| --- | --- |
+| `[Thiết kế chi tiết]` UC 2.3, UC 2.4 và UC 2.8 | `UserDB.findStudentProfileSnapshot`, `TopicRegistrationManager`, `ResearchTopicDB`, `RegistrationDTO` và `ApplicantApprovalForm` hiển thị bản chụp đầy đủ gồm định danh, lớp, khóa, GPA, CPA, email, số điện thoại, kỹ năng, hướng nghiên cứu, kinh nghiệm và CV. Giao dịch đăng ký và cập nhật hồ sơ dùng thứ tự khóa tài khoản rồi hồ sơ. Các trường thiếu trong hồ sơ nộp trước thay đổi hiển thị dấu gạch. Duyệt, từ chối, hủy phân công, chỉ tiêu, tư cách thành viên và hủy các đơn khác cùng đợt vẫn theo luồng gốc. |
+| `[Mở rộng Demo/UX]` trên UC 2.2, UC 2.4, UC 2.7 và UC 2.8 | `TopicProposalForm` và `TopicSupervisionForm` nhập GPA tối thiểu, chọn năm 1, 2 hoặc 3. `TopicEligibility` tính năm hiện tại theo năm nhập học trong trường khóa tuyển sinh và quy ước bắt đầu năm học vào ngày 1 tháng 9 theo giờ Việt Nam. Tiêu chí bỏ trống được xem là không giới hạn. Khi hồ sơ không đạt hoặc thiếu dữ liệu đối chiếu, `TopicRegistrationForm` hiển thị cảnh báo và mở nhánh ngoại lệ có lý do bắt buộc. API kiểm tra lại trong giao dịch trước khi lưu. Cảnh báo và tiêu chí tại lúc nộp đi cùng bản chụp. Giảng viên hướng dẫn có thể xem trước CV đã nộp và nhập nhận xét tùy chọn khi duyệt, sinh viên đọc tại Đăng ký của tôi. |
+| `[Mở rộng Demo/UX]` lối tắt và làm mới dữ liệu | `GET /api/v1/workspaces/shortcut` ưu tiên thành viên đang hoạt động ở đợt hiện hành, sau đó chọn nhóm hoạt động được duyệt gần nhất. `/workspaces/current` chỉ phục vụ đợt hiện hành theo hợp đồng API của nó. `app.js` đối chiếu lại thanh bên khi tải trang, nhận SSE, nối lại hoặc quay lại tab. Các màn hình tra cứu, ca đăng ký, hồ sơ ứng tuyển, nhóm, theo dõi báo cáo, lịch hẹn, hội đồng, phúc khảo và xử lý lỗi làm mới dữ liệu đang hiển thị mỗi 5 giây khi tab hoạt động. Trình cập nhật tạm bỏ qua biểu mẫu trong cửa sổ đang mở. Chat tiếp tục dùng luồng cập nhật riêng. |
+| `[Mở rộng Demo/UX]` trên UC thông báo | `NotificationSystem` và `InteractionDB` lưu `target_path` do server xác định. `NotificationView` và toast mở đúng mục theo vai trò, với liên kết cụ thể đến đơn đăng ký, từng đề tài hoặc báo cáo khi có mã đối tượng. Thông báo chat và thông báo nhóm có cùng quyền truy cập như không gian đề tài. Thông báo cũ dùng mục tương ứng theo loại khi nhận diện được, hoặc trang chi tiết thông báo. Liên kết thuộc kênh web. |
+| Vận hành | Flyway `V13` bổ sung các cột nullable trên `research_topics`, `topic_registrations`, `notifications`. Lược đồ Assignment 03 có 27 bảng, bản demo có 28 bảng. Backend Docker trên cổng `8080` đã áp dụng `V13` trên volume hiện có. Health check trả `UP`, API đọc hồ sơ, nhóm và lối tắt sinh viên, hồ sơ ứng tuyển và thông báo đều hoạt động. |
+| Kiểm chứng | JUnit 11 ca và kiểm tra cú pháp 37 mô-đun JS đạt. `check-demo.py` trên stack `nckh-review-qa` qua 18 kịch bản gồm đối chiếu GPA/năm học, bắt buộc lý do ngoại lệ, phân quyền CV, bản chụp sau khi chỉnh hồ sơ, 20 yêu cầu duyệt đồng thời, SSE, xử lý báo cáo, lịch hẹn, hội đồng, phúc khảo, thu hồi phiên, chuyển đợt và 28 bảng. Chrome với hai phiên độc lập xác nhận giảng viên đặt tiêu chí, sinh viên thấy cảnh báo ngay ở chi tiết đề tài, giảng viên mở đúng hồ sơ từ Inbox, sinh viên nhận nhận xét và thấy thanh bên đổi mã sau duyệt rồi trở về danh sách sau hủy phân công. |
+
+[Migration V13](../nckh-demo/src/main/resources/db/migration/V13__application_review_and_notification_links.sql) · [Kịch bản kiểm thử Docker](../nckh-demo/scripts/check-demo.py) · [Báo cáo kỹ thuật](../doc/BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md)
+
 ## 5. Cách cập nhật log khi sửa mã
 
 Mỗi đợt thay đổi mã hoặc cấu hình cần một mục mới trong phần 4, hoặc một dòng bổ sung vào mục đang thực hiện nếu cùng một thay đổi. Ghi ngày theo UTC+7, chức năng hoặc lỗi, tệp chính, ảnh hưởng đến bản build/dữ liệu và kết quả kiểm chứng thực tế. Khi có phụ thuộc, image, cổng hoặc migration mới, cập nhật thêm mục 2 hoặc 3. Có thể ghi mã commit khi đã tạo commit.
@@ -254,7 +267,7 @@ Mẫu ngắn cho mục tiếp theo
 2. **Kiểm chứng tích hợp toàn hệ thống (Docker Compose QA + MySQL 8.0 + ClamAV + Mailpit + WireMock):**
    - Khởi động/build lại stack QA (cổng `8180`/`8125`/`8191`/`8192` với CSDL trống) và chạy:
      `python scripts/check-demo.py --project nckh-sync-qa`
-   - Kiểm tra đủ 17 dòng `PASS` (`DS-01`–`DS-10`, workspace, báo cáo/lịch hẹn, chuyển đợt hiện hành, `UC 3.4`/`UC 3.27`, `NFR 6`, `UC 3.23`, Startup Recovery B3).
+   - Kiểm tra đủ 18 dòng `PASS` (`DS-01`–`DS-10`, tiêu chí và đăng ký ngoại lệ, workspace, báo cáo/lịch hẹn, chuyển đợt hiện hành, `UC 3.4`/`UC 3.27`, `NFR 6`, `UC 3.23`, Startup Recovery B3).
 3. **Đo tải SLA bằng `k6` (Docker `grafana/k6:latest`):**
    - `docker run --rm --network <compose_network> -v "${PWD}\scripts:/scripts:ro" -e BASE_URL=http://backend:8080 -e TARGET_VUS=120 grafana/k6:latest run /scripts/load-test.js`
 

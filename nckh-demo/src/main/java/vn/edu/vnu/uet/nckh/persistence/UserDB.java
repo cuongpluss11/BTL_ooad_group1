@@ -115,8 +115,9 @@ public class UserDB extends SqlStore {
 
     public Map<String,Object> findStudentProfileSnapshot(String accountId) {
         return one("""
-            SELECT p.student_code,p.class_name,p.academic_year,p.gpa,p.cpa,p.skills_json,p.experiences,p.cv_file_id,a.full_name
-            FROM student_profiles p JOIN accounts a USING(account_id) WHERE p.account_id=?
+            SELECT p.student_code,p.class_name,p.academic_year,p.gpa,p.cpa,p.phone_number,p.skills_json,
+            p.experiences,p.research_interests_json,p.cv_file_id,a.full_name,a.email
+            FROM student_profiles p JOIN accounts a USING(account_id) WHERE p.account_id=? FOR UPDATE OF p
             """, accountId);
     }
 

@@ -2,19 +2,18 @@ import { t } from "../i18n.js";
 import { api, get, post, requestMultipart } from "../api.js";
 import { h, url, date, badge, page, panel, inline, action, modal, form, icon, field, textarea, upload, inputValues, done,
   confirmAction, empty, description, downloadLink } from "../ui.js";
-import { renderTopicFields, renderTopicProposalAction } from "./TopicProposalForm.js";
+import { renderTopicFields, renderTopicProposalAction, renderAdmissionFields, topicFormValues } from "./TopicProposalForm.js";
 
-export async function renderTopicSupervision() {
-  const [rows, periods] = await Promise.all([get("/topics/supervision"), get("/periods")]);
+export function renderTopicSupervision({ data: [rows, periods] }) {
   const propose = renderTopicProposalAction(periods);
   const edit = (row) => action(row.is_core_locked ? t("Cập nhật bổ sung") : t("Cập nhật"), () => modal(row.title, () => {
     const fields = row.is_core_locked
       ? description(t("Đề tài đã được phê duyệt. Các trường cốt lõi đã khóa; bạn có thể cập nhật tiêu chí, sản phẩm và tài liệu hướng dẫn.")) +
-        textarea(t("Tiêu chí tuyển chọn"), "selectionCriteria", row.selection_criteria, false) +
+        textarea(t("Tiêu chí tuyển chọn"), "selectionCriteria", row.selection_criteria, false) + renderAdmissionFields(row) +
         textarea(t("Sản phẩm dự kiến"), "expectedProducts", row.expected_products, false)
       : renderTopicFields(null, row);
     return form(fields + upload(t("Tài liệu hướng dẫn"), false, ".pdf,.docx,.pptx,.zip,.rar"), t("Lưu thay đổi"), async (element) => {
-      const { file, ...data } = inputValues(element);
+      const { file, ...data } = topicFormValues(element);
       if (!row.is_core_locked) data.maxQuota = Number(data.maxQuota);
       await requestMultipart("/topics/" + url(row.topic_id), data, file, "PUT");
       await done();

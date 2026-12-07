@@ -36,7 +36,8 @@ public class TopicCatalogManager {
     }
 
     public record TopicInput(String periodId, String title, String researchArea, String description,
-                             String selectionCriteria, String expectedProducts, Integer maxQuota) {}
+                             String selectionCriteria, String expectedProducts, Integer maxQuota,
+                             TopicEligibility.Criteria admissionCriteria) {}
     public record Page(List<Map<String,Object>> items, int page, int pageSize, int total) {}
 
     public Page search(String q, String area, String period, String status, int page) {
@@ -91,8 +92,9 @@ public class TopicCatalogManager {
         db.insertTopic(topic, input.periodId(), actor, "NCKH-" + topic.substring(0, 8).toUpperCase(Locale.ROOT),
             title(input), area(input), description(input), optional(input.selectionCriteria(), 10000),
             optional(input.expectedProducts(), 10000), quota(input));
+        saveAdmissionCriteria(topic, input);
         if (upload != null) files.store(actor, "TOPIC", topic, IFileSecurityAndStorageSystem.Purpose.GUIDANCE_DOC, upload);
-        notify.send(actor, users.activeWithRole("COUNCIL_MEMBER"), "Đề xuất nghiên cứu mới", input.title(), "WEB");
+        notify.sendLinked(actor, users.activeWithRole("COUNCIL_MEMBER"), "Đề xuất nghiên cứu mới", input.title(), "WEB", "#approvals");
         audit.record(actor, "TOPIC_PROPOSED", "ResearchTopic", topic, Map.of("title", title(input)));
         return topic;
     }
@@ -116,8 +118,15 @@ public class TopicCatalogManager {
             db.updateTopicFull(topicId, title(input), area(input), description(input),
                 optional(input.selectionCriteria(), 10000), optional(input.expectedProducts(), 10000), quota(input));
         }
+        if (input != null) saveAdmissionCriteria(topicId, input);
         if (upload != null) files.store(actor, "TOPIC", topicId, IFileSecurityAndStorageSystem.Purpose.GUIDANCE_DOC, upload);
         audit.record(actor, "TOPIC_UPDATED", "ResearchTopic", topicId, Map.of("coreLocked", flag(topic, "is_core_locked")));
+    }
+
+    private void saveAdmissionCriteria(String topic, TopicInput input) {
+        if (input.admissionCriteria() == null) return;
+        var criteria = input.admissionCriteria().validated();
+        db.updateAdmissionCriteria(topic, criteria.minimumGpa(), criteria.studyYears());
     }
 
     private static String title(TopicInput dto) { return text(dto.title(), 255, "Tên đề tài"); }

@@ -35,8 +35,8 @@ class SecurityAlertEvaluator {
             path.startsWith("/api/v1/councils/"))) return;
         if (admin.countRecentAccessDenials(event.actorId(), LocalDateTime.now(clock).minusMinutes(1)) > 1) return;
         try {
-            notifications.send(null, users.activeWithRole("ADMIN"), "Cảnh báo truy cập bị từ chối",
-                "Một tài khoản đã bị từ chối truy cập khu vực quản trị hoặc phân công hội đồng. Xem nhật ký để đối chiếu.", "WEB");
+            notifications.sendLinked(null, users.activeWithRole("ADMIN"), "Cảnh báo truy cập bị từ chối",
+                "Một tài khoản đã bị từ chối truy cập khu vực quản trị hoặc phân công hội đồng. Xem nhật ký để đối chiếu.", "WEB", "#audit");
         } catch (RuntimeException failure) {
             LoggerFactory.getLogger(getClass()).warn("Không thể gửi cảnh báo từ chối quyền", failure);
         }

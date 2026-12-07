@@ -37,6 +37,10 @@ public class ResearchWorkspaceManager {
         return db.findCurrentWorkspaceTopic(student);
     }
 
+    public Map<String,Object> shortcut(String student) {
+        return db.findWorkspaceShortcut(student);
+    }
+
     @Transactional(readOnly = true)
     public Workspace open(PrincipalAccount actor, String id) {
         var topic = db.findWorkspaceTopic(id);

@@ -111,7 +111,8 @@ public class AppointmentCoordinator {
         String appointment = id();
         db.saveAppointment(appointment, topicId, student, lecturer, dto.startTime(), dto.endTime(), dto.meetingMode(),
             text(dto.location(), 255, "Địa điểm hoặc đường dẫn"), text(dto.content(), 5000, "Nội dung"));
-        notify.send(student, List.of(lecturer), "Yêu cầu lịch hẹn mới", LocalDateTime.now(clock).toLocalDate() + " · Mở Lịch hẹn để phản hồi.", "WEB");
+        notify.sendLinked(student, List.of(lecturer), "Yêu cầu lịch hẹn mới",
+            LocalDateTime.now(clock).toLocalDate() + " · Mở Lịch hẹn để phản hồi.", "WEB", "#appointments");
         return appointment;
     }
 
@@ -149,7 +150,8 @@ public class AppointmentCoordinator {
             case "REJECTED" -> "Lịch hẹn bị từ chối";
             default -> "Lịch hẹn đã bị hủy";
         };
-        notify.send(actor, List.of(actor.equals(lecturer) ? student : lecturer), label, reason == null ? start.toString() : reason, "BOTH");
+        notify.sendLinked(actor, List.of(actor.equals(lecturer) ? student : lecturer), label,
+            reason == null ? start.toString() : reason, "BOTH", actor.equals(lecturer) ? "#booking" : "#appointments");
         audit.record(actor, "APPOINTMENT_" + newStatus, "Appointment", appointment, Map.of());
     }
 

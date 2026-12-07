@@ -39,8 +39,8 @@ class FacultySyncRecoveryHandler {
                 null,null,"FACULTY_SYNC_FAILED","FacultySyncTask",task,Map.of(),
                 Map.of("shiftId",shift,"status",result.status(),"attempts",failures)));
             var admins=users.activeWithRole("ADMIN");
-            if (!admins.isEmpty()) notifications.send(null,admins,"Lỗi đồng bộ Hệ thống Khoa",
-                "Tác vụ "+task+" cần xử lý thủ công.","BOTH");
+            if (!admins.isEmpty()) notifications.sendLinked(null,admins,"Lỗi đồng bộ Hệ thống Khoa",
+                "Tác vụ "+task+" cần xử lý thủ công.","BOTH", "#shifts");
         }
     }
 }

@@ -64,7 +64,7 @@ public class SystemErrorReportManager {
         admin.insertErrorReport(reportId, reporterId, email, title, description, fileId);
         var admins = users.activeWithRole("ADMIN");
         if (!admins.isEmpty()) {
-            notify.send(reporterId, admins, "Báo cáo lỗi hệ thống mới", title + " (" + email + ")", "WEB");
+            notify.sendLinked(reporterId, admins, "Báo cáo lỗi hệ thống mới", title + " (" + email + ")", "WEB", "#errorReports");
         }
         audit.recordImmutableLog(new AuditEvent(reporterId, clientIp, "ERROR_REPORT_SUBMITTED", "SystemErrorReport",
             reportId, Map.of(), Map.of("title", title, "anonymous", reporterId == null)));
@@ -101,7 +101,7 @@ public class SystemErrorReportManager {
             textResolution, null, LocalDateTime.now(clock));
         String reporterId = str(row, "reporter_account_id");
         if (reporterId != null) {
-            notify.send(adminId, List.of(reporterId), "Báo cáo lỗi đã được xử lý", textResolution, "BOTH");
+            notify.sendLinked(adminId, List.of(reporterId), "Báo cáo lỗi đã được xử lý", textResolution, "BOTH", "#reportError");
         }
         audit.recordChange(adminId, "ERROR_REPORT_RESOLVED", "SystemErrorReport", reportId,
             Map.of("status", row.get("status")), Map.of("status", ErrorReportStatusEnum.RESOLVED.name()));
@@ -117,7 +117,7 @@ public class SystemErrorReportManager {
             null, textReason, LocalDateTime.now(clock));
         String reporterId = str(row, "reporter_account_id");
         if (reporterId != null) {
-            notify.send(adminId, List.of(reporterId), "Báo cáo lỗi bị từ chối", textReason, "BOTH");
+            notify.sendLinked(adminId, List.of(reporterId), "Báo cáo lỗi bị từ chối", textReason, "BOTH", "#reportError");
         }
         audit.recordChange(adminId, "ERROR_REPORT_REJECTED", "SystemErrorReport", reportId,
             Map.of("status", row.get("status")), Map.of("status", ErrorReportStatusEnum.REJECTED.name()));

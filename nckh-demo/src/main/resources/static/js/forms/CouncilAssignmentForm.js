@@ -1,12 +1,11 @@
 import { t } from "../i18n.js";
-import { get, post } from "../api.js";
+import { post } from "../api.js";
 import { date, page, panel, table, inline, btnLink, action, modal, form, field, select, done, dateField,
   numberField } from "../ui.js";
 import { topicHeading, topicOptions } from "../components/topicDisplay.js";
 
-export async function renderCouncilAssignment({ arg }) {
+export function renderCouncilAssignment({ arg, data }) {
   const type = arg === "APPEAL" ? "APPEAL" : "DEFENSE";
-  const data = await get("/councils/candidates?type=" + type);
   const tabs = inline(btnLink(t("Hội đồng nghiệm thu"), "#councils", type === "DEFENSE" ? "small" : "secondary small"),
     btnLink(t("Hội đồng phúc khảo"), "#councils/APPEAL", type === "APPEAL" ? "small" : "secondary small"));
   const assign = data.topics.length ? action(t("Phân công"), () => modal(t("Phân công hội đồng"), () => form(

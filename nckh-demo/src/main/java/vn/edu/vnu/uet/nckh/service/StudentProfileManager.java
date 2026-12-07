@@ -43,6 +43,7 @@ public class StudentProfileManager {
 
     @Transactional
     public Map<String,Object> update(String account, ProfileInput input, IFileSecurityAndStorageSystem.Upload upload) {
+        db.lock(account);
         var profile = db.lockStudentProfileByAccountId(account);
         String profileId = str(profile, "profile_id");
         if (input != null) {

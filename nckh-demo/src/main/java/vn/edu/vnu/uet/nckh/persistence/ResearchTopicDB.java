@@ -17,7 +17,7 @@ public class ResearchTopicDB extends SqlStore {
     private static final String SUMMARY = """
         SELECT t.topic_id,t.topic_code,t.title,t.research_area,t.description_and_objectives,t.selection_criteria,
         t.expected_products,t.status,t.is_core_locked,t.max_quota,t.current_approved_students,p.period_id,p.period_name,
-        p.result_publish_date,t.supervisor_id,a.full_name AS supervisor_name,
+        p.result_publish_date,t.supervisor_id,a.full_name AS supervisor_name,t.minimum_gpa,t.eligible_study_years,
         EXISTS(SELECT 1 FROM shift_topics st JOIN registration_shifts s USING(shift_id)
           WHERE st.topic_id=t.topic_id AND s.status='OPEN' AND CURRENT_TIMESTAMP(3)>=s.open_time
           AND CURRENT_TIMESTAMP(3)<s.close_time) AS is_registration_open
@@ -103,6 +103,11 @@ public class ResearchTopicDB extends SqlStore {
             """, selectionCriteria, expectedProducts, topicId);
     }
 
+    public void updateAdmissionCriteria(String topicId, BigDecimal minimumGpa, List<Integer> studyYears) {
+        run("UPDATE research_topics SET minimum_gpa=?,eligible_study_years=?,version=version+1 WHERE topic_id=?",
+            minimumGpa, studyYears.isEmpty() ? null : encode(studyYears), topicId);
+    }
+
     public void updateTopicDecision(String topicId, String status, boolean coreLocked, String rejectionReason) {
         run("UPDATE research_topics SET status=?,is_core_locked=?,rejection_reason=?,version=version+1 WHERE topic_id=?",
             status, coreLocked, rejectionReason, topicId);
@@ -170,6 +175,15 @@ public class ResearchTopicDB extends SqlStore {
             JOIN student_period_memberships m ON m.topic_id=t.topic_id AND m.period_id=p.period_id
             JOIN system_configs c ON c.config_value=p.period_id
             WHERE c.config_key='current_research_period' AND p.status<>'DRAFT' AND m.student_id=? AND m.is_active
+            """, studentId);
+    }
+
+    public Map<String,Object> findWorkspaceShortcut(String studentId) {
+        return optional(WORKSPACE_TOPIC + """
+            JOIN student_period_memberships m ON m.topic_id=t.topic_id AND m.period_id=p.period_id
+            LEFT JOIN system_configs c ON c.config_key='current_research_period' AND c.config_value=p.period_id
+            WHERE p.status<>'DRAFT' AND m.student_id=? AND m.is_active
+            ORDER BY (c.config_key IS NOT NULL) DESC,m.joined_at DESC,m.membership_id DESC LIMIT 1
             """, studentId);
     }
 
@@ -327,23 +341,24 @@ public class ResearchTopicDB extends SqlStore {
             """, topicId, studentId) != null;
     }
 
-    public void insertRegistration(String registrationId, String topicId, String studentId, String periodId, Map<String,Object> snapshot) {
+    public void insertRegistration(String registrationId, String topicId, String studentId, String periodId,
+                                   Map<String,Object> snapshot, String exceptionReason) {
         run("""
-            INSERT INTO topic_registrations(registration_id,topic_id,student_id,period_id,profile_snapshot_json)
-            VALUES(?,?,?,?,?)
-            """, registrationId, topicId, studentId, periodId, encode(snapshot));
+            INSERT INTO topic_registrations(registration_id,topic_id,student_id,period_id,profile_snapshot_json,exception_reason)
+            VALUES(?,?,?,?,?,?)
+            """, registrationId, topicId, studentId, periodId, encode(snapshot), exceptionReason);
     }
 
     public List<Map<String,Object>> findRegistrationsByStudent(String studentId) {
         return list("""
-            SELECT r.registration_id,r.status,r.registered_at,r.rejection_or_cancel_reason,t.topic_id,t.topic_code,t.title
+            SELECT r.registration_id,r.status,r.registered_at,r.rejection_or_cancel_reason,r.exception_reason,r.review_note,t.topic_id,t.topic_code,t.title
             FROM topic_registrations r JOIN research_topics t USING(topic_id) WHERE r.student_id=? ORDER BY r.registered_at DESC
             """, studentId);
     }
 
     public List<Map<String,Object>> findApplicantsBySupervisor(String lecturerId) {
         return list("""
-            SELECT r.registration_id,r.status,r.registered_at,r.rejection_or_cancel_reason,r.profile_snapshot_json,
+            SELECT r.registration_id,r.status,r.registered_at,r.rejection_or_cancel_reason,r.profile_snapshot_json,r.exception_reason,r.review_note,
             r.student_id,t.topic_id,t.topic_code,t.title,a.full_name
             FROM topic_registrations r JOIN research_topics t USING(topic_id) JOIN accounts a ON a.account_id=r.student_id
             WHERE t.supervisor_id=? ORDER BY r.registered_at DESC
@@ -369,6 +384,10 @@ public class ResearchTopicDB extends SqlStore {
     public void updateRegistrationStatus(String registrationId, String status, LocalDateTime at, String reason) {
         run("UPDATE topic_registrations SET status=?,approved_or_rejected_at=?,rejection_or_cancel_reason=? WHERE registration_id=?",
             status, at, reason, registrationId);
+    }
+
+    public void saveRegistrationReview(String registrationId, String reviewNote) {
+        run("UPDATE topic_registrations SET review_note=? WHERE registration_id=?", reviewNote, registrationId);
     }
 
     public void saveMembership(String membershipId, String studentId, String periodId, String topicId) {

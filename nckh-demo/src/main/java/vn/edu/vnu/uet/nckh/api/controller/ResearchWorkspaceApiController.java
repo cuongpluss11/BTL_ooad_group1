@@ -34,6 +34,12 @@ class ResearchWorkspaceApiController {
         return topic == null ? ResponseEntity.noContent().build() : ResponseEntity.ok(WorkspaceTopicDTO.from(topic));
     }
 
+    @GetMapping("/shortcut") @PreAuthorize("hasRole('STUDENT')")
+    ResponseEntity<WorkspaceTopicDTO> shortcut(@AuthenticationPrincipal PrincipalAccount actor) {
+        var topic = workspaces.shortcut(actor.id());
+        return topic == null ? ResponseEntity.noContent().build() : ResponseEntity.ok(WorkspaceTopicDTO.from(topic));
+    }
+
     @GetMapping("/{id}") @PreAuthorize("hasAnyRole('STUDENT','LECTURER')")
     WorkspaceDTO open(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String id) {
         return WorkspaceDTO.from(workspaces.open(actor, id));

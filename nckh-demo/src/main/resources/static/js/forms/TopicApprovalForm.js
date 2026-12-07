@@ -1,9 +1,8 @@
 import { t } from "../i18n.js";
-import { get, post } from "../api.js";
+import { post } from "../api.js";
 import { h, url, page, table, inline, action, modal, confirmAction, reasonAction } from "../ui.js";
 
-export async function renderTopicApproval() {
-  const rows = await get("/evaluations/pending");
+export function renderTopicApproval({ data: rows }) {
   const path = (row, decision) => "/evaluations/topics/" + url(row.topic_id) + "/" + decision;
   return page(t("Phê duyệt đề tài"), t("Kiểm tra mục tiêu và chỉ tiêu trước khi quyết định.")) +
     table([t("Đề tài"), t("Giảng viên"), t("Đợt NCKH"), t("Chỉ tiêu"), t("Thao tác")], rows.map(row => [
