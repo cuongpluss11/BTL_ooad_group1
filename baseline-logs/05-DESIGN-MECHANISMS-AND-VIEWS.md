@@ -2,7 +2,7 @@
 
 > **Nguồn chuẩn hóa (Single Source of Truth):** `Tài liệu về xác định các cơ chế thiết kế.docx` — Nhóm 1 (ĐH Công nghệ - ĐHQGHN), Google Drive ID: `1V2vMcMdKlfCww4b6UEEQe5ZhrD4oUXTD` (đã đồng bộ 100% văn bản, 14 bảng biểu, 25 sơ đồ mục 2.4 tại `assignment 03/Thiết kế kiến trúc/diagrams-2.4/puml/` và 4 sơ đồ khung nhìn Mục 3–5).
 > **Mục đích:** Cung cấp ngữ cảnh đầy đủ cho các agent/thành viên khi thực hiện các tài liệu và pha tiếp theo (**Thiết kế chi tiết: Use-Case Design, Subsystem Design, Class Design, Database Design; Tài liệu mô tả kiến trúc thực thi & phân tán; Cài đặt & Kiểm thử**) mà không phải đọc lại toàn bộ `.docx`/PNG.
-> **Cập nhật gần nhất (2026-12-03):** Đã đồng bộ với bản mới nhất trên Google Drive (`1V2vMcMdKlfCww4b6UEEQe5ZhrD4oUXTD`): tinh giản văn phong mục `2.4.1`–`2.4.7` (xóa 46 cụm chú thích/giải thích thừa trong ngoặc đơn `(...)`), bảo toàn 100% hợp đồng lớp, interface, operation, ràng buộc và 25 sơ đồ.
+> **Cập nhật gần nhất (2026-12-08):** Bổ sung cơ chế thứ 8 (**Phân tán — Mục `2.4.8`**, `Hình 2.4.8a`–`2.4.8b`, tổng 27 sơ đồ Mục `2.4`) theo chuẩn IBM/RUP (`Eg_08` + `Eg_10`), giữ nguyên vai trò áp dụng phân tán của *Tài liệu mô tả kiến trúc phân tán* (chi tiết xem [18-DISTRIBUTION-MECHANISM-2.4.8-CHANGELOG.md](18-DISTRIBUTION-MECHANISM-2.4.8-CHANGELOG.md)).
 
 ---
 
@@ -30,12 +30,13 @@
 | **Tiến trình chạy ngầm** | Scheduled Jobs; Persistent Task Execution; Recovery Mechanism | `BackgroundJobSchedulerSystem`, `ScheduledJob`, Spring `TaskScheduler`, worker (`ScheduledJobHandler`), MySQL. |
 | **Giao tiếp hệ thống ngoài** | Subsystem Proxy; Adapter; RESTful API Integration; Persistent Retry | `UniversityDBSystem`, `FacultyManagementSystem`, Spring `RestClient`, JSON/HTTPS, `FacultySyncTask`. |
 | **Ghi nhật ký** | Audit Logging; Append-only Records; Controlled Read Access | `AuditLogSystem`, `AuditEvent`, `AuditLogFilter`, JPA `INSERT`, DB grants (`INSERT`/`SELECT`), kho lưu trữ được bảo vệ. |
+| **Phân tán** *(Distribution)* | Thin Client; Web API (RESTful Request/Response); DTO Boundary; Server-Push Event Stream | HTML5/CSS3/JavaScript, `Fetch API`, `EventSource`, Spring Web MVC, Jackson (JSON), HTTPS/TLS 1.3, `SseEmitter`. |
 
 ---
 
-## 3. Đặc tả chi tiết 7 Cơ chế Cài đặt (Mục 2.4 — Hợp đồng Lớp, Interface & Operation chuẩn)
+## 3. Đặc tả chi tiết 8 Cơ chế Cài đặt (Mục 2.4 — Hợp đồng Lớp, Interface & Operation chuẩn)
 
-> Tất cả 25 biểu đồ (`2.4.1a`–`2.4.7b`) đã được kiểm chứng tự động đạt **0 lỗi** ở cả 4 cấp độ (**Class / Dependency / Operation / Reply**). Các phần tử `«role»` chung gồm: `SecureClient`, `WebSecurity`, `SecuredOperation`, `FileClient`, `PersistencyClient`, `DBClass`, `PersistentClass`, `RecoveryOperator`, `TransactionClient`, `NotificationClient`, `NotificationDelivery`, `JobClient`, `ScheduledJobHandler`, `UniversityClient`, `FacultyClient`, `AuditClient`.
+> Tất cả 27 biểu đồ (`2.4.1a`–`2.4.8b`) đã được kiểm chứng đạt **0 lỗi** ở cả 4 cấp độ (**Class / Dependency / Operation / Reply**). Các phần tử `«role»` chung gồm 21 vai trò: `SecureClient`, `WebSecurity`, `SecuredOperation`, `FileClient`, `PersistencyClient`, `DBClass`, `PersistentClass`, `RecoveryOperator`, `TransactionClient`, `NotificationClient`, `NotificationDelivery`, `JobClient`, `ScheduledJobHandler`, `UniversityClient`, `FacultyClient`, `AuditClient`, `WebClient`, `WebApiEndpoint`, `RequestDTO`, `ResponseDTO`, `ApplicationManager`.
 
 ### 3.1. Bảo mật (`2.4.1` — Hình `2.4.1a`–`2.4.1e`)
 - **Xác thực & Phiên (`2.4.1a`–`2.4.1c`):**
@@ -130,6 +131,21 @@
   1. Thay đổi nghiệp vụ hợp lệ: `Propagation.REQUIRED` (cùng TX, lỗi audit → rollback TX).
   2. Xác thực thất bại / vượt quyền / thao tác từ chối: `Propagation.REQUIRES_NEW` (TX độc lập) + gửi cảnh báo an ninh nghiêm trọng cho Admin qua `INotificationSystem`.
   3. Admin tra cứu chỉ đọc: `retrieveAuditLogs(filter)` → `AdminDB.findAuditLogs(filter)` → `-maskScoreForAdmin(logs)`.
+
+### 3.8. Phân tán (`2.4.8` — Hình `2.4.8a`–`2.4.8b`)
+- **Kiến trúc Web Thin Client – Fat Server (same-origin, không dùng Java RMI hay `ServiceRegistry`):**
+  - `WebClient <<role>>` (21 Form/View HTML5/CSS3/JS): `+invokeEndpoint(url, request : RequestDTO) : ResponseDTO`, `+subscribeEvents(streamUrl) : void`.
+  - `FetchAPI <<framework>>`: `+fetch(url, payload) : HttpResponse` (HTTPS/TLS 1.3, JSON hoặc `multipart/form-data`, cookie phiên).
+  - `EventSource <<framework>>`: `+connect(streamUrl) : void`, `+reconnect() : void` (kênh đẩy SSE một chiều).
+  - `WebSecurity <<role>>` (`2.4.1`): `+processRequest(request : HttpRequest) : HttpResponse` (xác thực phiên & CSRF; trả `401` khi phiên không hợp lệ).
+  - `SpringWebMVC <<framework>>` (`Middleware::Web Transport & JSON`): `+routeRequest(request) : HttpResponse`, `+registerEmitter(accountId, emitter) : void`, `+handleError(ex) : HttpResponse`.
+  - `JacksonSerializer <<framework>>`: `+deserialize(json, type) : RequestDTO`, `+serialize(dto) : String`.
+  - `WebApiEndpoint <<role>>` (`Application::Web API`): `+handleRequest(request : RequestDTO) : ResponseDTO`, `+openEventStream(context : SessionContext) : SseEmitter`, `-mapToResponseDTO(result) : ResponseDTO`. Tách biệt hợp đồng DTO tại biên, không tuần tự hóa trực tiếp JPA Entity.
+  - `ApplicationManager <<role>>` (11 lớp Manager/Coordinator): `+executeUseCase(input) : Object`.
+- **2 kịch bản chuẩn (`2.4.8b`):**
+  1. Đồng bộ Request/Response (HTTPS/JSON): `WebClient` → `FetchAPI` → `WebSecurity` → `SpringWebMVC` → `JacksonSerializer.deserialize` → `WebApiEndpoint` → `ApplicationManager` → `mapToResponseDTO` → `JacksonSerializer.serialize` (`200 OK`) hoặc `handleError(ex)` (`400 / 403 / 409 / 500`).
+  2. Đẩy sự kiện SSE & kết nối lại: `WebClient` → `EventSource` → `WebSecurity` → `SpringWebMVC` → `WebApiEndpoint.openEventStream` → `registerEmitter` (`text/event-stream`); khi rớt mạng trong phiên hợp lệ: `EventSource.reconnect()` + `FetchAPI.fetch(missedNotificationsUrl)` truy vấn bù chống trùng theo ID.
+- **Liên kết sang *Tài liệu mô tả kiến trúc phân tán*:** Mục `2.4.8` chuẩn hóa mẫu giao tiếp Client–Server; khi áp dụng ở bước *Describe Distribution*, mô hình gói bổ sung `Application::Web API` và `Middleware::Web Transport & JSON` (xem chi tiết tại `18-DISTRIBUTION-MECHANISM-2.4.8-CHANGELOG.md`).
 
 ---
 
