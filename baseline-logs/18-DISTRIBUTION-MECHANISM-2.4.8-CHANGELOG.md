@@ -69,3 +69,11 @@ Thư mục đích trên Google Drive: `Thiết kế kiến trúc` (`1H4vd_T3erZU
 | `2.4.8b-distribution-dynamic.png` | PNG (Dynamic View) | `16eawttIjS4YCVk4PLDu1lQzRannEfW6z` | https://drive.google.com/file/d/16eawttIjS4YCVk4PLDu1lQzRannEfW6z/view |
 | `2.4.8a-distribution-static.puml` | PlantUML | `1A_m5w0UQVJpaNeoMAGgZjceS1EhsGelB` | https://drive.google.com/file/d/1A_m5w0UQVJpaNeoMAGgZjceS1EhsGelB/view |
 | `2.4.8b-distribution-dynamic.puml` | PlantUML | `1WY00Wk8Z12z3SL8082l3vgi4igtdmxil` | https://drive.google.com/file/d/1WY00Wk8Z12z3SL8082l3vgi4igtdmxil/view |
+
+---
+
+## 4. Đồng bộ ngược tài liệu Pha Phân tích (AS2 v2.1) và tinh gọn TL4 (08/12/2026)
+
+1. **`Phân tích ca sử dụng` (`1xmKi8Gwgpxb8NV5C4qhTUlr2jfWiH8mWhwCx4U8mVWo`, v2.1):** Bổ sung cơ chế `Phân tán` cho 08 lớp điều khiển và 10 lớp ranh giới người dùng tại bảng ánh xạ Mục `3` (kèm ghi chú ranh giới với 20 Entity và 02 External Boundary; bảo toàn 40/40 ảnh). Đồng bộ tại `04-USE-CASE-ANALYSIS-19-REALIZATIONS.md`.
+2. **`Phân tích kiến trúc` (`14gHckHvEVLUkNG62uZENUj0uCstfAZrpORHBUB2ZZBg`, v2.1):** Bổ sung phân tách Client–Server Web API/DTO/SSE vào Mục `2.4`, thêm cột thứ 8 `Phân tán` vào bảng ánh xạ 15 thực thể Mục `3.2` (`16 × 9`), đồng bộ các chốt `R-01` (xác thực nội bộ `UserDB` / `BCrypt`, API Trường chỉ đọc học vụ), `R-02` (khóa tạm thời 30 phút), `R-03` (quét mã độc đồng bộ trước khi phát hành) và `R-06` (che điểm số phía máy chủ khi Admin xem `AuditLog`; bảo toàn 15/15 ảnh). Đồng bộ tại `03-ARCHITECTURE-AND-DOMAIN-MODEL.md`.
+3. **`Tài liệu mô tả kiến trúc phân tán` (`1V9oz11RwuvxnnV54ekmqMjCASp2gsVEojOI0ghx1cwI`, v2.0):** Tinh gọn từ 12 bảng nội dung xuống 03 bảng cốt lõi (`Bảng 2.1` kết nối mạng, `Bảng 2.2` ánh xạ cơ chế phân tán, `Bảng 2.3` chế độ lỗi), chuyển 09 bảng liệt kê sang văn xuôi/danh sách chuẩn `Eg_10` và bổ sung chú thích cho các hình còn thiếu.

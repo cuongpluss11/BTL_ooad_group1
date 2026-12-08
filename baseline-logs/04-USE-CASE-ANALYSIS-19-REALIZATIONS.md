@@ -1,40 +1,41 @@
 # 04 — Phân tích Ca sử dụng: 19 Use-Case Realizations & 40 Lớp Phân tích (`Phân tích ca sử dụng .pdf`)
 
-> **Nguồn:** `Report _ Assignment 2\Phân tích ca sử dụng .pdf` (v2.0, 18/11/2026, 52 trang — đã đọc trực tiếp **100% toàn bộ 38/38 biểu đồ ảnh: 19 Sequence Diagrams + 19 VOPC Diagrams** và Bảng ánh xạ trang 46–48).
+> **Nguồn:** `Report _ Assignment 2\Phân tích ca sử dụng .pdf` (v2.0, 18/11/2026, 52 trang — 38/38 biểu đồ ảnh: 19 Sequence + 19 VOPC) & **cập nhật v2.1 (08/12/2026)** trên Google Docs (`1xmKi8Gwgpxb8NV5C4qhTUlr2jfWiH8mWhwCx4U8mVWo`): bổ sung ánh xạ cơ chế **Phân tán** cho 8 lớp điều khiển và 10 lớp ranh giới người dùng đồng bộ với Mục `2.4.8` của *Tài liệu về xác định các cơ chế thiết kế*.
 
 ---
 
-## 1. Danh mục đầy đủ 40 Lớp Phân tích & Bảng ánh xạ Cơ chế Phân tích (trang 46–48)
+## 1. Danh mục đầy đủ 40 Lớp Phân tích & Bảng ánh xạ Cơ chế Phân tích (Mục 3 — v2.1)
 
 ### 1.1. 8 Lớp Điều khiển (`<<control>>` — Application Package)
-| Lớp phân tích | Cơ chế phân tích (Report 2 tr.46) | Tách sang Design (As3) |
+| Lớp phân tích | Cơ chế phân tích (v2.1, 08/12/2026) | Tách sang Design (As3) |
 | :--- | :--- | :--- |
-| `AuthenticationManager` | Bảo mật, Giao tiếp, Ghi nhật ký *(thiếu Giao tiếp ngoài ở R2 — xem `R-01`)* | `AuthenticationManager` |
-| `TopicCatalogManager` | Tính nhất quán, Giao tiếp, Bảo mật, Ghi nhật ký | `TopicCatalogManager` |
-| `RegistrationManager` | Tính nhất quán, Giao tiếp, Giao dịch & đồng thời, Tiến trình chạy ngầm, Ghi nhật ký, Giao tiếp ngoài (Read-only) | `StudentProfileManager` + `TopicRegistrationManager` |
-| `ReportTrackingManager` | Tính nhất quán, Giao tiếp, Bảo mật (Kiểm tra an toàn tệp), Tiến trình chạy ngầm, Ghi nhật ký | `ReportTrackingManager` |
-| `AppointmentCoordinator` | Tính nhất quán, Giao tiếp, Bảo mật, Tiến trình chạy ngầm | `AppointmentCoordinator` |
-| `EvaluationAndAppealManager` | Tính nhất quán, Giao tiếp, Bảo mật, Giao dịch & đồng thời, Ghi nhật ký | `CouncilEvaluationManager` + `GradeAppealManager` |
-| `ScheduleAndCouncilManager` | Tính nhất quán, Giao tiếp, Giao dịch & đồng thời, Tiến trình chạy ngầm *(thiếu Ghi nhật ký ở R2 — xem `R-05`)* | `ScheduleAndCouncilManager` |
-| `AdminAndShiftManager` | Tính nhất quán, Giao tiếp, Bảo mật, Giao tiếp hệ thống ngoài, Ghi nhật ký *(thiếu Tiến trình chạy ngầm ở R2 — xem `R-12`)* | `UserAccountManager` + `RegistrationShiftManager` |
+| `AuthenticationManager` | Bảo mật, Giao tiếp, Ghi nhật ký, **Phân tán** | `AuthenticationManager` |
+| `TopicCatalogManager` | Tính nhất quán, Giao tiếp, Bảo mật, Ghi nhật ký, **Phân tán** | `TopicCatalogManager` |
+| `RegistrationManager` | Tính nhất quán, Giao tiếp, Giao dịch & đồng thời, Tiến trình chạy ngầm, Ghi nhật ký, Giao tiếp ngoài (Read-only), **Phân tán** | `StudentProfileManager` + `TopicRegistrationManager` |
+| `ReportTrackingManager` | Tính nhất quán, Giao tiếp, Bảo mật (Kiểm tra an toàn tệp), Tiến trình chạy ngầm, Ghi nhật ký, **Phân tán** | `ReportTrackingManager` |
+| `AppointmentCoordinator` | Tính nhất quán, Giao tiếp, Bảo mật, Tiến trình chạy ngầm, **Phân tán** | `AppointmentCoordinator` |
+| `EvaluationAndAppealManager` | Tính nhất quán, Giao tiếp, Bảo mật, Giao dịch & đồng thời, Ghi nhật ký, **Phân tán** | `CouncilEvaluationManager` + `GradeAppealManager` |
+| `ScheduleAndCouncilManager` | Tính nhất quán, Giao tiếp, Giao dịch & đồng thời, Tiến trình chạy ngầm, **Phân tán** *(thiếu Ghi nhật ký ở R2 — xem `R-05`)* | `ScheduleAndCouncilManager` |
+| `AdminAndShiftManager` | Tính nhất quán, Giao tiếp, Bảo mật, Giao tiếp hệ thống ngoài, Ghi nhật ký, **Phân tán** *(thiếu Tiến trình chạy ngầm ở R2 — xem `R-12`)* | `UserAccountManager` + `RegistrationShiftManager` |
 
 ### 1.2. 12 Lớp Ranh giới (`<<boundary>>` — 10 User UI + 2 External System)
-| Lớp phân tích | Loại | Cơ chế phân tích (Report 2 tr.46–47) |
+| Lớp phân tích | Loại | Cơ chế phân tích (v2.1, 08/12/2026) |
 | :--- | :--- | :--- |
-| `SignInForm` | User Boundary | Bảo mật |
-| `TopicSearchForm` | User Boundary | Không |
-| `StudentProfileForm` | User Boundary | Bảo mật |
-| `TopicRegistrationForm` | User Boundary | Không |
-| `ReportSubmissionForm` | User Boundary | Bảo mật |
-| `AppointmentForm` | User Boundary | Không |
-| `TopicManagementForm` | User Boundary | Bảo mật |
-| `CouncilEvaluationForm` | User Boundary | Bảo mật |
-| `DeanManagementView` | User Boundary | Không |
-| `AdminManagementView` | User Boundary | Bảo mật |
+| `SignInForm` | User Boundary | Bảo mật, **Phân tán** |
+| `TopicSearchForm` | User Boundary | **Phân tán** *(trước v2.1: Không)* |
+| `StudentProfileForm` | User Boundary | Bảo mật, **Phân tán** |
+| `TopicRegistrationForm` | User Boundary | **Phân tán** *(trước v2.1: Không)* |
+| `ReportSubmissionForm` | User Boundary | Bảo mật, **Phân tán** |
+| `AppointmentForm` | User Boundary | **Phân tán** *(trước v2.1: Không)* |
+| `TopicManagementForm` | User Boundary | Bảo mật, **Phân tán** |
+| `CouncilEvaluationForm` | User Boundary | Bảo mật, **Phân tán** |
+| `DeanManagementView` | User Boundary | **Phân tán** *(trước v2.1: Không)* |
+| `AdminManagementView` | User Boundary | Bảo mật, **Phân tán** |
 | `UniversityDBBoundary` | External Boundary | Giao tiếp hệ thống ngoài (Truy xuất chỉ đọc), Bảo mật |
 | `FacultySystemBoundary` | External Boundary | Giao tiếp hệ thống ngoài (Đồng bộ có cấu trúc), Giao tiếp (Hàng đợi chịu lỗi) |
 
 ### 1.3. 20 Lớp Thực thể (`<<entity>>` — 5 gói Domain)
+> Lưu ý v2.1: 20 lớp thực thể miền được quản lý tập trung phía máy chủ, chỉ truyền dữ liệu qua biên mạng dưới dạng DTO/JSON nên không gắn trực tiếp `Phân tán` ở bảng 40 lớp phân tích.
 - **User (7):** `Account`, `StudentAccount`, `LecturerAccount`, `CouncilMemberAccount`, `DeanAccount`, `AdminAccount` *(Tính nhất quán, Bảo mật)*; `StudentProfile` *(Tính nhất quán, Bảo mật, Giao tiếp hệ thống ngoài)*.
 - **ResearchTopic (5):** `ResearchPeriod`, `RegistrationShift` *(Tính nhất quán, Bảo mật, Tiến trình chạy ngầm)*; `ResearchTopic` *(Tính nhất quán, Bảo mật, Giao tiếp ngoài, Giao dịch & đồng thời)*; `TopicRegistration` *(Tính nhất quán, Bảo mật, Giao dịch & đồng thời, Tiến trình chạy ngầm)*; `ProgressReport` *(Tính nhất quán, Giao tiếp, Bảo mật, Tiến trình chạy ngầm)*.
 - **Evaluation (3):** `CouncilAssignment`, `EvaluationRecord` *(Tính nhất quán, Bảo mật, Giao dịch & đồng thời)*; `GradeAppeal` *(Tính nhất quán, Bảo mật, Tiến trình chạy ngầm)*.

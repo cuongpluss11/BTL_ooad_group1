@@ -141,33 +141,36 @@
 
 ---
 
-## 3. Các Cơ chế Phân tích & Bảng ánh xạ Thực thể (`Phân tích kiến trúc.pdf` Mục 2 & trang 18–19)
+## 3. Các Cơ chế Phân tích & Bảng ánh xạ Thực thể (`Phân tích kiến trúc`, v2.1 — cập nhật 08/12/2026)
 
-- **7 Cơ chế phân tích chính** (cộng thêm cơ chế **Phân tán & sao lưu dự phòng — Distribution & Redundancy** tại Mục 2.4 trang 12: đóng gói độc lập nền tảng, nhân bản/di trú trong ≤ 30 phút):
+- **8 Cơ chế phân tích** *(cập nhật v2.1 ngày 08/12/2026 trên Google Docs `14gHckHvEVLUkNG62uZENUj0uCstfAZrpORHBUB2ZZBg`: bổ sung khía cạnh phân tán Client–Server và cột `Phân tán`, đồng thời đồng bộ `R-01`, `R-02`, `R-03`, `R-06` với Thiết kế kiến trúc)*:
   1. Tính nhất quán (`Persistence and Data Consistency`) — phân 3 tầng: Giao dịch cốt lõi, Danh mục/Cấu hình, Tệp dung lượng lớn.
-  2. Giao tiếp (`Communication`) — đồng bộ HTTP/HTTPS + bất đồng bộ Email/đồng bộ Khoa *(lưu ý `R-03`: bản gốc Mục 2.2 xếp kiểm tra tệp là bất đồng bộ, sang Design chuyển đồng bộ)*.
-  3. Bảo mật (`Security`) — RBAC đa vai trò + quyền đối tượng + định danh Account duy nhất kiểm tra xung đột lợi ích.
-  4. Giao tiếp hệ thống ngoài (`Legacy Interface / Information Exchange`) — Read-only Trường + xuất dữ liệu sang Khoa ≤ 05 phút.
+  2. Giao tiếp (`Communication`) — đồng bộ HTTP/HTTPS (bao gồm tải lên và quét mã độc tệp đính kèm trước khi phát hành theo `R-03`) + bất đồng bộ Email/đồng bộ Khoa.
+  3. Bảo mật (`Security`) — xác thực trực tiếp trên kho tài khoản nội bộ với mật khẩu băm một chiều (`R-01`), phiên hết hạn sau 30 phút không hoạt động, khóa tạm 30 phút khi sai 05 lần/05 phút (`R-02`), RBAC đa vai trò + quyền đối tượng + che điểm số phía máy chủ khi Admin tra cứu `AuditLog` (`R-06`).
+  4. Giao tiếp hệ thống ngoài (`Legacy Interface / Information Exchange`) — Read-only dữ liệu học vụ sinh viên từ Nhà trường (không dùng cho đăng nhập, `R-01`) + xuất dữ liệu sang Khoa ≤ 05 phút.
   5. Quản lý giao dịch & kiểm soát đồng thời (`Transaction Management & Concurrency Control`) — chỉ tiêu 1–5 SV, tối đa 1 đề tài/SV/đợt, đồng bộ trạng thái đơn, chấm điểm đồng thời.
   6. Tiến trình chạy ngầm tự động (`Automated Background Process`) — đóng/mở cổng ≤ 01 phút, gắn nhãn trễ hạn, nhắc hẹn trước 30 phút, Fallback 100%.
-  7. Ghi nhật ký bất biến (`Audit Logging`) — 100% sự kiện, ≥ 24 tháng, không ai sửa/xóa.
+  7. Ghi nhật ký bất biến (`Audit Logging`) — 100% sự kiện, ≥ 24 tháng, không ai sửa/xóa, che điểm phía máy chủ khi Admin đọc (`R-06`).
+  8. Phân tán & sao lưu dự phòng (`Distribution & Redundancy`) — phân tách trình duyệt (`Client Side`) và máy chủ ứng dụng (`Server Side`) qua biên mạng Web API (JSON/DTO, multipart, SSE), đồng thời đóng gói độc lập nền tảng để nhân bản/di trú trong ≤ 30 phút (nối mạch Mục `2.4.8` của *Tài liệu về xác định các cơ chế thiết kế*).
 
-### Bảng ánh xạ 15 Thực thể chính sang 7 Cơ chế phân tích (`Phân tích kiến trúc.pdf`, trang 18–19)
+### Bảng ánh xạ 15 Thực thể chính sang 8 Cơ chế phân tích (`Phân tích kiến trúc` v2.1, Mục 3.2)
 
-| Thực thể | Tính nhất quán | Giao tiếp | Bảo mật | Giao tiếp ngoài | Giao dịch & đồng thời | Tiến trình ngầm | Ghi nhật ký |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `Account` | X | | X | | | | |
-| `StudentProfile` | X | | X | X | | | |
-| `ResearchPeriod` | X | | X | | | X | |
-| `RegistrationShift` | X | | X | | | X | |
-| `ResearchTopic` | X | | X | X | X | | |
-| `TopicRegistration` | X | | X | | X | X | |
-| `ProgressReport` | X | X | X | | | X | |
-| `Appointment` | X | X | X | | | X | |
-| `CouncilAssignment` | X | | X | | X | | |
-| `EvaluationRecord` | X | | X | | X | | |
-| `GradeAppeal` | X | | X | | | X | |
-| `Notification` | X | X | | | | X | |
-| `SystemErrorReport` | X | | X | | | | |
-| `AuditLog` | X | | X | | | | X |
-| `SystemConfig` | X | | X | | | | |
+| Thực thể | Tính nhất quán | Giao tiếp | Bảo mật | Giao tiếp ngoài | Giao dịch & đồng thời | Tiến trình ngầm | Ghi nhật ký | Phân tán |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `Account` | X | | X | | | | | X |
+| `StudentProfile` | X | | X | X | | | | X |
+| `ResearchPeriod` | X | | X | | | X | | X |
+| `RegistrationShift` | X | | X | | | X | | X |
+| `ResearchTopic` | X | | X | X | X | | | X |
+| `TopicRegistration` | X | | X | | X | X | | X |
+| `ProgressReport` | X | X | X | | | X | | X |
+| `Appointment` | X | X | X | | | X | | X |
+| `CouncilAssignment` | X | | X | | X | | | X |
+| `EvaluationRecord` | X | | X | | X | | | X |
+| `GradeAppeal` | X | | X | | | X | | X |
+| `Notification` | X | X | | | | X | | X |
+| `SystemErrorReport` | X | | X | | | | | X |
+| `AuditLog` | X | | X | | | | X | X |
+| `SystemConfig` | X | | X | | | | | X |
+
+> **Ghi chú cột Phân tán:** 15 thực thể đánh dấu `X` có dữ liệu trao đổi qua biên mạng Client–Server thông qua Web API dạng DTO/JSON (`Notification` bổ sung kênh đẩy SSE một chiều; `AuditLog` chỉ đọc bởi Quản trị viên có che điểm số phía máy chủ); toàn bộ thực thể vẫn lưu trữ và xử lý tập trung tại máy chủ, không tuần tự hóa trực tiếp JPA Entity.
