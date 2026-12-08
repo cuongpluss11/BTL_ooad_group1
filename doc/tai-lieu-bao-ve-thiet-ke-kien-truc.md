@@ -2,10 +2,10 @@
 
 **Dự án:** Hệ thống Quản lý Sinh viên Nghiên cứu Khoa học (NCKH) - Nhóm 1 (ĐH Công nghệ - ĐHQGHN)
 **Phạm vi tài liệu nguồn (đã đối chiếu bản mới nhất trên Google Drive):**
-1. `Tài liệu về xác định các phần tử thiết kế` (Identify Design Elements - IDE)
-2. `Tài liệu về xác định các cơ chế thiết kế` (Identify Design Mechanisms - DM, kèm bộ 8 hình chuẩn hóa UML 2.5)
+1. `Tài liệu về xác định các phần tử thiết kế` (Identify Design Elements - IDE, v2.0)
+2. `Tài liệu về xác định các cơ chế thiết kế` (Identify Design Mechanisms - DM, gồm 8 cơ chế cài đặt `2.4.1` đến `2.4.8`, 27 sơ đồ chuẩn hóa UML 2.5 và bảng Pattern Binding)
 3. `Tài liệu mô tả kiến trúc thực thi` (Describe the Run-time Architecture - RA)
-4. `Tài liệu mô tả kiến trúc phân tán` (Describe Distribution - DA)
+4. `Tài liệu mô tả kiến trúc phân tán` (Describe Distribution - DA, v2.0 đã tinh gọn còn 3 bảng cốt lõi và thống nhất mô hình triển khai với DM)
 
 ---
 
@@ -16,11 +16,14 @@ Bốn tài liệu trong thư mục `Thiết kế kiến trúc` tương ứng v�
 | Thứ tự | Tài liệu (Hoạt động RUP) | Câu hỏi kiến trúc cần trả lời | Đầu ra bàn giao cho bước sau |
 | :---: | :--- | :--- | :--- |
 | 1 | **Xác định các phần tử thiết kế** (Identify Design Elements) | Hệ thống gồm những lớp thiết kế, hệ thống con, giao diện, gói và tầng kiến trúc nào? | 21 Form/View, 11 Manager/Coordinator, 20 Entity, 6 Subsystem + 6 Interface, 4 tầng logic, cấu trúc gói |
-| 2 | **Xác định các cơ chế thiết kế** (Identify Design Mechanisms) | Các vấn đề kỹ thuật xuyên suốt (bảo mật, lưu trữ, giao dịch, giao tiếp, tiến trình nền, tích hợp ngoài, audit) được giải quyết bằng mẫu thiết kế và công nghệ nào? | 7 cơ chế cài đặt chuẩn hóa (25 sơ đồ tĩnh/động) + bản phác thảo ban đầu của Logical View, Process View, Deployment View |
+| 2 | **Xác định các cơ chế thiết kế** (Identify Design Mechanisms) | Các vấn đề kỹ thuật xuyên suốt (bảo mật, lưu trữ, giao dịch, giao tiếp, tiến trình nền, tích hợp ngoài, audit, phân tán) được giải quyết bằng mẫu thiết kế và công nghệ nào? | 8 cơ chế cài đặt chuẩn hóa (`2.4.1` đến `2.4.8`, 27 sơ đồ tĩnh/động + Bảng Pattern Binding 21 vai trò `<<role>>`) + khung nhìn Logical, Process và Deployment |
 | 3 | **Mô tả kiến trúc thực thi** (Describe the Run-time Architecture) | Các phần tử thiết kế chạy trong tiến trình và luồng nào? Vòng đời, tương tranh và phục hồi diễn ra ra sao? | 6 tiến trình (`<<process>>`), 3 nhóm luồng (`<<thread>>`), 19 lát cắt tiến trình theo UC, vòng đời khởi tạo/request/job/backup |
-| 4 | **Mô tả kiến trúc phân tán** (Describe Distribution) | Các tiến trình đặt trên nút vật lý/logic nào? Giao tiếp qua mạng bằng giao thức gì và chịu lỗi ra sao? | Mô hình triển khai 3 cấp, 12 nút/tài nguyên, bổ sung gói `Application::Web API` và `Middleware::Web Transport & JSON`, chế độ lỗi và kế hoạch kiểm chứng NFR |
+| 4 | **Mô tả kiến trúc phân tán** (Describe Distribution) | Các tiến trình đặt trên nút vật lý/logic nào? Giao tiếp qua mạng bằng giao thức gì và chịu lỗi ra sao? | Mô hình triển khai 3 cấp thống nhất với DM Hình 5.1, 12 nút/tài nguyên, áp dụng cơ chế `2.4.8` qua gói `Application::Web API` và `Middleware::Web Transport & JSON`, 3 bảng cốt lõi (`Bảng 2.1` kết nối, `Bảng 2.2` ánh xạ cơ chế phân tán, `Bảng 2.3` chế độ lỗi) |
 
-Mỗi tài liệu chỉ làm mịn phần việc của mình, kế thừa nguyên trạng hợp đồng của tài liệu trước. Ví dụ: gói `Web API` và `Web Transport & JSON` chỉ xuất hiện ở tài liệu phân tán (DA) khi chốt công nghệ giao tiếp HTTP/JSON/SSE, không làm thay đổi trách nhiệm nghiệp vụ của 11 lớp điều khiển hay 6 hệ thống con đã chốt ở IDE và DM.
+Mỗi tài liệu làm mịn phần việc của mình và kế thừa nguyên trạng hợp đồng của tài liệu trước:
+- **Liên kết Lecture 8 (DM) và Lecture 10 (DA):** DM Mục `2.4.8` đặc tả cơ chế Phân tán ở mức mẫu cộng tác tái sử dụng (dùng các vai trò `<<role>>` và thành phần `<<framework>>`). Khi sang DA Mục `2.2`, nhóm áp dụng mẫu này vào cấu trúc gói thực tế bằng cách bổ sung gói kỹ thuật `Application::Web API` và `Middleware::Web Transport & JSON`, không làm thay đổi trách nhiệm nghiệp vụ của 11 lớp Manager, 20 thực thể miền và 6 hệ thống con.
+- **Đồng bộ ngược với Pha Phân tích (Assignment 2 v2.1):** Để giữ truy vết liền mạch từ phân tích sang thiết kế, nhóm đã cập nhật đồng bộ cơ chế `Phân tán` vào bảng ánh xạ của `Phân tích ca sử dụng` (v2.1, bổ sung cho 8 lớp điều khiển và 10 lớp ranh giới người dùng) và `Phân tích kiến trúc` (v2.1, bổ sung phân tách Client/Server Web API ở Mục `2.4` và cột `Phân tán` trong bảng 15 thực thể Mục `3.2`).
+- **Quy ước stereotype hệ thống con theo chuẩn IBM RUP:** Trên 6 biểu đồ bối cảnh hệ thống con (IDE `2.1.1` đến `2.6.1`) và các biểu đồ mô hình tiến trình (RA), hộp lớp biểu diễn giao diện/đại diện gọi của hệ thống con giữ stereotype `<<subsystem proxy>>` (theo `Eg_07` và `Eg_09`). Trên các biểu đồ phụ thuộc gói (IDE Hình `6.1`, DM Hình `3.2`, DA Hình `2.3b`), gói đóng gói hệ thống con dùng stereotype `<<subsystem>>`.
 
 ---
 
@@ -285,27 +288,29 @@ Ba lý do kỹ thuật dẫn đến quyết định tách gói:
 ### 2.1. Ánh xạ 3 mức (Bảng 2.2 & Bảng 2.3) và câu hỏi nền tảng
 
 **Vì sao phải ánh xạ qua 3 mức (Analysis -> Design -> Implementation Mechanism)?**
-Mức phân tích (Analysis Mechanism) trả lời *vấn đề kỹ thuật cần giải quyết là gì* (độc lập công nghệ). Mức thiết kế (Design Mechanism) chọn *mẫu/chiến lược kiến trúc* phù hợp với đặc tính của các client ở Bảng 2.2 (tần suất đọc/ghi, RPO/RTO, độ trễ, quy mô 10.000 SV / 500 CCU / 100 GB tệp mỗi năm). Mức cài đặt (Implementation Mechanism) chốt *công nghệ cụ thể* (Spring Boot, MySQL 8.x InnoDB, Spring Security, JPA/Hibernate, HikariCP, SSE, Spring Mail, ClamAV). Việc đi qua 3 tầng giúp truy vết ngược lý do chọn từng công nghệ về đúng yêu cầu trong Supplementary Specification.
+Mức phân tích (Analysis Mechanism) trả lời *vấn đề kỹ thuật cần giải quyết là gì* (độc lập công nghệ). Mức thiết kế (Design Mechanism) chọn *mẫu/chiến lược kiến trúc* phù hợp với đặc tính của các client ở Bảng 2.2 (tần suất đọc/ghi, RPO/RTO, độ trễ, quy mô 10.000 SV / 500 CCU / 100 GB tệp mỗi năm). Mức cài đặt (Implementation Mechanism) chốt *công nghệ cụ thể* (Spring Boot, MySQL 8.x InnoDB, Spring Security, JPA/Hibernate, HikariCP, SSE, Spring Mail, ClamAV, Spring Web MVC, Jackson, Fetch API, EventSource). Việc đi qua 3 tầng giúp truy vết ngược lý do chọn từng công nghệ về đúng yêu cầu trong Supplementary Specification.
 
-**Vì sao Bảng 2.2 tách 7 cơ chế thành 13 nhóm đặc tính client?**
+**Vì sao Bảng 2.2 tách 8 cơ chế phân tích thành 14 nhóm đặc tính client?**
 Cùng một cơ chế phân tích nhưng các lớp sử dụng có đặc tính rất khác nhau nên không thể áp dụng một giải pháp duy nhất:
 - *Tính nhất quán* chia 3 nhóm: dữ liệu giao dịch (`EvaluationRecord`, `TopicRegistration`, `AuditLog` cần ACID, RPO = 0 sự cố Loại 1), dữ liệu danh mục (`Account`, `ResearchTopic` đọc nhiều khi tra cứu, cần chỉ mục và lọc đa tiêu chí), và tệp đính kèm (`>= 100 GB/năm` không thể lưu BLOB trong MySQL nên phải tách ra `FileStorage` + `AttachmentMetadata`).
 - *Bảo mật* chia 3 nhóm: xác thực/phiên, phân quyền RBAC + mức đối tượng, và bảo mật tệp.
 - *Giao dịch & đồng thời* chia 2 nhóm: tranh chấp chỉ tiêu đăng ký (cần khóa bi quan + `UNIQUE`) và chấm điểm đồng thời (cần khóa điều phối lượt chấm + `@Version`).
 - *Giao tiếp hệ thống ngoài* chia 2 nhóm: Trường (chỉ đọc đồng bộ) và Khoa (ghi bất đồng bộ có retry).
+- *Phân tán (Client-Server Web API)* là nhóm thứ 14 phục vụ 21 Form/View trên trình duyệt và 11 lớp Manager/Coordinator phía máy chủ, tách hợp đồng truyền tải JSON/multipart và kênh SSE khỏi thực thể JPA nội bộ.
 
-**Vì sao có 7 cơ chế nhưng chỉ có 6 subsystem?**
-Cơ chế giải quyết bài toán kỹ thuật xuyên suốt, còn subsystem đóng gói cụm hành vi. Hai khái niệm này không ánh xạ 1-1:
+**Vì sao có 8 cơ chế nhưng chỉ có 6 subsystem?**
+Cơ chế giải quyết bài toán kỹ thuật xuyên suốt, còn subsystem đóng gói cụm hành vi ở tầng `Business Services`. Hai khái niệm này không ánh xạ 1-1:
 - *Lưu trữ bền vững* và *Giao dịch & đồng thời* được giải quyết bằng tầng `Persistence` (6 `*DB` + `DBManager`) và framework Spring/Hibernate/MySQL, không cần subsystem riêng.
+- *Phân tán* được hiện thực bằng gói biên `Application::Web API` và hạ tầng `Middleware::Web Transport & JSON` (Fetch API, EventSource, Spring Web MVC, Jackson, `SseEmitter`), không phải một subsystem nghiệp vụ.
 - *Bảo mật* được hiện thực kép bởi Spring Security (`SecurityFilterChain`, `AuthenticationProvider`, `SessionTokenStore`) và subsystem `FileSecurityAndStorageSystem`.
 - *Giao tiếp hệ thống ngoài* lại sinh ra 2 subsystem độc lập (`UniversityDBSystem` và `FacultyManagementSystem`).
 
 **Vì sao trên các hình mục 2.4 xuất hiện các lớp màu vàng mang stereotype `<<role>>`?**
-Theo chuẩn IBM RUP (Lecture 8), các lớp `<<role>>` (`SecureClient`, `WebSecurity`, `SecuredOperation`, `FileClient`, `PersistencyClient`, `DBClass`, `PersistentClass`, `RecoveryOperator`, `TransactionClient`, `NotificationClient`, `NotificationDelivery`, `JobClient`, `ScheduledJobHandler`, `UniversityClient`, `FacultyClient`, `AuditClient`) không phải là tên class Java cụ thể, mà là *vai trò trừu tượng* trong mẫu cộng tác tái sử dụng. Khi sang pha Thiết kế ca sử dụng (Use-Case Design), từng vai trò được ánh xạ (`<<bind>>`) vào lớp thật (ví dụ: `PersistencyClient` -> `StudentProfileManager`, `DBClass` -> `UserDB`, `PersistentClass` -> `StudentProfile`).
+Theo chuẩn IBM RUP (Lecture 8), 21 lớp `<<role>>` trải đều trên 8 cơ chế (`SecureClient`, `WebSecurity`, `SecuredOperation`, `FileClient`, `PersistencyClient`, `DBClass`, `PersistentClass`, `RecoveryOperator`, `TransactionClient`, `NotificationClient`, `NotificationDelivery`, `JobClient`, `ScheduledJobHandler`, `UniversityClient`, `FacultyClient`, `AuditClient`, `WebClient`, `WebApiEndpoint`, `RequestDTO`, `ResponseDTO`, `ApplicationManager`) không phải là tên class Java cụ thể, mà là *vai trò trừu tượng* trong mẫu cộng tác tái sử dụng. Bảng `Pattern Binding` (cuối Mục `2.4` trong DM) ánh xạ (`<<bind>>`) từng vai trò này vào các lớp thật của dự án NCKH khi sang pha Thiết kế ca sử dụng (ví dụ: `PersistencyClient` -> `StudentProfileManager`, `DBClass` -> `UserDB`, `PersistentClass` -> `StudentProfile`, `WebApiEndpoint` -> các Controller thuộc `Application::Web API`).
 
 ---
 
-### 2.2. Giải thích chi tiết 7 cơ chế và toàn bộ 25 hình (Mục 2.4.1 đến 2.4.7)
+### 2.2. Giải thích chi tiết 8 cơ chế và toàn bộ 27 hình (Mục 2.4.1 đến 2.4.8)
 
 #### Cơ chế 1: Bảo mật (`2.4.1` - 5 hình: `2.4.1a` đến `2.4.1e`)
 
@@ -316,7 +321,7 @@ Spring Security cung cấp bộ lọc bảo mật tập trung (`SecurityFilterCh
   - *Quan hệ và lực lượng:*
     - `Account` **`1` — `has` — `0..*`** `AccountRole` **`0..*` — `assigns` — `1`** `Role` (kèm ràng buộc `UNIQUE(accountId, roleId)`): một tài khoản có thể giữ nhiều vai trò cùng lúc (0 khi mới khởi tạo chưa gán hoặc nhiều vai trò với giảng viên kiêm nhiệm); một vai trò được gán cho nhiều tài khoản; bảng trung gian `AccountRole` loại bỏ quan hệ nhiều-nhiều trực tiếp.
     - Các liên kết còn lại là **Dependency** nét đứt thể hiện luồng ủy quyền thời điểm chạy: `SignInForm ..> AuthenticationManager` (`HTTPS`), `AuthenticationManager ..> AuthenticationProvider` (`uses`), `AuthenticationProvider ..> UserDB` (`loads Account & roles via UserDetailsService`, đối chiếu `BCryptPasswordEncoder`), `AuthenticationManager ..> UserDB` (`updates lock state`), `AuthenticationManager ..> SessionTokenStore` (`creates / revokes`), `UserAccountManager ..> UserDB` (`updates`) và `..> SessionTokenStore` (`revokeByAccountId (after commit)`), `SecureClient ..> WebSecurity` (`HTTPS`), `WebSecurity ..> SessionTokenStore` (`validate`) và `..> SecuredOperation` (`invokes`), cả 3 thành phần `AuthenticationManager`, `WebSecurity`, `SecuredOperation` đều `..> IAuditLogSystem` (`logs`).
-  - *Chi tiết kỹ thuật quan trọng:* `Account` lưu thêm `failedWindowStart` để tính cửa sổ trượt 5 phút; các lần thử bằng username không tồn tại hoặc theo IP lưu bộ đếm riêng ngoài thực thể `Account`. Khi `SessionTokenStore.revokeByAccountId` chạy sau commit, nó đồng thời thông báo `SSE Publisher` đóng ngay mọi `SseEmitter` của tài khoản đó. Gói tin giữ kết nối (heartbeat) của SSE không làm mới `lastAccessedAt` để không vô hiệu hóa mốc hết hạn 30 phút không hoạt động.
+  - *Chi tiết kỹ thuật quan trọng:* `Account` gồm 7 thuộc tính, trong đó có `-failedWindowStart : DateTime` để tính cửa sổ trượt 5 phút; các lần thử bằng username không tồn tại hoặc theo IP lưu bộ đếm riêng ngoài thực thể `Account`. Khi `SessionTokenStore.revokeByAccountId` chạy sau commit, nó đồng thời thông báo `SSE Publisher` đóng ngay mọi `SseEmitter` của tài khoản đó. Gói tin giữ kết nối (heartbeat) của SSE không làm mới `lastAccessedAt` để không vô hiệu hóa mốc hết hạn 30 phút không hoạt động.
 
 - **Hình 2.4.1b (Khung nhìn động Xác thực người dùng):**
   - Luồng tuần tự 3 tầng `alt`:
@@ -333,12 +338,12 @@ Spring Security cung cấp bộ lọc bảo mật tập trung (`SecurityFilterCh
   - Cuối cùng luôn gọi `clearSecurityContext()` trong khối `finally` để luồng `HttpRequestThread` khi trả về pool không mang sót thông tin người dùng cũ sang request kế tiếp.
 
 - **Hình 2.4.1d (Khung nhìn tĩnh Bảo mật và lưu trữ tệp đính kèm):**
-  - *Quan hệ:* `FileClient <<role>> ..> IFileSecurityAndStorageSystem` (`uses`), `FileSecurityAndStorageSystem ..|> IFileSecurityAndStorageSystem` (Realization), `FileSecurityAndStorageSystem` nối Dependency tới 6 đích: `AttachmentDB` (`persists metadata`, quản lý `AttachmentMetadata`), `SystemConfig` (`reads limits`), `ClamAV <<external service>>` (`sync scan (clamd)`), `FileStorage <<storage>>` (`File I/O (storageKey)`), `IAuditLogSystem` (`logs upload / threat`), `INotificationSystem` (`malware alert to Admin`). Không có lực lượng trên hình vì mọi quan hệ đều là lời gọi phụ thuộc dịch vụ.
+  - *Quan hệ:* `FileClient <<role>> ..> IFileSecurityAndStorageSystem` (`uses`, chữ ký `uploadSecureAttachment(file, attachmentType)` và `retrieveAttachment(fileId)`), `FileSecurityAndStorageSystem ..|> IFileSecurityAndStorageSystem` (Realization), `FileSecurityAndStorageSystem` nối Dependency tới 6 đích: `AttachmentDB` (`persists metadata`, quản lý `AttachmentMetadata`), `SystemConfig` (`reads limits`), `ClamAV <<external service>>` (`sync scan (clamd)`), `FileStorage <<storage>>` (`File I/O (storageKey)`), `IAuditLogSystem` (`logs upload / threat`), `INotificationSystem` (`malware alert to Admin`). Không có lực lượng trên hình vì mọi quan hệ đều là lời gọi phụ thuộc dịch vụ.
 
 - **Hình 2.4.1e (Khung nhìn động Bảo mật tệp đính kèm - chuẩn UML 2.5):**
   - Sử dụng 1 mảnh ghép `alt` lớn cho 2 nhánh thay thế:
-    1. **Upload Secure Attachment (đồng bộ trong `HttpRequestThread`):** đọc giới hạn từ `SystemConfig.getValue(maxSizeKey)` (5 MB CV, 50 MB loại khác) -> `verifyFileExtensionAndSize` (chặn `.exe, .bat, .sh, .vbs, .cmd, .msi`). Nếu sai -> ném `ValidationException`. Nếu đúng -> gọi đồng bộ `ClamAV.scanStream(stream)`. Nếu `INFECTED` hoặc `ERROR` (fail closed, không phát hành tệp chưa quét được): ghi `AuditEvent [REQUIRES_NEW]` và tùy chọn (`opt`) cảnh báo Admin qua `INotificationSystem`, ném `SecurityException`. Nếu `CLEAN`: ghi `FileStorage.write(storageKey, data)` -> `AttachmentDB.saveMetadata(meta)` và `IAuditLogSystem.recordImmutableLog(uploadEvent)` trong cùng business TX. (Nếu DB rollback sau khi đã ghi tệp, tệp mồ côi sẽ được tác vụ nền dọn dẹp.)
-    2. **Retrieve Secure Attachment (không lộ URL công khai):** `verifyObjectLevelAuthorization(fileId)` -> `AttachmentDB.findById(fileId)` -> nếu tệp vật lý tồn tại thì `FileStorage.read(storageKey)` trả `FileData`; nếu thiếu tệp vật lý sau khi khôi phục sự cố (NFR 2.1) thì gọi `AttachmentDB.markUnavailable(fileId)` và ném `FileUnavailableException`.
+    1. **Upload Secure Attachment (đồng bộ trong `HttpRequestThread`):** nhận `uploadSecureAttachment(file, attachmentType)`, đọc giới hạn từ `SystemConfig.getValue(maxSizeKey)` (5 MB CV, 50 MB loại khác) -> `verifyFileExtensionAndSize` (chặn `.exe, .bat, .sh, .vbs, .cmd, .msi`). Nếu sai -> ném `ValidationException`. Nếu đúng -> gọi đồng bộ `ClamAV.scanStream(stream)`. Nếu `INFECTED` hoặc `ERROR` (fail closed, không phát hành tệp chưa quét được): ghi `AuditEvent [REQUIRES_NEW]` và tùy chọn (`opt`) cảnh báo Admin qua `INotificationSystem`, ném `SecurityException`. Nếu `CLEAN`: ghi `FileStorage.write(storageKey, data)` -> `AttachmentDB.saveMetadata(meta)` và `IAuditLogSystem.recordImmutableLog(uploadEvent)` trong cùng business TX. (Nếu DB rollback sau khi đã ghi tệp, tệp mồ côi sẽ được tác vụ nền dọn dẹp.)
+    2. **Retrieve Secure Attachment (không lộ URL công khai):** gọi `2.1 AttachmentDB.findById(fileId)` trước để nạp `AttachmentMetadata` (xác định chủ sở hữu và đề tài gắn kèm), rồi gọi `2.2 verifyObjectLevelAuthorization(fileId)` trên siêu dữ liệu vừa nạp. Tách nhánh `alt`: nếu không có quyền (`Unauthorized`) -> ghi `AuditEvent [REQUIRES_NEW]` và ném `AccessDeniedException (403 Forbidden)`; nếu có quyền (`Authorized`) -> kiểm tra tệp vật lý, nếu còn thì `FileStorage.read(storageKey)` trả `FileData`, còn nếu thiếu tệp sau khôi phục sự cố (NFR 2.1) thì gọi `AttachmentDB.markUnavailable(fileId)` và ném `FileUnavailableException`.
 
 ---
 
@@ -474,7 +479,7 @@ Log ứng dụng phục vụ kỹ sư debug lỗi và stack trace. NFR 2.4 đòi
 
 - **Hình 2.4.7a (Khung nhìn tĩnh Ghi nhật ký):**
   - `AuditClient <<role>> ..> IAuditLogSystem` (`uses`); `AuditLogSystem ..|> IAuditLogSystem`.
-  - `IAuditLogSystem` nhận `AuditEvent <<DTO>>`, `AuditLogFilter <<DTO>>` và trả về `AuditLog <<entity>>`.
+  - `IAuditLogSystem` nhận `AuditEvent <<DTO>>`, `AuditLogFilter <<DTO>>` (6 thuộc tính lọc đồng bộ với IDE Hình `2.6.1`: `fromTime`, `toTime`, `actorId`, `action`, `targetType`, `outcome`) và trả về `AuditLog <<entity>>`.
   - `AuditLogSystem ..> AdminDB` (`INSERT / SELECT only`) và `..> INotificationSystem` (`security alerts`).
   - `AdminDB ..> AuditLog` (`persists (append-only)`), kèm ghi chú ràng buộc DB grants của tài khoản ứng dụng chỉ có `INSERT` và `SELECT` (không cấp `UPDATE`/`DELETE`).
 
@@ -486,17 +491,102 @@ Log ứng dụng phục vụ kỹ sư debug lỗi và stack trace. NFR 2.4 đòi
 
 ---
 
-### 2.3. Giải thích 3 khung nhìn kiến trúc trong DM (Mục 3, 4, 5)
+#### Cơ chế 8: Phân tán (`2.4.8` - 2 hình: `2.4.8a` và `2.4.8b`)
+
+**Vì sao bổ sung Mục `2.4.8` trong DM và ranh giới với DA là gì?**
+Theo mẫu IBM RUP (Lecture 8 `Eg_08` và Lecture 10 `Eg_10`), cơ chế `Distribution` phải được khai báo ở DM tại mức mẫu cộng tác tái sử dụng (`<<role>>`), rồi sang DA mới áp dụng vào kiến trúc gói (`Application::Web API`, `Middleware::Web Transport & JSON`), phân bổ nút triển khai và kịch bản chịu lỗi. Vì hệ thống NCKH chạy trên trình duyệt Web thay vì ứng dụng desktop Java-to-Java như mẫu IBM Payroll, nhóm chọn **Thin Client (HTML5/CSS3/JS same-origin) + Web API (RESTful Request/Response, JSON/multipart) + DTO Boundary + Server-Push Event Stream (SSE)** thay cho Java RMI và `ServiceRegistry`. Các phần phân tán liên quan đến gửi thông báo Outbox/SMTP (`2.4.4`), tác vụ nền (`2.4.5`) và tích hợp API Nhà trường/Khoa (`2.4.6`) giữ nguyên tại các mục trước, tránh trùng lặp đặc tả.
+
+- **Hình 2.4.8a (Khung nhìn tĩnh Phân tán):**
+  - Gồm 10 phần tử chia rõ 2 phía Client Side và Server Side:
+    - *6 vai trò trừu tượng (`<<role>>`, hộp vàng):* `WebClient` (đại diện 21 Form/View), `WebSecurity` (kế thừa Mục `2.4.1`), `WebApiEndpoint` (các Controller trong `Application::Web API`), `RequestDTO`, `ResponseDTO`, `ApplicationManager` (11 lớp Manager/Coordinator).
+    - *4 thành phần hạ tầng (`<<framework>>`, hộp xanh nhạt):* `FetchAPI`, `EventSource` (trình duyệt), `SpringWebMVC`, `JacksonSerializer` (phía server).
+  - *Toàn bộ quan hệ phụ thuộc (Dependency):*
+    - Phía trình duyệt: `WebClient ..> FetchAPI` (`invokes`), `WebClient ..> EventSource` (`subscribes`), `WebClient ..> RequestDTO` (`builds`), `WebClient ..> ResponseDTO` (`parses`).
+    - Qua biên mạng: `FetchAPI ..> WebSecurity` (`HTTPS/TLS 1.3 (JSON / multipart)`), `EventSource ..> WebSecurity` (`HTTPS/TLS 1.3 (SSE)`).
+    - Phía máy chủ: `WebSecurity ..> SpringWebMVC` (`forwards authenticated request`), `SpringWebMVC ..> JacksonSerializer` (`JSON bind`), `SpringWebMVC ..> WebApiEndpoint` (`dispatches`), `JacksonSerializer ..> RequestDTO` (`deserializes`) và `..> ResponseDTO` (`serializes`), `WebApiEndpoint ..> RequestDTO` (`accepts`), `..> ResponseDTO` (`returns`) và `..> ApplicationManager` (`delegates`).
+  - *Điểm thiết kế quan trọng cần nêu khi bảo vệ:*
+    - **Không có phụ thuộc vòng giữa `SpringWebMVC` và `WebApiEndpoint`:** phương thức `WebApiEndpoint.openEventStream(context) : SseEmitter` trả về `SseEmitter` cho `SpringWebMVC.registerEmitter(accountId, emitter)` đăng ký, nên mũi tên phụ thuộc giữ một chiều duy nhất (`SpringWebMVC ..> WebApiEndpoint`).
+    - **Biên DTO tuyệt đối:** `WebApiEndpoint` chỉ nhận `RequestDTO` và trả `ResponseDTO` qua `-mapToResponseDTO(result)`, không tuần tự hóa trực tiếp thực thể JPA của tầng `Domain` ra JSON (tránh lộ `passwordHash`, điểm chưa công bố và lỗi lazy-loading vòng tròn).
+
+- **Hình 2.4.8b (Khung nhìn động Phân tán):**
+  - Sử dụng đủ 8 lifeline đại diện (mọi lifeline dùng cú pháp chuẩn UML có dấu `:` phía trước) chia thành 2 kịch bản qua biên mạng:
+    1. **Kịch bản 1 (Synchronous Client-Server Request/Response - HTTPS/JSON):** `:WebClient` gọi `:FetchAPI.fetch(url, jsonBody)` kèm cookie phiên -> `:WebSecurity.processRequest(httpRequest)` kiểm tra phiên và CSRF (từ chối ngay `401` nếu phiên không hợp lệ, kế thừa `2.4.1c`) -> `:SpringWebMVC.routeRequest(httpRequest)` -> `:JacksonSerializer.deserialize(jsonBody, RequestDTO)` -> `:WebApiEndpoint.handleRequest(requestDto)` -> `:ApplicationManager.executeUseCase(input)` (bảo vệ bằng `@PreAuthorize` và `@Transactional`).
+       - Nhánh `alt [Business operation succeeds]`: trả `domainResult` -> `:WebApiEndpoint.mapToResponseDTO(domainResult)` -> `:JacksonSerializer.serialize(responseDto)` -> trả `200 OK` JSON.
+       - Nhánh `alt [Error (400 / 403 / 409 / 500)]`: ngoại lệ lan ra `:SpringWebMVC.handleError(ex)` để chuẩn hóa phản hồi lỗi JSON mà không lộ stack trace hay cấu trúc nội bộ. (Với thao tác đính kèm tệp, trình duyệt gửi `multipart/form-data` tới `WebApiEndpoint` để chuyển sang `FileData` và gọi `IFileSecurityAndStorageSystem` theo `2.4.1e`.)
+    2. **Kịch bản 2 (Real-Time Server Push SSE & Reconnection):** `:WebClient` gọi `:EventSource.connect(streamUrl)` kèm cookie phiên qua `:WebSecurity` và `:SpringWebMVC` -> `:WebApiEndpoint.openEventStream(sessionContext)` trả về `SseEmitter` -> `:SpringWebMVC.registerEmitter(accountId, emitter)` trả `200 OK (text/event-stream)`. Khi có thông báo đã commit, `NotificationWorker` đẩy sự kiện qua `SseEmitter` đang mở (theo `2.4.4b`).
+       - Mảnh `opt [Connection dropped while session is still valid]`: `:EventSource.reconnect()` tự nối lại luồng SSE, đồng thời `:WebClient` gọi `:FetchAPI.fetch(missedNotificationsUrl)` truy vấn bù danh sách `NotificationDTO` bền vững từ máy chủ và khử trùng theo ID. Nếu phiên đã hết hạn hoặc bị Admin thu hồi, luồng SSE bị đóng và yêu cầu nối lại nhận mã `401`.
+
+---
+
+### 2.3. Tổng hợp các Mẫu thiết kế (Design & Architectural Patterns) và Pattern Binding trong 8 cơ chế
+
+Một câu hỏi phản biện rất phổ biến trong buổi bảo vệ là *"Các cơ chế thiết kế trong DM đang áp dụng những mẫu thiết kế nào (GoF, Enterprise/PoEAA, Architectural Patterns) và các vai trò `<<role>>` ánh xạ vào lớp thật ra sao?"*. Cần phân biệt rõ: một **Design Mechanism** theo IBM RUP là mẫu cộng tác kỹ thuật tái sử dụng ở mức kiến trúc, có thể kết hợp nhiều mẫu thiết kế GoF, mẫu doanh nghiệp (PoEAA / Enterprise Integration Patterns) và cơ chế khung ứng dụng Spring thay vì ép gượng 1-1 mỗi cơ chế là đúng 1 GoF pattern.
+
+| Cơ chế (Mục DM) | Mẫu thiết kế & kiến trúc áp dụng | Phân loại mẫu | Thành phần / Vai trò hiện thực trong thiết kế | Bài toán giải quyết & điểm lưu ý khi bảo vệ |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Bảo mật (`2.4.1`)** | **Intercepting Filter / Chain of Responsibility** | GoF Behavioral / J2EE | `WebSecurity` (`SecurityFilterChain`, `OpaqueSessionAuthFilter`) | Chặn tập trung mọi HTTP request để xác thực cookie phiên, kiểm tra CSRF và dọn `SecurityContext` trong khối `finally`. |
+| | **Protection Proxy** | GoF Structural | `WebSecurity`, `@PreAuthorize` AOP proxy bao quanh `SecuredOperation` | Tách kiểm soát quyền truy cập khỏi thân logic nghiệp vụ của 11 Manager. |
+| | **RBAC + Object-Level Access Control** | Security Pattern | `Account` - `AccountRole` - `Role`, `authorize(context, resourceId)` | Hỗ trợ giảng viên kiêm nhiều vai trò (`R-04`) đồng thời chặn truy cập ngang quyền trên từng đề tài/tệp. |
+| | **Facade / Gatekeeper (Fail-Closed)** | GoF Structural / Security | `IFileSecurityAndStorageSystem` / `FileSecurityAndStorageSystem` | Ẩn 4 bước `private` (kiểm tra định dạng, quét ClamAV đồng bộ, lưu tệp, kiểm tra quyền đối tượng) sau 2 cổng công khai, chặn lách bước quét (`R-03`). |
+| **2. Lưu trữ bền vững (`2.4.2`)** | **Repository & Data Mapper** | PoEAA | `DBClass` (`UserDB`, `ResearchTopicDB`, `EvaluationDB`, `InteractionDB`, `AdminDB`, `AttachmentDB`), `JpaRepository`, Hibernate | Tách mô hình đối tượng miền (20 Entity) khỏi câu lệnh SQL/cấu trúc bảng MySQL. |
+| | **Unit of Work & Identity Map** | PoEAA | `EntityManager` (Persistence Context L1 cache), `PlatformTransactionManager` | Theo dõi thực thể đã nạp trong giao dịch, tự phát sinh `UPDATE` qua dirty checking khi `flush` và đồng bộ commit/rollback. |
+| | **Object Pool** | Creational / Resource | `DataSource` (HikariCP) | Tái sử dụng kết nối TCP/JDBC tới MySQL thay vì mở/đóng mới ở mỗi request HTTP. |
+| | **Claim-Check / Metadata Separation** | Enterprise Integration | `AttachmentMetadata` (MySQL) + `storageKey` -> `FileStorage` | Giữ tệp nhị phân lớn (`>= 100 GB/năm`) ngoài MySQL, chỉ lưu siêu dữ liệu và checksum trong CSDL để bảo đảm hiệu năng backup và truy vấn. |
+| **3. Giao dịch & đồng thời (`2.4.3`)** | **Proxy / Interceptor (AOP)** | GoF Structural | `TransactionInterceptor` (`@Transactional`) + `PlatformTransactionManager` | Khai báo ranh giới `BEGIN / COMMIT / ROLLBACK` tách khỏi code nghiệp vụ. |
+| | **Pessimistic Row Lock + Canonical Lock Ordering** | PoEAA / Concurrency | `SELECT ... FOR UPDATE` thứ tự cố định `Account (SV) -> ResearchTopic` (`ResearchTopicDB`), `lockEvaluationRound` (`EvaluationDB`) | Tuần tự hóa tranh chấp chỉ tiêu 1-5 SV (`R-07`) và tổng hợp điểm 100% hội đồng (`R-08`), giảm nguy cơ deadlock. |
+| | **Optimistic Offline Lock** | PoEAA | `@Version` trên `EvaluationRecord` | Phát hiện ghi đè đồng thời khi sửa bản ghi chấm điểm chưa chốt mà không cần giữ khóa dài. |
+| | **Database Invariant Guard & Bounded Retry** | Data Integrity / Resilience | `UNIQUE(studentId, periodId)` (`StudentPeriodMembership`), `UNIQUE(round, topicId, evaluatorId)`, `retryInNewTransaction` | Chốt chặn cuối ở tầng CSDL và thử lại có giới hạn trong giao dịch mới nếu gặp deadlock InnoDB. |
+| **4. Giao tiếp (`2.4.4`)** | **Transactional Outbox** | Enterprise / Microservices | `OutboxEvent` ghi cùng TX với `Notification` và `NotificationRecipient` | Đảm bảo thông báo chỉ được phát sau khi giao dịch nghiệp vụ commit và không mất sự kiện khi JVM khởi động lại (at-least-once). |
+| | **Producer-Consumer (Polling Publisher)** | Concurrency / EIP | `NotificationSystem` (ghi) -> `NotificationWorker` (đọc & nhận việc nguyên tử) | Tách hoàn toàn thao tác gửi mạng chậm (SMTP/SSE) ra khỏi `HttpRequestThread`. |
+| | **Strategy / Channel Abstraction & Server-Push Observer** | GoF Behavioral | `NotificationDelivery <<role>>` (kênh SSE `SseEmitter` và kênh Email `JavaMailSender`) | Chuẩn hóa việc phát thông báo đa kênh và cho phép đẩy thời gian thực một chiều xuống trình duyệt đang mở. |
+| **5. Tiến trình chạy ngầm (`2.4.5`)** | **Persistent Scheduler-Worker** | Concurrency / Batch | `ScheduledJob` (MySQL), `TaskScheduler` (`TaskSchedulerThread`), `ScheduledJobHandler` (`AsyncWorkerThread`) | Bảo toàn lịch đóng/mở cổng, mở/đóng ca và nhắc hẹn qua các lần khởi động lại JVM. |
+| | **Optimistic Version Guard (Idempotent Consumer)** | Concurrency / EIP | `scheduleVersion` (`WHERE id = ? AND schedule_version = ?`) | Ngăn job cũ chạy đè khi Admin/GVHD vừa đổi giờ hoặc hủy ca/lịch hẹn đồng thời. |
+| | **Startup Recovery / Reconciliation** | Resilience | `executeFallbackRecovery()` (`resetInterruptedOrMissedDueJobs`) | Đặt lại job `RUNNING` bị ngắt hoặc `PENDING` bị lỡ khi ứng dụng khởi động lại (NFR 2.3). |
+| **6. Giao tiếp hệ thống ngoài (`2.4.6`)** | **Adapter** | GoF Structural | `UniversityDBSystem` chuyển JSON REST chỉ đọc sang `StudentProfile` | Cô lập `StudentProfileManager` khỏi thay đổi URL, cấu trúc JSON và mã lỗi của hệ thống Nhà trường. |
+| | **Subsystem Proxy / Facade** | GoF Structural / RUP | `IUniversityDBSystem`, `IFacultyManagementSystem` | Ẩn toàn bộ chi tiết HTTP client, timeout, snapshot và hàng đợi retry sau giao diện chuẩn. |
+| | **Persistent Retry + Exponential Backoff + Idempotency Key** | Enterprise Resilience | `FacultySyncTask` (`approvedPayload`, `idempotencyKey`, `retryCount`, `nextRetryAt`) + `FacultySyncWorker` | Đẩy dữ liệu sang Khoa ngoài khóa nghiệp vụ, thử lại lỗi tạm thời (`5xx`, `408`, `429`) với đúng payload chốt ban đầu và chống tạo trùng ở phía Khoa. |
+| **7. Ghi nhật ký (`2.4.7`)** | **Data Transfer Object (DTO)** | PoEAA | `AuditEvent`, `AuditLogFilter` | Định hình hợp đồng dữ liệu vào/ra tại biên `IAuditLogSystem`, không tạo bảng thừa. |
+| | **Append-Only Immutable Log** | Security / Audit | `AdminDB` (`INSERT`/`SELECT` grants + trigger chặn `UPDATE`/`DELETE`) | Bảo toàn dấu vết kiểm toán 24 tháng trong phạm vi tài khoản ứng dụng (NFR 2.4). |
+| | **Detached Copy / Projection Masking** | ORM / Security | `-maskScoreForAdmin(logs)` trên bản sao tách Persistence Context | Giải quyết xung đột `R-06` (che điểm với Admin) mà không kích hoạt Hibernate dirty checking sinh lệnh `UPDATE`. |
+| | **Split Transaction Policy (`REQUIRED` vs `REQUIRES_NEW`)** | Transaction Pattern | `AuditLogSystem` qua Spring proxy / `TransactionTemplate` | Gắn audit nghiệp vụ vào cùng TX chính, đồng thời bảo tồn audit vi phạm an ninh ngay cả khi request chính rollback. |
+| **8. Phân tán (`2.4.8`)** | **Thin Client - Fat Server (Web App Architecture)** | Architectural Style | 21 Form/View (HTML5/CSS3/JS same-origin) gọi backend Spring Boot | Tập trung toàn bộ nghiệp vụ, RBAC và giao dịch ACID ở máy chủ; bỏ cấu hình CORS phức tạp và không cần RMI/`ServiceRegistry`. |
+| | **Front Controller** | PoEAA | `SpringWebMVC` (`DispatcherServlet`) | Một điểm tiếp nhận, định tuyến HTTP request, gọi giải mã JSON và điều phối tới đúng `WebApiEndpoint`. |
+| | **DTO Boundary / Anti-Corruption Layer** | PoEAA / DDD | `WebApiEndpoint`, `RequestDTO`, `ResponseDTO`, `JacksonSerializer` | Ngăn rò rỉ cấu trúc thực thể JPA (`Domain`) ra hợp đồng mạng JSON. |
+| | **Centralized Exception Handler** | Web / Spring Idiom | `SpringWebMVC.handleError(ex)` (`@RestControllerAdvice`) | Ánh xạ thống nhất ngoại lệ miền sang mã HTTP `400/403/409/500` và thân JSON chuẩn hóa. |
+| | **Server-Push + Pull Catch-Up** | Distributed Comm | `EventSource` (`SseEmitter`) kết hợp `FetchAPI` truy vấn bù theo ID | Giữ thông báo thời gian thực dưới 1 giây ở tải chuẩn và không rơi thông báo khi rớt mạng tạm thời. |
+
+**Bảng tóm tắt Pattern Binding (`Bảng 2.1` cuối Mục 2.4 trong DM - 21 vai trò `<<role>>`):**
+Khi giảng viên chỉ vào bất kỳ hộp màu vàng `<<role>>` nào trong 27 sơ đồ Mục `2.4` và hỏi *"Vai trò này ứng với lớp nào trong dự án?"*, đối chiếu nhanh theo 10 dòng ánh xạ chuẩn sau:
+1. `SecureClient`, `WebSecurity`, `SecuredOperation` (Bảo mật) -> 21 Form/View; `SecurityFilterChain`; 11 Manager/Coordinator có `@PreAuthorize` và kiểm tra quyền đối tượng.
+2. `FileClient` (Bảo mật tệp) -> `StudentProfileManager`, `ReportTrackingManager`, `TopicCatalogManager`, `GradeAppealManager`.
+3. `PersistencyClient`, `DBClass`, `PersistentClass` (Lưu trữ bền vững) -> 11 Manager và worker; 6 lớp `*DB`; 20 Entity + 3 bảng kỹ thuật (`OutboxEvent`, `ScheduledJob`, `FacultySyncTask`).
+4. `RecoveryOperator` (Sao lưu & phục hồi) -> Quy trình vận hành khôi phục và tác vụ đối soát toàn vẹn sau restore.
+5. `TransactionClient` (Giao dịch & đồng thời) -> `TopicRegistrationManager`, `CouncilEvaluationManager`, `GradeAppealManager`, `RegistrationShiftManager`, `ScheduledJobHandler`.
+6. `NotificationClient`, `NotificationDelivery` (Giao tiếp) -> 9 Manager, `ScheduledJobHandler`, `AuditLogSystem`, `FileSecurityAndStorageSystem`; `SSE Publisher` (`SseEmitter`) và `JavaMailSender`.
+7. `JobClient`, `ScheduledJobHandler` (Tiến trình chạy ngầm) -> `ScheduleAndCouncilManager`, `RegistrationShiftManager`, `AppointmentCoordinator`; dịch vụ nghiệp vụ dùng chung trong `Business Services`.
+8. `UniversityClient`, `FacultyClient` (Hệ thống ngoài) -> `StudentProfileManager` (UC 2.3); `ScheduledJobHandler` và `RegistrationShiftManager`.
+9. `AuditClient` (Ghi nhật ký) -> 10/11 Manager (trừ `AppointmentCoordinator`), thành phần bảo mật và worker nền.
+10. `WebClient`, `WebApiEndpoint`, `RequestDTO`, `ResponseDTO`, `ApplicationManager` (Phân tán) -> 21 Form/View (HTML5/CSS3/JS); các Controller thuộc `Application::Web API`; DTO đầu vào/phản hồi JSON tại biên; 11 Manager/Coordinator.
+
+---
+
+### 2.4. Giải thích 3 khung nhìn kiến trúc trong DM (Mục 3, 4, 5)
 
 1. **Khung nhìn Logic (Mục 3 - Hình 3.1 và Hình 3.2):**
-   - Kế thừa trực tiếp cấu trúc 4 tầng và 6 gói hoạt động + 6 gói Domain + 6 subsystem + 5 gói Middleware từ IDE (Hình 5.1 và 6.1), nhưng lúc này mỗi gói `Middleware` đã được ánh xạ rõ sang công nghệ cài đặt (Spring Security, Spring Data JPA/Hibernate/HikariCP, Spring TaskScheduler/TaskExecutor, Spring RestClient/JavaMailSender, FileStorage/ClamAV).
-   - Mục 3.1 ghi nhận trạng thái gốc 3 tầng ở pha Phân tích kiến trúc (Report 2), Mục 3.2 giải thích bước làm mịn thêm tầng `Middleware` ở pha Thiết kế.
+   - Kế thừa trực tiếp cấu trúc 4 tầng và 6 gói hoạt động + 6 gói Domain + 6 subsystem + 5 gói Middleware từ IDE (Hình `5.1` và `6.1`), nhưng lúc này mỗi gói `Middleware` đã được ánh xạ rõ sang công nghệ cài đặt (Spring Security, Spring Data JPA/Hibernate/HikariCP, Spring TaskScheduler/TaskExecutor, Spring RestClient/JavaMailSender, FileStorage/ClamAV).
+   - Mục `3.1` ghi nhận trạng thái gốc 3 tầng ở pha Phân tích kiến trúc (Report 2), Mục `3.2` giải thích bước làm mịn thêm tầng `Middleware` ở pha Thiết kế.
+   - Cuối Mục `3.2.2` có câu nối mạch sang DA: khi áp dụng cơ chế phân tán ở bước *Describe Distribution*, mô hình gói bổ sung gói kỹ thuật `Application::Web API` và `Middleware::Web Transport & JSON` mà không làm thay đổi trách nhiệm của 11 Manager, 20 Entity và 6 Subsystem.
 2. **Khung nhìn Tiến trình (Mục 4 - Hình 4.1 và Bảng ánh xạ Mục 4.2):**
-   - Hình 4.1 chốt mô hình 6 tiến trình (`ClientBrowserProcess`, `AdminBrowserProcess`, `ApplicationServerProcess`, `MySQLServerProcess`, `ClamAVProcess`, `BackupProcess`) và 3 nhóm luồng bên trong `ApplicationServerProcess` (`HttpRequestThread`, `TaskSchedulerThread`, `AsyncWorkerThread`) với quan hệ Composition và lực lượng `1 -> 1..*` / `1 -> 0..*`.
-   - Mục 4.2 ánh xạ đầy đủ 5 nhóm phần tử (21 Form/View, 11 Manager, 6 Subsystem, 20 Entity, 10 lớp Persistence/kỹ thuật và 13 thành phần hạ tầng) vào đúng tiến trình/luồng. Hai nguyên tắc bắt buộc ở Mục 4.2: không chia sẻ thực thể JPA đang quản lý (`EntityManager`) hoặc `SecurityContext` giữa các luồng; mọi dữ liệu truyền từ `HttpRequestThread` sang `AsyncWorkerThread` phải qua bản ghi bền vững trên MySQL (`OutboxEvent`, `ScheduledJob`, `FacultySyncTask`).
-3. **Khung nhìn Triển khai (Mục 5 - Hình 5.1 và Mục 5.2):**
-   - Biểu diễn 12 nút/tài nguyên kiến trúc: 2 nút thiết bị người dùng (`<<device>> Client Node`, `Administrator Workstation Node`), `<<device>> Application Server Node` chứa `<<executionEnvironment>> Docker / Java JVM` và `<<artifact>> NCKH-Backend.jar`, `<<node>> Internal Database Node` (`MySQL 8.x InnoDB`), `<<storage resource>> File Storage Node`, `<<executionEnvironment>> Malware Scanner Node` (`ClamAV / clamd`), `<<executionEnvironment>> Backup Execution Environment`, `<<storage resource>> Backup Storage Node`, cùng 4 `<<external system>>`.
-   - *Phân biệt đường nét liền và đường nét đứt trên Hình 5.1:* Đường nét liền là liên kết truyền thông/mạng (`HTTPS / TLS 1.3 + SSE`, `JDBC / TCP`, `clamd`, `REST / HTTPS`, `SMTP / TLS`, `Daily update`, `Backup / Restore` tới DB). Đường mũi tên nét đứt là quan hệ phụ thuộc truy cập tài nguyên lưu trữ (`File I/O` từ App Server tới `File Storage Node`, `Secure storage access` từ Backup Environment tới `Backup Storage Node`, `Backup / Restore` tới `File Storage Node`).
+   - Hình `4.1` chốt mô hình 6 tiến trình (`ClientBrowserProcess`, `AdminBrowserProcess`, `ApplicationServerProcess`, `MySQLServerProcess`, `ClamAVProcess`, `BackupProcess`) và 3 nhóm luồng bên trong `ApplicationServerProcess` (`HttpRequestThread`, `TaskSchedulerThread`, `AsyncWorkerThread`) với quan hệ Composition và lực lượng `1 -> 1..*` / `1 -> 0..*`.
+   - Mục `4.2` ánh xạ đầy đủ 5 nhóm phần tử (21 Form/View, 11 Manager, 6 Subsystem, 20 Entity, lớp Persistence/kỹ thuật và các thành phần hạ tầng) vào đúng tiến trình/luồng. Hai nguyên tắc bắt buộc ở Mục `4.2`: không chia sẻ thực thể JPA đang quản lý (`EntityManager`) hoặc `SecurityContext` giữa các luồng; mọi dữ liệu truyền từ `HttpRequestThread` sang `AsyncWorkerThread` phải qua bản ghi bền vững trên MySQL (`OutboxEvent`, `ScheduledJob`, `FacultySyncTask`).
+3. **Khung nhìn Triển khai (Mục 5 - Hình 5.1 và Mục 5.2, thống nhất với DA Hình 2.1):**
+   - Hình `5.1` trong DM và Hình `2.1` trong DA đã được đồng bộ thống nhất cùng 1 bố cục vật lý gồm 12 nút/tài nguyên kiến trúc:
+     - 2 nút thiết bị người dùng: `<<device>> Client Node` (`ClientBrowserProcess`) và `<<device>> Administrator Workstation Node` (`AdminBrowserProcess`), kết nối qua `HTTPS / TLS 1.3 + SSE`.
+     - `<<device>> Application Server Node` lồng 3 thành phần cùng phân vùng máy chủ ứng dụng: `<<executionEnvironment>> Java / Docker (ApplicationServerProcess)` chứa `<<artifact>> NCKH-Backend.jar (Java + static HTML/CSS/JS)`, `<<storage resource>> File Storage Node` (kết nối `File I/O`), và `<<executionEnvironment>> Malware Scanner Node (ClamAVProcess)` (kết nối `clamd` qua mạng container nội bộ).
+     - `<<device>> Internal Database Node` chứa hộp con `<<executionEnvironment>> MySQL 8.x InnoDB (MySQLServerProcess)`, nhận `JDBC / TCP` từ máy chủ ứng dụng và `DB backup / restore` từ máy sao lưu.
+     - Cụm `Independent Backup Host (Separate Fault Domain)` bọc `<<executionEnvironment>> Backup Execution Environment (BackupProcess)` và `<<storage resource>> Backup Storage Node`.
+     - 4 `<<external system>>` ngoài biên kiểm soát: `University DB System Node` (`REST / HTTPS` chỉ đọc học vụ), `Faculty Management System Node` (`REST / HTTPS`), `Mail Server Node` (`SMTP / TLS`), và `Malware Signature Feed` (`Daily update` nối trực tiếp tới `Malware Scanner Node`).
+   - *Phân biệt đường nét liền và đường nét đứt trên Hình 5.1:* Đường nét liền là liên kết truyền thông/mạng (`HTTPS / TLS 1.3 + SSE`, `JDBC / TCP`, `clamd`, `REST / HTTPS`, `SMTP / TLS`, `Daily update`, `DB backup / restore`). Đường mũi tên nét đứt là quan hệ phụ thuộc truy cập tài nguyên lưu trữ (`File I/O` tới `File Storage Node`, `Secure storage access` tới `Backup Storage Node`, `File backup / restore` tới `File Storage Node`).
 
 ---
 
@@ -575,9 +665,9 @@ Mỗi hình trong Mục 2 là một lát cắt của cùng 1 mô hình tiến tr
 
 ## Phần 4. Tài liệu mô tả kiến trúc phân tán (DA)
 
-### 4.1. Vì sao phân bổ các tiến trình lên các nút như vậy? (Hình 2.1 và Bảng 2.1 - 2.4)
+### 4.1. Vì sao phân bổ các tiến trình lên các nút như vậy? (Hình 2.1 và Bảng 2.1)
 
-Hệ thống chọn mẫu **Web Application Architecture (Thin Client - Fat Server)** với **3 cấp triển khai vật lý/logic** (Trình duyệt - Máy chủ ứng dụng - Máy chủ dữ liệu/sao lưu) trong khi vẫn bảo toàn nguyên vẹn **4 tầng logic** (`Presentation`, `Application`, `Business Services`, `Middleware`). Bảy quyết định phân bổ cốt lõi và lý do:
+Hệ thống chọn mẫu **Web Application Architecture (Thin Client - Fat Server)** với **3 cấp triển khai vật lý/logic** (Trình duyệt - Máy chủ ứng dụng - Máy chủ dữ liệu/sao lưu) trong khi vẫn bảo toàn nguyên vẹn **4 tầng logic** (`Presentation`, `Application`, `Business Services`, `Middleware`). Tài liệu DA bản mới nhất (v2.0) trình bày cấu hình nút và phân bổ tiến trình bằng danh sách ngắn gọn theo mẫu `Eg_10` (Mục `2.1.2`, `2.1.3`) kết hợp `Bảng 2.1` (đặc tả 11 kết nối truyền thông giữa các nút). Hình `2.1` của DA đã được thống nhất hoàn toàn với Hình `5.1` của DM. Bảy quyết định phân bổ cốt lõi và lý do:
 
 1. **Đóng gói HTML5/CSS3/JS tĩnh trong `NCKH-Backend.jar`, không bố trí máy chủ Frontend riêng:**
    - Trình duyệt (`Client Node` và `Administrator Workstation Node`) tải trực tiếp tài nguyên tĩnh từ `Application Server Node` qua HTTPS và gọi HTTP API trên **cùng origin**.
@@ -590,7 +680,7 @@ Hệ thống chọn mẫu **Web Application Architecture (Thin Client - Fat Serv
    - Quét mã độc chạy đồng bộ trong `HttpRequestThread` cho tệp tới `50 MB`. Đặt `clamd` trong mạng container riêng ngay cạnh ứng dụng giúp giảm độ trễ truyền stream tệp qua mạng, hỗ trợ hướng tới mục tiêu P95 tải tệp `50 MB < 10 giây`.
    - `File Storage Node` là persistent volume gắn cục bộ (truy cập bằng `File I/O`, không mở ra Internet, không cấp URL công khai), đáp ứng dung lượng `>= 100 GB/năm học` và bảo mật quyền đối tượng.
 
-4. **Tách `Internal Database Node (MySQLServerProcess)` ra nút riêng trong mạng nội bộ (LAN riêng):**
+4. **Tách `Internal Database Node` (lồng hộp con `<<executionEnvironment>> MySQL 8.x InnoDB` chứa `MySQLServerProcess`) ra nút riêng trong mạng nội bộ (LAN riêng):**
    - Tách tài nguyên CPU/RAM/Disk I/O của MySQL InnoDB khỏi JVM ứng dụng và `clamd`, ngăn tranh chấp bộ nhớ và bảo vệ CSDL không phơi bày ra Internet (chỉ nhận `JDBC / TCP` từ `Application Server Node` và `DB backup / restore` từ máy sao lưu). Volume dữ liệu và binary log độc lập với vòng đời container.
 
 5. **Tách `Independent Backup Host (Separate Fault Domain)` gồm `Backup Execution Environment` và `Backup Storage Node`:**
@@ -606,7 +696,9 @@ Hệ thống chọn mẫu **Web Application Architecture (Thin Client - Fat Serv
 
 ---
 
-### 4.2. Áp dụng cơ chế phân tán và giải thích Hình 2.2, 2.3a, 2.3b (Bảng 2.5 - 2.11)
+### 4.2. Áp dụng cơ chế phân tán và giải thích Hình 2.2, 2.3a, 2.3b (Bảng 2.2)
+
+Mục `2.2` của DA dẫn chiếu trực tiếp về đặc tả mẫu thiết kế cơ chế Phân tán tại Mục `2.4.8` của DM, rồi ánh xạ 5 nhóm cơ chế liên quan đến phân tán trong `Bảng 2.2` (Phân tán client/server, Tích hợp ngoài, Dữ liệu phân tán, Giao tiếp bất đồng bộ, Thực thi theo lịch) sang cấu trúc tầng và gói cụ thể.
 
 **Vì sao chọn HTTP/JSON + Fetch API + SSE thay vì Java RMI hay Service Registry?**
 - Mẫu IBM Payroll dùng `java.rmi` (`RemoteService`, `UnicastRemoteObject`, `java.io.Serializable`) vì là ứng dụng desktop Java-to-Java. Hệ thống NCKH là ứng dụng Web chạy trên trình duyệt (HTML5/CSS3/JS trên Chrome, Edge, Firefox, Safari), nên sử dụng giao thức chuẩn Web: **HTTPS/TLS 1.3 + JSON (Spring Web MVC + Jackson) + `multipart/form-data` + SSE (`EventSource`)**.
@@ -636,17 +728,17 @@ Hệ thống chọn mẫu **Web Application Architecture (Thin Client - Fat Serv
 
 ### 4.3. Giải thích 3 biểu đồ động cơ chế phân tán (Mục 2.2.3)
 
-1. **Mục 2.2.3.1 - Xác thực đăng nhập qua Web API (29 bước):**
+1. **Hình 2.2.3.1 - Xác thực đăng nhập qua Web API (29 bước):**
    - Khác với DM 2.4.1b ở chỗ làm rõ biên mạng và lớp biên `HttpAuthEndpoint (Web API)`: `:SignInForm (HTML/JS)` gọi `fetch POST /api/auth/login (HTTPS/JSON)` qua mạng tới `:HttpAuthEndpoint`, rồi mới gọi nội bộ `:AuthenticationManager.login(username, password)`.
    - Khung `Application Server` bọc toàn bộ các thành phần chạy trong JVM (`HttpAuthEndpoint`, `AuthenticationManager`, `AuthenticationProvider`, `UserDB`, `SessionTokenStore`, `IAuditLogSystem`), còn `:SignInForm` và `:MySQLServerProcess` nằm ngoài khung để thấy rõ ranh giới tiến trình và đường truyền mạng.
    - Ba nhánh `alt` lồng nhau kiểm soát chặt: (1) đang khóa tạm -> ghi audit `REQUIRES_NEW`, trả `HTTP 401 JSON generic error`; (2) xác thực thất bại -> tách nhánh tài khoản tồn tại (`saveLoginAttemptState` trong `REQUIRES_NEW`, khóa 30 phút nếu đủ 5 lần/5 phút) vs tài khoản không tồn tại (`incrementIpUsernameWindowCounter` + `UNAUTHENTICATED`), cả hai trả cùng `HTTP 401 JSON generic error`; (3) thành công -> kiểm tra trạng thái tài khoản, reset bộ đếm, cấp `opaqueToken` qua `HTTP 200 JSON + Set-Cookie (Secure, HttpOnly, SameSite)` (JS không lưu token trong `localStorage`, các request thay đổi dữ liệu bảo vệ bằng CSRF).
 
-2. **Mục 2.2.3.2 - Đồng bộ dữ liệu sang Khoa sau khi đóng ca:**
+2. **Hình 2.2.3.2 - Đồng bộ dữ liệu sang Khoa sau khi đóng ca:**
    - Tách rõ 3 vùng triển khai: hộp `Application Server` (`:ScheduledJobHandler`, `faculty : IFacultyManagementSystem`, `:FacultySyncWorker`), cơ sở dữ liệu `:MySQLServerProcess`, và dịch vụ ngoài `:Faculty REST mock`.
    - Giai đoạn đóng ca (`1` -> `1.2`) chốt snapshot và lưu `FacultySyncTask` trong cùng giao dịch MySQL. Nhánh `alt` đảm bảo nếu giao dịch đóng ca rollback thì không phát sinh tác vụ nào.
-   - Nếu commit thành công, mảnh `loop [Due task / eligible retry]` cho thấy `:FacultySyncWorker` nhận việc nguyên tử (`atomicClaim`), gọi `POST /faculty/sync (approvedPayload, idempotencyKey)` ra ngoài mạng **không giữ khóa nghiệp vụ**, và xử lý 3 nhánh phản hồi (`200 OK` -> `COMPLETED`; lỗi mạng/`5xx` -> cập nhật `retryCount`/`nextRetryAt`; lỗi hợp đồng `4xx` -> `FAILED_INTERVENTION_REQUIRED`).
+   - Nếu commit thành công, mảnh `loop [Due task / eligible retry]` cho thấy `:FacultySyncWorker` nhận việc nguyên tử (`atomicClaim` chuyển trạng thái `PENDING -> RUNNING`), gọi `POST /faculty/sync (approvedPayload, idempotencyKey)` ra ngoài mạng **không giữ khóa nghiệp vụ**, và xử lý 3 nhánh phản hồi (`200 OK` -> `COMPLETED`; lỗi mạng, timeout, `5xx`, `408`, `429` có tôn trọng `Retry-After` -> cập nhật `retryCount`/`nextRetryAt`; lỗi hợp đồng/dữ liệu `400`, `404`, `422` hoặc vượt ngưỡng retry -> `FAILED_INTERVENTION_REQUIRED`).
 
-3. **Mục 2.2.3.3 - Phân phối thông báo và khôi phục kết nối SSE:**
+3. **Hình 2.2.3.3 - Phân phối thông báo và khôi phục kết nối SSE:**
    - Gồm 3 phần rõ rệt:
      - *Thiết lập kênh SSE:* `:Browser (HTML/JS)` gọi `EventSource GET /api/notifications/stream (HTTPS / cookie)`. `:HTTP Endpoint` kiểm tra phiên; dùng mảnh **`break [Invalid session]`** trả `HTTP 401 Reject connection` và kết thúc ngay nếu phiên không hợp lệ; nếu hợp lệ thì đăng ký kết nối trên `:SSE Publisher`.
      - *Phát thông báo qua Outbox:* `:NotificationClient` gọi `sendUserNotification` -> stage `Notification`/`NotificationRecipient`/`OutboxEvent` trong TX. Chỉ khi commit, `:NotificationWorker` mới nhận việc nguyên tử, kiểm tra chưa thu hồi -> đẩy qua `:SSE Publisher` (`opt [Web channel and valid session]`) và/hoặc `:Mail Server` (`opt [Email channel]`, SMTP/TLS) -> ghi `deliveryStatus` / retry.
@@ -654,11 +746,11 @@ Hệ thống chọn mẫu **Web Application Architecture (Thin Client - Fat Serv
 
 ---
 
-### 4.4. Đồng bộ dữ liệu, chế độ lỗi, kiểm chứng NFR và giới hạn mở rộng (Bảng 2.12 & 2.13)
+### 4.4. Đồng bộ dữ liệu, chế độ lỗi, mục tiêu phục hồi và giới hạn mở rộng (Mục 2.2.4 và Bảng 2.3)
 
-- **Chế độ lỗi (Bảng 2.12):** Thiết kế ứng xử tường minh với 9 tình huống lỗi (mất mạng trình duyệt -> tra cứu lại + idempotency + SSE reconnect đọc bù; lỗi MySQL/App -> không xác nhận khi chưa commit, phục hồi khi restart; lỗi API Trường -> giữ nguyên hồ sơ cục bộ, không ảnh hưởng đăng nhập; lỗi API Khoa/SMTP -> lưu trạng thái và retry ngoài khóa nghiệp vụ; lỗi ClamAV -> **fail closed** không phát hành tệp; mất dữ liệu chính -> khôi phục từ `Backup Storage Node` độc lập và đối soát; thu hồi/hết phiên -> HTTP 401 + chủ động đóng `SseEmitter`; thiếu quyền -> HTTP 403; sai dữ liệu/CSRF -> từ chối phía server, không tin validation JS).
-- **Kế hoạch kiểm chứng NFR (Bảng 2.13):** Các chỉ tiêu như 500 CCU, P95 `< 1.5s` / `< 2.0s` / `< 10s`, SSE `< 1s`, 100 giao dịch đăng ký/phút, RPO/RTO và triển khai Docker 30 phút là *mục tiêu cần đo đạc bằng kiểm thử tải và diễn tập restore*, không suy diễn rằng chọn Spring Boot + Docker là tự động đạt. Ví dụ: tải tệp `50 MB` trong `< 10 giây` đòi hỏi tối thiểu `40 Mbit/s` băng thông payload chưa tính overhead HTTPS và thời gian quét ClamAV.
-- **Giới hạn cấu hình cơ sở khi mở rộng ngang (Scale-out):** Phương án cơ sở là 1 JVM + 1 MySQL (dự phòng bằng backup/restore, chưa phải High Availability chủ động). Nếu tương lai cần chạy nhiều instance `ApplicationServerProcess` sau Load Balancer, cần thiết kế lại 4 điểm: lưu phiên tập trung dùng chung giữa các node, cơ chế fan-out SSE (như Redis Pub/Sub), khóa phân tán/lease có thời hạn cho scheduler và worker để tránh 2 node chạy trùng job, và chia sẻ kho tệp (NFS/Object Storage thay cho volume gắn cục bộ 1 máy).
+- **Chế độ lỗi (Bảng 2.3 trong DA v2.0):** Thiết kế ứng xử tường minh với 9 tình huống lỗi (mất mạng trình duyệt -> tra cứu lại + idempotency + SSE reconnect đọc bù; lỗi MySQL/App -> không xác nhận khi chưa commit, phục hồi khi restart; lỗi API Trường -> giữ nguyên hồ sơ cục bộ, không ảnh hưởng đăng nhập; lỗi API Khoa/SMTP -> lưu trạng thái và retry ngoài khóa nghiệp vụ; lỗi ClamAV -> **fail closed** không phát hành tệp; mất dữ liệu chính -> khôi phục từ `Backup Storage Node` độc lập và đối soát; thu hồi/hết phiên -> HTTP 401 + chủ động đóng `SseEmitter`; thiếu quyền -> HTTP 403; sai dữ liệu/CSRF -> từ chối phía server, không tin validation JS).
+- **Khả năng sẵn sàng, phục hồi và yêu cầu kiểm chứng (Mục 2.2.4):** Các chỉ tiêu như uptime `>= 99,5%/tháng` (xét đồng thời ngân sách bảo trì `<= 4 giờ/tháng`), 500 CCU, P95 `< 1.5s` / `< 2.0s` / `< 10s`, SSE `< 1s`, 100 giao dịch đăng ký/phút, RPO/RTO (Loại 1 `RPO = 0`; Loại 2 DB `RPO <= 15 phút`, tệp `RPO <= 24 giờ`, `RTO <= 2 giờ`) và triển khai Docker 30 phút là *mục tiêu cần đo đạc bằng kiểm thử tải và diễn tập restore*, không suy diễn rằng chọn Spring Boot + Docker là tự động đạt. Ví dụ: tải tệp `50 MB` trong `< 10 giây` đòi hỏi tối thiểu `40 Mbit/s` băng thông payload chưa tính overhead HTTPS và thời gian quét ClamAV.
+- **Giới hạn cấu hình cơ sở khi mở rộng ngang (Scale-out, Mục 2.1.3 & 2.2.4):** Phương án cơ sở là 1 JVM + 1 MySQL (dự phòng bằng backup/restore, chưa phải High Availability chủ động). Nếu tương lai cần chạy nhiều instance `ApplicationServerProcess` sau Load Balancer, cần thiết kế lại 4 điểm: lưu phiên tập trung dùng chung giữa các node, cơ chế fan-out SSE (như Redis Pub/Sub), khóa phân tán/lease có thời hạn cho scheduler và worker để tránh 2 node chạy trùng job, và chia sẻ kho tệp (NFS/Object Storage thay cho volume gắn cục bộ 1 máy).
 
 ---
 
@@ -669,7 +761,7 @@ Hệ thống chọn mẫu **Web Application Architecture (Thin Client - Fat Serv
 Khi giảng viên yêu cầu chứng minh 4 tài liệu khớp nhau, có thể trình bày một kịch bản xuyên suốt:
 
 1. **Ở IDE (Phần tử thiết kế):** Quản trị viên thao tác trên `RegistrationShiftManagementForm` (`Presentation`) -> `RegistrationShiftManager` (`Application::Admin Activities`) gọi `IBackgroundJobSchedulerSystem.scheduleShiftJobs(shift)` (`ExternalSystemInterfaces`) và `IAuditLogSystem.recordImmutableLog(event)`. Khi ca kết thúc, `BackgroundJobSchedulerSystem` gọi `IFacultyManagementSystem.exportApprovedTopicsAndGroups(shift, topics)` để lưu `FacultySyncTask`.
-2. **Ở DM (Cơ chế thiết kế):** Áp dụng đồng thời 5 cơ chế: Bảo mật (`2.4.1`, `@PreAuthorize` quyền Admin + phiên MySQL), Lưu trữ & Giao dịch (`2.4.2` & `2.4.3`, lưu ca + `ScheduledJob` trong cùng TX), Tiến trình chạy ngầm (`2.4.5`, kiểm tra `scheduleVersion` dưới khóa tránh race condition với thao tác hủy ca), Ghi nhật ký (`2.4.7`, `REQUIRED` cùng TX đóng ca), và Giao tiếp hệ thống ngoài (`2.4.6`, chốt `approvedPayload` + `idempotencyKey`, đẩy bất đồng bộ kèm backoff retry).
+2. **Ở DM (Cơ chế thiết kế):** Áp dụng đồng thời 6 cơ chế: Phân tán (`2.4.8`, request HTTPS/JSON qua `WebApiEndpoint` + `RequestDTO`/`ResponseDTO`), Bảo mật (`2.4.1`, `@PreAuthorize` quyền Admin + phiên MySQL), Lưu trữ & Giao dịch (`2.4.2` & `2.4.3`, lưu ca + `ScheduledJob` trong cùng TX), Tiến trình chạy ngầm (`2.4.5`, kiểm tra `scheduleVersion` dưới khóa tránh race condition với thao tác hủy ca), Ghi nhật ký (`2.4.7`, `REQUIRED` cùng TX đóng ca), và Giao tiếp hệ thống ngoài (`2.4.6`, chốt `approvedPayload` + `idempotencyKey`, đẩy bất đồng bộ kèm backoff retry).
 3. **Ở RA (Kiến trúc thực thi):** Admin thao tác trên `AdminBrowserProcess` -> `HttpRequestThread` lưu ca và `ScheduledJob`. Đến giờ đóng ca, `TaskSchedulerThread` quét `ScheduledJob` đến hạn và `dispatches` sang `AsyncWorkerThread`. `AsyncWorkerThread` thực thi `ScheduledJobHandler` (chốt danh sách + lưu `FacultySyncTask` trong 1 TX MySQL), sau commit `FacultySyncWorker` gọi API Khoa ngoài khóa nghiệp vụ.
 4. **Ở DA (Kiến trúc phân tán):** `Administrator Workstation Node` gửi `HTTPS/JSON` tới `Application Server Node` (`NCKH-Backend.jar`), ứng dụng ghi `MySQLServerProcess` trên `Internal Database Node` qua mạng riêng `JDBC/TCP`, sau đó worker gửi `REST/HTTPS` tới `Faculty Management System Node` và đẩy thông báo qua `SSE` / `Mail Server Node (SMTP/TLS)`.
 
@@ -682,52 +774,63 @@ Công thức trả lời ngắn gọn khi bảo vệ: **Nêu vấn đề cần g
 1. **Hỏi (IDE): Tại sao trên 6 biểu đồ bối cảnh hệ thống con đều để lực lượng `0..1` ở cả hai đầu nối giữa `<<control>>` và `<<Interface>>`?**
    - *Trả lời:* Theo mẫu Subsystem Context Diagram của IBM RUP, mỗi đối tượng điều khiển không nhất thiết gọi tới giao diện hệ thống con trong mọi thao tác của nó (ví dụ `TopicCatalogManager` tra cứu đề tài không gọi `INotificationSystem` hay `IFileSecurityAndStorageSystem`, nên đầu phía Interface là `0..1`). Ngược lại, ở trạng thái tĩnh/tức thời, một giao diện không bắt buộc luôn đang được một thể hiện Manager cụ thể gọi tới (đầu phía Manager cũng là `0..1`).
 
-2. **Hỏi (IDE): Tại sao `UniversityDBSystem` không nối vào `Persistence` trên Hình 6.1, trong khi 5 subsystem còn lại đều nối?**
+2. **Hỏi (IDE/RA/DA): Vì sao trên biểu đồ bối cảnh hệ thống con (IDE `2.1.1` đến `2.6.1`) và mô hình tiến trình (RA) ghi `<<subsystem proxy>>`, còn trên biểu đồ gói (IDE `6.1`, DM `3.2`, DA `2.3b`) ghi `<<subsystem>>`?**
+   - *Trả lời:* Nhóm tuân theo đúng chuẩn ký hiệu của IBM RUP (`Eg_07` và `Eg_09`). Khi biểu diễn hệ thống con như một **lớp đại diện nhận lời gọi** bên trong biểu đồ lớp bối cảnh hoặc được phân bổ vào tiến trình (`ApplicationServerProcess`), dùng stereotype `<<subsystem proxy>>`. Khi biểu diễn hệ thống con như một **gói đóng gói kiến trúc** trong biểu đồ phụ thuộc gói, dùng stereotype `<<subsystem>>`.
+
+3. **Hỏi (IDE): Tại sao `UniversityDBSystem` không nối vào `Persistence` trên Hình 6.1, trong khi 5 subsystem còn lại đều nối?**
    - *Trả lời:* `UniversityDBSystem` chỉ làm adapter gọi REST API chỉ đọc của Nhà trường và trả về đối tượng `StudentProfile`. Quyền quyết định cập nhật trường học vụ nào vào `UserDB` thuộc về `StudentProfileManager` trong giao dịch cục bộ của UC 2.3. 5 subsystem còn lại đều phải tự quản lý dữ liệu bền vững hoặc bảng kỹ thuật (`ScheduledJob`, `OutboxEvent`/`NotificationRecipient`, `AuditLog`, `FacultySyncTask`, `AttachmentMetadata`).
 
-3. **Hỏi (IDE/DM): Tại sao tầng `Application` lại có mũi tên nhảy cóc xuống `Middleware` (Hình 5.1 IDE, Hình 3.1 DM, Hình 2.2 DA)? Như vậy có phá vỡ kiến trúc phân tầng không?**
+4. **Hỏi (IDE/DM): Tại sao tầng `Application` lại có mũi tên nhảy cóc xuống `Middleware` (Hình 5.1 IDE, Hình 3.1 DM, Hình 2.2 DA)? Như vậy có phá vỡ kiến trúc phân tầng không?**
    - *Trả lời:* Đây là mô hình phân tầng linh hoạt có kiểm soát (Relaxed Layered Architecture). Phụ thuộc trực tiếp này bị giới hạn đúng ở các cơ chế kỹ thuật khai báo mức khung ứng dụng: `@PreAuthorize` (`Security Framework`), `@Transactional` (`ORM & RDBMS Driver`) và endpoint HTTP/JSON (`Web API` -> `Web Transport & JSON`). Toàn bộ truy xuất CSDL thực tế vẫn đi qua `Business Services::Persistence`, và tuyệt đối không có phụ thuộc ngược từ tầng dưới lên tầng trên.
 
-4. **Hỏi (DM): Vì sao chọn opaque session token lưu trên MySQL thay vì JWT stateless?**
+5. **Hỏi (DM/DA): Cơ chế thiết kế (`Design Mechanism`) khác gì mẫu thiết kế GoF? Tại sao phải bổ sung Mục `2.4.8 Phân tán` trong DM khi đã có tài liệu DA?**
+   - *Trả lời:* Một cơ chế thiết kế trong IBM RUP là mẫu cộng tác tái sử dụng ở mức kiến trúc (dùng vai trò `<<role>>` và bảng `Pattern Binding` để gắn vào lớp thật), thường kết hợp nhiều mẫu thiết kế GoF (như Adapter, Facade, Proxy, Chain of Responsibility, Strategy) với các mẫu PoEAA/Enterprise (như Repository, Unit of Work, Front Controller, DTO Boundary, Transactional Outbox, Persistent Scheduler-Worker). Về phân vai tài liệu: theo `Eg_08` và `Eg_10`, DM Mục `2.4.8` chuẩn hóa mẫu cộng tác Client-Server Web API ở mức trừu tượng, còn DA Mục `2.2` áp dụng mẫu đó vào mô hình triển khai, gói `Web API`/`Web Transport & JSON`, 3 kịch bản động mạng và bảng chế độ lỗi.
+
+6. **Hỏi (Truy vết AS2 và AS3): Khi bổ sung cơ chế `2.4.8 Phân tán`, các tài liệu Pha Phân tích (Assignment 2) có được đồng bộ ngược không?**
+   - *Trả lời:* Có. Nhóm đã cập nhật đồng bộ ngược cả hai tài liệu Assignment 2 lên phiên bản `v2.1`: bổ sung cơ chế `Phân tán` cho 8 lớp điều khiển và 10 lớp ranh giới người dùng trong `Phân tích ca sử dụng`, đồng thời bổ sung phân tách Client/Server Web API/DTO/SSE (Mục `2.4`), cột thứ 8 `Phân tán` trong bảng ánh xạ 15 thực thể (Mục `3.2`) và đồng bộ `R-01`, `R-02`, `R-03`, `R-06` trong `Phân tích kiến trúc`.
+
+7. **Hỏi (DM): Vì sao chọn opaque session token lưu trên MySQL thay vì JWT stateless?**
    - *Trả lời:* Đặc tả yêu cầu phiên hết hạn sau 30 phút không hoạt động (sliding idle timeout) và thu hồi tức thời khi Admin khóa tài khoản hoặc thay đổi vai trò. Opaque token lưu phía server (`SessionTokenStore`) cho phép `revokeByAccountId` có hiệu lực ngay lập tức và dễ cập nhật `lastAccessedAt` mà không cần thêm danh sách đen (blacklist) như JWT. (Không khẳng định JWT hoàn toàn không thu hồi được, chỉ nêu opaque token phù hợp hơn với cấu hình đơn tiến trình + MySQL của bài toán.)
 
-5. **Hỏi (DM): Đã có khóa bi quan `SELECT ... FOR UPDATE` trong UC 2.8 rồi, tại sao vẫn phải tạo thêm thực thể `StudentPeriodMembership` với `UNIQUE(studentId, periodId)` và phải đọc lại dưới khóa?**
+8. **Hỏi (DM): Đã có khóa bi quan `SELECT ... FOR UPDATE` trong UC 2.8 rồi, tại sao vẫn phải tạo thêm thực thể `StudentPeriodMembership` với `UNIQUE(studentId, periodId)` và phải đọc lại dưới khóa?**
    - *Trả lời:* Hai lớp bảo vệ này phục vụ hai mục tiêu khác nhau. Khóa `Account (SV) -> ResearchTopic` tuần tự hóa các giao dịch tranh chấp và bắt MySQL đọc dữ liệu hiện hành (tránh đọc snapshot cũ của mức `REPEATABLE READ` và Level-1 cache của Hibernate). Ràng buộc `UNIQUE(studentId, periodId)` là chốt chặn toàn vẹn cuối cùng ở tầng CSDL phòng mọi trường hợp luồng khác bỏ sót giao thức khóa. Thứ tự khóa cố định giúp giảm mạnh deadlock nhưng không loại trừ 100%, nên vẫn có `retryInNewTransaction` giới hạn số lần thử.
 
-6. **Hỏi (DM): Vì sao không dùng chung 1 bảng hàng đợi thay vì tách 3 thực thể `ScheduledJob`, `OutboxEvent` và `FacultySyncTask`?**
+9. **Hỏi (DM): Vì sao không dùng chung 1 bảng hàng đợi thay vì tách 3 thực thể `ScheduledJob`, `OutboxEvent` và `FacultySyncTask`?**
    - *Trả lời:* Ba thực thể phục vụ 3 vòng đời và ngữ nghĩa khác nhau: `ScheduledJob` gắn với thời điểm kích hoạt tương lai (`scheduledAt`) và kiểm soát hủy/đổi lịch qua `scheduleVersion`; `OutboxEvent` gắn với phát sự kiện thông báo ngay sau commit và kiểm tra `isRevoked`; `FacultySyncTask` lưu snapshot bất biến `approvedPayload` cùng `idempotencyKey` để đảm bảo retry gửi lại đúng dữ liệu tại thời điểm đóng ca.
 
-7. **Hỏi (DM): Nếu Admin xem `AuditLog` mà `maskScoreForAdmin` sửa thẳng trên đối tượng `AuditLog` lấy từ JPA thì chuyện gì xảy ra?**
-   - *Trả lời:* Do cơ chế dirty checking của Hibernate, khi kết thúc giao dịch Hibernate sẽ tự phát sinh câu lệnh `UPDATE` ghi đè giá trị che lên bản ghi gốc (hoặc gây lỗi từ chối quyền vì tài khoản DB ứng dụng chỉ có `INSERT`/`SELECT`). Vì vậy thiết kế bắt buộc thực hiện che điểm trên bản sao tách khỏi Persistence Context (detached copy hoặc DTO).
+10. **Hỏi (DM): Nếu Admin xem `AuditLog` mà `maskScoreForAdmin` sửa thẳng trên đối tượng `AuditLog` lấy từ JPA thì chuyện gì xảy ra?**
+    - *Trả lời:* Do cơ chế dirty checking của Hibernate, khi kết thúc giao dịch Hibernate sẽ tự phát sinh câu lệnh `UPDATE` ghi đè giá trị che lên bản ghi gốc (hoặc gây lỗi từ chối quyền vì tài khoản DB ứng dụng chỉ có `INSERT`/`SELECT`). Vì vậy thiết kế bắt buộc thực hiện che điểm trên bản sao tách khỏi Persistence Context (detached copy hoặc DTO).
 
-8. **Hỏi (RA): Tại sao quét mã độc ClamAV lại chạy đồng bộ trong `HttpRequestThread` thay vì đẩy sang `AsyncWorkerThread` như gửi Email?**
-   - *Trả lời:* Nghiệp vụ tệp yêu cầu fail closed: hệ thống không được xác nhận nộp báo cáo/CV/minh chứng thành công hoặc cho phép người khác tải xuống khi tệp chưa được xác minh sạch mã độc (`R-03`). Nếu đẩy sang worker bất đồng bộ, người dùng nhận phản hồi thành công giả trong khi tệp sau đó có thể bị xóa vì nhiễm mã độc, gây sai lệch trạng thái hồ sơ và báo cáo.
+11. **Hỏi (RA): Tại sao quét mã độc ClamAV lại chạy đồng bộ trong `HttpRequestThread` thay vì đẩy sang `AsyncWorkerThread` như gửi Email?**
+    - *Trả lời:* Nghiệp vụ tệp yêu cầu fail closed: hệ thống không được xác nhận nộp báo cáo/CV/minh chứng thành công hoặc cho phép người khác tải xuống khi tệp chưa được xác minh sạch mã độc (`R-03`). Nếu đẩy sang worker bất đồng bộ, người dùng nhận phản hồi thành công giả trong khi tệp sau đó có thể bị xóa vì nhiễm mã độc, gây sai lệch trạng thái hồ sơ và báo cáo.
 
-9. **Hỏi (RA): Có 500 CCU đồng nghĩa phải cấu hình đúng 500 `HttpRequestThread` không?**
-   - *Trả lời:* Không. CCU (Concurrent Users) là số người dùng có phiên hoạt động trong cùng khoảng thời gian, phần lớn thời gian họ đang đọc màn hình (think time), chỉ một tỷ lệ nhỏ gửi request tại cùng một mili giây. Số lượng `HttpRequestThread` và kích thước HikariCP connection pool phải thấp hơn CCU rất nhiều và được tinh chỉnh qua kiểm thử tải thực tế để tránh nghẽn CPU và cạn kết nối MySQL.
+12. **Hỏi (RA): Có 500 CCU đồng nghĩa phải cấu hình đúng 500 `HttpRequestThread` không?**
+    - *Trả lời:* Không. CCU (Concurrent Users) là số người dùng có phiên hoạt động trong cùng khoảng thời gian, phần lớn thời gian họ đang đọc màn hình (think time), chỉ một tỷ lệ nhỏ gửi request tại cùng một mili giây. Số lượng `HttpRequestThread` và kích thước HikariCP connection pool phải thấp hơn CCU rất nhiều và được tinh chỉnh qua kiểm thử tải thực tế để tránh nghẽn CPU và cạn kết nối MySQL.
 
-10. **Hỏi (DA): Ba cấp triển khai (Trình duyệt - App Server - DB Server) có mâu thuẫn với 4 tầng logic không?**
+13. **Hỏi (DA): Ba cấp triển khai (Trình duyệt - App Server - DB Server) có mâu thuẫn với 4 tầng logic không?**
     - *Trả lời:* Không. Tầng logic (Layer) phân tách mã nguồn theo mức độ trừu tượng và quy tắc phụ thuộc (`Presentation`, `Application`, `Business Services`, `Middleware`). Cấp triển khai (Tier) phân bố các tiến trình lên hạ tầng vật lý/mạng. Trong kiến trúc này, 3 tầng `Application`, `Business Services` và `Middleware` cùng chạy trong một cấp triển khai `Application Server Node`.
 
-11. **Hỏi (DA): Nếu mở rộng lên 2 máy chủ `Application Server Node` chạy song song thì kiến trúc hiện tại có lỗi gì?**
-    - *Trả lời:* Sẽ phát sinh 4 vấn đề cần thiết kế lại: (1) `SseEmitter` nằm trong RAM của từng JVM nên worker ở node A không đẩy được SSE cho client đang kết nối vào node B; (2) `TaskSchedulerThread` trên cả 2 node cùng quét bảng `ScheduledJob` cần khóa phân tán/atomic claim kết hợp lease timeout; (3) `File Storage Node` đang là volume gắn cục bộ 1 máy nên node B không đọc được tệp do node A lưu; (4) `SessionTokenStore` tuy đã lưu MySQL nhưng cần kiểm tra tải truy vấn phiên và chính sách sticky session/cache. Tài liệu DA Mục 2.1.3 đã ghi nhận rõ mở rộng đa instance nằm ngoài cấu hình cơ sở.
+14. **Hỏi (DA): Nếu mở rộng lên 2 máy chủ `Application Server Node` chạy song song thì kiến trúc hiện tại có lỗi gì?**
+    - *Trả lời:* Sẽ phát sinh 4 vấn đề cần thiết kế lại: (1) `SseEmitter` nằm trong RAM của từng JVM nên worker ở node A không đẩy được SSE cho client đang kết nối vào node B; (2) `TaskSchedulerThread` trên cả 2 node cùng quét bảng `ScheduledJob` cần khóa phân tán/atomic claim kết hợp lease timeout; (3) `File Storage Node` đang là volume gắn cục bộ 1 máy nên node B không đọc được tệp do node A lưu; (4) `SessionTokenStore` tuy đã lưu MySQL nhưng cần kiểm tra tải truy vấn phiên và chính sách sticky session/cache. Tài liệu DA Mục `2.1.3` và `2.2.4` đã ghi nhận rõ mở rộng đa instance nằm ngoài cấu hình cơ sở.
 
-12. **Những khẳng định quá mức cần tránh khi trả lời hội đồng:**
+15. **Những khẳng định quá mức cần tránh khi trả lời hội đồng:**
     - Không khẳng định khóa bi quan theo thứ tự cố định loại bỏ 100% deadlock (chỉ giảm tối đa và vẫn cần retry trong TX mới).
     - Không khẳng định Transactional Outbox đảm bảo gửi Email đúng 1 lần tuyệt đối (chỉ đảm bảo at-least-once và giảm mất thông báo).
     - Không khẳng định bảng `AuditLog` bất biến tuyệt đối trước cả quản trị viên hạ tầng đặc quyền OS/DBA (DB grants chỉ chặn trong phạm vi tài khoản ứng dụng).
     - Không khẳng định cấu hình Docker trên 1 máy laptop chứng minh được mục tiêu 500 CCU hay RPO/RTO (phải xác nhận qua load test và diễn tập restore).
     - Không khẳng định đã tích hợp thật với hệ thống Trường/Khoa (hiện sử dụng hợp đồng giả lập/mock).
+    - Không gán gượng mọi cơ chế thiết kế là một GoF pattern đơn lẻ (phân biệt rõ GoF patterns, PoEAA/Enterprise patterns và cơ chế Spring).
 
 ---
 
-### 5.3. Checklist đồng bộ nhỏ từ nhận xét trên Google Drive cần nắm trước giờ bảo vệ
+### 5.3. Checklist đồng bộ trước giờ bảo vệ
 
-Trong quá trình rà soát 4 tài liệu mới nhất trên Google Drive, có 3 chi tiết nhỏ từng được thành viên ghi chú comment mà nhóm cần chủ động giải thích thống nhất nếu giảng viên hỏi tới:
+Trước khi trình chiếu và trả lời phản biện, rà nhanh 4 điểm sau để toàn nhóm giải thích khớp nhau:
 
-1. **Mũi tên `AdminBrowserProcess -> ApplicationServerProcess` trong RA:** trên sơ đồ tổng quan RA Hình 3.1.1, 3.1.2 (và DM 4.1, DA 2.1) đã ghi đầy đủ `HTTPS / SSE` cùng mũi tên `dispatches` từ `TaskSchedulerThread` sang `AsyncWorkerThread`. Riêng ở các lát cắt UC lẻ (như Hình 2.15, 2.19) mũi tên ghi `HTTPS` vì lát cắt chỉ tập trung vào luồng gửi lệnh quản trị của UC đó; thực tế kết nối SSE cảnh báo an ninh của Admin được thể hiện ở mô hình tổng quan.
-2. **Cách diễn đạt `scheduleShiftJobs` ở DM Mục 2.4.5:** bảng operation ghi gộp thao tác chỉnh sửa và hủy ca cùng làm tăng `scheduleVersion`. Khi trình bày miệng, cần tách rõ hai tình huống đúng như mô tả ở IDE Mục 2.5.2: *chỉnh sửa ca* tăng `scheduleVersion`, vô hiệu hóa job cũ và tạo job mới; *hủy ca* (`CANCELLED`) chỉ vô hiệu hóa job cũ và **không** tạo job mở/đóng ca mới.
-3. **Đồng bộ giữa 2 tab trong file DM trên Drive và file UML 2.5 bổ sung:** file Google Docs DM hiện có bản cập nhật các hình UML 2.5 (đã thay khung `group` bằng `alt`/`opt`/`loop`/`note` chuẩn UML 2.5 cho 7 khung nhìn động và đồng bộ `2.4.4a` với Composition `Notification 1 ◆-- 0..* NotificationRecipient`). Khi chiếu bảo vệ, sử dụng đúng bộ hình chuẩn UML 2.5 để tránh bị hỏi về cú pháp `group` của PlantUML.
+1. **Mũi tên `AdminBrowserProcess -> ApplicationServerProcess` trong RA:** trên sơ đồ tổng quan RA Hình `3.1.1`, `3.1.2` (và DM `4.1`, DA `2.1`) ghi đầy đủ `HTTPS / SSE` cùng mũi tên `dispatches` từ `TaskSchedulerThread` sang `AsyncWorkerThread`. Ở các lát cắt UC lẻ (như Hình `2.15`, `2.19`), mũi tên ghi `HTTPS` vì lát cắt chỉ tập trung luồng gửi lệnh quản trị của UC đó; kênh SSE cảnh báo an ninh cho Admin nằm ở mô hình tổng quan.
+2. **Mô hình triển khai thống nhất (DM Hình `5.1` và DA Hình `2.1`):** cả hai hình đều lồng `File Storage Node` và `Malware Scanner Node` trong `Application Server Node`, lồng `<<executionEnvironment>> MySQL 8.x InnoDB` trong `Internal Database Node`, tách `Independent Backup Host` thành miền sự cố độc lập và ghi nhãn `HTTPS / TLS 1.3 + SSE` cho trình duyệt.
+3. **Số lượng cơ chế, hình vẽ và bảng biểu đã cập nhật:** DM hiện có **8 cơ chế (`2.4.1` đến `2.4.8`), 14 nhóm client (`Bảng 2.2`), 27 sơ đồ Mục `2.4` chuẩn UML 2.5 và bảng Pattern Binding 21 vai trò `<<role>>`**; DA v2.0 đã tinh gọn còn **3 bảng cốt lõi** (`Bảng 2.1` kết nối, `Bảng 2.2` ánh xạ cơ chế phân tán, `Bảng 2.3` chế độ lỗi).
+4. **Quy ước stereotype hệ thống con:** `<<subsystem proxy>>` cho hộp lớp trong biểu đồ bối cảnh IDE (`2.1.1` đến `2.6.1`) và lát cắt tiến trình RA; `<<subsystem>>` cho gói trong biểu đồ phụ thuộc gói (`IDE 6.1`, `DM 3.2`, `DA 2.3b`).
 
 ### 5.4. Ánh xạ API trên biểu đồ thiết kế với API của demo
 
