@@ -341,6 +341,32 @@ Cỡ chữ khi đặt vừa trang 468x625pt:
 
 Kiểm chứng: bốn plugin biên dịch, xuất đủ 40 ảnh và lưu `.vpp`; đã xem ảnh xuất ra. Chưa mở `.vpp` bằng giao diện Visual Paradigm. Đã thay 40 hình trong Google Docs "Thiết kế ca sử dụng" bằng ảnh của commit `80c49fa` (rộng tối đa 468pt, cao tối đa 620pt, chữ không quá 13pt; đoạn chứa hình đặt giãn dòng 1.0). Đọc lại tài liệu: 40/40 hình đúng nguồn, kích thước và chú thích. Chưa kiểm tra được ngắt trang vì bản PDF vượt giới hạn xuất của công cụ.
 
+### 4.21. 10/12/2026 UTC+7 — Sửa 20 sơ đồ tuần tự: nhãn và khung không còn đè lên đường đời (Hoàng Xuân Lực)
+
+Lỗi: ở sơ đồ tuần tự của UC 2.5, 2.9, 2.16, 2.18, nhãn thông điệp, ghi chú và khung `alt` đè lên đường đời; nét đứt của đường đời bị khuất bên trong khung.
+
+Thay đổi, chỉ ở cách trình bày (đường đời, thông điệp và điều kiện giữ nguyên):
+
+- Dãn đường đời để mỗi nhãn và ghi chú nằm trọn trong một khoảng trống.
+- Đặt mép khung `alt` sao cho thẻ `alt` và điều kiện không cắt qua đường đời; khung ngoài mở rộng sang đường đời liền trước khi lồng nhau.
+- Khai báo các đường đời được khung bao phủ (`addCoveredLifeLine`) để VP vẽ nét đứt xuyên qua khung.
+
+Tệp chính: bốn plugin `doc/ucd-*/vp-plugin/src/Ucd*Plugin.java`, 20 ảnh `Hinh_*a.png` trong `doc/ucd-*/png/`, bốn tệp `.vpp`. Bản `_docs` của 2.9.5a, 2.16.5a, 2.18.5a được tạo lại; thêm `Hinh_2_5_5a_docs.png` vì ảnh gốc vượt 24 megapixel.
+
+Cỡ chữ khi đặt vừa trang 468x625pt (đổi lại chỗ trống cho nhãn nên nhỏ hơn mục 4.20; biểu đồ lớp không đổi):
+
+| Hình | UC 2.5 | UC 2.9 | UC 2.16 | UC 2.18 |
+| --- | --- | --- | --- | --- |
+| 1a | 8,2 | 6,0 | 8,2 | 5,4 |
+| 2a | 4,2 | 4,5 | 4,6 | 5,0 |
+| 3a | 6,0 | 4,5 | 5,0 | 3,6 |
+| 4a | 10,5 | 8,1 | 11,0 | 7,1 |
+| 5a | 2,9 | 2,1 | 2,3 | 2,4 |
+
+Ảnh hưởng vận hành: không (không đổi mã ứng dụng, image, thư viện, cổng hay migration).
+
+Kiểm chứng: bốn plugin biên dịch, xuất ảnh và lưu `.vpp`; đã xem cả 20 sơ đồ tuần tự. Chưa mở `.vpp` bằng giao diện Visual Paradigm. Chưa thay hình trong Google Docs "Thiết kế ca sử dụng".
+
 ## 5. Cách cập nhật log khi sửa mã
 
 Mỗi đợt thay đổi mã hoặc cấu hình cần một mục mới trong phần 4, hoặc một dòng bổ sung vào mục đang thực hiện nếu cùng một thay đổi. Ghi ngày theo UTC+7, chức năng hoặc lỗi, tệp chính, ảnh hưởng đến bản build/dữ liệu và kết quả kiểm chứng thực tế. Khi có phụ thuộc, image, cổng hoặc migration mới, cập nhật thêm mục 2 hoặc 3. Có thể ghi mã commit khi đã tạo commit.
