@@ -23,10 +23,10 @@ final class ChatDocumentPreview {
     private static final int MAX_SLIDES = 20;
     private static final int MAX_ENTRIES = 200;
     private static final Set<String> TEXT_NAMESPACES = Set.of(
-        "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
-        "http://schemas.openxmlformats.org/drawingml/2006/main",
-        "http://purl.oclc.org/ooxml/wordprocessingml/main",
-        "http://purl.oclc.org/ooxml/drawingml/main");
+            "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+            "http://schemas.openxmlformats.org/drawingml/2006/main",
+            "http://purl.oclc.org/ooxml/wordprocessingml/main",
+            "http://purl.oclc.org/ooxml/drawingml/main");
 
     private ChatDocumentPreview() {}
 
@@ -39,16 +39,21 @@ final class ChatDocumentPreview {
                 }
                 case "application/vnd.openxmlformats-officedocument.presentationml.presentation" -> slides(zip);
                 case "application/zip" -> entries(zip);
-                default -> throw new ResponseStatusException(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "Không thể xem trước định dạng tệp này.");
+                default -> throw new ResponseStatusException(
+                        HttpStatus.UNSUPPORTED_MEDIA_TYPE, "Không thể xem trước định dạng tệp này.");
             };
         } catch (IOException | XMLStreamException error) {
-            throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_ENTITY, "Không thể đọc nội dung xem trước của tệp.", error);
+            throw new ResponseStatusException(
+                    HttpStatus.UNPROCESSABLE_ENTITY, "Không thể đọc nội dung xem trước của tệp.", error);
         }
     }
 
     private static DocumentPreview slides(ZipFile zip) throws IOException, XMLStreamException {
-        var slides = zip.stream().filter(entry -> entry.getName().matches("ppt/slides/slide[0-9]{1,8}\\.xml"))
-            .sorted(Comparator.comparingInt(ChatDocumentPreview::slideNumber)).limit(MAX_SLIDES + 1L).toList();
+        var slides = zip.stream()
+                .filter(entry -> entry.getName().matches("ppt/slides/slide[0-9]{1,8}\\.xml"))
+                .sorted(Comparator.comparingInt(ChatDocumentPreview::slideNumber))
+                .limit(MAX_SLIDES + 1L)
+                .toList();
         var sections = new ArrayList<PreviewSection>();
         boolean truncated = slides.size() > MAX_SLIDES;
         for (ZipEntry slide : slides.subList(0, Math.min(slides.size(), MAX_SLIDES))) {
@@ -67,8 +72,9 @@ final class ChatDocumentPreview {
     private static DocumentPreview entries(ZipFile zip) {
         var names = zip.stream().limit(MAX_ENTRIES + 1L).map(ZipEntry::getName).toList();
         String listing = String.join("\n", names.subList(0, Math.min(names.size(), MAX_ENTRIES)));
-        return new DocumentPreview(List.of(new PreviewSection(null, listing.substring(0, Math.min(listing.length(), MAX_TEXT)))),
-            names.size() > MAX_ENTRIES || listing.length() > MAX_TEXT);
+        return new DocumentPreview(
+                List.of(new PreviewSection(null, listing.substring(0, Math.min(listing.length(), MAX_TEXT)))),
+                names.size() > MAX_ENTRIES || listing.length() > MAX_TEXT);
     }
 
     private record PreviewText(String value, boolean truncated) {}
@@ -76,12 +82,15 @@ final class ChatDocumentPreview {
     private static PreviewText readText(ZipFile zip, ZipEntry entry) throws IOException, XMLStreamException {
         if (entry == null) throw new IOException("Missing document entry");
         byte[] bytes;
-        try (var input = zip.getInputStream(entry)) { bytes = input.readNBytes(MAX_XML_BYTES + 1); }
+        try (var input = zip.getInputStream(entry)) {
+            bytes = input.readNBytes(MAX_XML_BYTES + 1);
+        }
         boolean truncated = bytes.length > MAX_XML_BYTES;
         var factory = XMLInputFactory.newFactory();
         factory.setProperty(XMLInputFactory.SUPPORT_DTD, false);
         factory.setProperty(XMLInputFactory.IS_SUPPORTING_EXTERNAL_ENTITIES, false);
-        var reader = factory.createXMLStreamReader(new ByteArrayInputStream(bytes, 0, Math.min(bytes.length, MAX_XML_BYTES)));
+        var reader = factory.createXMLStreamReader(
+                new ByteArrayInputStream(bytes, 0, Math.min(bytes.length, MAX_XML_BYTES)));
         var text = new StringBuilder();
         boolean insideText = false;
         try {
@@ -91,7 +100,8 @@ final class ChatDocumentPreview {
                     String namespace = reader.getNamespaceURI();
                     if (namespace == null || !TEXT_NAMESPACES.contains(namespace)) continue;
                     if ("t".equals(reader.getLocalName())) insideText = event == XMLStreamConstants.START_ELEMENT;
-                    if (event == XMLStreamConstants.END_ELEMENT && "p".equals(reader.getLocalName()) && !text.isEmpty()) text.append('\n');
+                    if (event == XMLStreamConstants.END_ELEMENT && "p".equals(reader.getLocalName()) && !text.isEmpty())
+                        text.append('\n');
                 } else if (insideText && reader.isCharacters()) {
                     var value = reader.getText();
                     text.append(value, 0, Math.min(value.length(), MAX_TEXT - text.length()));

@@ -16,11 +16,15 @@ import vn.edu.vnu.uet.nckh.service.NotificationManager;
 class NotificationApiController {
     private final NotificationManager notifications;
 
-    NotificationApiController(NotificationManager notifications) { this.notifications = notifications; }
+    NotificationApiController(NotificationManager notifications) {
+        this.notifications = notifications;
+    }
 
     @GetMapping
     List<NotificationDTO> inbox(@AuthenticationPrincipal PrincipalAccount actor) {
-        return notifications.inbox(actor.id()).stream().map(NotificationDTO::from).toList();
+        return notifications.inbox(actor.id()).stream()
+                .map(NotificationDTO::from)
+                .toList();
     }
 
     @GetMapping(path = "/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
@@ -33,17 +37,22 @@ class NotificationApiController {
         notifications.read(actor.id(), id);
     }
 
-    @GetMapping("/sent") @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping("/sent")
+    @PreAuthorize("hasRole('ADMIN')")
     List<NotificationDTO> sent(@AuthenticationPrincipal PrincipalAccount actor) {
-        return notifications.sent(actor.id()).stream().map(NotificationDTO::from).toList();
+        return notifications.sent(actor.id()).stream()
+                .map(NotificationDTO::from)
+                .toList();
     }
 
-    @PostMapping @PreAuthorize("hasRole('ADMIN')")
+    @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     Identifier send(@AuthenticationPrincipal PrincipalAccount actor, @RequestBody Announcement input) {
         return new Identifier(notifications.send(actor.id(), input.title(), input.content(), input.channel()));
     }
 
-    @PostMapping("/{id}/revoke") @PreAuthorize("hasRole('ADMIN')")
+    @PostMapping("/{id}/revoke")
+    @PreAuthorize("hasRole('ADMIN')")
     void revoke(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String id) {
         notifications.revoke(actor.id(), id);
     }

@@ -18,7 +18,9 @@ import vn.edu.vnu.uet.nckh.service.RegistrationShiftManager.*;
 class AdminShiftApiController {
     private final RegistrationShiftManager shifts;
 
-    AdminShiftApiController(RegistrationShiftManager shifts) { this.shifts = shifts; }
+    AdminShiftApiController(RegistrationShiftManager shifts) {
+        this.shifts = shifts;
+    }
 
     @GetMapping("/shifts")
     List<ShiftDTO> list() {
@@ -27,7 +29,9 @@ class AdminShiftApiController {
 
     @GetMapping("/periods/{period}/eligible-topics")
     List<EligibleTopicDTO> topics(@PathVariable String period) {
-        return shifts.eligibleTopics(period).stream().map(EligibleTopicDTO::from).toList();
+        return shifts.eligibleTopics(period).stream()
+                .map(EligibleTopicDTO::from)
+                .toList();
     }
 
     @PostMapping("/shifts")
@@ -36,7 +40,8 @@ class AdminShiftApiController {
     }
 
     @PostMapping("/shifts/{id}/topics")
-    void attach(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String id, @RequestBody ShiftTopic input) {
+    void attach(
+            @AuthenticationPrincipal PrincipalAccount actor, @PathVariable String id, @RequestBody ShiftTopic input) {
         shifts.addTopic(actor.id(), id, input);
     }
 

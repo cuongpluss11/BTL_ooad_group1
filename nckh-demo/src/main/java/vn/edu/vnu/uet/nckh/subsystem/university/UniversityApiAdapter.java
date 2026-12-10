@@ -20,7 +20,10 @@ class UniversityApiAdapter {
 
     AcademicProfile fetchAcademicProfile(String studentCode) {
         try {
-            return web.get().uri(base + "/students/{code}/academic", studentCode).retrieve().body(AcademicProfile.class);
+            return web.get()
+                    .uri(base + "/students/{code}/academic", studentCode)
+                    .retrieve()
+                    .body(AcademicProfile.class);
         } catch (RestClientException error) {
             throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Chưa thể lấy dữ liệu học vụ từ Trường.");
         }

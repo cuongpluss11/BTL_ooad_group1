@@ -21,42 +21,63 @@ import vn.edu.vnu.uet.nckh.service.ReportTrackingManager.*;
 class ProgressReportApiController {
     private final ReportTrackingManager reports;
 
-    ProgressReportApiController(ReportTrackingManager reports) { this.reports = reports; }
+    ProgressReportApiController(ReportTrackingManager reports) {
+        this.reports = reports;
+    }
 
-    @GetMapping("/groups") @PreAuthorize("hasRole('STUDENT')")
+    @GetMapping("/groups")
+    @PreAuthorize("hasRole('STUDENT')")
     List<StudentGroupDTO> groups(@AuthenticationPrincipal PrincipalAccount actor) {
         return reports.myTopics(actor.id()).stream().map(StudentGroupDTO::from).toList();
     }
 
-    @GetMapping @PreAuthorize("hasRole('STUDENT')")
+    @GetMapping
+    @PreAuthorize("hasRole('STUDENT')")
     List<ProgressReportDTO> list(@AuthenticationPrincipal PrincipalAccount actor) {
-        return reports.list(actor.id(), false).stream().map(ProgressReportDTO::from).toList();
+        return reports.list(actor.id(), false).stream()
+                .map(ProgressReportDTO::from)
+                .toList();
     }
 
-    @GetMapping("/tracking") @PreAuthorize("hasRole('LECTURER')")
+    @GetMapping("/tracking")
+    @PreAuthorize("hasRole('LECTURER')")
     List<ProgressReportDTO> tracking(@AuthenticationPrincipal PrincipalAccount actor) {
-        return reports.list(actor.id(), true).stream().map(ProgressReportDTO::from).toList();
+        return reports.list(actor.id(), true).stream()
+                .map(ProgressReportDTO::from)
+                .toList();
     }
 
-    @PostMapping(path = "/topics/{topic}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE) @PreAuthorize("hasRole('STUDENT')")
-    Identifier submit(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String topic, @RequestPart("data") ReportInput data,
-                      @RequestPart("file") MultipartFile file,
-                      @RequestHeader(value = "Idempotency-Key", required = false) String key) throws IOException {
+    @PostMapping(path = "/topics/{topic}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PreAuthorize("hasRole('STUDENT')")
+    Identifier submit(
+            @AuthenticationPrincipal PrincipalAccount actor,
+            @PathVariable String topic,
+            @RequestPart("data") ReportInput data,
+            @RequestPart("file") MultipartFile file,
+            @RequestHeader(value = "Idempotency-Key", required = false) String key)
+            throws IOException {
         return new Identifier(reports.submit(actor.id(), topic, data, HttpFiles.upload(file), key));
     }
 
-    @PutMapping("/{id}/evaluation") @PreAuthorize("hasRole('LECTURER')")
-    void evaluate(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String id, @RequestBody TrackingInput input) {
+    @PutMapping("/{id}/evaluation")
+    @PreAuthorize("hasRole('LECTURER')")
+    void evaluate(
+            @AuthenticationPrincipal PrincipalAccount actor,
+            @PathVariable String id,
+            @RequestBody TrackingInput input) {
         reports.scoreReport(actor.id(), id, input);
     }
 
-    @PostMapping("/topics/{topic}/remind") @PreAuthorize("hasRole('LECTURER')")
+    @PostMapping("/topics/{topic}/remind")
+    @PreAuthorize("hasRole('LECTURER')")
     void remind(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String topic) {
         reports.remind(actor.id(), topic);
     }
 
-    @GetMapping("/{id}/files/{file}") @PreAuthorize("hasAnyRole('STUDENT','LECTURER')")
-    ResponseEntity<Resource> download(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String id, @PathVariable String file) {
+    @GetMapping("/{id}/files/{file}")
+    @PreAuthorize("hasAnyRole('STUDENT','LECTURER')")
+    ResponseEntity<Resource> download(
+            @AuthenticationPrincipal PrincipalAccount actor, @PathVariable String id, @PathVariable String file) {
         return HttpFiles.download(reports.download(actor.id(), id, file, actor.has("LECTURER"), actor.has("STUDENT")));
     }
 }

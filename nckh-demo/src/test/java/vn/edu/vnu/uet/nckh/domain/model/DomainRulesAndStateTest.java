@@ -1,5 +1,7 @@
 package vn.edu.vnu.uet.nckh.domain.model;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 import java.time.LocalDateTime;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
@@ -10,15 +12,13 @@ import vn.edu.vnu.uet.nckh.domain.enums.ReportStatusEnum;
 import vn.edu.vnu.uet.nckh.domain.enums.ReportTypeEnum;
 import vn.edu.vnu.uet.nckh.domain.enums.TopicStatusEnum;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 class DomainRulesAndStateTest {
 
     @Test
     void accountLocksAfterFiveFailuresInFiveMinutesAndResetsAfterWindow() {
         var t0 = LocalDateTime.of(2026, 12, 6, 10, 0);
-        var account = new Account("sv03", "sv03", "Student 03", AccountStatusEnum.ACTIVE,
-            new Account.LoginFailures(0, null, null));
+        var account = new Account(
+                "sv03", "sv03", "Student 03", AccountStatusEnum.ACTIVE, new Account.LoginFailures(0, null, null));
 
         // 4 failures within 4 minutes -> not locked yet
         for (int i = 0; i < 4; i++) {
@@ -42,8 +42,23 @@ class DomainRulesAndStateTest {
 
     @Test
     void topicEnforcesCoreLockWhitelistAndQuotaTransitions() {
-        var topic = new ResearchTopic("t1", "p1", "gv01", "NCKH-01", "Initial title", "AI", "Objective",
-            "Old criteria", "Old products", 2, 0, false, null, null, TopicStatusEnum.PENDING_APPROVAL, 0);
+        var topic = new ResearchTopic(
+                "t1",
+                "p1",
+                "gv01",
+                "NCKH-01",
+                "Initial title",
+                "AI",
+                "Objective",
+                "Old criteria",
+                "Old products",
+                2,
+                0,
+                false,
+                null,
+                null,
+                TopicStatusEnum.PENDING_APPROVAL,
+                0);
 
         topic.approveAndLockCoreFields();
         assertTrue(topic.isCoreLocked());
@@ -51,7 +66,8 @@ class DomainRulesAndStateTest {
 
         // NS-05: core fields rejected with 409 Conflict
         var forbidden = new ResearchTopic.UpdateCommand(null, "Changed", null, null, null, null, 5);
-        ResponseStatusException ex = assertThrows(ResponseStatusException.class, () -> topic.updateSupervisedInfo(forbidden));
+        ResponseStatusException ex =
+                assertThrows(ResponseStatusException.class, () -> topic.updateSupervisedInfo(forbidden));
         assertEquals(409, ex.getStatusCode().value());
 
         // NS-05: selectionCriteria and expectedProducts allowed
@@ -78,8 +94,19 @@ class DomainRulesAndStateTest {
     @Test
     void progressReportMarksOnTimeVsLateAndAuditLogMasksCopy() {
         var deadline = LocalDateTime.of(2026, 12, 10, 17, 0);
-        var draft = new ProgressReport("r1", "t1", "sv01", ReportTypeEnum.PERIODIC, 1, "note", "f1",
-            null, null, null, ReportStatusEnum.NOT_SUBMITTED, 1);
+        var draft = new ProgressReport(
+                "r1",
+                "t1",
+                "sv01",
+                ReportTypeEnum.PERIODIC,
+                1,
+                "note",
+                "f1",
+                null,
+                null,
+                null,
+                ReportStatusEnum.NOT_SUBMITTED,
+                1);
 
         var onTime = draft.markSubmitted(deadline.minusMinutes(1), deadline);
         assertEquals(ReportStatusEnum.ON_TIME, onTime.submissionStatus());
@@ -87,9 +114,20 @@ class DomainRulesAndStateTest {
         var late = draft.markSubmitted(deadline.plusSeconds(1), deadline);
         assertEquals(ReportStatusEnum.LATE, late.submissionStatus());
 
-        var log = new AuditLog("l1", ActorTypeEnum.USER, "hd01", "hd01", "COUNCIL_MEMBER", "127.0.0.1",
-            "DEFENSE_SCORED", "EvaluationRecord", "e1", Map.of("oldScore", 7.5), Map.of("score", 8.5, "topicId", "t1"),
-            "SUCCESS", deadline);
+        var log = new AuditLog(
+                "l1",
+                ActorTypeEnum.USER,
+                "hd01",
+                "hd01",
+                "COUNCIL_MEMBER",
+                "127.0.0.1",
+                "DEFENSE_SCORED",
+                "EvaluationRecord",
+                "e1",
+                Map.of("oldScore", 7.5),
+                Map.of("score", 8.5, "topicId", "t1"),
+                "SUCCESS",
+                deadline);
         var masked = log.copyWithMaskedScores();
         assertEquals("[MASKED]", ((Map<?, ?>) masked.previousDataValue()).get("oldScore"));
         assertEquals("[MASKED]", ((Map<?, ?>) masked.newDataValue()).get("score"));

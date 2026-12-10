@@ -8,7 +8,9 @@ import vn.edu.vnu.uet.nckh.persistence.InteractionDB;
 class OutboxRecoveryHandler {
     private final InteractionDB db;
 
-    OutboxRecoveryHandler(InteractionDB db) { this.db = db; }
+    OutboxRecoveryHandler(InteractionDB db) {
+        this.db = db;
+    }
 
     void recoverStuck(String channel, LocalDateTime now) {
         db.recoverStuckOutboxEvents(channel, now);

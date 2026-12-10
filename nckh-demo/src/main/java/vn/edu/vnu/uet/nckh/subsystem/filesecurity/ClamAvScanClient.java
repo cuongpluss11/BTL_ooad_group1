@@ -50,7 +50,8 @@ class ClamAvScanClient {
                 var reply = new StringBuilder();
                 var server = socket.getInputStream();
                 int character;
-                while ((character = server.read()) > 0 && character != '\n' && reply.length() < 400) reply.append((char) character);
+                while ((character = server.read()) > 0 && character != '\n' && reply.length() < 400)
+                    reply.append((char) character);
                 return switch (reply.toString().strip()) {
                     case "stream: OK" -> false;
                     default -> {

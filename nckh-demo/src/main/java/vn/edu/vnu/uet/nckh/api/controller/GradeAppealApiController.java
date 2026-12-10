@@ -23,36 +23,52 @@ import vn.edu.vnu.uet.nckh.service.GradeAppealManager.AppealInput;
 class GradeAppealApiController {
     private final GradeAppealManager appeals;
 
-    GradeAppealApiController(GradeAppealManager appeals) { this.appeals = appeals; }
+    GradeAppealApiController(GradeAppealManager appeals) {
+        this.appeals = appeals;
+    }
 
-    @GetMapping @PreAuthorize("hasRole('STUDENT')")
+    @GetMapping
+    @PreAuthorize("hasRole('STUDENT')")
     List<GradeAppealDTO> mine(@AuthenticationPrincipal PrincipalAccount actor) {
         return appeals.mine(actor.id()).stream().map(GradeAppealDTO::from).toList();
     }
 
-    @GetMapping("/topics/{topic}/window") @PreAuthorize("hasRole('STUDENT')")
+    @GetMapping("/topics/{topic}/window")
+    @PreAuthorize("hasRole('STUDENT')")
     AppealWindowDTO window(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String topic) {
         return AppealWindowDTO.from(appeals.window(actor.id(), topic));
     }
 
-    @PostMapping(path = "/topics/{topic}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE) @PreAuthorize("hasRole('STUDENT')")
-    Identifier submit(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String topic, @RequestPart("data") AppealInput data,
-                      @RequestPart("file") MultipartFile file) throws IOException {
+    @PostMapping(path = "/topics/{topic}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PreAuthorize("hasRole('STUDENT')")
+    Identifier submit(
+            @AuthenticationPrincipal PrincipalAccount actor,
+            @PathVariable String topic,
+            @RequestPart("data") AppealInput data,
+            @RequestPart("file") MultipartFile file)
+            throws IOException {
         return new Identifier(appeals.submit(actor.id(), topic, data, HttpFiles.upload(file)));
     }
 
-    @GetMapping("/assigned") @PreAuthorize("hasRole('COUNCIL_MEMBER')")
+    @GetMapping("/assigned")
+    @PreAuthorize("hasRole('COUNCIL_MEMBER')")
     List<GradeAppealDTO> assigned(@AuthenticationPrincipal PrincipalAccount actor) {
         return appeals.assigned(actor.id()).stream().map(GradeAppealDTO::from).toList();
     }
 
-    @GetMapping("/{id}/files/{file}") @PreAuthorize("hasAnyRole('STUDENT','COUNCIL_MEMBER')")
-    ResponseEntity<Resource> evidence(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String id, @PathVariable String file) {
+    @GetMapping("/{id}/files/{file}")
+    @PreAuthorize("hasAnyRole('STUDENT','COUNCIL_MEMBER')")
+    ResponseEntity<Resource> evidence(
+            @AuthenticationPrincipal PrincipalAccount actor, @PathVariable String id, @PathVariable String file) {
         return HttpFiles.download(appeals.evidence(actor.id(), id, file));
     }
 
-    @PostMapping("/{id}/resolve") @PreAuthorize("hasRole('COUNCIL_MEMBER')")
-    ResolutionDTO resolve(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String id, @RequestBody EvaluationInput input) {
+    @PostMapping("/{id}/resolve")
+    @PreAuthorize("hasRole('COUNCIL_MEMBER')")
+    ResolutionDTO resolve(
+            @AuthenticationPrincipal PrincipalAccount actor,
+            @PathVariable String id,
+            @RequestBody EvaluationInput input) {
         return ResolutionDTO.from(appeals.resolve(actor.id(), id, input));
     }
 }

@@ -38,6 +38,7 @@ Dockerfile chép `pom.xml` và chạy `mvn -B dependency:go-offline` trước kh
 | Java và Maven | Java 21, Maven 3.9 trong Dockerfile, Spring Boot parent/plugin 3.3.13, artifact `vn.edu.vnu.uet:nckh-demo:1.0.0`. |
 | Phụ thuộc trực tiếp | `spring-boot-starter-web`, `spring-boot-starter-security`, `spring-boot-starter-data-jpa`, `spring-boot-starter-mail`, `spring-boot-starter-actuator`, `flyway-mysql`, `mysql-connector-j` (runtime) và `spring-boot-starter-test` (test). |
 | Thư viện chính trong JAR | Tomcat 10.1.42, Jackson 2.17.3, Spring Security 6.3.10, Spring Data JPA 3.3.13, Hibernate 6.5.3.Final, HikariCP 5.1.0, Flyway 10.10.0, MySQL Connector/J 8.3.0, Micrometer 1.13.15 và Logback 1.5.18. |
+| Công cụ format | `spotless-maven-plugin` 2.44.0 với palantir-java-format 2.50.0 (Java); Prettier 3.3.3 chạy qua `npx` (JS, CSS). |
 | Giao diện | HTML, CSS và JavaScript ES modules trong `src/main/resources/static`. Fetch, multipart và EventSource dùng API của trình duyệt. |
 | Công cụ có sẵn ở máy kiểm chứng | Docker CLI 29.8.0, Java Temurin 21.0.13.1, Maven 3.9.16, Python 3.13.0, Node.js 24.13.0 và Git 2.50.1.Windows.1. Chrome cùng MySQL 8.4.11 chạy kiểm tra giao diện với database riêng. |
 
@@ -366,6 +367,20 @@ Cỡ chữ khi đặt vừa trang 468x625pt (đổi lại chỗ trống cho nhã
 Ảnh hưởng vận hành: không (không đổi mã ứng dụng, image, thư viện, cổng hay migration).
 
 Kiểm chứng: bốn plugin biên dịch, xuất ảnh và lưu `.vpp`; đã xem cả 20 sơ đồ tuần tự. Chưa mở `.vpp` bằng giao diện Visual Paradigm. Đã thay 20 sơ đồ tuần tự trong Google Docs "Thiết kế ca sử dụng" bằng ảnh của commit `72bf109` (rộng tối đa 468pt, cao tối đa 620pt). Đọc lại tài liệu: 20/20 hình đúng nguồn và kích thước, vẫn đứng trước đúng chú thích, tổng số ảnh không đổi (44). Chưa kiểm tra ngắt trang.
+
+### 4.22. 10/12/2026 UTC+7 — Thêm formatter và format toàn bộ mã của demo
+
+Thay đổi, chỉ ở cách trình bày:
+
+- Thêm `.editorconfig`, `.prettierrc.json` và plugin `spotless-maven-plugin` 2.44.0 (palantir-java-format 2.50.0, bỏ import thừa).
+- Format mã Java bằng `mvn spotless:apply`; format JS, CSS bằng `npx prettier@3.3.3 --write "src/main/resources/static/**/*.{js,css}" scripts/load-test.js`.
+- Không đụng tới migration SQL và HTML.
+
+Tệp chính: `nckh-demo/pom.xml`, `nckh-demo/src/`.
+
+Ảnh hưởng vận hành: thêm một plugin Maven, không gắn vào vòng đời build; không đổi image, cổng hay migration.
+
+Kiểm chứng: `mvn -B test` trong image `maven:3.9-eclipse-temurin-21` qua 11/11 trước và sau khi format; `node --check` qua mọi tệp JS. Chưa chạy `check-demo.py` và chưa xem giao diện.
 
 ## 5. Cách cập nhật log khi sửa mã
 

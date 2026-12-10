@@ -13,6 +13,7 @@ import vn.edu.vnu.uet.nckh.persistence.InteractionDB;
 @Component
 class SsePublisherRegistry {
     private record Connection(String account, String hash, SseEmitter emitter) {}
+
     private final Set<Connection> connections = ConcurrentHashMap.newKeySet();
     private final InteractionDB db;
     private final Clock clock;
@@ -35,17 +36,21 @@ class SsePublisherRegistry {
     }
 
     void publish(String account, String event, String id) {
-        connections.stream().filter(connection -> connection.account.equals(account)).forEach(connection -> {
-            if (valid(connection)) send(connection, event, id);
-            else remove(connection);
-        });
+        connections.stream()
+                .filter(connection -> connection.account.equals(account))
+                .forEach(connection -> {
+                    if (valid(connection)) send(connection, event, id);
+                    else remove(connection);
+                });
     }
 
     void close(String account, String hash) {
-        connections.stream().filter(c -> c.account.equals(account) || c.hash.equals(hash)).forEach(c -> {
-            send(c, "session-ended", "expired");
-            remove(c);
-        });
+        connections.stream()
+                .filter(c -> c.account.equals(account) || c.hash.equals(hash))
+                .forEach(c -> {
+                    send(c, "session-ended", "expired");
+                    remove(c);
+                });
     }
 
     @Scheduled(fixedDelay = 15000, initialDelay = 15000)
@@ -61,8 +66,11 @@ class SsePublisherRegistry {
     }
 
     private void send(Connection c, String event, String data) {
-        try { c.emitter.send(SseEmitter.event().name(event).data(data)); }
-        catch (IOException | IllegalStateException error) { remove(c); }
+        try {
+            c.emitter.send(SseEmitter.event().name(event).data(data));
+        } catch (IOException | IllegalStateException error) {
+            remove(c);
+        }
     }
 
     private void remove(Connection c) {

@@ -1,5 +1,7 @@
 package vn.edu.vnu.uet.nckh.service;
 
+import static vn.edu.vnu.uet.nckh.domain.model.Rules.*;
+
 import java.util.List;
 import java.util.Map;
 import org.springframework.http.HttpStatus;
@@ -9,7 +11,6 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
 import vn.edu.vnu.uet.nckh.persistence.UserDB;
 import vn.edu.vnu.uet.nckh.subsystem.interfaces.*;
-import static vn.edu.vnu.uet.nckh.domain.model.Rules.*;
 
 @Service
 public class StudentProfileManager {
@@ -19,36 +20,54 @@ public class StudentProfileManager {
     private final IAuditLogSystem audit;
     private final TransactionTemplate tx;
 
-    StudentProfileManager(UserDB db, IUniversityDBSystem university, IFileSecurityAndStorageSystem files,
-                          IAuditLogSystem audit, PlatformTransactionManager transactionManager) {
-        this.db = db; this.university = university; this.files = files; this.audit = audit;
+    StudentProfileManager(
+            UserDB db,
+            IUniversityDBSystem university,
+            IFileSecurityAndStorageSystem files,
+            IAuditLogSystem audit,
+            PlatformTransactionManager transactionManager) {
+        this.db = db;
+        this.university = university;
+        this.files = files;
+        this.audit = audit;
         this.tx = new TransactionTemplate(transactionManager);
     }
 
-    public record ProfileInput(String phoneNumber, List<String> skills, String experiences, List<String> researchInterests) {}
+    public record ProfileInput(
+            String phoneNumber, List<String> skills, String experiences, List<String> researchInterests) {}
 
-    public Map<String,Object> get(String account) {
+    public Map<String, Object> get(String account) {
         return db.findStudentProfileByAccountId(account);
     }
 
-    public Map<String,Object> sync(String account) {
+    public Map<String, Object> sync(String account) {
         var profile = get(account);
         var academic = university.readAcademicProfile(str(profile, "student_code"));
         return tx.execute(status -> {
-            db.updateReadOnlyAcademicFields(account, academic.className(), academic.academicYear(), academic.gpa(), academic.cpa());
-            audit.record(account, "ACADEMIC_PROFILE_SYNCED", "StudentProfile", str(profile, "profile_id"), Map.of("source", "UniversityAPI"));
+            db.updateReadOnlyAcademicFields(
+                    account, academic.className(), academic.academicYear(), academic.gpa(), academic.cpa());
+            audit.record(
+                    account,
+                    "ACADEMIC_PROFILE_SYNCED",
+                    "StudentProfile",
+                    str(profile, "profile_id"),
+                    Map.of("source", "UniversityAPI"));
             return get(account);
         });
     }
 
     @Transactional
-    public Map<String,Object> update(String account, ProfileInput input, IFileSecurityAndStorageSystem.Upload upload) {
+    public Map<String, Object> update(String account, ProfileInput input, IFileSecurityAndStorageSystem.Upload upload) {
         db.lock(account);
         var profile = db.lockStudentProfileByAccountId(account);
         String profileId = str(profile, "profile_id");
         if (input != null) {
-            db.saveStudentProfile(account, optional(input.phoneNumber(), 20), cleanList(input.skills()),
-                optional(input.experiences(), 8000), cleanList(input.researchInterests()));
+            db.saveStudentProfile(
+                    account,
+                    optional(input.phoneNumber(), 20),
+                    cleanList(input.skills()),
+                    optional(input.experiences(), 8000),
+                    cleanList(input.researchInterests()));
         }
         if (upload != null) {
             String file = files.store(account, "PROFILE", profileId, IFileSecurityAndStorageSystem.Purpose.CV, upload);

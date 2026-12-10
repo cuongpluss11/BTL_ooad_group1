@@ -1,5 +1,7 @@
 package vn.edu.vnu.uet.nckh.service;
 
+import static vn.edu.vnu.uet.nckh.domain.model.Rules.require;
+
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -12,7 +14,6 @@ import java.util.Map;
 import java.util.regex.Pattern;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
-import static vn.edu.vnu.uet.nckh.domain.model.Rules.require;
 
 @Component
 public class TopicEligibility {
@@ -28,19 +29,25 @@ public class TopicEligibility {
 
     public record Criteria(BigDecimal minimumGpa, List<Integer> studyYears) {
         Criteria validated() {
-            require(minimumGpa == null || (minimumGpa.stripTrailingZeros().scale() <= 2 &&
-                minimumGpa.signum() >= 0 && minimumGpa.compareTo(BigDecimal.valueOf(4)) <= 0),
-                HttpStatus.BAD_REQUEST, "GPA tối thiểu phải từ 0 đến 4, tối đa hai chữ số thập phân.");
+            require(
+                    minimumGpa == null
+                            || (minimumGpa.stripTrailingZeros().scale() <= 2
+                                    && minimumGpa.signum() >= 0
+                                    && minimumGpa.compareTo(BigDecimal.valueOf(4)) <= 0),
+                    HttpStatus.BAD_REQUEST,
+                    "GPA tối thiểu phải từ 0 đến 4, tối đa hai chữ số thập phân.");
             List<Integer> years = studyYears == null ? List.of() : studyYears;
-            require(years.stream().allMatch(year -> year != null && year >= 1 && year <= 3),
-                HttpStatus.BAD_REQUEST, "Năm học phải là năm 1, 2 hoặc 3.");
+            require(
+                    years.stream().allMatch(year -> year != null && year >= 1 && year <= 3),
+                    HttpStatus.BAD_REQUEST,
+                    "Năm học phải là năm 1, 2 hoặc 3.");
             return new Criteria(minimumGpa, years.stream().distinct().sorted().toList());
         }
     }
 
     public record Result(Integer studyYear, List<String> warnings) {}
 
-    Result check(Map<String,Object> topic, Map<String,Object> profile) {
+    Result check(Map<String, Object> topic, Map<String, Object> profile) {
         var warnings = new ArrayList<String>();
         var minimumGpa = (BigDecimal) topic.get("minimum_gpa");
         var gpa = (BigDecimal) profile.get("gpa");

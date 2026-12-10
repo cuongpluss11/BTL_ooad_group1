@@ -1,5 +1,7 @@
 package vn.edu.vnu.uet.nckh.service;
 
+import static vn.edu.vnu.uet.nckh.domain.model.Rules.*;
+
 import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.LocalDateTime;
@@ -13,7 +15,6 @@ import vn.edu.vnu.uet.nckh.domain.enums.TopicStatusEnum;
 import vn.edu.vnu.uet.nckh.domain.model.EvaluationRecord;
 import vn.edu.vnu.uet.nckh.persistence.*;
 import vn.edu.vnu.uet.nckh.subsystem.interfaces.*;
-import static vn.edu.vnu.uet.nckh.domain.model.Rules.*;
 
 @Service
 public class CouncilEvaluationManager {
@@ -24,37 +25,66 @@ public class CouncilEvaluationManager {
     private final IAuditLogSystem audit;
     private final Clock clock;
 
-    CouncilEvaluationManager(ResearchTopicDB topics, EvaluationDB evaluations, IFileSecurityAndStorageSystem files,
-                             INotificationSystem notify, IAuditLogSystem audit, Clock clock) {
-        this.topics = topics; this.evaluations = evaluations; this.files = files;
-        this.notify = notify; this.audit = audit; this.clock = clock;
+    CouncilEvaluationManager(
+            ResearchTopicDB topics,
+            EvaluationDB evaluations,
+            IFileSecurityAndStorageSystem files,
+            INotificationSystem notify,
+            IAuditLogSystem audit,
+            Clock clock) {
+        this.topics = topics;
+        this.evaluations = evaluations;
+        this.files = files;
+        this.notify = notify;
+        this.audit = audit;
+        this.clock = clock;
     }
 
     public record EvaluationInput(BigDecimal score, String comment, Long version) {}
 
-    public List<Map<String,Object>> pending(String council) {
+    public List<Map<String, Object>> pending(String council) {
         return topics.findPendingTopicsForCouncil(council);
     }
 
     @Transactional
     public void decide(String actor, String topicId, boolean approved, String reason) {
         var topic = topics.lockTopic(topicId);
-        require(!actor.equals(topic.get("supervisor_id")), HttpStatus.FORBIDDEN, "Bạn không thể tự duyệt đề tài do mình hướng dẫn.");
-        require(TopicStatusEnum.PENDING_APPROVAL.name().equals(topic.get("status")), HttpStatus.CONFLICT, "Đề tài đã được xử lý.");
+        require(
+                !actor.equals(topic.get("supervisor_id")),
+                HttpStatus.FORBIDDEN,
+                "Bạn không thể tự duyệt đề tài do mình hướng dẫn.");
+        require(
+                TopicStatusEnum.PENDING_APPROVAL.name().equals(topic.get("status")),
+                HttpStatus.CONFLICT,
+                "Đề tài đã được xử lý.");
         var period = topics.findPeriodById(str(topic, "period_id"));
-        require(LocalDateTime.now(clock).isBefore(time(period, "approval_end_date")), HttpStatus.CONFLICT, "Đã quá hạn phê duyệt.");
+        require(
+                LocalDateTime.now(clock).isBefore(time(period, "approval_end_date")),
+                HttpStatus.CONFLICT,
+                "Đã quá hạn phê duyệt.");
         String rejection = approved ? null : text(reason, 1000, "Lý do");
-        topics.updateTopicDecision(topicId, (approved ? TopicStatusEnum.APPROVED : TopicStatusEnum.REJECTED).name(), approved, rejection);
-        notify.sendLinked(actor, List.of(str(topic, "supervisor_id")), approved ? "Đề tài đã được phê duyệt" : "Đề tài bị từ chối",
-            approved ? str(topic, "title") : rejection, "BOTH", "#supervision");
-        audit.record(actor, approved ? "TOPIC_APPROVED" : "TOPIC_REJECTED", "ResearchTopic", topicId, Map.of("coreLocked", approved));
+        topics.updateTopicDecision(
+                topicId, (approved ? TopicStatusEnum.APPROVED : TopicStatusEnum.REJECTED).name(), approved, rejection);
+        notify.sendLinked(
+                actor,
+                List.of(str(topic, "supervisor_id")),
+                approved ? "Đề tài đã được phê duyệt" : "Đề tài bị từ chối",
+                approved ? str(topic, "title") : rejection,
+                "BOTH",
+                "#supervision");
+        audit.record(
+                actor,
+                approved ? "TOPIC_APPROVED" : "TOPIC_REJECTED",
+                "ResearchTopic",
+                topicId,
+                Map.of("coreLocked", approved));
     }
 
-    public List<Map<String,Object>> assigned(String actor) {
+    public List<Map<String, Object>> assigned(String actor) {
         return evaluations.findDefenseAssignmentsByMember(actor);
     }
 
-    public List<Map<String,Object>> defenseReports(String actor, String topic) {
+    public List<Map<String, Object>> defenseReports(String actor, String topic) {
         assignment(actor, topic, CouncilTypeEnum.DEFENSE.name());
         return topics.findDefenseFinalReports(topic);
     }
@@ -66,36 +96,58 @@ public class CouncilEvaluationManager {
     }
 
     @Transactional
-    public Map<String,Object> evaluate(String actor, String topicId, EvaluationInput input) {
+    public Map<String, Object> evaluate(String actor, String topicId, EvaluationInput input) {
         var topic = topics.lockTopic(topicId);
         var assignment = assignment(actor, topicId, CouncilTypeEnum.DEFENSE.name());
         String assignId = str(assignment, "assignment_id");
         var previous = evaluations.findInitialEvaluationMeta(topicId, actor);
-        require(previous == null ? input.version() == null : Objects.equals(input.version(), ((Number) previous.get("version")).longValue()),
-            HttpStatus.CONFLICT, "Phiếu điểm đã thay đổi. Hãy tải lại trước khi lưu.");
+        require(
+                previous == null
+                        ? input.version() == null
+                        : Objects.equals(input.version(), ((Number) previous.get("version")).longValue()),
+                HttpStatus.CONFLICT,
+                "Phiếu điểm đã thay đổi. Hãy tải lại trước khi lưu.");
         var period = topics.findPeriodById(str(topic, "period_id"));
         var now = LocalDateTime.now(clock);
-        require(TopicStatusEnum.UNDER_EVALUATION.name().equals(topic.get("status")) && !now.isBefore(time(period, "defense_date")) &&
-            now.isBefore(time(period, "result_publish_date")), HttpStatus.CONFLICT, "Đề tài hiện không mở chấm nghiệm thu.");
+        require(
+                TopicStatusEnum.UNDER_EVALUATION.name().equals(topic.get("status"))
+                        && !now.isBefore(time(period, "defense_date"))
+                        && now.isBefore(time(period, "result_publish_date")),
+                HttpStatus.CONFLICT,
+                "Đề tài hiện không mở chấm nghiệm thu.");
         BigDecimal score = score(input.score());
         var record = previous == null
-            ? new EvaluationRecord(id(), topicId, assignId, actor, EvaluationRoundEnum.INITIAL_DEFENSE.name())
-            : evaluations.findRecord(str(previous, "evaluation_id"));
+                ? new EvaluationRecord(id(), topicId, assignId, actor, EvaluationRoundEnum.INITIAL_DEFENSE.name())
+                : evaluations.findRecord(str(previous, "evaluation_id"));
         record.evaluate(score, optional(input.comment(), 8000), now);
         evaluations.save(record);
-        var data = new LinkedHashMap<String,Object>();
+        var data = new LinkedHashMap<String, Object>();
         if (previous != null) data.put("score", previous.get("score"));
         audit.recordChange(actor, "DEFENSE_SCORED", "EvaluationRecord", record.id(), data, Map.of("score", score));
-        BigDecimal finalScore = roundAverage(topicId, CouncilTypeEnum.DEFENSE.name(), EvaluationRoundEnum.INITIAL_DEFENSE.name(), topicId);
+        BigDecimal finalScore = roundAverage(
+                topicId, CouncilTypeEnum.DEFENSE.name(), EvaluationRoundEnum.INITIAL_DEFENSE.name(), topicId);
         if (finalScore != null) {
             topics.updateTopicFinalScore(topicId, finalScore, TopicStatusEnum.EVALUATED.name());
-            audit.recordChange(actor, "DEFENSE_FINALIZED", "ResearchTopic", topicId, Map.of("status", str(topic, "status")),
-                Map.of("finalDefenseScore", finalScore, "status", TopicStatusEnum.EVALUATED.name()));
+            audit.recordChange(
+                    actor,
+                    "DEFENSE_FINALIZED",
+                    "ResearchTopic",
+                    topicId,
+                    Map.of("status", str(topic, "status")),
+                    Map.of("finalDefenseScore", finalScore, "status", TopicStatusEnum.EVALUATED.name()));
         }
-        return Map.of("evaluationId", record.id(), "version", record.version(), "score", score, "completed", finalScore != null);
+        return Map.of(
+                "evaluationId",
+                record.id(),
+                "version",
+                record.version(),
+                "score",
+                score,
+                "completed",
+                finalScore != null);
     }
 
-    Map<String,Object> assignment(String member, String topic, String type) {
+    Map<String, Object> assignment(String member, String topic, String type) {
         var assignment = evaluations.findAssignment(topic, member, type);
         require(assignment != null, HttpStatus.FORBIDDEN, "Bạn chưa được phân công cho hội đồng này.");
         return assignment;

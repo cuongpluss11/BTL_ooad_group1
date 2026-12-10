@@ -10,7 +10,11 @@ public enum AttachmentType {
 
     private final int maxMb;
 
-    AttachmentType(int maxMb) { this.maxMb = maxMb; }
+    AttachmentType(int maxMb) {
+        this.maxMb = maxMb;
+    }
 
-    public long maxBytes() { return maxMb * 1024L * 1024; }
+    public long maxBytes() {
+        return maxMb * 1024L * 1024;
+    }
 }

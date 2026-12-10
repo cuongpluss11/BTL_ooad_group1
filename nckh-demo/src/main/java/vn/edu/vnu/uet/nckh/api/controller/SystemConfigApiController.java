@@ -15,7 +15,9 @@ import vn.edu.vnu.uet.nckh.service.SystemConfigManager.ConfigUpdateInput;
 class SystemConfigApiController {
     private final SystemConfigManager configs;
 
-    SystemConfigApiController(SystemConfigManager configs) { this.configs = configs; }
+    SystemConfigApiController(SystemConfigManager configs) {
+        this.configs = configs;
+    }
 
     @GetMapping
     List<SystemConfigDTO> list() {
@@ -23,8 +25,10 @@ class SystemConfigApiController {
     }
 
     @PutMapping("/{key}")
-    SystemConfigDTO update(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String key,
-                           @RequestBody ConfigUpdateInput input) {
+    SystemConfigDTO update(
+            @AuthenticationPrincipal PrincipalAccount actor,
+            @PathVariable String key,
+            @RequestBody ConfigUpdateInput input) {
         return SystemConfigDTO.from(configs.update(actor.id(), key, input == null ? null : input.value()));
     }
 }

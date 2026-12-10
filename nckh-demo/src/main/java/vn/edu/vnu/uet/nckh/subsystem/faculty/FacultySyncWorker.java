@@ -1,12 +1,13 @@
 package vn.edu.vnu.uet.nckh.subsystem.faculty;
 
+import static vn.edu.vnu.uet.nckh.domain.model.Rules.*;
+
 import java.time.Clock;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import vn.edu.vnu.uet.nckh.persistence.AdminDB;
-import static vn.edu.vnu.uet.nckh.domain.model.Rules.*;
 
 @Component
 class FacultySyncWorker {

@@ -1,5 +1,7 @@
 package vn.edu.vnu.uet.nckh.subsystem.filesecurity;
 
+import static vn.edu.vnu.uet.nckh.domain.model.Rules.*;
+
 import java.io.IOException;
 import java.nio.file.Path;
 import java.security.NoSuchAlgorithmException;
@@ -14,7 +16,6 @@ import vn.edu.vnu.uet.nckh.persistence.AttachmentDB;
 import vn.edu.vnu.uet.nckh.subsystem.interfaces.AttachmentType;
 import vn.edu.vnu.uet.nckh.subsystem.interfaces.FileData;
 import vn.edu.vnu.uet.nckh.subsystem.interfaces.IFileSecurityAndStorageSystem;
-import static vn.edu.vnu.uet.nckh.domain.model.Rules.*;
 
 @Component
 public class FileSecurityAndStorageSystem implements IFileSecurityAndStorageSystem {
@@ -24,8 +25,12 @@ public class FileSecurityAndStorageSystem implements IFileSecurityAndStorageSyst
     private final LocalFileStorageAdapter storage;
     private final MalwareAlert alert;
 
-    FileSecurityAndStorageSystem(AttachmentDB attachments, FileValidationPolicy policy, ClamAvScanClient scanner,
-                                 LocalFileStorageAdapter storage, MalwareAlert alert) {
+    FileSecurityAndStorageSystem(
+            AttachmentDB attachments,
+            FileValidationPolicy policy,
+            ClamAvScanClient scanner,
+            LocalFileStorageAdapter storage,
+            MalwareAlert alert) {
         this.attachments = attachments;
         this.policy = policy;
         this.scanner = scanner;
@@ -34,7 +39,8 @@ public class FileSecurityAndStorageSystem implements IFileSecurityAndStorageSyst
     }
 
     @Override
-    public String uploadSecureAttachment(String owner, String entityType, String entityId, AttachmentType type, FileData file) {
+    public String uploadSecureAttachment(
+            String owner, String entityType, String entityId, AttachmentType type, FileData file) {
         String name = policy.validateFileName(file.fileName());
         String extension = policy.extractExtension(name);
         long limit = policy.maxBytesFor(type);
@@ -49,16 +55,29 @@ public class FileSecurityAndStorageSystem implements IFileSecurityAndStorageSyst
             try {
                 if (scanner.infected(stored.tempPath(), stored.sha256())) {
                     alert.rejected(owner, entityId, type.name());
-                    throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_ENTITY, "Tệp bị chặn vì phát hiện mã độc.");
+                    throw new ResponseStatusException(
+                            HttpStatus.UNPROCESSABLE_ENTITY, "Tệp bị chặn vì phát hiện mã độc.");
                 }
             } catch (IOException error) {
-                throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Dịch vụ quét tệp chưa sẵn sàng. Tệp đã bị từ chối.");
+                throw new ResponseStatusException(
+                        HttpStatus.SERVICE_UNAVAILABLE, "Dịch vụ quét tệp chưa sẵn sàng. Tệp đã bị từ chối.");
             }
             String contentType = policy.validatePostScanAndDetectContentType(stored.tempPath(), extension, type);
             storage.moveToPermanent(stored.tempPath(), fileId);
-            attachments.saveMetadata(fileId, owner, entityType, entityId, type.name(), name, fileId, stored.sizeBytes(), contentType, stored.sha256());
+            attachments.saveMetadata(
+                    fileId,
+                    owner,
+                    entityType,
+                    entityId,
+                    type.name(),
+                    name,
+                    fileId,
+                    stored.sizeBytes(),
+                    contentType,
+                    stored.sha256());
             TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
-                @Override public void afterCompletion(int status) {
+                @Override
+                public void afterCompletion(int status) {
                     if (status != STATUS_COMMITTED) storage.deleteQuietly(destination);
                 }
             });
@@ -74,13 +93,14 @@ public class FileSecurityAndStorageSystem implements IFileSecurityAndStorageSyst
 
     @Override
     public Download retrieveAttachment(String entityType, String entityId, String fileId) {
-        Map<String,Object> stored = attachments.findAvailableByIdAndEntity(fileId, entityType, entityId);
+        Map<String, Object> stored = attachments.findAvailableByIdAndEntity(fileId, entityType, entityId);
         Path path = storage.resolveExistingFile(str(stored, "storage_key"));
         if (path == null) {
             attachments.markUnavailable(fileId);
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy tệp.");
         }
-        return new Download(str(stored, "original_file_name"), str(stored, "content_type"), new FileSystemResource(path));
+        return new Download(
+                str(stored, "original_file_name"), str(stored, "content_type"), new FileSystemResource(path));
     }
 
     @Override
@@ -90,11 +110,17 @@ public class FileSecurityAndStorageSystem implements IFileSecurityAndStorageSyst
 
     @Override
     public void deleteAttachment(String entityType, String entityId, String fileId) {
-        require(attachments.markDeleted(fileId, entityType, entityId), HttpStatus.NOT_FOUND, "Không tìm thấy tài liệu.");
+        require(
+                attachments.markDeleted(fileId, entityType, entityId),
+                HttpStatus.NOT_FOUND,
+                "Không tìm thấy tài liệu.");
         Path destination = storage.resolveInRoot(fileId);
         if (destination != null) {
             TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
-                @Override public void afterCommit() { storage.deleteQuietly(destination); }
+                @Override
+                public void afterCommit() {
+                    storage.deleteQuietly(destination);
+                }
             });
         }
     }
