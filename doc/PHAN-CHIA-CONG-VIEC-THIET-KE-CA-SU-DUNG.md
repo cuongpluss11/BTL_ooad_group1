@@ -1,10 +1,9 @@
 # Phân chia Công việc Hiện thực hóa Tài liệu Thiết kế Ca sử dụng (19 UC - 192 Sơ đồ)
 
 - **Dự án:** Hệ thống Quản lý Sinh viên Nghiên cứu Khoa học (NCKH) - Nhóm 1 (UET - ĐHQGHN)
-- **Tài liệu bản mẫu gốc:** `Thiết kế ca sử dụng (Bản mẫu hoàn chỉnh 19 UC - 192 sơ đồ).docx` và gói mã nguồn biểu đồ `diagrams-ucd-192-png-and-puml.zip` (thư mục Google Drive `assignment 03/Thiết kế chi tiết`)
-- **Kho lưu trữ bản mẫu PlantUML & Mã nguồn thực thi:**
-  - Mã PlantUML mẫu (Markdown): `../baseline-logs/10-USE-CASE-DESIGN-TEMPLATE-AND-UNIFICATION.md`, `10a` đến `10d`
-  - Mã nguồn thực thi: `https://github.com/cuongpluss11/BTL_ooad_group1/tree/main/nckh-demo`
+- **Thư mục làm việc chung:** [Thiết kế chi tiết trên Google Drive](https://drive.google.com/drive/folders/1WFOeE6V-tmpTmN2bVXh34I8cNimetNL-). Chèn hình đã rà vào [tài liệu Thiết kế ca sử dụng đang làm](https://docs.google.com/document/d/17ODy79qojWRnjP3bBUn1PxpvN8N0qIOhVNzEf0ZT_UU/edit).
+- **Nguồn vẽ và đối chiếu:** [XML nhập vào Visual Paradigm](https://drive.google.com/drive/folders/1DSHUnOBKddT4zFrD_WGCaUdXkB_mBpnL), [PNG và mã PlantUML mẫu](https://drive.google.com/file/d/1AVt7cF4Sj9GAW0UmjZY-5NbqalpD0Fb3/view) cùng tệp `Thiết kế ca sử dụng (Bản mẫu hoàn chỉnh 19 UC - 192 sơ đồ).docx` trong thư mục chung.
+- **Nguồn trong repo:** [Mẫu và quy chuẩn hợp nhất (Baseline Log 10)](../baseline-logs/10-USE-CASE-DESIGN-TEMPLATE-AND-UNIFICATION.md), [UC 2.1–2.5](../baseline-logs/10a-UCD-UC2.1-TO-UC2.5.md), [UC 2.6–2.10](../baseline-logs/10b-UCD-UC2.6-TO-UC2.10.md), [UC 2.11–2.15](../baseline-logs/10c-UCD-UC2.11-TO-UC2.15.md), [UC 2.16–2.19](../baseline-logs/10d-UCD-UC2.16-TO-UC2.19.md) và [mã nguồn `nckh-demo`](../nckh-demo/).
 - **Hạn chót chung (Deadline):** **23:59 ngày 12/12/2026**
 
 ---
@@ -43,7 +42,7 @@
 
 ## 3. Quy chuẩn Vẽ UML 2.5 (Visual Paradigm) Bắt buộc cho Cả nhóm
 
-Mọi sơ đồ vẽ mới hoặc chỉnh sửa trên Visual Paradigm bắt buộc tuân thủ đầy đủ 03 nhóm quy tắc dưới đây để không bị trừ điểm các lỗi phổ biến đã ghi nhận ở tài liệu rút kinh nghiệm khóa trước.
+Mọi sơ đồ vẽ mới hoặc chỉnh sửa trên Visual Paradigm tuân theo quy chuẩn ở Mục 3.1–3.3. Mục 3.4 chỉ cách chọn XML, nhập và bàn giao hình.
 
 ### 3.1. Cài đặt "Vẽ class có 2 phần trống" trong Visual Paradigm (theo `Vẽ class có 2 phần trống.docx`)
 
@@ -96,6 +95,24 @@ Tạo **01 Project / Package chung** trước khi vẽ sơ đồ đầu tiên đ
 - **Trình tự bắt buộc cho mỗi bước (1 đến 5) trong từng UC:** Biểu đồ Tuần tự (`Hình 2.x.ka`) -> Biểu đồ Lớp tham gia VOPC (`Hình 2.x.kb`) đặt ngay liền sau -> Đoạn văn diễn giải rõ cơ chế thiết kế vừa tích hợp.
 - **Nhất quán ngôn ngữ:** Tên lớp, phương thức, tham số dùng tiếng Anh chuẩn (`camelCase`/`PascalCase`); ghi chú giải thích, nhãn nhánh `[guard]` và văn bản trình bày dùng tiếng Việt thống nhất, không pha trộn tùy tiện.
 
+### 3.4. Nhập XML, rà sơ đồ và chèn hình vào tài liệu
+
+Bộ [`diagrams-ucd-192-xml`](https://drive.google.com/drive/folders/1DSHUnOBKddT4zFrD_WGCaUdXkB_mBpnL) có **21 tệp**. Mỗi `2.X.xml` tương ứng với 05 cặp Sequence/VOPC của UC 2.X. Hai tệp `3.1.xml` và `3.2.xml` dành cho Phần 3.
+
+| Thành viên | Tệp XML theo phân công |
+| --- | --- |
+| Nguyễn Mạnh Cường | [2.3.xml](https://drive.google.com/file/d/1cNoO7Z2KiyDhYA6aSgrvZV8mw6Txzqy5/view), [2.4.xml](https://drive.google.com/file/d/1qtaP1NIR7_PsORcHAFFDln_MSNVedW2J/view), [2.8.xml](https://drive.google.com/file/d/15jJ7oHk5uWZjzdd0HVm0OXeJp7sEVpAE/view), [3.1.xml](https://drive.google.com/file/d/1VH3g5Q9sOS4RYklKkxylhPrHWD32QMEc/view), [3.2.xml](https://drive.google.com/file/d/15YniCq3s04VSjaHL0NPh_r_r1npbBJca/view) |
+| Nguyễn Tuấn Lâm | [2.1.xml](https://drive.google.com/file/d/17b6MohxzH3Jg2bhv-GFf_qgSUxtlPCmQ/view), [2.2.xml](https://drive.google.com/file/d/1psL0f0qGOLvbaltP-_F2eyM_PaillMLN/view), [2.7.xml](https://drive.google.com/file/d/16BrqrhU6XSCr4NAPJfVMKXwwgRWIWSrJ/view), [2.17.xml](https://drive.google.com/file/d/13xhOdG6Jcf7LIOxffVelKsy-WG6bu7U7/view) |
+| Hoàng Xuân Lực | [2.5.xml](https://drive.google.com/file/d/1hvNQjTOrdQQ67Xo9sgc2h0e9OK3WER5X/view), [2.9.xml](https://drive.google.com/file/d/1FF6krZmqFYtpr3rj_MTWMmh37K1pWIO0/view), [2.16.xml](https://drive.google.com/file/d/1hxDd1ZdW2ldHA2DCkispXomCab9PYE-p/view), [2.18.xml](https://drive.google.com/file/d/1335TJUz-CphCXmnc1iSXlOR5EPUx5a1Y/view) |
+| Vũ Việt Dũng | [2.13.xml](https://drive.google.com/file/d/1L8SC6t1Yea9zXqYmHnHIAdPqZgMBfu9Y/view), [2.14.xml](https://drive.google.com/file/d/1g4dhpu2Pa7Bl6WYUSBeLfaZJnADdV_fL/view), [2.15.xml](https://drive.google.com/file/d/1iD5AzAFC_eKyTxQHmeVbF052nM8KlrZM/view), [2.19.xml](https://drive.google.com/file/d/1RFrScmMD8wnLmnuTb4_4epRQENZoyGAf/view) |
+| Tạ Duy Anh | [2.6.xml](https://drive.google.com/file/d/1L2Vdyk6wxCRrPlm17rt8YYoGskduJ5gm/view), [2.10.xml](https://drive.google.com/file/d/1fjbfn36dbmevAeqgjKwbcfbhwNUfX8mr/view), [2.11.xml](https://drive.google.com/file/d/1fb4HY0QbOt-V6LE461qcr7vvTSe_yaJJ/view), [2.12.xml](https://drive.google.com/file/d/1MumMlO-clZOvP0roXc7nztADBlylMHYu/view) |
+
+1. Mở đúng UC ở Mục 4 để xác định mã hình, vị trí PlantUML và tệp mã nguồn. Ví dụ với UC 2.4, tải `2.4.xml` rồi đối chiếu cặp `Hinh_2_4_1a` và `Hinh_2_4_1b` với bước 1 trong Baseline Log 10a. Rà tương tự cho các bước 2 đến 5.
+2. Nếu bắt đầu từ XML, tạo project Visual Paradigm riêng hoặc lưu một bản sao `.vpp` để làm việc. Chọn **Project → Import → XML…**, chọn tệp `.xml` đã tải và lưu project sau khi nhập. Thao tác import có thể ghi đè phần tử đã sửa, vì vậy giữ bản đang làm trước khi nhập lại. [Hướng dẫn import XML của Visual Paradigm](https://s.visual-paradigm.com/support/documents/vpuserguide/124/218/6855_importingxml.html)
+3. Nếu UC đã có `.vpp` trên `main`, mở bản mới nhất để tiếp tục chỉnh. Với UC [2.5](ucd-2.5/), [2.9](ucd-2.9/), [2.16](ucd-2.16/) và [2.18](ucd-2.18/), repo đã có `.vpp` và PNG cập nhật. Dùng XML làm bản tham chiếu khi cần đối chiếu.
+4. Mở từng sơ đồ sau khi nhập hoặc chỉnh sửa. Đối chiếu Sequence và VOPC theo cùng bước, rà tên phương thức, nhánh điều kiện, thứ tự lời gọi và cơ chế thiết kế theo Mục 3.1–3.3. Kiểm tra nhãn, mũi tên và các ngăn lớp ở kích thước sẽ chèn vào tài liệu.
+5. Dùng **Project → Export → Diagrams as Image…** để xuất PNG. Đặt tên theo mã `Hinh_2_X_ka.png` và `Hinh_2_X_kb.png` với `k` từ 1 đến 5. Trong [tài liệu Thiết kế ca sử dụng](https://docs.google.com/document/d/17ODy79qojWRnjP3bBUn1PxpvN8N0qIOhVNzEf0ZT_UU/edit), đặt Sequence `a` trước VOPC `b` của cùng bước, giữ đúng chú thích hình và đoạn diễn giải ngay sau cặp hình. Bàn giao cho Cường đường dẫn `.vpp`, ảnh và danh sách lớp/phương thức hoặc ánh xạ cần đưa vào Bảng 3.1–3.3. [Hướng dẫn xuất ảnh của Visual Paradigm](https://circle.visual-paradigm.com/docs/export-and-import/export-as-images/exporting-multiple-diagrams-as-images/)
+
 ---
 
 ## 4. Chi tiết Phân công, Mã PlantUML Mẫu và Ánh xạ Mã nguồn `nckh-demo`
@@ -105,7 +122,7 @@ Tầng Presentation có 20 mô-đun trong `static/js/forms/` và `PeriodReportSt
 **Phạm vi đối soát Assignment 03** gồm 19 UC và 192 sơ đồ trong bảng phân công. Trang khách, tên hiển thị theo ngôn ngữ, dữ liệu mẫu theo MSSV, đề tài mẫu mới, xem trước CV, chat, đính kèm và xem trước tệp chat, cùng thông báo tin nhắn được ghi dưới nhãn **Mở rộng demo ngoài Assignment 03**. Các Form, Controller hoặc subsystem dùng lại trong những luồng này là điểm tích hợp của bản demo. Danh mục mở rộng, sửa dữ liệu demo và chênh lệch schema được đối chiếu theo mục 4.10–4.13 của Baseline Log 17 và mục 2.5, 5.3–5.4 của báo cáo kỹ thuật. [Baseline Log 17](../baseline-logs/17-DEMO-IMPLEMENTATION-CHANGELOG.md) · [Báo cáo kỹ thuật](BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md)
 
 > **Quy ước tra cứu mã PlantUML mẫu cho từng hình:**
-> - Trong gói nén `diagrams-ucd-192-png-and-puml.zip` (Google Drive `assignment 03/Thiết kế chi tiết`), mỗi UC `2.X` có đúng **10 tệp** đặt trong thư mục `puml/`:
+> - Trong gói nén [`diagrams-ucd-192-png-and-puml.zip`](https://drive.google.com/file/d/1AVt7cF4Sj9GAW0UmjZY-5NbqalpD0Fb3/view), mỗi UC `2.X` có đúng **10 tệp** đặt trong thư mục `puml/`:
 >   - `puml/Hinh_2_X_1a.puml` (Seq Bước 1: Subsystem Interfaces) và `puml/Hinh_2_X_1b.puml` (VOPC Bước 1)
 >   - `puml/Hinh_2_X_2a.puml` (Seq Bước 2: Security) và `puml/Hinh_2_X_2b.puml` (VOPC Bước 2)
 >   - `puml/Hinh_2_X_3a.puml` (Seq Bước 3: Persistence & Transaction) và `puml/Hinh_2_X_3b.puml` (VOPC Bước 3)
@@ -210,11 +227,38 @@ Khi cần chỉnh sửa mã nguồn `nckh-demo` trong lúc đối chiếu ánh x
 | :--- | :---: | :--- |
 | `persistence/ResearchTopicDB.java` | **Nguyễn Mạnh Cường** | Thành viên cần thêm phương thức query phải tạo nhánh từ `main` mới nhất, thêm vào cuối phần nhóm bảng của mình và gắn Cường review trước khi gộp. |
 | `persistence/UserDB.java`, `security/SecurityConfig.java` | **Nguyễn Tuấn Lâm** | Chỉ Lâm sửa trực tiếp; thay đổi phân quyền endpoint hoặc truy vấn tài khoản từ thành viên khác phải gửi PR riêng qua Lâm. |
-| `persistence/SqlStore.java`, `db/migration/*`, `docker-compose.yml` | **Vũ Việt Dũng** | Không tự ý đổi tầm nhìn `protected` của `SqlStore` hay sửa `V1`-`V5` đã chạy; nếu phát sinh migration mới (`V6+`) phải do Dũng đánh số. |
+| `persistence/SqlStore.java`, `db/migration/*`, `docker-compose.yml` | **Vũ Việt Dũng** | Giữ mức truy cập `protected` của `SqlStore` và giữ nguyên các migration Flyway đã áp dụng. Dũng cấp số tiếp theo khi cần migration mới. |
 | `static/js/{app,api,ui,research,oversight}.js`, `static/js/components/topicDisplay.js`, `static/js/views/{HomeView,ResearchWorkspaceView}.js` | **Nguyễn Mạnh Cường** | Điều hướng, helper và layout dùng chung đi qua Cường. Thành viên chỉnh phần nghiệp vụ giao diện trong Form của UC mình ở Mục 4. |
 | `static/js/components/{ReportTable,AppointmentTable}.js`, `static/js/views/NotificationView.js` | **Hoàng Xuân Lực** | Đồng bộ phần hiển thị báo cáo và lịch hẹn giữa sinh viên và giảng viên, cùng giao diện thông báo dùng chung. |
 | `static/js/components/EvaluationScoreForm.js` | **Tạ Duy Anh** | Đồng bộ biểu mẫu nhập điểm và dữ liệu phiên bản phiếu giữa nghiệm thu và phúc khảo. |
 | `nckh-demo/README.md`, `nckh-demo/AGENTS.md`, `baseline-logs/17-*.md` | **Nguyễn Mạnh Cường** | Cập nhật nhật ký `baseline-logs/17-DEMO-IMPLEMENTATION-CHANGELOG.md` ở cùng PR khi đổi code; kiểm chứng `mvn test` xanh 100% trước khi merge. |
+
+### 5.1. Hiện thực hóa và làm gọn mã theo từng UC
+
+1. **Chạy lại luồng trước khi sửa.** Từ dòng UC ở Mục 4, lần theo Form/View → API Controller → Manager/Coordinator → Persistence hoặc giao diện hệ thống con. Đối chiếu với cặp hình cuối `5a`/`5b` và chạy demo theo Mục 7 bằng đúng vai trò. Ghi lại dữ liệu vào, kết quả, trạng thái lưu và một nhánh lỗi hoặc từ chối phù hợp với UC.
+2. **Sửa đúng phần sở hữu.** Ưu tiên tái sử dụng xử lý đã có, đặt tên theo nghiệp vụ, bỏ đoạn lặp và tách phần xử lý dài khi điều đó giúp đọc luồng. Giữ hành vi đã có khi refactor, gồm hợp đồng API/DTO, quyền theo vai trò và quyền trên đối tượng, thứ tự khóa/giao dịch, chuyển trạng thái và tác dụng phụ như thông báo hoặc audit, tùy UC. Nếu sửa lỗi làm đổi hành vi hoặc cần sửa tệp dùng chung, ghi rõ chênh lệch với thiết kế và phối hợp người giữ tệp ở bảng trên.
+3. **Đối chiếu lại sơ đồ sau khi sửa.** Nếu tên hàm trên hình và trong code khác nhau nhưng cùng hành vi, ghi cặp tên theo Mục 3.3. Nếu luồng nghiệp vụ thực sự đổi theo thiết kế đã thống nhất, cập nhật các cặp Sequence/VOPC, đoạn diễn giải và bảng hợp nhất bị ảnh hưởng. Ghi riêng thay đổi Demo/UX theo Mục 4.6.
+4. **Chạy kiểm thử và ghi nhật ký.** Chạy `mvn -B test`, kiểm tra cú pháp JS khi sửa giao diện và chạy `python scripts/check-demo.py --project nckh-qa` theo Mục 7.2. Đối với UC 2.4, chẳng hạn, kiểm tra cả đăng ký hợp lệ và gửi lại cùng `Idempotency-Key` để chắc chắn chỉ tạo một lượt đăng ký. Cập nhật [Baseline Log 17](../baseline-logs/17-DEMO-IMPLEMENTATION-CHANGELOG.md) trong cùng PR, ghi ngày UTC+7, nội dung thay đổi, tệp chính, ảnh hưởng vận hành và kết quả kiểm chứng.
+
+### 5.2. Commit, push nhánh và mở PR trên GitHub
+
+Tạo nhánh từ `main` mới nhất. Ví dụ dưới đây dùng UC 2.4. Nếu đã có nhánh đang làm, chuyển sang nhánh đó và tích hợp `origin/main` theo quy ước của nhóm trước khi mở PR.
+
+```powershell
+git switch main
+git pull --ff-only origin main
+git switch -c refactor/uc-2.4-registration
+
+# Sau khi sửa và chạy kiểm thử
+git status --short
+git diff --check
+git add -p -- nckh-demo baseline-logs/17-DEMO-IMPLEMENTATION-CHANGELOG.md
+git diff --cached
+git commit -m "refactor(uc-2.4): simplify topic registration"
+git push -u origin HEAD
+```
+
+`git add -p` chọn phần sửa trong các tệp Git đã theo dõi. Nếu có tệp mới hoặc có sơ đồ/tài liệu cần cập nhật cùng đợt, thêm đúng đường dẫn của các tệp đó trước khi commit. Trên GitHub, mở PR từ nhánh vừa push vào `main`, ghi mã UC, thay đổi, ảnh hưởng tới luồng và hình, kết quả test và chỗ cần rà. Mời người giữ tệp dùng chung review nếu PR có chạm tệp của họ.
 
 ---
 
@@ -222,13 +266,13 @@ Khi cần chỉnh sửa mã nguồn `nckh-demo` trong lúc đối chiếu ánh x
 
 Mỗi thành viên tự rà soát đủ 07 mục sau cho toàn bộ UC mình phụ trách trước khi bàn giao cho Cường ghép bản cuối:
 
-- [ ] **Đủ số lượng hình:** Mỗi UC đủ 10 hình (5 bước x 02 hình: Sequence `a` rồi VOPC `b` liền sau); riêng Cường có thêm `Hình 3.1` và `Hình 3.2` ở Phần 3.
+- [ ] **Đúng nguồn, đủ hình:** Mỗi UC đủ 10 hình (5 cặp Sequence `a` rồi VOPC `b`) đã đối chiếu theo Mục 3.4. Cường bổ sung `Hình 3.1` và `Hình 3.2` ở Phần 3.
 - [ ] **Đúng chuẩn `Vẽ class có 2 phần trống.docx`:** Mọi Class trên VOPC và `Hình 3.1` hiển thị đủ 03 ngăn (`Show empty compartments` bật, `Receptions = Hide All`, tắt `Display as Robustness Analysis icon`).
 - [ ] **Sạch stereotype phân tích:** Không còn bất kỳ `<<boundary>>`, `<<control>>`, `<<entity>>`, `<<Abstract>>` hay stereotype khung công nghệ tự chế nào trên cả 192 sơ đồ.
 - [ ] **Chuẩn cú pháp Sequence UML 2.5:** Đường đời đối tượng có dấu `:` ở đầu (`:TenLop`), lời gọi là phương thức thiết kế `camelCase` khớp `Bảng 3.1`-`3.2`, không vẽ cả `:I*System` và lớp cài đặt Subsystem trên cùng một hình.
 - [ ] **Đủ văn bản diễn giải tích hợp cơ chế:** Mỗi bước có đoạn diễn giải rõ cơ chế thiết kế đã tích hợp (Bảo mật, Lưu trữ/Khóa giao dịch, Phân tán DTO, Outbox/Scheduler/Audit) khớp với hành vi chạy thật trong `nckh-demo`.
 - [ ] **Khớp ánh xạ mã nguồn `nckh-demo` & đúng hành vi:** Đối chiếu tên Form/View, Controller, Manager, `*DB`, `I*System` và DTO trên sơ đồ với các tệp ở Mục 4; kiểm tra điểm gắn Form vào màn hình nếu UC dùng chung route. Nếu tên phương thức trên sơ đồ khác nhẹ so với mã nguồn (theo quy tắc dung sai tại Mục 3.3), bắt buộc phải đảm bảo **đúng 100% hành vi trong sơ đồ**, thống nhất giữa Sequence với VOPC và có ghi chú ánh xạ ở Phần 3.
-- [ ] **Kiểm chứng xanh nếu có sửa code:** Chạy `mvn test` đạt 100% PASS và `python scripts/check-demo.py` không lỗi hồi quy trên nhánh riêng trước khi mở PR.
+- [ ] **Kiểm chứng và bàn giao nếu có sửa code:** Unit test và E2E đều đạt trên nhánh riêng. PR nêu rõ UC, kết quả kiểm thử, ảnh hưởng tới sơ đồ và liên kết cập nhật Baseline Log 17.
 
 ---
 
@@ -249,7 +293,7 @@ docker compose ps
 | Dịch vụ / Giao diện | Địa chỉ truy cập | Mục đích đối chiếu |
 | :--- | :--- | :--- |
 | **Cổng NCKH (Web + API)** | [http://localhost:8080](http://localhost:8080) | Đăng nhập các vai trò để đối chiếu luồng `UC 2.1`–`UC 2.19` |
-| **Health check** | [http://localhost:8080/actuator/health](http://localhost:8080/actuator/health) | Kiểm tra trạng thái `{"status":"UP"}` sau khi Flyway áp dụng migration đến `V13` |
+| **Health check** | [http://localhost:8080/actuator/health](http://localhost:8080/actuator/health) | Kiểm tra trạng thái `{"status":"UP"}` sau khi Flyway áp dụng các migration của nhánh đang chạy |
 | **Mailpit (Email giả lập)** | [http://localhost:8025](http://localhost:8025) | Kiểm tra email gửi ra từ `NotificationWorker` (`UC 2.18`, `DS-07`) |
 | **Mock Nhà trường (`UniversityAPI`)** | `http://localhost:8091/university/students/24020001/academic` | Kiểm tra JSON phản hồi học vụ cho `UC 2.3` |
 | **Mock Khoa (`FacultyAPI`)** | `http://localhost:8092/faculty/sync` | Kiểm tra endpoint nhận đồng bộ cuối ca cho `UC 2.15` |
@@ -272,7 +316,10 @@ docker compose ps
 ```powershell
 # 1. Unit tests & kiểm tra cú pháp JS
 mvn -B test
-Get-ChildItem src/main/resources/static/js/*.js | ForEach-Object { node --check $_.FullName }
+Get-ChildItem src/main/resources/static/js -Filter '*.js' -File -Recurse | ForEach-Object {
+    node --check $_.FullName
+    if ($LASTEXITCODE -ne 0) { throw "Lỗi cú pháp JS trong $($_.FullName)" }
+}
 
 # 2. Chạy stack QA độc lập (cổng 8180) và kịch bản E2E check-demo.py
 $env:NCKH_PORT='8180'
