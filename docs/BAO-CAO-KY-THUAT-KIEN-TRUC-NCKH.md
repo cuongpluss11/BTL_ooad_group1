@@ -831,20 +831,40 @@ Một câu hỏi phản biện rất phổ biến trong buổi bảo vệ là *"
 
 ## Phần 3. Tài liệu mô tả kiến trúc thực thi (RA)
 
+*Nguồn bổ sung từ Cẩm nang bảo vệ kiến trúc thực thi, dựa trên bản RA v2.0 ngày 09/12/2026. Các tình huống và câu trả lời dưới đây phục vụ diễn giải thiết kế khi bảo vệ.*
+
+[Tiến trình và luồng](#ra-quan-he) · [Tra 19 ca sử dụng](#ra-tra-uc) · [Vòng đời và ánh xạ](#ra-vong-doi) · [Tương tranh](#ra-tuong-tranh) · [Việc nền](#ra-bat-dong-bo) · [25 câu hỏi](#ra-phan-bien)
+
 ### 3.1. Vì sao chia đúng 6 tiến trình và 3 nhóm luồng như vậy?
 
 Nhóm áp dụng đúng phương pháp **Describe the Run-time Architecture** của IBM RUP (Lecture 9): kết hợp chiến lược **Inside-Out** (từ bên trong gom các lớp cộng tác chặt) và **Outside-In** (từ bên ngoài tách theo nguồn kích thích và tiến trình hạ tầng độc lập), sau đó hợp nhất về số lượng đơn vị thực thi tối thiểu để tránh chi phí chuyển ngữ cảnh (context switch) và giao tiếp liên tiến trình (IPC).
+
+<a id="ra-quan-he"></a>
+
+#### Đọc RA trước khi đi vào từng hình
+
+RA mô tả hệ thống **khi đang chạy**. Lấy ca đăng ký đề tài. TopicRegistrationForm chạy trong trình duyệt. TopicRegistrationManager điều phối trong ứng dụng. TopicRegistration là dữ liệu được truy xuất qua Persistence. MySQL giữ bản ghi sau khi yêu cầu kết thúc. Nếu cần thông báo, một worker xử lý sau khi giao dịch đăng ký đã xác nhận. Trên sơ đồ tiến trình, lần theo đường này để biết phần tử nào chạy trong ngữ cảnh nào và phần việc nào có thể diễn ra sau.
+
+| Khái niệm | Nghĩa trong tài liệu | Ví dụ |
+| --- | --- | --- |
+| **Process** | Tiến trình hoặc ngữ cảnh thực thi được mô hình hóa. Tiến trình hệ điều hành thông thường có không gian địa chỉ riêng. | ApplicationServerProcess là một JVM trong phương án cơ sở. ClientBrowserProcess và AdminBrowserProcess biểu diễn hai ngữ cảnh Web theo trách nhiệm. |
+| **Thread** | Luồng điều khiển bên trong tiến trình. Các luồng chia sẻ tài nguyên của tiến trình. | Nhiều HttpRequestThread có thể xử lý các yêu cầu đồng thời trong cùng ứng dụng. |
+| **Subsystem** | Đơn vị đóng gói trách nhiệm, cung cấp dịch vụ qua giao diện. | NotificationSystem và FacultyManagementSystem cùng đặt trong ApplicationServerProcess. |
+| **Class và object** | Class định nghĩa dữ liệu và hành vi. Object là một thể hiện cụ thể. | TopicRegistration là lớp. Đơn của một sinh viên vào một đề tài là một đối tượng của lớp đó. |
+| **Artifact và node** | Artifact là sản phẩm đóng gói. Node là tài nguyên hoặc môi trường triển khai. | Gói ứng dụng được chạy trên máy chủ ứng dụng ở khung nhìn DA. |
+
+**Inside-Out** bắt đầu từ các phần tử có liên quan. TopicRegistrationManager, ResearchTopicDB, ResearchTopic và StudentPeriodMembership cùng tham gia quyết định xét duyệt nên được đặt chung để phối hợp truy xuất và giao dịch. **Outside-In** bắt đầu từ tác nhân kích hoạt. Yêu cầu Web, mốc đến hạn, việc cần gửi và lịch sao lưu dẫn đến các ngữ cảnh thực thi khác nhau. Hai cách nhìn được đối chiếu trong quá trình tinh chỉnh thiết kế.
 
 #### Lý do xác định đúng 6 tiến trình (`<<process>>`)
 
 1. **Tách 2 tiến trình phía client (`ClientBrowserProcess` và `AdminBrowserProcess`) thay vì 1 hoặc 5 tiến trình:**
     - Phía người dùng là trình duyệt Web chạy trên thiết bị từ xa, bắt buộc là tiến trình tách biệt với máy chủ qua mạng HTTPS/SSE.
-    - Tách 2 tên `ClientBrowserProcess` (18 Form/View của SV, GVHD, Hội đồng, Trưởng khoa + `SignInForm`) và `AdminBrowserProcess` (`SignInForm`, `UserAccountManagementForm`, `RegistrationShiftManagementForm`, `SystemConfigAndErrorForm`) nhằm phân tách rõ luồng nghiệp vụ học thuật với luồng quản trị/cảnh báo an ninh.
+    - Tách 2 tên `ClientBrowserProcess` (các Form/View của SV, GVHD, Hội đồng, Trưởng khoa và màn hình đăng nhập) và `AdminBrowserProcess` (`SignInForm`, `UserAccountManagementForm`, `RegistrationShiftManagementForm`, `SystemConfigAndErrorForm`) nhằm phân tách rõ luồng nghiệp vụ học thuật với luồng quản trị/cảnh báo an ninh.
     - *Không tách 5 tiến trình cho 5 vai trò* vì ứng dụng là Web dùng chung, một giảng viên kiêm nhiều vai trò (GVHD + Hội đồng + Trưởng khoa) thao tác trên cùng trình duyệt, quyền truy cập do RBAC phía máy chủ kiểm soát chứ không phụ thuộc vào loại tiến trình trình duyệt.
 2. **Gom toàn bộ backend vào 1 tiến trình `ApplicationServerProcess` (Modular Monolith trên 1 JVM Spring Boot):**
     - Áp dụng **Inside-Out**: 11 Manager, 20 Entity, 6 `*DB` và 6 Subsystem cộng tác rất dày đặc (ví dụ một thao tác phê duyệt SV đi qua `TopicRegistrationManager` -&gt; `ResearchTopicDB` -&gt; `ResearchTopic` -&gt; `StudentPeriodMembership` -&gt; `AuditLogSystem` -&gt; `NotificationSystem`).
-    - Đặt chung trong 1 JVM cho phép gọi phương thức trực tiếp trong bộ nhớ (micro giây thay vì mili giây qua mạng), dùng chung 1 `DataSource` (HikariCP) và duy trì **1 ranh giới giao dịch cục bộ ACID duy nhất trên MySQL** (ghi nghiệp vụ + `AuditLog` + `OutboxEvent` / `FacultySyncTask` / `ScheduledJob` cùng commit hoặc cùng rollback).
-    - Nếu tách 19 UC thành 19 process hoặc 6 subsystem thành 6 process riêng sẽ phát sinh giao dịch phân tán (2PC/Saga), đội chi phí triển khai và khó đảm bảo độ trễ `< 1.5s` ở cấu hình bài tập lớn.
+    - Đặt chung trong 1 JVM cho phép gọi phương thức nội bộ và giảm việc trao đổi qua mạng giữa các lớp cộng tác, dùng chung 1 `DataSource` (HikariCP) và duy trì **1 ranh giới giao dịch cục bộ ACID duy nhất trên MySQL** (ghi nghiệp vụ + `AuditLog` + `OutboxEvent` / `FacultySyncTask` / `ScheduledJob` cùng commit hoặc cùng rollback).
+    - Nếu tách 19 UC thành 19 process hoặc 6 subsystem thành 6 process riêng sẽ tăng chi phí triển khai, xử lý lỗi từng phần và phối hợp thay đổi giữa các tiến trình.
 3. **Tách 3 tiến trình dịch vụ hỗ trợ (`MySQLServerProcess`, `ClamAVProcess`, `BackupProcess`):**
     - **`MySQLServerProcess`**: Hệ quản trị CSDL chạy bằng tiến trình độc lập, quản lý bộ nhớ đệm trang dữ liệu, khóa dòng InnoDB, redo/binary log và phục vụ dữ liệu bền vững kể cả khi JVM khởi động lại.
     - **`ClamAVProcess` (`clamd`)**: Bộ máy quét mã độc chuyên dụng viết bằng C/C++ cần nạp cơ sở dữ liệu chữ ký virus vào RAM riêng và cập nhật hằng ngày từ `Malware Signature Feed`. Tách riêng giúp cập nhật chữ ký hoặc sự cố bộ nhớ của scanner không làm sập tiến trình JVM của ứng dụng NCKH.
@@ -860,6 +880,32 @@ Nhóm áp dụng đúng phương pháp **Describe the Run-time Architecture** c�
 | **`TaskSchedulerThread`** | `0..*` | Đồng hồ hệ thống (Spring `TaskScheduler` pool giới hạn). Định kỳ quét `ScheduledJob` đến hạn và đẩy (`dispatches`) sang `AsyncWorkerThread`, phối hợp phục hồi khi khởi động. | Nếu để `TaskSchedulerThread` tự chạy luôn nghiệp vụ nặng hoặc chờ mạng I/O (như chốt ca + đẩy Khoa), luồng lập lịch sẽ bị nghẽn và bỏ lỡ mốc đóng/mở cổng `<= 1 phút` của các đợt khác. |
 | **`AsyncWorkerThread`** | `0..*` | Hàng đợi công việc bền vững trên MySQL (`ThreadPoolTaskExecutor`). Thực thi `ScheduledJobHandler`, `NotificationWorker` (SSE/Email), `FacultySyncWorker` (REST sang Khoa) sau khi TX gốc đã commit. | Tách rời hoàn toàn công việc I/O kéo dài khỏi `HttpRequestThread` và `TaskSchedulerThread`. Nếu không có nhóm luồng này, người dùng sẽ phải chờ gửi 500 email broadcast xong mới nhận được phản hồi HTTP. |
 
+#### Vòng đời sáu loại tiến trình
+
+| Loại process | Số thể hiện cơ sở | Thời gian tồn tại |
+| --- | --- | --- |
+| ClientBrowserProcess | Nhiều ngữ cảnh | Trong thời gian ngữ cảnh Web tồn tại |
+| AdminBrowserProcess | Nhiều ngữ cảnh | Trong thời gian ngữ cảnh quản trị tồn tại |
+| ApplicationServerProcess | 1 | Suốt thời gian JVM chạy |
+| MySQLServerProcess | 1 dịch vụ | Suốt thời gian MySQL chạy |
+| ClamAVProcess | 1 dịch vụ | Suốt thời gian clamd chạy |
+| BackupProcess | Theo lượt | Bắt đầu sao lưu đến khi hoàn thành hoặc lỗi |
+
+Hai BrowserProcess phân biệt ngữ cảnh và phạm vi giao diện. Số loại tiến trình trong mô hình vẫn là sáu khi có nhiều trình duyệt đang kết nối. MySQL và bộ quét là dịch vụ có vòng đời độc lập. BackupProcess đại diện từng lượt sao lưu khi lịch kích hoạt.
+
+#### Thread pool và pool kết nối giữ tài nguyên gì?
+
+Thread pool tái sử dụng luồng và giới hạn số lượt xử lý đồng thời. Luồng có thể được tạo trước hoặc khi cần. Sau mỗi yêu cầu, luồng được trả về pool để làm lượt tiếp theo. HikariCP quản lý tài nguyên khác là kết nối CSDL. Nếu tất cả kết nối đang bận, một luồng HTTP có thể phải chờ được cấp kết nối.
+
+| Bước | Thread 1 | Thread 2 | Thread 3 | Chờ |
+| --- | --- | --- | --- | --- |
+| 1 | Rảnh | Rảnh | Rảnh | R1–R5 |
+| 2 | R1 | R2 | R3 | R4, R5 |
+| 3 | R4 | R2 | R5 | Không |
+| 4 | Rảnh | Rảnh | Rảnh | Không |
+
+Bảng minh họa ba luồng phục vụ năm yêu cầu. Khi R1 và R3 xong, hai luồng vừa rảnh nhận R4 và R5. Kích thước pool trong triển khai phải dựa trên tải, thời gian chờ và số kết nối CSDL. Scheduler cần thời gian để quét việc đến hạn. Worker cần giới hạn tải để những cuộc gọi chậm tới Khoa hoặc máy thư không trì hoãn các việc nhạy về thời gian. [Tài liệu lập lịch và thực thi của Spring Framework](https://docs.spring.io/spring-framework/reference/integration/scheduling.html)
+
 ### 3.2. Quy ước quan hệ, lực lượng và phân loại 19 lát cắt UC (Hình 2.1 đến 2.19)
 
 #### Ý nghĩa ký hiệu Composition và các lực lượng trên biểu đồ tiến trình
@@ -867,7 +913,7 @@ Nhóm áp dụng đúng phương pháp **Describe the Run-time Architecture** c�
 - **Composition (`<<process>>` ◆—— phần tử thiết kế):** theo chuẩn mô hình hóa tiến trình của IBM RUP, hình thoi đen ở đây biểu diễn **sự phân bổ các thể hiện (instances) của phần tử vào ngữ cảnh thực thi của tiến trình**, không biểu diễn quyền sở hữu định nghĩa lớp. Vì vậy `SignInForm` xuất hiện với Composition ở cả `ClientBrowserProcess` và `AdminBrowserProcess` (mỗi trình duyệt có thể hiện riêng).
 - **Lực lượng `1` ◆—— `0..*` (Browser -&gt; `*Form`):** một ngữ cảnh trình duyệt tại thời điểm bất kỳ có thể chưa mở màn hình đó (`0`, đang xem màn hình khác) hoặc mở một/nhiều tab của màn hình đó (`*`).
 - **Lực lượng `1` ◆—— `1` (`ApplicationServerProcess` -&gt; `*Manager`):** trong Spring Boot, các lớp điều khiển mặc định là bean singleton (1 thể hiện chia sẻ, stateless, không lưu trạng thái request vào biến thành viên) dùng chung cho nhiều `HttpRequestThread`.
-- **Lực lượng `1` ◆—— `1..*` (`HttpRequestThread`) so với `1` ◆—— `0..*` (`TaskSchedulerThread`, `AsyncWorkerThread`):** ở trạng thái phục vụ, máy chủ HTTP luôn duy trì tối thiểu 1 luồng sẵn sàng đón yêu cầu (`1..*`), còn luồng lập lịch và worker được cấp phát/thu hồi theo nhu cầu thực thi công việc nền (`0..*`).
+- **Lực lượng `1` ◆—— `1..*` (`HttpRequestThread`) so với `1` ◆—— `0..*` (`TaskSchedulerThread`, `AsyncWorkerThread`):** đây là bội số trong mô hình. Nhóm HTTP có ít nhất một thể hiện trong ngữ cảnh đang phục vụ. Nhóm nền có thể chưa có hoặc có nhiều thể hiện. Số luồng đang rảnh và kích thước pool phụ thuộc trạng thái và cấu hình.
 - **Mũi tên nét đứt `invokes` (`*Form ..> *Manager`):** lời gọi logic từ giao diện xuống lớp điều phối (vật lý đi qua kênh HTTPS/Web API).
 - **Mũi tên nét đứt giữa các tiến trình (`HTTPS`, `HTTPS / SSE`, `JDBC (qua JPA)`, `clamd`, `REST/HTTPS`, `Backup / Restore`) và `dispatches` (`TaskSchedulerThread ..> AsyncWorkerThread`):** giao tiếp liên tiến trình và điều phối luồng.
 
@@ -883,6 +929,34 @@ Mỗi hình trong Mục 2 là một lát cắt của cùng 1 mô hình tiến tr
 | **Mẫu 4: Có lập lịch tự động (`TaskSchedulerThread` + `AsyncWorkerThread`)** | `2.13` (Lên lịch trình đợt NCKH), `2.18` (Quản lý lịch hẹn) | `ClientBrowserProcess` -&gt; `ApplicationServerProcess` (`HttpRequestThread` + **`TaskSchedulerThread`** + `AsyncWorkerThread`) -&gt; `MySQLServerProcess` | `HttpRequestThread` lưu thực thể + `ScheduledJob` trong cùng TX; `TaskSchedulerThread` dò job đến hạn và đẩy sang `AsyncWorkerThread` (`<= 1 phút` với cổng giai đoạn, trước 30 phút với lịch hẹn đã xác nhận). Không tạo thread riêng cho từng cuộc hẹn. |
 | **Mẫu 5: Quản trị (`AdminBrowserProcess`)** | `2.15` (Quản lý ca đăng ký), `2.19` (Quản lý người dùng) | **`AdminBrowserProcess`** -&gt; `ApplicationServerProcess` (`HttpRequestThread` + `AsyncWorkerThread`, thêm **`TaskSchedulerThread`** &amp; `FacultyManagementSystem -> Faculty REST API` ở `2.15`) -&gt; `MySQLServerProcess` | `2.15`: đóng ca theo lịch do `AsyncWorkerThread` chốt snapshot + lưu `FacultySyncTask` trong cùng TX, rồi đẩy sang Khoa sau commit. `2.19`: sau khi commit khóa TK/đổi vai trò, `HttpRequestThread` thu hồi phiên qua `SessionTokenStore` và đóng ngay kết nối SSE đang mở. Không tạo `AdminManagementProcess` hay `AuditLogProcess` riêng. |
 
+<a id="ra-tra-uc"></a>
+
+#### Tra từng ca sử dụng theo Manager và nhóm luồng
+
+H là HttpRequestThread. A là AsyncWorkerThread. S là TaskSchedulerThread. Cột ClamAV cho biết bộ quét tham gia khi có tải tệp theo lát cắt. Các giá trị mô tả thành phần tham gia nghiệp vụ theo thiết kế.
+
+| Mục | Ca sử dụng | Manager | Luồng | ClamAV |
+| --- | --- | --- | --- | --- |
+| [2.1](#ra-1) | Đăng nhập | AuthenticationManager | H, A (tùy trường hợp) | — |
+| [2.2](#ra-2) | Tra cứu đề tài | TopicCatalogManager | H | — |
+| [2.3](#ra-3) | Quản lý hồ sơ cá nhân | StudentProfileManager | H | Có |
+| [2.4](#ra-4) | Đăng ký đề tài | TopicRegistrationManager | H, A | — |
+| [2.5](#ra-5) | Nộp báo cáo | ReportTrackingManager | H, A | Có |
+| [2.6](#ra-6) | Khiếu nại điểm | GradeAppealManager | H, A | Có |
+| [2.7](#ra-7) | Đề xuất đề tài | TopicCatalogManager | H, A | Có |
+| [2.8](#ra-8) | Phê duyệt sinh viên | TopicRegistrationManager | H, A | — |
+| [2.9](#ra-9) | Theo dõi báo cáo | ReportTrackingManager | H, A | — |
+| [2.10](#ra-10) | Phê duyệt đề tài | CouncilEvaluationManager | H, A | — |
+| [2.11](#ra-11) | Đánh giá đề tài | CouncilEvaluationManager | H, A (tùy trường hợp) | — |
+| [2.12](#ra-12) | Phúc khảo | GradeAppealManager | H, A | — |
+| [2.13](#ra-13) | Lên lịch trình đợt NCKH | ScheduleAndCouncilManager | H, A, S | — |
+| [2.14](#ra-14) | Phân công hội đồng | ScheduleAndCouncilManager | H, A | — |
+| [2.15](#ra-15) | Quản lý ca đăng ký | RegistrationShiftManager | H, A, S | — |
+| [2.16](#ra-16) | Đặt lịch hẹn | AppointmentCoordinator | H, A | — |
+| [2.17](#ra-17) | Quản lý đề tài hướng dẫn | TopicCatalogManager | H | Có |
+| [2.18](#ra-18) | Quản lý lịch hẹn | AppointmentCoordinator | H, A, S | — |
+| [2.19](#ra-19) | Quản lý người dùng | UserAccountManager | H, A | — |
+
 ##### Mở từng lát cắt để đối chiếu hình gốc
 
 <a id="ra-1"></a>
@@ -892,7 +966,9 @@ Mỗi hình trong Mục 2 là một lát cắt của cùng 1 mô hình tiến tr
 
 [![Hình 2.1 · Đăng nhập](hinh-kien-truc/ra-1.png)](hinh-kien-truc/ra-1.png)
 
-**Nhìn vào HttpRequestThread.** AuthenticationManager điều phối, AuthenticationProvider kiểm tra tài khoản nội bộ qua UserDB. Cấp phiên cần kết quả ngay. Cảnh báo bảo mật có thể chuyển sau qua worker, để người dùng không phải chờ kênh thư.
+**Phân bổ.** SignInForm có thể mở trong ngữ cảnh người dùng hoặc quản trị. Trong ứng dụng, AuthenticationManager điều phối, AuthenticationProvider xác thực qua UserDB, còn SessionTokenStore quản lý phiên.
+
+**Chỗ phải chờ.** Luồng HTTP cần kết quả kiểm tra mật khẩu, trạng thái khóa và cấp phiên. Khi có nhiều lần đăng nhập sai đồng thời, bộ đếm và trạng thái khóa phải được cập nhật nhất quán. Worker chỉ xử lý cảnh báo bảo mật nếu phát sinh. Mã phiên là tham chiếu để máy chủ tra cứu và thu hồi. API Nhà trường chỉ tham gia đồng bộ học vụ ở UC 2.3.
 
 </details>
 
@@ -903,7 +979,9 @@ Mỗi hình trong Mục 2 là một lát cắt của cùng 1 mô hình tiến tr
 
 [![Hình 2.2 · Tra cứu đề tài](hinh-kien-truc/ra-2.png)](hinh-kien-truc/ra-2.png)
 
-**Đường chính là đọc.** TopicSearchForm gửi điều kiện lọc. TopicCatalogManager đọc danh mục qua kho nội bộ. Chỉ tiêu hiển thị là giá trị tại lúc đọc. Khi đăng ký ở hình sau, máy chủ cần kiểm tra lại.
+**Đọc theo mũi tên.** TopicSearchForm gửi từ khóa và bộ lọc, TopicCatalogManager truy xuất qua Persistence rồi trả danh sách. Luồng HTTP phục vụ truy vấn. Chỉ tiêu hiển thị là giá trị tại thời điểm đọc.
+
+**Vì sao chưa dùng cache?** Phương án cơ sở đọc trực tiếp từ CSDL, nhờ đó giảm việc đồng bộ cache khi đề tài vừa đổi trạng thái. Cần số liệu tải và độ trễ trước khi quyết định thêm cache. Khi gửi đơn, máy chủ kiểm tra lại điều kiện thay vì tin vào số chỗ trên màn hình.
 
 </details>
 
@@ -914,7 +992,9 @@ Mỗi hình trong Mục 2 là một lát cắt của cùng 1 mô hình tiến tr
 
 [![Hình 2.3 · Quản lý hồ sơ cá nhân](hinh-kien-truc/ra-3.png)](hinh-kien-truc/ra-3.png)
 
-**Ba thao tác có ba nhu cầu.** Đọc hồ sơ dùng CSDL nội bộ. Đồng bộ học vụ gọi Nhà trường. Thay CV dùng bộ quét. Khi Nhà trường gián đoạn, chỉ nhánh lấy học vụ mới mất nguồn dữ liệu.
+**Ba đường trong một hình.** StudentProfileManager truy xuất hồ sơ cục bộ qua Persistence, đồng bộ trường học vụ chính thức qua IUniversityDBSystem và xử lý CV qua dịch vụ tệp. Với tải CV, nội dung phải qua kiểm tra định dạng, ngưỡng 5 MB theo thiết kế và kết quả quét trước khi phát hành.
+
+**Chỗ phải chờ.** Luồng HTTP cần kết quả cho thao tác người dùng vừa chọn. Gọi học vụ và quét tệp đều cần giới hạn thời gian chờ. Lỗi nguồn học vụ ảnh hưởng bước đồng bộ, còn dữ liệu hồ sơ cục bộ vẫn có thể được sử dụng theo chính sách.
 
 </details>
 
@@ -925,7 +1005,9 @@ Mỗi hình trong Mục 2 là một lát cắt của cùng 1 mô hình tiến tr
 
 [![Hình 2.4 · Đăng ký đề tài](hinh-kien-truc/ra-4.png)](hinh-kien-truc/ra-4.png)
 
-**Điểm cần chỉ là biên ghi đơn.** TopicRegistrationManager kiểm tra điều kiện đăng ký và lưu ý định của sinh viên. Nếu người dùng gửi lại cùng yêu cầu sau mất phản hồi, phải phân biệt với lần nộp mới. Đơn chờ khác tư cách thành viên đã duyệt.
+**Phân bổ.** TopicRegistrationForm chuyển yêu cầu vào TopicRegistrationManager. Luồng HTTP kiểm tra ca, hồ sơ, tư cách và điều kiện chống gửi trùng rồi lưu đơn ở trạng thái chờ. Sau xác nhận giao dịch, worker có thể phát thông báo từ OutboxEvent.
+
+**Chỗ hay nhầm.** Đơn chờ lưu ý định của sinh viên. Đến UC 2.8 mới quyết định tư cách tham gia và tiêu thụ chỉ tiêu. Số chỗ đã nhìn thấy khi gửi đơn có thể thay đổi trước lúc giảng viên duyệt.
 
 </details>
 
@@ -936,7 +1018,9 @@ Mỗi hình trong Mục 2 là một lát cắt của cùng 1 mô hình tiến tr
 
 [![Hình 2.5 · Nộp báo cáo](hinh-kien-truc/ra-5.png)](hinh-kien-truc/ra-5.png)
 
-**Dừng ở đường sang ClamAVProcess.** Luồng yêu cầu cần kết quả quét để công nhận bài. Sau khi lưu bền vững, worker có thể báo cho người hướng dẫn. Thời điểm xác nhận nộp và thời điểm giảng viên nhận tin có thể khác nhau.
+**Chỗ phải chờ.** ReportTrackingManager dùng đồng hồ máy chủ để phân biệt đúng hạn và trễ hạn. Tệp báo cáo tối đa 50 MB theo thiết kế đi qua FileSecurityAndStorageSystem và ClamAV. Chỉ xác nhận nộp sau khi đủ căn cứ về tệp và dữ liệu nghiệp vụ đã được xác nhận. Worker báo cho người hướng dẫn sau đó.
+
+**Nếu một kho ghi thành công còn kho kia lỗi.** MySQL và kho tệp có vòng đời riêng. Nếu tệp đã ghi mà dữ liệu nghiệp vụ hoàn tác, cơ chế tệp tạm, dọn hoặc đối soát giúp xử lý nội dung mồ côi. [Bảo mật và lưu trữ tệp](#dm-5)
 
 </details>
 
@@ -947,7 +1031,9 @@ Mỗi hình trong Mục 2 là một lát cắt của cùng 1 mô hình tiến tr
 
 [![Hình 2.6 · Khiếu nại điểm](hinh-kien-truc/ra-6.png)](hinh-kien-truc/ra-6.png)
 
-**Tách tiếp nhận và xét đơn.** GradeAppealManager kiểm tra tư cách, hạn và kết quả bị khiếu nại. Minh chứng đi qua quét tệp. Hội đồng xử lý sau khi đơn đã có định danh và trạng thái. Kết nối của sinh viên có thể đóng sau khi nhận biên nhận.
+**Tiếp nhận đơn.** GradeAppealSubmissionForm gọi GradeAppealManager. Luồng HTTP kiểm tra tư cách và cửa sổ 7 ngày làm việc theo quy định của thiết kế. Minh chứng, nếu có, phải qua quét. Khi lưu đơn và dấu vết xong, worker có thể thông báo tiếp nhận.
+
+**Tách hai thời điểm.** Sinh viên nhận biên nhận khi đơn được tiếp nhận. Người có thẩm quyền xem xét ở UC 2.12. Cách tính ngày làm việc cần dùng lịch nghỉ và mốc công bố thống nhất.
 
 </details>
 
@@ -958,7 +1044,9 @@ Mỗi hình trong Mục 2 là một lát cắt của cùng 1 mô hình tiến tr
 
 [![Hình 2.7 · Đề xuất đề tài nghiên cứu](hinh-kien-truc/ra-7.png)](hinh-kien-truc/ra-7.png)
 
-**Xác nhận đề xuất trước, xét duyệt sau.** TopicCatalogManager tạo đề xuất thuộc người hướng dẫn. Nếu có tài liệu thì qua bộ quét. Hội đồng sẽ ra quyết định trong một yêu cầu khác. Hai tác nhân để lại hai dấu vết riêng.
+**Đi từ đề xuất đến thẩm định.** TopicCatalogManager kiểm tra cổng đề xuất, thông tin và chỉ tiêu từ 1 đến 5 sinh viên. Tài liệu hướng dẫn, nếu có, đi qua quét đồng bộ. Đề xuất đã lưu ở trạng thái chờ mới phát sinh thông báo cần thẩm định.
+
+**Vì sao dùng lại TopicCatalogManager?** Tra cứu, đề xuất và cập nhật thông tin đề tài cùng truy cập ngữ cảnh danh mục và vòng đời đề tài. Quyết định xét duyệt thuộc CouncilEvaluationManager ở UC 2.10.
 
 </details>
 
@@ -969,7 +1057,9 @@ Mỗi hình trong Mục 2 là một lát cắt của cùng 1 mô hình tiến tr
 
 [![Hình 2.8 · Phê duyệt sinh viên](hinh-kien-truc/ra-8.png)](hinh-kien-truc/ra-8.png)
 
-**Tìm tài nguyên chung giữa hai yêu cầu.** Hai lượt duyệt khác nhau có thể được gửi gần như cùng lúc. Hai đơn khác nhau vẫn tranh cùng chỉ tiêu. TopicRegistrationManager cần đọc lại dưới khóa trước khi xác nhận. Thông báo đến sau quyết định. [DM 2.4.3c](#dm-15)
+**Tài nguyên tranh chấp.** ApplicantApprovalForm gửi quyết định đến TopicRegistrationManager. Luồng HTTP đọc chỉ tiêu hiện hành dưới khóa, cập nhật đơn, ghi StudentPeriodMembership và xử lý các đơn liên quan theo quy tắc. Worker chuyển kết quả sau xác nhận giao dịch.
+
+**Ví dụ 4/5.** Hai lượt duyệt đều muốn dùng suất thứ năm. Người vào sau đọc lại 5/5 dưới khóa và dừng. Với hai đề tài cùng nhận một sinh viên, ràng buộc duy nhất theo sinh viên–đợt bảo vệ một điều kiện khác. [Hình giao dịch xét duyệt](#dm-15)
 
 </details>
 
@@ -980,7 +1070,9 @@ Mỗi hình trong Mục 2 là một lát cắt của cùng 1 mô hình tiến tr
 
 [![Hình 2.9 · Theo dõi báo cáo](hinh-kien-truc/ra-9.png)](hinh-kien-truc/ra-9.png)
 
-**Đọc danh sách, lấy tệp và chấm là ba lượt xử lý.** ReportTrackingManager dùng siêu dữ liệu để dựng danh sách. Khi lấy nội dung cần kiểm tra quyền đối với tệp và báo cáo. Khi ghi điểm quá trình, cần kiểm tra bài và đề tài vẫn ở trạng thái được chấm.
+**Ba thao tác của ReportTrackingManager.** Xem danh sách cần bản ghi và siêu dữ liệu. Tải tệp cần kiểm tra quyền trên báo cáo và liên kết với tệp. Ghi nhận xét, điểm quá trình cần kiểm tra thời điểm và trạng thái, rồi ghi dấu vết khi cập nhật theo thiết kế.
+
+**Chỗ cần chỉ trên hình.** FileSecurityAndStorageSystem cung cấp tệp qua đường có kiểm soát. ClamAV tham gia lúc tệp được tải lên. Worker có thể chuyển thông báo nhắc nộp hoặc kết quả khi nghiệp vụ phát sinh.
 
 </details>
 
@@ -991,7 +1083,9 @@ Mỗi hình trong Mục 2 là một lát cắt của cùng 1 mô hình tiến tr
 
 [![Hình 2.10 · Phê duyệt đề tài](hinh-kien-truc/ra-10.png)](hinh-kien-truc/ra-10.png)
 
-**Đối tượng được duyệt là đề tài.** CouncilEvaluationManager xác minh tư cách và trạng thái đang chờ. Trang mở từ trước có thể còn nút duyệt. Quyết định phải dựa dữ liệu hiện hành, sau đó mới báo cho người đề xuất.
+**Đối tượng được xét là đề tài.** TopicApprovalForm đưa quyết định qua CouncilEvaluationManager. Luồng HTTP xác minh người duyệt và trạng thái đang chờ, cập nhật trạng thái và bảo vệ trường cốt lõi sau khi duyệt. Worker báo kết quả sau commit.
+
+**Tình huống bảo vệ.** Hai người đang mở cùng đề xuất. Để xử lý quyết định đến sau, thiết kế cần kiểm tra lại chuyển trạng thái hợp lệ trong giao dịch. Màn hình mở từ trước có thể còn thấy thao tác duyệt.
 
 </details>
 
@@ -1002,7 +1096,9 @@ Mỗi hình trong Mục 2 là một lát cắt của cùng 1 mô hình tiến tr
 
 [![Hình 2.11 · Đánh giá đề tài](hinh-kien-truc/ra-11.png)](hinh-kien-truc/ra-11.png)
 
-**Mỗi thành viên có một phiếu trong phạm vi phân công.** Nhiều luồng HTTP có thể cùng xử lý. Điểm điều phối lượt chấm bảo vệ việc tổng hợp đủ phiếu. Phiên bản phiếu bảo vệ trường hợp hai cửa sổ sửa cùng một bản. [DM 2.4.3d](#dm-16)
+**Đối tượng tranh chấp là lượt chấm.** DefenseEvaluationForm gửi phiếu qua CouncilEvaluationManager. Thành viên có phiếu riêng theo phân công. Luồng HTTP lưu phiếu, kiểm tra phiên bản khi sửa, rồi đọc tập phiếu của đúng lượt dưới giao thức khóa. Hệ thống chỉ tổng hợp khi đủ tất cả thành viên được phân công đã chấm.
+
+**Ví dụ A, B, C.** A đã nộp. B và C nộp gần như đồng thời. Người lấy khóa lượt chấm sau thấy phiếu vừa được xác nhận, đếm đủ và tổng hợp. Worker chỉ tham gia nếu có thông báo nên không quyết định việc tổng hợp. [Hình giao dịch chấm nghiệm thu](#dm-16)
 
 </details>
 
@@ -1013,7 +1109,9 @@ Mỗi hình trong Mục 2 là một lát cắt của cùng 1 mô hình tiến tr
 
 [![Hình 2.12 · Phúc khảo](hinh-kien-truc/ra-12.png)](hinh-kien-truc/ra-12.png)
 
-**Theo phạm vi đơn phúc khảo.** GradeAppealManager làm việc với đơn và các phiếu của vòng xét lại. Cùng một đề tài có thể có điểm gốc và điểm xét lại. Dữ liệu cần giữ đủ hai căn cứ để giải trình.
+**Giữ phạm vi xét lại.** AppealResolutionForm gọi GradeAppealManager. Luồng HTTP kiểm tra quyền, căn cứ và dữ liệu của đúng đơn rồi lưu kết quả và dấu vết cùng giao dịch. Worker thông báo cho sinh viên sau commit.
+
+**Chỗ hay nhầm.** Cùng một đề tài có thể có phiếu gốc và phiếu xét lại. Mô hình cần bảo toàn căn cứ của từng vòng. Admin tra cứu nhật ký qua bản trả về đã che giá trị điểm theo chính sách.
 
 </details>
 
@@ -1024,7 +1122,9 @@ Mỗi hình trong Mục 2 là một lát cắt của cùng 1 mô hình tiến tr
 
 [![Hình 2.13 · Lên lịch trình các đợt NCKH](hinh-kien-truc/ra-13.png)](hinh-kien-truc/ra-13.png)
 
-**Hai thời điểm thực thi.** HttpRequestThread phục vụ lúc công bố kế hoạch đợt. TaskSchedulerThread và worker phục vụ lúc mốc đến hạn. Nếu mốc đã đổi, việc cũ cần được đối chiếu trước khi mở hoặc đóng giai đoạn.
+**Hai thời điểm.** ScheduleAndCouncilManager kiểm tra thứ tự các mốc rồi lưu ResearchPeriod và các ScheduledJob cần thiết. Lúc đến hạn, scheduler phát hiện công việc và worker áp dụng chuyển trạng thái còn hợp lệ.
+
+**Ví dụ cổng đóng lúc 17:00.** Nếu worker chưa kịp đổi OPEN thành CLOSED tới 17:00:30, yêu cầu đến lúc 17:00:10 vẫn phải được kiểm tra theo đồng hồ máy chủ và bị từ chối nếu đã quá hạn. Job cập nhật trạng thái kết hợp với kiểm tra thời hạn tại bước nghiệp vụ.
 
 </details>
 
@@ -1035,7 +1135,9 @@ Mỗi hình trong Mục 2 là một lát cắt của cùng 1 mô hình tiến tr
 
 [![Hình 2.14 · Phân công hội đồng](hinh-kien-truc/ra-14.png)](hinh-kien-truc/ra-14.png)
 
-**Phân công tạo căn cứ chấm.** ScheduleAndCouncilManager xác định thành viên, đề tài và loại hội đồng. Vai trò hội đồng cho biết nhóm chức năng. Phân công cho biết đề tài nào thuộc phạm vi của người đó.
+**Vai trò và phân công.** CouncilAssignmentForm gửi người được đề nghị, đề tài và loại hội đồng. ScheduleAndCouncilManager kiểm tra quyền và xung đột lợi ích theo quy tắc của vòng trước khi lưu CouncilAssignment. Worker có thể gửi lời mời sau commit.
+
+**Chỗ hay nhầm.** Vai trò cho biết nhóm chức năng có thể dùng. Phân công giới hạn đề tài và vòng chấm của từng người. Vai trò trưởng khoa được kiểm tra trong ApplicationServerProcess.
 
 </details>
 
@@ -1046,7 +1148,9 @@ Mỗi hình trong Mục 2 là một lát cắt của cùng 1 mô hình tiến tr
 
 [![Hình 2.15 · Quản lý ca đăng ký](hinh-kien-truc/ra-15.png)](hinh-kien-truc/ra-15.png)
 
-**Đọc đường quản trị rồi đường theo lịch.** Lượt đầu đặt hoặc đổi thời gian ca. Lượt nền thực thi mở hoặc đóng. Khi đóng, chốt danh sách và lưu nhiệm vụ chuyển Khoa. Worker gửi sang Khoa sau xác nhận. [DA 2.2.3.2](#da-6)
+**Đường từ thao tác đến lịch.** RegistrationShiftManagementForm chạy ở ngữ cảnh quản trị. RegistrationShiftManager quản lý tạo, đổi hoặc hủy ca và việc theo lịch. Đến hạn, scheduler kích hoạt worker. Worker kiểm tra lại hiệu lực rồi đóng ca, chốt danh sách và lưu FacultySyncTask trong cùng giao dịch.
+
+**Đường ra hệ thống Khoa.** Khi đóng ca, lời gọi qua IFacultyManagementSystem ghi tác vụ chuyển dữ liệu. Sau commit, FacultySyncWorker nhận tác vụ và gửi bản chụp. Cuộc gọi REST diễn ra ngoài khóa nghiệp vụ. Nếu phía Khoa đã xử lý và phản hồi mất, lần thử lại dùng nguyên payload và khóa nhận diện. Mục tiêu 5 phút cần được kiểm thử theo điều kiện kết nối của thiết kế. [Minh họa biên mạng](#da-6)
 
 </details>
 
@@ -1057,7 +1161,9 @@ Mỗi hình trong Mục 2 là một lát cắt của cùng 1 mô hình tiến tr
 
 [![Hình 2.16 · Đặt lịch hẹn](hinh-kien-truc/ra-16.png)](hinh-kien-truc/ra-16.png)
 
-**Kết quả ban đầu là yêu cầu chờ.** AppointmentCoordinator kiểm tra quan hệ hướng dẫn và khoảng giờ. Xem khung rảnh trước đó chưa giữ được chỗ. Giảng viên sẽ phản hồi ở ca sử dụng kế tiếp.
+**Yêu cầu chờ.** AppointmentBookingForm chuyển đề nghị đến AppointmentCoordinator. Luồng HTTP kiểm tra quan hệ hướng dẫn, thời gian và dữ liệu rồi lưu Appointment ở trạng thái PENDING. Worker chuyển lời mời để giảng viên phản hồi.
+
+**Chỗ hay nhầm.** Xem giờ rảnh và gửi đề nghị chưa xác nhận giữ chỗ. Lịch nhắc chỉ được lập khi có trạng thái thích hợp ở UC 2.18.
 
 </details>
 
@@ -1068,7 +1174,9 @@ Mỗi hình trong Mục 2 là một lát cắt của cùng 1 mô hình tiến tr
 
 [![Hình 2.17 · Quản lý đề tài hướng dẫn](hinh-kien-truc/ra-17.png)](hinh-kien-truc/ra-17.png)
 
-**Người sửa phải còn quyền trên đề tài.** TopicCatalogManager kiểm tra người hướng dẫn và trạng thái trước khi cập nhật. Nếu đề tài vừa được duyệt, một số trường cốt lõi có thể đã khóa dù màn hình cũ vẫn mở.
+**Kiểm tra khi lưu.** TopicSupervisionForm chuyển cập nhật đến TopicCatalogManager. Luồng HTTP đọc lại quyền hướng dẫn và trạng thái đề tài trước khi chấp nhận thay đổi. Trường cốt lõi đã khóa cần được bảo vệ dù trang sửa được mở từ trước.
+
+**Nếu thay tài liệu.** Dịch vụ tệp quét nội dung đồng bộ trước khi công nhận. Việc đối soát tệp mồ côi là khả năng kỹ thuật dùng chung khi cần, có thể nằm ngoài lát cắt quản lý đề tài.
 
 </details>
 
@@ -1079,7 +1187,9 @@ Mỗi hình trong Mục 2 là một lát cắt của cùng 1 mô hình tiến tr
 
 [![Hình 2.18 · Quản lý lịch hẹn](hinh-kien-truc/ra-18.png)](hinh-kien-truc/ra-18.png)
 
-**Một quyết định lúc này, một lời nhắc về sau.** Xác nhận lịch có thể tạo việc nhắc. Khi hủy hoặc đổi giờ, worker cần đọc lại trạng thái và phiên bản sát thời điểm gửi. Nếu đã gửi, việc thay đổi lịch có thể cần thông báo tiếp theo.
+**Từ phản hồi đến việc nhắc.** AppointmentManagementForm gọi AppointmentCoordinator để xác nhận, từ chối hoặc quản lý lịch. Khi xác nhận hẹn 14:00, thiết kế có thể lập nhắc 13:30. Scheduler phát hiện đến hạn và worker kiểm tra trạng thái cùng phiên bản hiện hành.
+
+**Khi hẹn bị hủy hoặc đổi giờ.** Job cũ có thể đã được nhận. Phải kiểm tra lại sát thời điểm áp dụng để bỏ việc sai phiên bản. Thông báo đã rời hệ thống có thể cần đính chính bằng một thông báo mới.
 
 </details>
 
@@ -1090,9 +1200,13 @@ Mỗi hình trong Mục 2 là một lát cắt của cùng 1 mô hình tiến tr
 
 [![Hình 2.19 · Quản lý người dùng](hinh-kien-truc/ra-19.png)](hinh-kien-truc/ra-19.png)
 
-**Thay quyền phải tác động đến phiên đang mở.** UserAccountManager quản lý khóa và vai trò. Sau khi thay đổi bền vững, phiên liên quan cần bị thu hồi hoặc kiểm tra lại. Nhật ký giữ rõ người quản trị thao tác và tài khoản đích.
+**Từ tài khoản đến phiên.** UserAccountManagementForm chạy ở ngữ cảnh quản trị. UserAccountManager xác minh quyền, cập nhật Account, Role hoặc AccountRole và ghi dấu vết. Khi thay đổi đã xác nhận, phải thu hồi phiên liên quan và đóng kênh SSE không còn hiệu lực. Worker xử lý thông báo khi nghiệp vụ yêu cầu.
+
+**Tình huống bảo vệ.** Phiên của thành viên hội đồng vừa bị thu hồi. Yêu cầu tiếp theo phải dựa trên quyền hiện hành. Với thao tác nhạy cảm đang xử lý, cần xác định ranh giới hiệu lực của lần kiểm tra quyền và lần ghi để tránh tiếp tục dựa vào quyền cũ.
 
 </details>
+
+<a id="ra-vong-doi"></a>
 
 ### 3.3. Giải thích các biểu đồ tổng hợp, vòng đời và bảng ánh xạ trong RA
 
@@ -1102,7 +1216,7 @@ Mỗi hình trong Mục 2 là một lát cắt của cùng 1 mô hình tiến tr
 
 [![Hình 3.1.1 · Tổng quan tiến trình và luồng](hinh-kien-truc/ra-20.png)](hinh-kien-truc/ra-20.png)
 
-giống hệt DM Hình 4.1, tổng hợp 6 tiến trình, 3 nhóm luồng, lực lượng `1 -> 1..*` / `1 -> 0..*` và mũi tên `TaskSchedulerThread --dispatches--> AsyncWorkerThread`.
+Hình tổng hợp sáu loại tiến trình và ba nhóm luồng. Đọc từ ApplicationServerProcess đến HttpRequestThread, TaskSchedulerThread và AsyncWorkerThread. Cạnh dispatches cho biết scheduler giao việc cho worker. Khi tổng hợp các lát cắt, những ca dùng cùng một đơn vị thực thi được quy về cùng vai trò trên hình. [Khung nhìn tiến trình trong DM](#dm-31)
 
 <a id="ra-21"></a>
 
@@ -1110,7 +1224,66 @@ giống hệt DM Hình 4.1, tổng hợp 6 tiến trình, 3 nhóm luồng, lực
 
 [![Hình 3.1.2 · Phân bổ các phần tử thiết kế tiêu biểu](hinh-kien-truc/ra-21.png)](hinh-kien-truc/ra-21.png)
 
-minh họa đại diện cách phân bổ bằng Composition: `ClientBrowserProcess` (`1 ◆-- 0..*` `TopicSearchForm`), `AdminBrowserProcess` (`1 ◆-- 0..*` `UserAccountManagementForm`), `ApplicationServerProcess` chứa cả Manager (`TopicCatalogManager`, `UserAccountManager`) lẫn Subsystem (`NotificationSystem`, `BackgroundJobSchedulerSystem`).
+Hình minh họa cách phân bổ thể hiện bằng Composition. `ClientBrowserProcess` (`1 ◆-- 0..*` `TopicSearchForm`), `AdminBrowserProcess` (`1 ◆-- 0..*` `UserAccountManagementForm`), `ApplicationServerProcess` chứa cả Manager (`TopicCatalogManager`, `UserAccountManager`) lẫn Subsystem (`NotificationSystem`, `BackgroundJobSchedulerSystem`).
+
+#### Ánh xạ các phần tử vào nhóm luồng
+
+Mười một lớp điều phối chạy trong tiến trình ứng dụng, được luồng HTTP gọi cho thao tác trực tiếp. Nếu lớp dùng thể hiện chia sẻ, dữ liệu riêng từng yêu cầu cần nằm trong ngữ cảnh phù hợp. Luồng nền gọi dịch vụ nghiệp vụ theo loại việc đã nhận.
+
+<details>
+<summary>Phân bổ sáu hệ thống con, thành phần kỹ thuật và thực thể miền</summary>
+
+**Hệ thống con**
+
+| Subsystem | Luồng tham gia | Giải thích |
+| --- | --- | --- |
+| UniversityDBSystem | HTTP | Truy xuất học vụ chính thức |
+| FileSecurityAndStorageSystem | HTTP; đối soát nền khi cần | Quét/lưu tệp; xử lý tệp mồ côi |
+| NotificationSystem | HTTP, Worker | Tạo sự kiện, gửi thông báo |
+| FacultyManagementSystem | HTTP, Worker | Quản lý và thực thi đồng bộ |
+| AuditLogSystem | HTTP, Worker | Ghi audit từ request và tác vụ nền |
+| BackgroundJobSchedulerSystem | HTTP, Scheduler, Worker | Đăng ký, phát hiện, thực thi/phục hồi job |
+
+**Thành phần kỹ thuật**
+
+| Phần tử kỹ thuật | Ngữ cảnh sử dụng |
+| --- | --- |
+| DBManager và các lớp DB; JPA, Hibernate, JDBC | Các nhóm luồng truy cập Persistence; context phù hợp từng transaction |
+| SecurityFilterChain, AuthenticationProvider, UserDetailsService, Method Security, SecurityContextHolder | HTTP thread, theo request |
+| SessionTokenStore | Quản lý phiên dùng chung trong ứng dụng |
+| OutboxEvent, FacultySyncTask | HTTP/Worker; bản ghi MySQL bền vững |
+| ScheduledJob | HTTP/Scheduler/Worker; bản ghi MySQL bền vững |
+| Spring TaskScheduler | Scheduler |
+| ScheduledJobHandler, NotificationWorker, FacultySyncWorker | Worker |
+| SSE Publisher; JavaMailSender; RestClient | SSE bất đồng bộ; Email ở Worker; RestClient ở HTTP/Worker |
+
+**Thực thể miền**
+
+| Nhóm entity | Luồng sử dụng |
+| --- | --- |
+| Role, AccountRole, StudentProfile, CouncilAssignment, EvaluationRecord | HTTP |
+| Account, ResearchPeriod, RegistrationShift, ResearchTopic, TopicRegistration, ProgressReport, Appointment, Notification, NotificationRecipient, AuditLog | HTTP, Worker |
+| StudentPeriodMembership, GradeAppeal, AttachmentMetadata | HTTP; Worker khi nghiệp vụ/đối soát cần |
+| SystemConfig, SystemErrorReport | HTTP, Scheduler, Worker theo trách nhiệm |
+
+Một thực thể thuộc mô hình ứng dụng. Bản ghi bền vững nằm ở MySQL. Các giao dịch có thể nạp những thể hiện khác nhau của cùng một bản ghi. Persistence Context đang hoạt động phải gắn với ngữ cảnh làm việc phù hợp của từng giao dịch.
+
+</details>
+
+#### Khi nào các đơn vị được tạo, khi nào kết thúc?
+
+| Đơn vị | Tạo/kích hoạt | Kết thúc |
+| --- | --- | --- |
+| Browser context | Mở ngữ cảnh Web | Đóng ngữ cảnh; logout chỉ thu hồi phiên |
+| MySQLServerProcess | Runtime khởi động, kiểm tra ready | Dừng dịch vụ/sự cố |
+| ClamAVProcess | Runtime khởi động clamd, kiểm tra ready | Dừng dịch vụ/sự cố |
+| ApplicationServerProcess | Runtime khởi chạy JVM/Spring Boot | Shutdown hoặc crash |
+| HttpRequestThread | Pool khởi tạo/theo nhu cầu | Pool thu hồi hoặc shutdown |
+| TaskSchedulerThread | Scheduler khởi tạo/theo nhu cầu | Dừng scheduler |
+| AsyncWorkerThread | Worker pool khởi tạo/theo nhu cầu | Pool thu hồi hoặc shutdown |
+| BackupProcess | Lịch độc lập kích hoạt script | Hoàn thành hoặc lỗi |
+
+Phiên đăng nhập, trang đang mở, lượt xử lý HTTP, công việc nền và tiến trình có tuổi thọ khác nhau. Một người có thể đăng xuất trong khi trang còn mở. Luồng HTTP phục vụ xong yêu cầu có thể tiếp tục xử lý yêu cầu của người khác. Ứng dụng có thể dừng trong khi một bản ghi công việc vẫn tồn tại.
 
 <a id="ra-22"></a>
 
@@ -1138,15 +1311,327 @@ Khi người dùng mở Web -&gt; tạo ngữ cảnh trình duyệt -&gt; gửi 
 
 - **Mục 3.3.5 (Dừng có kiểm soát và phục hồi sau sự cố):** Graceful shutdown ngừng nhận request/job mới, đợi tác vụ đang chạy trong giới hạn cấu hình rồi mới đóng pool và JVM. Khi crash đột ngột rồi khởi động lại (sau khi tiến trình JVM cũ đã dừng hẳn), cơ chế phục hồi khởi động đồng bộ đặt lại các bản ghi `RUNNING` dở dang hoặc `PENDING` quá hạn của cả 3 bảng kỹ thuật (`ScheduledJob` qua `executeFallbackRecovery()`, `OutboxEvent` của `NotificationSystem`, `FacultySyncTask` của `FacultyManagementSystem`). *Lưu ý phản biện:* cơ chế lease có thời hạn chỉ cần bổ sung nếu mở rộng sang nhiều instance JVM hoặc muốn tự thu hồi worker bị treo trong lúc JVM vẫn sống.
 
+##### Ba đầu mối phục hồi sau khi khởi động lại
+
+| Công việc | Phục hồi bởi |
+| --- | --- |
+| ScheduledJob | BackgroundJobSchedulerSystem.executeFallbackRecovery() |
+| OutboxEvent | NotificationSystem |
+| FacultySyncTask | FacultyManagementSystem |
+
+**Tình huống hai worker cùng nhìn thấy job.** Cả hai có thể đọc thấy trạng thái PENDING. Chỉ worker đổi trạng thái sang RUNNING thành công theo điều kiện của lần nhận mới được xử lý. Nhận việc và xác nhận lịch còn hiệu lực là hai bước. Ví dụ khi đóng ca, worker cần đọc lại trạng thái và phiên bản lịch dưới khóa của ca trong cùng giao dịch cập nhật. Nếu ca đã đổi giờ, worker bỏ qua công việc cũ. [Cơ chế chạy ngầm](#dm-20)
+
+**Tình huống worker bị gián đoạn.** Khi chỉ có một JVM và JVM cũ đã dừng hẳn, ứng dụng mới có thể phục hồi bản ghi dở. Nếu nhiều JVM chạy cùng lúc, một phiên bản mới khởi động có thể nhầm công việc của phiên bản còn sống là việc dở. Khi đó cần cơ chế quyền giữ việc có thời hạn, tín hiệu duy trì hoặc cơ chế điều phối tương đương. Trường hợp worker treo trong JVM còn sống cũng cần cách phát hiện và thu hồi.
+
 <a id="ra-25"></a>
 
 #### Hình 3.3.6 · Vòng đời tác vụ sao lưu
 
 [![Hình 3.3.6 · Vòng đời tác vụ sao lưu](hinh-kien-truc/ra-25.png)](hinh-kien-truc/ra-25.png)
 
-Lịch sao lưu độc lập kích hoạt `startBackup(type)` tạo một lượt `BackupProcess` hữu hạn -&gt; nhánh `alt` đọc MySQL/binlog hoặc đọc `File Storage` -&gt; ghi vào `Backup Storage` -&gt; nhánh `alt` báo hoàn thành hoặc báo lỗi rồi kết thúc tiến trình. Không cần dừng `ApplicationServerProcess` vì dùng sao lưu nhất quán (`--single-transaction`).
+Lịch sao lưu độc lập kích hoạt `startBackup(type)` tạo một lượt `BackupProcess` hữu hạn -&gt; nhánh `alt` đọc MySQL/binlog hoặc đọc `File Storage` -&gt; ghi vào `Backup Storage` -&gt; nhánh `alt` báo hoàn thành hoặc báo lỗi rồi kết thúc tiến trình. Một công cụ sao lưu nhất quán có thể chạy khi ứng dụng đang phục vụ. Mục tiêu theo lịch thiết kế gồm sao lưu toàn phần CSDL lúc 02:00 mỗi ngày, chuyển binary log với chu kỳ tối đa 15 phút và sao lưu tệp với chu kỳ tối đa 24 giờ. Cần kiểm tra khả năng đọc bản sao, đo thời gian đưa nghiệp vụ trở lại hoạt động và đối soát các tham chiếu từ CSDL tới tệp. [Mục tiêu phục hồi của kiến trúc phân tán](#da)
 
 - **Bảng 3.2.1, 3.2.2, 3.3 và 3.4:** chốt ánh xạ đầy đủ từ phần tử thiết kế và phần tử kỹ thuật sang tiến trình/luồng và cấu trúc cài đặt (`NCKH-Backend.jar`, embedded Tomcat cho `HttpRequestThread`, Spring `TaskScheduler`, `ThreadPoolTaskExecutor`, MySQL InnoDB, `clamd`, script sao lưu).
+
+<a id="ra-cai-dat"></a>
+
+### 3.4. Ánh xạ sang cấu trúc cài đặt
+
+Bảng 3.4 của tài liệu RA v2.0 chỉ ra một phương án hiện thực cho mỗi vai trò. Khi trình bày, lần theo chuỗi từ đơn vị thực thi đến tài nguyên mà đơn vị đó sử dụng.
+
+| Đơn vị thực thi | Hiện thực dự kiến |
+| --- | --- |
+| ClientBrowserProcess / AdminBrowserProcess | Ngữ cảnh Web Browser, HTML5/CSS3/JavaScript; tài nguyên tĩnh đóng gói trong NCKH-Backend.jar |
+| ApplicationServerProcess | Một JVM Spring Boot, NCKH-Backend.jar |
+| HttpRequestThread | Servlet thread pool, ví dụ embedded Tomcat nếu dùng Spring MVC |
+| TaskSchedulerThread | Spring TaskScheduler, pool giới hạn |
+| AsyncWorkerThread | TaskExecutor / ThreadPoolTaskExecutor; công việc bền vững tại MySQL |
+| MySQLServerProcess | MySQL InnoDB; JPA/Hibernate/JDBC |
+| ClamAVProcess | Dịch vụ clamd được FileSecurityAndStorageSystem gọi |
+| BackupProcess | Công cụ/script độc lập được kích hoạt theo lịch |
+
+**Cách đọc nhãn JDBC.** JDBC là API truy cập CSDL. Trên sơ đồ, nhãn này rút gọn đường gọi từ lớp Persistence qua Hibernate, DataSource và driver đến MySQL. Connector/J dùng giao thức MySQL trên kết nối mạng. Vị trí các tiến trình và đường truyền vật lý được trình bày ở [Phần 4. Kiến trúc phân tán](#da).
+
+<a id="ra-tuong-tranh"></a>
+
+### 3.5. Tương tranh, khóa và bảo vệ dữ liệu
+
+**Tương tranh** xảy ra khi nhiều yêu cầu cùng tiến triển trong một khoảng thời gian và có thể xen kẽ. **Song song** xảy ra khi các yêu cầu thực sự chạy cùng lúc trên các đơn vị xử lý khác nhau. Hai lượt duyệt vẫn có thể tranh chỗ ngay cả khi CPU luân phiên chạy từng luồng.
+
+| Cơ chế | Câu hỏi cần trả lời | Ví dụ |
+| --- | --- | --- |
+| **Giao dịch** | Các thay đổi nào cùng xác nhận hoặc cùng hoàn tác? | Khi duyệt, cập nhật đơn và tư cách thành viên cùng với audit và bản ghi công việc nếu nghiệp vụ yêu cầu. |
+| **Khóa bi quan** | Hai quyết định xung đột phải chờ nhau ở đâu? | Hai lượt duyệt vào cùng một đề tài phải phối hợp trên tài nguyên đại diện cho chỉ tiêu. |
+| **Đọc hiện hành** | Sau khi chờ khóa, quyết định dùng dữ liệu nào? | Đọc lại số thành viên đã được nhận hoặc các phiếu của đúng lượt chấm ở thời điểm ra quyết định. |
+| **Ràng buộc duy nhất** | Dữ liệu nào phải bị CSDL từ chối nếu bị ghi trùng? | Một sinh viên chỉ có một tư cách thành viên trong cùng đợt qua ràng buộc trên StudentPeriodMembership. |
+| **Kiểm tra phiên bản** | Bản sửa hoặc công việc còn dựa trên phiên bản hợp lệ không? | Sửa phiếu dựa trên phiên bản cũ gây xung đột. Job có phiên bản lịch cũ được bỏ qua. |
+
+#### Ví dụ hai lượt duyệt tranh suất cuối
+
+| Bước | Không khóa | Có khóa điều phối |
+| --- | --- | --- |
+| 1 | A đọc 4/5 | A khóa dòng, đọc 4/5 |
+| 2 | B đọc 4/5 | B chờ khóa |
+| 3 | A nhận sinh viên A, commit | A nhận sinh viên A, commit |
+| 4 | B nhận sinh viên B, commit | B đọc hiện hành 5/5, từ chối |
+| Kết quả | Có thể thành 6/5 | Duy trì 5/5 |
+
+Hai đề tài khác nhau vẫn có thể duyệt cùng sinh viên, nên cần bảo vệ cả cặp **sinh viên–đợt**. Với các thao tác lấy nhiều khóa, dùng chung thứ tự được chốt trong DM, theo tài khoản sinh viên rồi tới đề tài đối với luồng xét duyệt. Thứ tự nhất quán giúp giảm nguy cơ chờ vòng. Nếu bế tắc xảy ra, việc thử lại cần một giao dịch mới với số lần giới hạn. [Hình DM 2.4.3c](#dm-15)
+
+#### Vì sao cần đọc hiện hành trong InnoDB?
+
+Ở mức cô lập REPEATABLE READ, các lần đọc nhất quán thông thường có thể tiếp tục dùng ảnh chụp do lần đọc nhất quán đầu tiên thiết lập. Giả sử B đã đọc 4/5. A phê duyệt một người và xác nhận. Nếu B tiếp tục lấy số thành viên từ ảnh chụp cũ sau khi chờ, quyết định vẫn có thể dựa trên 4/5. Thiết kế cần bảo đảm phép đọc dùng để xét điều kiện quan sát được trạng thái hiện hành dưới khóa phù hợp. Lấy khóa trên một bản ghi điều phối vẫn cần đi kèm việc đọc đúng dữ liệu, vì thực thể đã nạp trong Persistence Context có thể mang giá trị cũ. [Mức cô lập giao dịch của MySQL InnoDB](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html)
+
+**Liên hệ UC 2.11.** Hội đồng có A, B, C và A đã chấm. Nếu cả B và C đều đếm từ dữ liệu còn thiếu phiếu của người kia, cả hai có thể bỏ qua tổng hợp. Khóa theo lượt chấm và đọc lại tập phiếu giúp người vào sau thấy đủ ba thành viên và chốt kết quả. Kiểm tra phiên bản phiếu giải quyết trường hợp khác là hai tab sửa cùng một phiếu. [Hình DM 2.4.3d](#dm-16)
+
+<a id="ra-bat-dong-bo"></a>
+
+### 3.6. Công việc bất đồng bộ bền vững và khôi phục
+
+| Bản ghi | Mục đích | Nguồn kích hoạt |
+| --- | --- | --- |
+| OutboxEvent | Phân phối thông báo/sự kiện sau commit | Giao dịch nghiệp vụ |
+| ScheduledJob | Mở/đóng cổng, đóng ca, nhắc hẹn | Mốc thời gian đã lưu |
+| FacultySyncTask | Đồng bộ payload đã chốt với Khoa | Giao dịch đóng ca |
+
+**Transactional Outbox.** Giả sử hệ thống gửi email “đã trúng tuyển” trước khi giao dịch duyệt được xác nhận. Nếu giao dịch hoàn tác, người nhận đã thấy kết quả sai. Nếu giao dịch xác nhận trước rồi mới ghi việc cần gửi, sự cố giữa hai bước có thể làm mất thông báo. Thiết kế ghi kết quả và OutboxEvent trong cùng giao dịch. Worker lấy sự kiện đã xác nhận, gửi và ghi kết quả hoặc lịch thử lại. [Khung nhìn động gửi thông báo](#dm-18)
+
+**Executor và độ bền giải quyết hai việc khác nhau.** Executor cấp luồng để chạy công việc. Bản ghi trong MySQL giữ ý định qua lần dừng ứng dụng. Chuyển thao tác sang luồng khác bằng cơ chế bất đồng bộ chỉ giải quyết việc thực thi. Khi khởi động lại, worker cần bản ghi đang chờ hoặc bị gián đoạn để biết còn việc nào phải làm. [Tài liệu lập lịch và thực thi của Spring Framework](https://docs.spring.io/spring-framework/reference/integration/scheduling.html)
+
+**Thử lại sau kết quả chưa rõ.** Khoa đã nhận và áp dụng dữ liệu cho một ca nhưng kết nối hết thời gian chờ trước khi worker nhận phản hồi. Lần thử lại dùng cùng payload và cùng mã chống trùng. Để có một tác động nghiệp vụ ở đích, hai phía cần cùng thực thi quy ước chống lặp. Nếu một worker dừng sau khi gửi và trước khi ghi kết quả, lần phục hồi vẫn có thể gửi lại. [Đồng bộ sang Khoa sau khi đóng ca](#da-6)
+
+**SSE và phiên.** SSE đẩy thông báo từ máy chủ đến trình duyệt qua kết nối kéo dài. Các thao tác từ người dùng vẫn dùng HTTP request. Với cơ chế phục vụ bất đồng bộ phù hợp, mỗi kết nối SSE có thể được duy trì mà không giữ riêng một luồng yêu cầu cho toàn bộ tuổi thọ kết nối. Máy chủ vẫn phải quản lý kết nối, phát sự kiện và dọn khi hết hạn. Khi phiên bị thu hồi, cần vô hiệu hóa hoặc đóng kết nối đang mở. Sau gián đoạn, đường truy vấn bù giúp trình duyệt lấy các thông báo đã lưu. [Phân phối thông báo và phục hồi kết nối](#da-7)
+
+<a id="ra-on-tap"></a>
+
+### 3.7. Ôn tập và phản biện kiến trúc thực thi
+
+#### Trọng tâm cần chỉ trên sơ đồ
+
+| Trọng tâm | Mức ưu tiên | Điểm phải nói được |
+| --- | --- | --- |
+| Hình 3.1.1, process/thread/subsystem | Rất cao | 6 loại process, 3 loại thread, một JVM |
+| Inside-Out và Outside-In | Cao | Lý do nhóm phần tử và phân luồng |
+| UC 2.8, 2.11 | Rất cao | Locking, current read, unique, version, tổng hợp điểm |
+| UC 2.13, 2.18 | Cao | Scheduler, kiểm tra thời gian, nhắc trước 30 phút |
+| UC 2.15 | Rất cao | Đóng ca/chốt dữ liệu/tạo task cùng transaction, API Khoa sau commit |
+| Outbox, idempotency | Rất cao | Durability, retry, giới hạn exactly-once |
+| Mục 3.3 | Rất cao | Khởi tạo, request, job, shutdown, recovery, backup |
+| Mục 3.4 | Cao | Ánh xạ Spring Boot, Tomcat, TaskScheduler, TaskExecutor, MySQL, clamd |
+| CRUD thông thường | Trung bình | Giải thích lát cắt và trách nhiệm Manager |
+
+**Trình bày khoảng một phút.**
+
+> Nhóm dùng Inside-Out để đặt các phần tử cộng tác chặt chẽ vào cùng tiến trình ứng dụng. Từ Outside-In, nhóm nhận diện ba nguồn kích hoạt gồm yêu cầu HTTP, thời điểm đến hạn và công việc nền sẵn sàng. Vì vậy trong ứng dụng có nhóm luồng xử lý yêu cầu, nhóm lập lịch và nhóm worker.
+>
+> Lấy ví dụ ca đăng ký. Lúc quản trị viên đặt lịch, yêu cầu HTTP ghi ca và công việc theo lịch. Khi đến hạn, scheduler phát hiện và giao cho worker. Worker kiểm tra lại phiên bản, chốt ca và ghi tác vụ chuyển kết quả trong cùng giao dịch. Sau khi xác nhận, worker tích hợp mới gọi Khoa. Nếu mất mạng, hệ thống còn bản chụp và thông tin để thử lại.
+>
+> Khi xem hình tổng thể, em chỉ ra được lớp nào chạy trong ngữ cảnh nào. Khi xem hình động, em chỉ ra được mốc chốt dữ liệu, thời điểm luồng quay về pool và cách xử lý công việc còn dở khi khởi động lại.
+
+#### Các điểm cần giải thích khi hội đồng hỏi thêm
+
+| Vấn đề | Hướng giải thích / cải thiện |
+| --- | --- |
+| JDBC là “giao thức” | JDBC là API truy cập CSDL. Connector/J sử dụng giao thức MySQL. |
+| Hai BrowserProcess | Hai ngữ cảnh Web có trách nhiệm khác nhau. Quyền được kiểm tra ở máy chủ. |
+| Quét tệp đồng bộ 50 MB | Cần timeout, giới hạn tải đồng thời và kiểm thử. |
+| Transaction với kho tệp | DB rollback không tự rollback tệp ngoài DB; cần đối soát/tệp tạm. |
+| Đồng bộ trong 5 phút | Mục tiêu phải kiểm thử; API Khoa lỗi kéo dài có thể không đạt. |
+| IdempotencyKey | API Khoa cần hỗ trợ nhận diện lặp hoặc giải pháp tương đương. |
+| Exactly-once | Nếu worker gửi xong và dừng trước khi lưu kết quả, lần thử lại có thể gửi lặp. Cần phối hợp chống trùng với bên nhận. |
+| Khôi phục RUNNING | Chỉ đặt lại theo giả định JVM cũ đã dừng; mở rộng cần cơ chế phối hợp. |
+| Dùng chung Worker Pool | Email/API chậm có thể trì hoãn job; cân nhắc ưu tiên, timeout, tách pool khi cần. |
+| Shutdown/recovery | Có đặc tả bằng văn bản. Nếu cần minh họa thêm, tách thời điểm ngừng nhận yêu cầu, ngừng nhận việc và hoàn tất lượt đang xử lý. |
+| Backup/RPO/RTO | Đo bằng diễn tập phục hồi và kiểm tra lại sự nhất quán giữa bản ghi và tệp. |
+| Thông số pool | Xác định từ kiểm thử tải, đo thời gian chờ trong hàng đợi và chờ kết nối. |
+
+<a id="ra-phan-bien"></a>
+
+#### 25 câu hỏi phản biện theo cẩm nang
+
+Tự trả lời mỗi câu trong khoảng 30–60 giây. Nêu lý do thiết kế, chỉ vào một hình và đưa một ví dụ trước khi mở phần trả lời.
+
+<details>
+<summary>Câu 01. Tài liệu kiến trúc thực thi giải quyết vấn đề gì?</summary>
+
+Xác định process/thread, phân bổ phần tử thiết kế, sự cộng tác, tương tranh, vòng đời và ánh xạ cài đặt. Nó chuyển thiết kế logic thành góc nhìn hệ thống khi chạy.
+
+</details>
+
+<details>
+<summary>Câu 02. Tại sao nhóm chọn sáu loại process?</summary>
+
+Hai ngữ cảnh trình duyệt, một tiến trình ứng dụng, ba loại tiến trình hỗ trợ MySQL, ClamAV và Backup. Đây là số loại trong mô hình, không phải số OS process tại mọi thời điểm.
+
+</details>
+
+<details>
+<summary>Câu 03. Tại sao không tạo process cho từng ca sử dụng?</summary>
+
+Các UC dùng chung thành phần, dữ liệu và transaction. Tách process làm tăng giao tiếp qua mạng và quản lý lỗi/tài nguyên. Một JVM đa luồng đủ cho phương án cơ sở. Cần kiểm thử để xác minh.
+
+</details>
+
+<details>
+<summary>Câu 04. Tại sao sáu subsystem không tương ứng sáu process?</summary>
+
+Subsystem phân chia trách nhiệm logic. Process phân chia ngữ cảnh thực thi. Nhiều subsystem có thể cùng chạy trong một JVM.
+
+</details>
+
+<details>
+<summary>Câu 05. Tại sao tách ClientBrowserProcess và AdminBrowserProcess?</summary>
+
+Hai tên biểu diễn hai ngữ cảnh Web và phạm vi giao diện. Kiểm tra quyền theo vai trò và đối tượng thực hiện ở backend.
+
+</details>
+
+<details>
+<summary>Câu 06. Tại sao cần ba loại thread?</summary>
+
+HTTP xử lý request, Scheduler phát hiện công việc đến hạn, Worker xử lý nền. Phân chia theo nguồn kích thích và tính chất công việc, tránh tạo luồng riêng cho mỗi UC.
+
+</details>
+
+<details>
+<summary>Câu 07. Scheduler khác Worker thế nào?</summary>
+
+Scheduler xác định khi nào chạy và kích hoạt; Worker thực hiện nghiệp vụ hoặc I/O. Tách hai trách nhiệm để scheduler không bị giữ bởi công việc dài.
+
+</details>
+
+<details>
+<summary>Câu 08. Một HTTP request có tạo một thread mới không?</summary>
+
+Không nhất thiết. Pool cấp luồng đang rảnh hoặc tạo thêm theo cấu hình. Khi xong, thread thường trở về pool để dùng lại.
+
+</details>
+
+<details>
+<summary>Câu 09. Vì sao quét ClamAV đồng bộ nhưng gửi email bất đồng bộ?</summary>
+
+Kết quả quét quyết định tệp có được chấp nhận. Email là hậu xử lý. Chỉ xác nhận tệp khi an toàn và transaction commit. Không cần đợi email.
+
+</details>
+
+<details>
+<summary>Câu 10. Vì sao gửi thông báo bất đồng bộ vẫn cần OutboxEvent?</summary>
+
+Cơ chế thực thi bất đồng bộ cấp luồng khác cho tác vụ. OutboxEvent đã xác nhận trong MySQL giữ việc cần gửi qua sự cố để ứng dụng có thể phục hồi và thử lại.
+
+</details>
+
+<details>
+<summary>Câu 11. Tại sao phải commit trước khi gửi thông báo?</summary>
+
+Để thông báo phản ánh trạng thái nghiệp vụ đã được xác nhận. Nếu transaction rollback thì event tương ứng không được phát hành.
+
+</details>
+
+<details>
+<summary>Câu 12. Transaction có đủ để tránh vượt chỉ tiêu không?</summary>
+
+Cần khóa điều phối hoặc thao tác cập nhật nguyên tử kèm phép đọc hiện hành. Mọi đường thay đổi chỉ tiêu phải giữ cùng giao thức để hai giao dịch không cùng dùng một suất.
+
+</details>
+
+<details>
+<summary>Câu 13. Tại sao khóa theo thứ tự cố định?</summary>
+
+Giảm nguy cơ deadlock do các transaction giữ nhiều khóa theo thứ tự khác nhau. Không loại bỏ mọi deadlock, vẫn cần chính sách xử lý khi xảy ra.
+
+</details>
+
+<details>
+<summary>Câu 14. Tại sao phải đọc hiện hành dưới khóa?</summary>
+
+REPEATABLE READ có thể duy trì snapshot cũ. Sau khi chờ khóa, cần dữ liệu mới nhất để ra quyết định. Phải tránh sử dụng entity cũ trong Persistence Context.
+
+</details>
+
+<details>
+<summary>Câu 15. StudentPeriodMembership giải quyết vấn đề gì?</summary>
+
+Ràng buộc unique theo sinh viên và đợt NCKH ngăn sinh viên được chính thức nhận vào nhiều đề tài trong cùng một đợt. Khác với kiểm soát tổng chỉ tiêu từng đề tài.
+
+</details>
+
+<details>
+<summary>Câu 16. Hệ thống tổng hợp điểm đồng thời như thế nào?</summary>
+
+Mỗi thành viên lưu đầu điểm độc lập, kiểm tra phân công, khóa điều phối, kiểm tra version và đọc đầu điểm hiện hành. Chỉ tổng hợp khi đủ 100% thành viên được phân công đã chấm.
+
+</details>
+
+<details>
+<summary>Câu 17. Tại sao không chỉ dựa vào OPEN do Scheduler cập nhật?</summary>
+
+Scheduler có thể chạy trễ. HTTP thread vẫn kiểm tra hạn theo đồng hồ máy chủ, nên không chấp nhận request quá hạn dù trạng thái chưa cập nhật.
+
+</details>
+
+<details>
+<summary>Câu 18. Tại sao tạo FacultySyncTask cùng transaction đóng ca?</summary>
+
+Để ca đóng và danh sách chốt không bị tách khỏi công việc đồng bộ. Nếu commit thì cả dữ liệu lẫn task tồn tại. Sau commit mới gọi API Khoa.
+
+</details>
+
+<details>
+<summary>Câu 19. IdempotencyKey dùng để làm gì?</summary>
+
+Mã nhận diện cùng một ý định gửi. Khi thử lại, dùng cùng mã và bản chụp. Phía nhận cần dùng mã để nhận diện và xử lý yêu cầu lặp theo hợp đồng.
+
+</details>
+
+<details>
+<summary>Câu 20. Nếu worker crash lúc đang gửi dữ liệu thì sao?</summary>
+
+Công việc vẫn nằm trong MySQL. Khi JVM cũ đã dừng hẳn và ứng dụng khởi động lại, recovery phục hồi việc chưa xong, kết hợp idempotency vì không chắc phía nhận đã xử lý hay chưa.
+
+</details>
+
+<details>
+<summary>Câu 21. Tại sao chưa cần lease ở phương án cơ sở?</summary>
+
+Một JVM, khi JVM cũ thực sự dừng thì worker cũ không còn chạy. Nếu mở rộng nhiều instance hoặc cần thu hồi worker treo trong JVM đang chạy, cần lease/heartbeat hoặc giải pháp tương đương.
+
+</details>
+
+<details>
+<summary>Câu 22. Tại sao BackupProcess độc lập với JVM?</summary>
+
+Sao lưu không phụ thuộc vòng đời ứng dụng nghiệp vụ. Có thể thực hiện khi backend dừng nếu nguồn dữ liệu còn truy cập được. Mỗi lần chạy có điểm đầu và cuối.
+
+</details>
+
+<details>
+<summary>Câu 23. Tại sao không chia sẻ EntityManager giữa các thread?</summary>
+
+Persistence Context đang hoạt động chứa trạng thái gắn với transaction, không thiết kế để nhiều thread tùy ý dùng đồng thời. Mỗi transaction cần context phù hợp.
+
+</details>
+
+<details>
+<summary>Câu 24. Khi Admin khóa tài khoản, tại sao phải đóng SSE?</summary>
+
+Thu hồi token ngăn request tiếp theo nhưng SSE đã mở có thể vẫn tồn tại. Cần đóng/vô hiệu hóa kết nối đang mở để không tiếp tục phát dữ liệu trái quyền.
+
+</details>
+
+<details>
+<summary>Câu 25. Kiến trúc thực thi khác kiến trúc phân tán thế nào?</summary>
+
+RA giải thích phần tử chạy trong ngữ cảnh nào, ai kích hoạt và công việc có vòng đời ra sao. DA phân bổ các đơn vị đó lên nút, môi trường triển khai và xác định đường truyền.
+
+</details>
+
+#### Tự kiểm tra trước khi bảo vệ
+
+- Vẽ sáu loại tiến trình và ba nhóm luồng. Chỉ vào đường giao việc từ scheduler sang worker.
+- Diễn lại hai yêu cầu tranh suất cuối hoặc hai phiếu chấm cuối. Chỉ ra khóa nào được giữ và lần đọc nào thấy dữ liệu đã thay đổi.
+- Nêu rõ các thay đổi cùng commit khi đóng ca, việc gì chạy sau commit và cách xử lý nếu Khoa đã ghi dữ liệu nhưng bên gửi mất phản hồi.
+- Giải thích điều xảy ra khi ứng dụng khởi động lại với một việc đang RUNNING. Với mục tiêu phục hồi, nêu phép đo cần thực hiện trước khi kết luận.
 
 <a id="da"></a>
 
