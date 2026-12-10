@@ -201,6 +201,7 @@ public class Ucd25Plugin implements VPPlugin, VPPluginCommandLineSupport {
 
     // ============================== BIỂU ĐỒ TUẦN TỰ ==============================
     private static final int FONT = 14, LINE = 17;
+    private static final int ARROW_GAP = 7; // đầu mũi tên cao khoảng 10px, ô nhãn phải nằm trên nó
     private static final double PAGE_WIDTH = 468, PAGE_HEIGHT = 625; // vùng đặt hình trong trang (pt)
     private static final Font MEASURE = new Font("Arial", Font.PLAIN, FONT);
 
@@ -212,11 +213,11 @@ public class Ucd25Plugin implements VPPlugin, VPPluginCommandLineSupport {
     /** Đoạn dài hơn giới hạn này được ngắt tiếp tại chữ hoa. */
     private static int tokenLimit = 999;
 
-    /** Các đoạn không được ngắt: tách tại dấu cách, sau "(", "." và "/". */
+    /** Các đoạn không được ngắt: tách tại dấu cách, trước "(", sau "." và "/". */
     private static List<String> tokens(String text) {
         List<String> result = new ArrayList<>();
         for (String word : text.split(" ")) {
-            String[] parts = word.split("(?<=\\()(?!\\))|(?<=[./])(?=.)");
+            String[] parts = word.split("(?<=[^(])(?=\\((?!\\)))|(?<=[./])(?=.)");
             for (int i = 0; i < parts.length; i++) {
                 List<String> pieces = textWidth(parts[i]) > tokenLimit
                     ? nameRows(parts[i], tokenLimit) : Collections.singletonList(parts[i]);
@@ -239,6 +240,16 @@ public class Ucd25Plugin implements VPPlugin, VPPluginCommandLineSupport {
             }
         }
         rows.add(row);
+        return rows;
+    }
+
+    /** Nhãn phải xuống dòng thì cả cụm trong ngoặc bắt đầu ở dòng dưới; cặp ngoặc rỗng "()" đi liền tên. */
+    private static List<String> wrapLabel(String text, int limit) {
+        int open = text.indexOf('(');
+        while (open >= 0 && text.startsWith("()", open)) open = text.indexOf('(', open + 2);
+        if (open <= 0 || textWidth(text) <= limit) return wrap(text, limit);
+        List<String> rows = wrap(text.substring(0, open).trim(), limit);
+        rows.addAll(wrap(text.substring(open), limit));
         return rows;
     }
 
@@ -343,10 +354,10 @@ public class Ucd25Plugin implements VPPlugin, VPPluginCommandLineSupport {
         }
         void call(String from, String to, String text) {
             add(from, to, text, false);
-            y += from.equals(to) ? 44 : 27;
+            y += from.equals(to) ? 53 : 36;
             if (from.equals(to)) last += 18;
         }
-        void ret(String from, String to, String text) { add(from, to, text, true); y += 27; }
+        void ret(String from, String to, String text) { add(from, to, text, true); y += 36; }
         /** Lời gọi kèm trả về, bên nhận chỉ hoạt động trong khoảng đó. */
         void pair(String from, String to, String text, String result) {
             open(to); call(from, to, text); ret(to, from, result); close(to);
@@ -363,7 +374,7 @@ public class Ucd25Plugin implements VPPlugin, VPPluginCommandLineSupport {
             Note note = new Note();
             note.at = lines.get(at); note.source = text.split("\n"); note.y = y - 14;
             notes.add(note);
-            y += note.source.length * LINE + 24;
+            y += note.source.length * LINE + 31;
         }
         void alt(String guard, String first, String end) {
             Fragment fragment = new Fragment();
@@ -372,19 +383,19 @@ public class Ucd25Plugin implements VPPlugin, VPPluginCommandLineSupport {
             fragments.add(fragment);
             stack.push(fragment);
             operand(fragment, guard, fragment.top);
-            y += 44;
+            y += 51;
         }
         void otherwise(String guard) {
             Fragment fragment = stack.peek();
             fragment.operands.get(fragment.operands.size() - 1).bottom = y - 18;
             operand(fragment, guard, y - 18);
-            y += 38;
+            y += 45;
         }
         void end() {
             Fragment fragment = stack.pop();
-            fragment.bottom = y - 16;
+            fragment.bottom = y - 22;
             fragment.operands.get(fragment.operands.size() - 1).bottom = fragment.bottom;
-            y += 32;
+            y += 30;
         }
         private void operand(Fragment fragment, String guard, int top) {
             Operand operand = new Operand();
@@ -453,7 +464,7 @@ public class Ucd25Plugin implements VPPlugin, VPPluginCommandLineSupport {
                     message.slot = chosen;
                     span = widestGap;
                 }
-                List<String> rows = wrap(text, (span - 32) * 20 / 21);
+                List<String> rows = wrapLabel(text, (span - 32) * 20 / 21);
                 message.rows = rows.size();
                 message.width = box(widest(rows));
                 String joined = String.join("\n", rows);
@@ -742,7 +753,7 @@ public class Ucd25Plugin implements VPPlugin, VPPluginCommandLineSupport {
             int labelHeight = row.rows * LINE + 6;
             int labelLeft = row.from == row.to ? row.from.x + 10
                 : (order.get(row.slot).x + order.get(row.slot + 1).x - row.width) / 2;
-            arrow.getCaptionUIModel().setBounds(labelLeft, row.y - labelHeight - 1, row.width, labelHeight);
+            arrow.getCaptionUIModel().setBounds(labelLeft, row.y - labelHeight - ARROW_GAP, row.width, labelHeight);
             arrow.setRequestResetCaption(false);
             return message;
         }

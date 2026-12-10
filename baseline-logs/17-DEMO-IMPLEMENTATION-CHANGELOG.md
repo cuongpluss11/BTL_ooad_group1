@@ -368,6 +368,31 @@ Cỡ chữ khi đặt vừa trang 468x625pt (đổi lại chỗ trống cho nhã
 
 Kiểm chứng: bốn plugin biên dịch, xuất ảnh và lưu `.vpp`; đã xem cả 20 sơ đồ tuần tự. Chưa mở `.vpp` bằng giao diện Visual Paradigm. Đã thay 20 sơ đồ tuần tự trong Google Docs "Thiết kế ca sử dụng" bằng ảnh của commit `72bf109` (rộng tối đa 468pt, cao tối đa 620pt). Đọc lại tài liệu: 20/20 hình đúng nguồn và kích thước, vẫn đứng trước đúng chú thích, tổng số ảnh không đổi (44). Chưa kiểm tra ngắt trang.
 
+### 4.22. 10/12/2026 UTC+7 — Sơ đồ tuần tự: nhãn không đè mũi tên, ngoặc tham số xuống dòng dưới (Hoàng Xuân Lực)
+
+Lỗi: ô nhãn che nửa trên của đầu mũi tên; nhiều nhãn bị ngắt ngay sau dấu `(`.
+
+Thay đổi ở cả 20 sơ đồ tuần tự của UC 2.5, 2.9, 2.16, 2.18 (nội dung giữ nguyên):
+
+- Đặt ô nhãn cách mũi tên 7px và tăng khoảng cách dọc giữa các thông điệp, khung, ghi chú tương ứng.
+- Nhãn phải xuống dòng thì cả cụm trong ngoặc bắt đầu ở dòng dưới; cặp ngoặc rỗng `()` vẫn đi liền tên.
+
+Tệp chính: bốn plugin `doc/ucd-*/vp-plugin/src/Ucd*Plugin.java`, 20 ảnh `Hinh_*a.png` và các bản `_docs`, bốn tệp `.vpp`.
+
+Cỡ chữ khi đặt vừa trang 468x625pt:
+
+| Hình | UC 2.5 | UC 2.9 | UC 2.16 | UC 2.18 |
+| --- | --- | --- | --- | --- |
+| 1a | 8,4 | 5,4 | 7,3 | 5,1 |
+| 2a | 4,2 | 4,3 | 4,3 | 4,9 |
+| 3a | 5,6 | 3,9 | 4,4 | 3,1 |
+| 4a | 9,4 | 6,9 | 10,1 | 6,5 |
+| 5a | 2,8 | 1,8 | 2,2 | 2,1 |
+
+Ảnh hưởng vận hành: không (không đổi mã ứng dụng, image, thư viện, cổng hay migration).
+
+Kiểm chứng: bốn plugin biên dịch, xuất ảnh và lưu `.vpp`; đã xem cả 20 sơ đồ tuần tự. Chưa mở `.vpp` bằng giao diện Visual Paradigm. Chưa thay hình trong Google Docs.
+
 ### 4.23. 10/12/2026 UTC+7 — Thêm formatter và format toàn bộ mã của demo
 
 Thay đổi, chỉ ở cách trình bày:
