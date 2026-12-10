@@ -92,7 +92,7 @@ Tạo **01 Project / Package chung** trước khi vẽ sơ đồ đầu tiên đ
   3. **Ghi chú ánh xạ nếu khác tên:** nếu tên phương thức trên sơ đồ là tên canonical từ `10a–10d` nhưng khác tên hàm thực thi trong `nckh-demo`, ghi chú rõ cặp ánh xạ (`tenSoDo -> tenMaNguon`) ở bảng kiểm chuẩn Phần 3 để người chấm đối chiếu được ngay.
 - **Không đặt đồng thời giao diện và lớp cài đặt của Subsystem trên cùng một Sequence:** trong `Thiết kế ca sử dụng`, tầng Application chỉ gọi tới đường đời `:I*System` (ví dụ `:IFileSecurityAndStorageSystem`, `:INotificationSystem`, `:IAuditLogSystem`) và **không vẽ đường đời lớp nội bộ** (`:FileSecurityAndStorageSystem`, `:ClamAvScanClient`...) hay thông điệp đi ra từ `:I*System`.
 - **Không đưa lớp `Database` vật lý vào Sequence của UC:** tầng `Application` gọi tới 06 lớp Persistence (`:UserDB`, `:ResearchTopicDB`, `:EvaluationDB`, `:InteractionDB`, `:AdminDB`); riêng `AttachmentDB` đóng gói trong `FileSecurityAndStorageSystem` nên không đưa vào VOPC của 19 UC.
-- **Trình tự bắt buộc cho mỗi bước (1 đến 5) trong từng UC:** Biểu đồ Tuần tự (`Hình 2.x.ka`) -> Biểu đồ Lớp tham gia VOPC (`Hình 2.x.kb`) đặt ngay liền sau -> Đoạn văn diễn giải rõ cơ chế thiết kế vừa tích hợp.
+- **Trình tự bắt buộc cho mỗi bước (1 đến 5) trong từng UC:** Đoạn diễn giải cơ chế → Biểu đồ Tuần tự (`Hình 2.x.ka`) và chú thích → VOPC (`Hình 2.x.kb`) và chú thích, theo mẫu bàn giao ở Mục 3.5.
 - **Nhất quán ngôn ngữ:** Tên lớp, phương thức, tham số dùng tiếng Anh chuẩn (`camelCase`/`PascalCase`); ghi chú giải thích, nhãn nhánh `[guard]` và văn bản trình bày dùng tiếng Việt thống nhất, không pha trộn tùy tiện.
 
 ### 3.4. Nhập XML, rà sơ đồ và chèn hình vào tài liệu
@@ -111,7 +111,17 @@ Bộ [`diagrams-ucd-192-xml`](https://drive.google.com/drive/folders/1DSHUnOBKdd
 2. Nếu bắt đầu từ XML, tạo project Visual Paradigm riêng hoặc lưu một bản sao `.vpp` để làm việc. Chọn **Project → Import → XML…**, chọn tệp `.xml` đã tải và lưu project sau khi nhập. Thao tác import có thể ghi đè phần tử đã sửa, vì vậy giữ bản đang làm trước khi nhập lại. [Hướng dẫn import XML của Visual Paradigm](https://s.visual-paradigm.com/support/documents/vpuserguide/124/218/6855_importingxml.html)
 3. Nếu UC đã có `.vpp` trên `main`, mở bản mới nhất để tiếp tục chỉnh. Với UC [2.5](ucd-2.5/), [2.9](ucd-2.9/), [2.16](ucd-2.16/) và [2.18](ucd-2.18/), repo đã có `.vpp` và PNG cập nhật. Dùng XML làm bản tham chiếu khi cần đối chiếu.
 4. Mở từng sơ đồ sau khi nhập hoặc chỉnh sửa. Đối chiếu Sequence và VOPC theo cùng bước, rà tên phương thức, nhánh điều kiện, thứ tự lời gọi và cơ chế thiết kế theo Mục 3.1–3.3. Kiểm tra nhãn, mũi tên và các ngăn lớp ở kích thước sẽ chèn vào tài liệu.
-5. Dùng **Project → Export → Diagrams as Image…** để xuất PNG. Đặt tên theo mã `Hinh_2_X_ka.png` và `Hinh_2_X_kb.png` với `k` từ 1 đến 5. Trong [tài liệu Thiết kế ca sử dụng](https://docs.google.com/document/d/17ODy79qojWRnjP3bBUn1PxpvN8N0qIOhVNzEf0ZT_UU/edit), đặt Sequence `a` trước VOPC `b` của cùng bước, giữ đúng chú thích hình và đoạn diễn giải ngay sau cặp hình. Bàn giao cho Cường đường dẫn `.vpp`, ảnh và danh sách lớp/phương thức hoặc ánh xạ cần đưa vào Bảng 3.1–3.3. [Hướng dẫn xuất ảnh của Visual Paradigm](https://circle.visual-paradigm.com/docs/export-and-import/export-as-images/exporting-multiple-diagrams-as-images/)
+5. Dùng **Project → Export → Diagrams as Image…** để xuất PNG. Đặt tên theo mã `Hinh_2_X_ka.png` và `Hinh_2_X_kb.png` với `k` từ 1 đến 5. Trong [tài liệu Thiết kế ca sử dụng](https://docs.google.com/document/d/17ODy79qojWRnjP3bBUn1PxpvN8N0qIOhVNzEf0ZT_UU/edit), đặt Sequence `a` trước VOPC `b` của cùng bước, đặt chú thích dưới mỗi hình và đặt đoạn diễn giải trước cặp hình như Mục 3.5. Bàn giao cho Cường đường dẫn `.vpp`, ảnh và danh sách lớp/phương thức hoặc ánh xạ cần đưa vào Bảng 3.1–3.3. [Hướng dẫn xuất ảnh của Visual Paradigm](https://circle.visual-paradigm.com/docs/export-and-import/export-as-images/exporting-multiple-diagrams-as-images/)
+
+### 3.5. Mẫu trình bày và yêu cầu bàn giao Google Docs
+
+Mỗi thành viên gửi cho Cường **một link Google Docs có quyền chỉnh sửa**, chứa đầy đủ các UC được giao ở Mục 2 để ghép vào bản chung. Dùng bốn UC đã hoàn thiện trong file bàn giao làm mẫu trình bày. [UC 2.5 Nộp báo cáo](https://docs.google.com/document/d/17ODy79qojWRnjP3bBUn1PxpvN8N0qIOhVNzEf0ZT_UU/edit?tab=t.0#heading=h.fj462eye54r0), [UC 2.9 Theo dõi báo cáo](https://docs.google.com/document/d/17ODy79qojWRnjP3bBUn1PxpvN8N0qIOhVNzEf0ZT_UU/edit?tab=t.0#heading=h.inmbyuuqy75), [UC 2.16 Đặt lịch hẹn](https://docs.google.com/document/d/17ODy79qojWRnjP3bBUn1PxpvN8N0qIOhVNzEf0ZT_UU/edit?tab=t.0#heading=h.jjivzo2o79t2), [UC 2.18 Quản lý lịch hẹn](https://docs.google.com/document/d/17ODy79qojWRnjP3bBUn1PxpvN8N0qIOhVNzEf0ZT_UU/edit?tab=t.0#heading=h.6j1svv2akl63).
+
+1. **Mở đầu mỗi UC.** Dùng Heading 2 theo dạng `2.X. Tên ca sử dụng`, sau đó viết một đoạn ngắn nêu tác nhân, mục tiêu và kết quả chính. Đặt chú thích `Bảng 2.X. Ánh xạ phần tử phân tích sang phần tử thiết kế của ca sử dụng …` phía trên bảng ba cột **Phần tử phân tích**, **Phần tử thiết kế** và **Quyết định thiết kế**. Ghi lý do giữ, đổi hoặc tách lớp và cơ chế áp dụng khi có liên quan. Đối chiếu phần tử ban đầu với [tài liệu Phân tích ca sử dụng](https://docs.google.com/document/d/1xmKi8Gwgpxb8NV5C4qhTUlr2jfWiH8mWhwCx4U8mVWo/edit?tab=t.0#heading=h.bq7tugk636gs).
+2. **Trình bày đủ năm bước theo Heading 3.** Đánh số từ `2.X.1` đến `2.X.5` theo đúng thứ tự trong mẫu gồm *Tích hợp giao diện hệ thống con*, *Tích hợp cơ chế bảo mật*, *Tích hợp cơ chế lưu trữ bền vững và giao tác*, *Tích hợp cơ chế phân tán* và *Thiết kế tích hợp đầy đủ*.
+3. **Giữ cùng bố cục cho mỗi bước.** Sau tiêu đề, viết đoạn diễn giải cơ chế và dẫn mã hình. Tiếp theo đặt **ảnh Sequence → chú thích `Hình 2.X.ka. Biểu đồ tuần tự …` → ảnh VOPC → chú thích `Hình 2.X.kb. VOPC …`**. Căn giữa ảnh, chú thích hình và chú thích bảng như mẫu. Rà chế độ in để chữ trong sơ đồ đọc được và chú thích ở cùng trang với hình.
+4. **Viết rõ bước tích hợp cuối.** Trước cặp hình `5a` và `5b`, trình bày luồng chính bằng danh sách theo thứ tự xử lý. Thêm mục *Các luồng ngoại lệ* ghi điều kiện và kết quả của từng nhánh. Ghi mã HTTP khi nhánh đi qua Web API và đối chiếu với sơ đồ cùng mã nguồn ở Mục 4.
+5. **Bàn giao theo mốc Mục 2.** Gửi link Google Docs kèm mã UC, đường dẫn `.vpp` và PNG, danh sách lớp/phương thức cần hợp nhất vào Bảng 3.1–3.3, cùng link PR nếu có sửa code. Kiểm tra Cường mở và chỉnh sửa được tài liệu trước khi báo đã bàn giao.
 
 ---
 
@@ -264,7 +274,7 @@ git push -u origin HEAD
 
 ## 6. Checklist Nghiệm thu Trước khi Nộp (Hạn chót: 12/12/2026)
 
-Mỗi thành viên tự rà soát đủ 07 mục sau cho toàn bộ UC mình phụ trách trước khi bàn giao cho Cường ghép bản cuối:
+Mỗi thành viên tự rà soát đủ 08 mục sau cho toàn bộ UC mình phụ trách trước khi bàn giao cho Cường ghép bản cuối:
 
 - [ ] **Đúng nguồn, đủ hình:** Mỗi UC đủ 10 hình (5 cặp Sequence `a` rồi VOPC `b`) đã đối chiếu theo Mục 3.4. Cường bổ sung `Hình 3.1` và `Hình 3.2` ở Phần 3.
 - [ ] **Đúng chuẩn `Vẽ class có 2 phần trống.docx`:** Mọi Class trên VOPC và `Hình 3.1` hiển thị đủ 03 ngăn (`Show empty compartments` bật, `Receptions = Hide All`, tắt `Display as Robustness Analysis icon`).
@@ -272,6 +282,7 @@ Mỗi thành viên tự rà soát đủ 07 mục sau cho toàn bộ UC mình ph�
 - [ ] **Chuẩn cú pháp Sequence UML 2.5:** Đường đời đối tượng có dấu `:` ở đầu (`:TenLop`), lời gọi là phương thức thiết kế `camelCase` khớp `Bảng 3.1`-`3.2`, không vẽ cả `:I*System` và lớp cài đặt Subsystem trên cùng một hình.
 - [ ] **Đủ văn bản diễn giải tích hợp cơ chế:** Mỗi bước có đoạn diễn giải rõ cơ chế thiết kế đã tích hợp (Bảo mật, Lưu trữ/Khóa giao dịch, Phân tán DTO, Outbox/Scheduler/Audit) khớp với hành vi chạy thật trong `nckh-demo`.
 - [ ] **Khớp ánh xạ mã nguồn `nckh-demo` & đúng hành vi:** Đối chiếu tên Form/View, Controller, Manager, `*DB`, `I*System` và DTO trên sơ đồ với các tệp ở Mục 4; kiểm tra điểm gắn Form vào màn hình nếu UC dùng chung route. Nếu tên phương thức trên sơ đồ khác nhẹ so với mã nguồn (theo quy tắc dung sai tại Mục 3.3), bắt buộc phải đảm bảo **đúng 100% hành vi trong sơ đồ**, thống nhất giữa Sequence với VOPC và có ghi chú ánh xạ ở Phần 3.
+- [ ] **Đủ bản Google Docs bàn giao:** Có tiêu đề UC, bảng ánh xạ ba cột, năm bước với diễn giải, hình và chú thích đúng mẫu Mục 3.5. Cường có quyền chỉnh sửa và nhận đủ liên kết đính kèm.
 - [ ] **Kiểm chứng và bàn giao nếu có sửa code:** Unit test và E2E đều đạt trên nhánh riêng. PR nêu rõ UC, kết quả kiểm thử, ảnh hưởng tới sơ đồ và liên kết cập nhật Baseline Log 17.
 
 ---
