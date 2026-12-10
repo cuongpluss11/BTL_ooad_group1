@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.math.BigDecimal;
 import java.sql.Statement;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -13,6 +14,8 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public class ResearchTopicDB extends SqlStore {
+    public static final int TOPIC_PAGE_SIZE = 12;
+
     private static final String VISIBLE =
             "('APPROVED','FULL_QUOTA','IN_PROGRESS','UNDER_EVALUATION','EVALUATED','UNDER_APPEAL')";
     private static final String SUMMARY =
@@ -33,52 +36,35 @@ public class ResearchTopicDB extends SqlStore {
         FROM research_topics t JOIN research_periods p USING(period_id) JOIN accounts a ON a.account_id=t.supervisor_id
         """;
 
+    private static final String SEARCH_FILTER = " WHERE t.status IN " + VISIBLE
+            + """
+             AND (t.title LIKE ? OR t.topic_code LIKE ? OR a.full_name LIKE ? OR t.research_area LIKE ?)
+             AND (?='' OR t.research_area LIKE ?) AND (?='' OR t.period_id=?) AND (?='' OR t.status=?)
+            """;
+
     ResearchTopicDB(JdbcTemplate jdbc, ObjectMapper mapper) {
         super(jdbc, mapper);
     }
 
     // --- Topics ---
-    public List<Map<String, Object>> searchTopics(String q, String area, String period, String status, int offset) {
-        String where = " WHERE t.status IN " + VISIBLE
-                + """
-             AND (t.title LIKE ? OR t.topic_code LIKE ? OR a.full_name LIKE ? OR t.research_area LIKE ?)
-             AND (?='' OR t.research_area LIKE ?) AND (?='' OR t.period_id=?) AND (?='' OR t.status=?)
-            """;
-        String term = "%" + q + "%", filter = "%" + area + "%";
-        return list(
-                SUMMARY + where + " ORDER BY t.topic_code LIMIT 12 OFFSET ?",
-                term,
-                term,
-                term,
-                term,
-                area,
-                filter,
-                period,
-                period,
-                status,
-                status,
-                offset * 12);
+    public List<Map<String, Object>> searchTopics(String q, String area, String period, String status, int page) {
+        var arguments = new ArrayList<>(List.of(searchArguments(q, area, period, status)));
+        arguments.add(TOPIC_PAGE_SIZE);
+        arguments.add(page * TOPIC_PAGE_SIZE);
+        return list(SUMMARY + SEARCH_FILTER + " ORDER BY t.topic_code LIMIT ? OFFSET ?", arguments.toArray());
     }
 
     public int countTopics(String q, String area, String period, String status) {
-        String where = " WHERE t.status IN " + VISIBLE
-                + """
-             AND (t.title LIKE ? OR t.topic_code LIKE ? OR a.full_name LIKE ? OR t.research_area LIKE ?)
-             AND (?='' OR t.research_area LIKE ?) AND (?='' OR t.period_id=?) AND (?='' OR t.status=?)
-            """;
-        String term = "%" + q + "%", filter = "%" + area + "%";
         return count(
-                "SELECT COUNT(*) FROM research_topics t JOIN accounts a ON a.account_id=t.supervisor_id" + where,
-                term,
-                term,
-                term,
-                term,
-                area,
-                filter,
-                period,
-                period,
-                status,
-                status);
+                "SELECT COUNT(*) FROM research_topics t JOIN accounts a ON a.account_id=t.supervisor_id"
+                        + SEARCH_FILTER,
+                searchArguments(q, area, period, status));
+    }
+
+    /** Tham số theo đúng thứ tự các dấu {@code ?} trong {@link #SEARCH_FILTER}. */
+    private static Object[] searchArguments(String q, String area, String period, String status) {
+        String term = "%" + q + "%", areaTerm = "%" + area + "%";
+        return new Object[] {term, term, term, term, area, areaTerm, period, period, status, status};
     }
 
     public List<Map<String, Object>> findTopicsBySupervisor(String lecturer) {

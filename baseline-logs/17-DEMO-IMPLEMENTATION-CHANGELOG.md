@@ -368,7 +368,7 @@ Cỡ chữ khi đặt vừa trang 468x625pt (đổi lại chỗ trống cho nhã
 
 Kiểm chứng: bốn plugin biên dịch, xuất ảnh và lưu `.vpp`; đã xem cả 20 sơ đồ tuần tự. Chưa mở `.vpp` bằng giao diện Visual Paradigm. Đã thay 20 sơ đồ tuần tự trong Google Docs "Thiết kế ca sử dụng" bằng ảnh của commit `72bf109` (rộng tối đa 468pt, cao tối đa 620pt). Đọc lại tài liệu: 20/20 hình đúng nguồn và kích thước, vẫn đứng trước đúng chú thích, tổng số ảnh không đổi (44). Chưa kiểm tra ngắt trang.
 
-### 4.22. 10/12/2026 UTC+7 — Thêm formatter và format toàn bộ mã của demo
+### 4.23. 10/12/2026 UTC+7 — Thêm formatter và format toàn bộ mã của demo
 
 Thay đổi, chỉ ở cách trình bày:
 
@@ -381,6 +381,14 @@ Tệp chính: `nckh-demo/pom.xml`, `nckh-demo/src/`.
 Ảnh hưởng vận hành: thêm một plugin Maven, không gắn vào vòng đời build; không đổi image, cổng hay migration.
 
 Kiểm chứng: `mvn -B test` trong image `maven:3.9-eclipse-temurin-21` qua 11/11 trước và sau khi format; `node --check` qua mọi tệp JS. Chưa chạy `check-demo.py` và chưa xem giao diện.
+
+Bổ sung cùng đợt — dọn mã, giữ nguyên hành vi:
+
+- `ResearchTopicDB`: gộp mệnh đề `WHERE` dùng chung của tìm và đếm đề tài; cỡ trang thành hằng `TOPIC_PAGE_SIZE`.
+- `AppointmentCoordinator`: tách điều kiện khung giờ rảnh hợp lệ thành `isUpcomingSlot`.
+- `ui.js`: đổi tên biến `local` thành `hasTimezone`.
+
+Kiểm chứng sau khi dọn: `mvn -B test` qua 11/11; `check-demo.py` trên stack QA riêng in 19 dòng `PASS`; API tìm đề tài trả đúng khi lọc và phân trang; trang tra cứu đề tài hiển thị được ở chế độ khách.
 
 ## 5. Cách cập nhật log khi sửa mã
 

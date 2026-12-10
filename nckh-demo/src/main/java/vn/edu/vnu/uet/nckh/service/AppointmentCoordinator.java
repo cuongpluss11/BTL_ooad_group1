@@ -87,11 +87,7 @@ public class AppointmentCoordinator {
         List<ScheduleSlot> normalized = slots.stream()
                 .map(slot -> {
                     require(
-                            slot != null
-                                    && slot.startTime() != null
-                                    && slot.endTime() != null
-                                    && slot.endTime().isAfter(slot.startTime())
-                                    && slot.endTime().isAfter(now),
+                            isUpcomingSlot(slot, now),
                             HttpStatus.BAD_REQUEST,
                             "Khung giờ rảnh phải hợp lệ, kết thúc sau bắt đầu và chưa qua.");
                     return slot;
@@ -121,16 +117,21 @@ public class AppointmentCoordinator {
         try {
             var now = LocalDateTime.now(clock);
             return json.readValue(rawJson.toString(), SLOT_LIST).stream()
-                    .filter(slot -> slot != null
-                            && slot.startTime() != null
-                            && slot.endTime() != null
-                            && slot.endTime().isAfter(slot.startTime())
-                            && slot.endTime().isAfter(now))
+                    .filter(slot -> isUpcomingSlot(slot, now))
                     .sorted(Comparator.comparing(ScheduleSlot::startTime).thenComparing(ScheduleSlot::endTime))
                     .toList();
         } catch (JsonProcessingException error) {
             return List.of();
         }
+    }
+
+    /** Khung giờ đủ hai mốc, kết thúc sau khi bắt đầu và chưa kết thúc tại {@code now}. */
+    private static boolean isUpcomingSlot(ScheduleSlot slot, LocalDateTime now) {
+        return slot != null
+                && slot.startTime() != null
+                && slot.endTime() != null
+                && slot.endTime().isAfter(slot.startTime())
+                && slot.endTime().isAfter(now);
     }
 
     @Transactional

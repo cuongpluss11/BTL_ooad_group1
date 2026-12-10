@@ -83,8 +83,8 @@ export const topicBadge = (topic) =>
 export function parseDate(value) {
   if (!value) return null;
   const raw = String(value);
-  const local = raw.endsWith("Z") || /[+-]\d\d:\d\d$/.test(raw);
-  const parsed = new Date(local ? raw : raw.replace(" ", "T") + "+07:00");
+  const hasTimezone = raw.endsWith("Z") || /[+-]\d\d:\d\d$/.test(raw);
+  const parsed = new Date(hasTimezone ? raw : raw.replace(" ", "T") + "+07:00");
   return Number.isNaN(parsed.valueOf()) ? null : parsed;
 }
 

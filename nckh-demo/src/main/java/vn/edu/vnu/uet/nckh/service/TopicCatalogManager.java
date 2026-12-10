@@ -62,10 +62,10 @@ public class TopicCatalogManager {
     public record Page(List<Map<String, Object>> items, int page, int pageSize, int total) {}
 
     public Page search(String q, String area, String period, String status, int page) {
-        int offset = Math.clamp(page, 0, 1000);
-        var results = db.searchTopics(q, area, period, status, offset);
+        int pageIndex = Math.clamp(page, 0, 1000);
+        var results = db.searchTopics(q, area, period, status, pageIndex);
         int total = db.countTopics(q, area, period, status);
-        return new Page(results, offset, 12, total);
+        return new Page(results, pageIndex, ResearchTopicDB.TOPIC_PAGE_SIZE, total);
     }
 
     public List<Map<String, Object>> own(String lecturer) {
