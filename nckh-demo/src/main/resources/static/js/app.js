@@ -1,6 +1,20 @@
 import { getLanguage, readPreference, savePreference, setLanguage, t } from "./i18n.js";
 import { ApiError, get, post } from "./api.js";
-import { h, url, state, has, roleNames, main, onRefresh, resetActions, toast, action, empty, page, icon } from "./ui.js";
+import {
+  h,
+  url,
+  state,
+  has,
+  roleNames,
+  main,
+  onRefresh,
+  resetActions,
+  toast,
+  action,
+  empty,
+  page,
+  icon
+} from "./ui.js";
 import { bindSignInForm, openSignInForm } from "./forms/SignInForm.js";
 import { renderGuestLanding } from "./views/GuestLandingView.js";
 import { bindResearchChat } from "./views/ResearchChatView.js";
@@ -10,21 +24,63 @@ import { researchViews } from "./research.js";
 import { oversightViews } from "./oversight.js";
 
 const links = [
-  ["", [["home", "home", "Tổng quan"], ["topics", "book", "Tra cứu đề tài"], ["periods", "calendar", "Lịch NCKH"],
-    ["reportError", "mail", "Báo cáo lỗi"]]],
-  ["Sinh viên", [["profile", "user", "Hồ sơ cá nhân", "STUDENT"], ["registrations", "file", "Đăng ký của tôi", "STUDENT"],
-    ["reports", "book", "Đề tài của tôi", "STUDENT"], ["booking", "clock", "Đặt lịch hẹn", "STUDENT"], ["appeals", "review", "Khiếu nại điểm", "STUDENT"]]],
-  ["Giảng viên", [["supervision", "book", "Đề tài hướng dẫn", "LECTURER"], ["applicants", "group", "Hồ sơ đăng ký", "LECTURER"],
-    ["tracking", "file", "Theo dõi báo cáo", "LECTURER"], ["appointments", "clock", "Quản lý lịch hẹn", "LECTURER"]]],
-  ["Hội đồng", [["approvals", "check", "Phê duyệt đề tài", ["COUNCIL_MEMBER", "DEAN"]], ["defense", "file", "Chấm nghiệm thu", "COUNCIL_MEMBER"],
-    ["review", "review", "Hội đồng phúc khảo", "COUNCIL_MEMBER"]]],
-  ["Trưởng khoa", [["councils", "group", "Phân công hội đồng", "DEAN"], ["summary", "check", "Tổng hợp đợt NCKH", "DEAN"]]],
-  ["Quản trị", [["shifts", "calendar", "Ca đăng ký", "ADMIN"], ["accounts", "user", "Quản lý tài khoản", "ADMIN"],
-    ["configs", "file", "Cấu hình hệ thống", "ADMIN"], ["errorReports", "review", "Xử lý báo cáo lỗi", "ADMIN"],
-    ["audit", "file", "Nhật ký kiểm toán", "ADMIN"], ["announcements", "mail", "Thông báo chung", "ADMIN"]]],
+  [
+    "",
+    [
+      ["home", "home", "Tổng quan"],
+      ["topics", "book", "Tra cứu đề tài"],
+      ["periods", "calendar", "Lịch NCKH"],
+      ["reportError", "mail", "Báo cáo lỗi"]
+    ]
+  ],
+  [
+    "Sinh viên",
+    [
+      ["profile", "user", "Hồ sơ cá nhân", "STUDENT"],
+      ["registrations", "file", "Đăng ký của tôi", "STUDENT"],
+      ["reports", "book", "Đề tài của tôi", "STUDENT"],
+      ["booking", "clock", "Đặt lịch hẹn", "STUDENT"],
+      ["appeals", "review", "Khiếu nại điểm", "STUDENT"]
+    ]
+  ],
+  [
+    "Giảng viên",
+    [
+      ["supervision", "book", "Đề tài hướng dẫn", "LECTURER"],
+      ["applicants", "group", "Hồ sơ đăng ký", "LECTURER"],
+      ["tracking", "file", "Theo dõi báo cáo", "LECTURER"],
+      ["appointments", "clock", "Quản lý lịch hẹn", "LECTURER"]
+    ]
+  ],
+  [
+    "Hội đồng",
+    [
+      ["approvals", "check", "Phê duyệt đề tài", ["COUNCIL_MEMBER", "DEAN"]],
+      ["defense", "file", "Chấm nghiệm thu", "COUNCIL_MEMBER"],
+      ["review", "review", "Hội đồng phúc khảo", "COUNCIL_MEMBER"]
+    ]
+  ],
+  [
+    "Trưởng khoa",
+    [
+      ["councils", "group", "Phân công hội đồng", "DEAN"],
+      ["summary", "check", "Tổng hợp đợt NCKH", "DEAN"]
+    ]
+  ],
+  [
+    "Quản trị",
+    [
+      ["shifts", "calendar", "Ca đăng ký", "ADMIN"],
+      ["accounts", "user", "Quản lý tài khoản", "ADMIN"],
+      ["configs", "file", "Cấu hình hệ thống", "ADMIN"],
+      ["errorReports", "review", "Xử lý báo cáo lỗi", "ADMIN"],
+      ["audit", "file", "Nhật ký kiểm toán", "ADMIN"],
+      ["announcements", "mail", "Thông báo chung", "ADMIN"]
+    ]
+  ],
   ["Thông báo", [["notifications", "bell", "Hộp thông báo", []]]]
 ];
-const routes = Object.fromEntries(links.flatMap(([, items]) => items.map(item => [item[0], item])));
+const routes = Object.fromEntries(links.flatMap(([, items]) => items.map((item) => [item[0], item])));
 const views = { ...researchViews, ...oversightViews, home: renderHome };
 const liveDataLoaders = {
   home: loadHome,
@@ -32,8 +88,10 @@ const liveDataLoaders = {
   topics: ({ arg }) => Promise.all([get("/topics?" + new URLSearchParams(arg)), get("/periods")]),
   topic: async ({ arg }) => {
     const detail = await get("/topics/" + url(arg));
-    const eligibility = has("STUDENT") && detail.is_registration_open && detail.status === "APPROVED"
-      ? await get("/registrations/topics/" + url(arg) + "/eligibility") : null;
+    const eligibility =
+      has("STUDENT") && detail.is_registration_open && detail.status === "APPROVED"
+        ? await get("/registrations/topics/" + url(arg) + "/eligibility")
+        : null;
     return { ...detail, eligibility };
   },
   registrations: () => get("/registrations"),
@@ -144,23 +202,50 @@ function navigation(current, arg) {
   const currentStudentTopic = studentTopic && arg === url(studentTopic.topic_id);
   const studentWorkspace = currentStudentTopic || (has("STUDENT") && !has("LECTURER"));
   const focusedRoute = nav.contains(document.activeElement) ? document.activeElement.dataset.route : null;
-  nav.innerHTML = links.map(([group, items]) => {
-    const visible = items.filter(([, , , roles]) => can(roles));
-    if (!visible.length) return "";
-    return (group ? '<p class="nav-group">' + h(t(group)) + '</p>' : "") + visible.map(([path, symbol, label]) => {
-      const topic = path === "reports" ? studentTopic : null;
-      const href = topic ? "#workspace/" + url(topic.topic_id) : "#" + path;
-      const isCurrent = current === path || (current === "topic" && path === "topics") ||
-        (current === "workspace" && path === (studentWorkspace ? "reports" : "supervision"));
-      const routeLabel = t(path === "periods" && has("DEAN") ? "Lịch và công bố đợt" : label);
-      const accessibleLabel = topic ? topic.topic_code + " · " + topic.title : routeLabel;
-      const text = topic ? '<span class="nav-course-text"><strong>' + h(topic.topic_code) + '</strong><small>' +
-        h(topic.title) + '</small></span>' : '<span>' + h(routeLabel) + '</span>';
-      return '<a class="nav-link" data-route="' + path + '" href="' + h(href) + '" aria-label="' + h(accessibleLabel) +
-        '" title="' + h(accessibleLabel) + '"' +
-        (isCurrent ? ' aria-current="page"' : "") + '>' + icon(symbol) + text + '</a>';
-    }).join("");
-  }).join("");
+  nav.innerHTML = links
+    .map(([group, items]) => {
+      const visible = items.filter(([, , , roles]) => can(roles));
+      if (!visible.length) return "";
+      return (
+        (group ? '<p class="nav-group">' + h(t(group)) + "</p>" : "") +
+        visible
+          .map(([path, symbol, label]) => {
+            const topic = path === "reports" ? studentTopic : null;
+            const href = topic ? "#workspace/" + url(topic.topic_id) : "#" + path;
+            const isCurrent =
+              current === path ||
+              (current === "topic" && path === "topics") ||
+              (current === "workspace" && path === (studentWorkspace ? "reports" : "supervision"));
+            const routeLabel = t(path === "periods" && has("DEAN") ? "Lịch và công bố đợt" : label);
+            const accessibleLabel = topic ? topic.topic_code + " · " + topic.title : routeLabel;
+            const text = topic
+              ? '<span class="nav-course-text"><strong>' +
+                h(topic.topic_code) +
+                "</strong><small>" +
+                h(topic.title) +
+                "</small></span>"
+              : "<span>" + h(routeLabel) + "</span>";
+            return (
+              '<a class="nav-link" data-route="' +
+              path +
+              '" href="' +
+              h(href) +
+              '" aria-label="' +
+              h(accessibleLabel) +
+              '" title="' +
+              h(accessibleLabel) +
+              '"' +
+              (isCurrent ? ' aria-current="page"' : "") +
+              ">" +
+              icon(symbol) +
+              text +
+              "</a>"
+            );
+          })
+          .join("")
+      );
+    })
+    .join("");
   if (focusedRoute) nav.querySelector('[data-route="' + focusedRoute + '"]')?.focus({ preventScroll: true });
 }
 
@@ -168,15 +253,19 @@ async function loadStudentTopic(afterEvent = false) {
   const actor = state.actor;
   if (afterEvent && studentTopicRequest) await studentTopicRequest.catch(() => {});
   if (state.actor !== actor) return false;
-  studentTopicRequest ??= get("/workspaces/shortcut").then(topic => {
-    if (state.actor !== actor) return false;
-    const changed = studentTopic?.topic_id !== topic?.topic_id || studentTopic?.topic_code !== topic?.topic_code ||
-      studentTopic?.title !== topic?.title;
-    studentTopic = topic;
-    return changed;
-  }).finally(() => {
-    if (state.actor === actor) studentTopicRequest = undefined;
-  });
+  studentTopicRequest ??= get("/workspaces/shortcut")
+    .then((topic) => {
+      if (state.actor !== actor) return false;
+      const changed =
+        studentTopic?.topic_id !== topic?.topic_id ||
+        studentTopic?.topic_code !== topic?.topic_code ||
+        studentTopic?.title !== topic?.title;
+      studentTopic = topic;
+      return changed;
+    })
+    .finally(() => {
+      if (state.actor === actor) studentTopicRequest = undefined;
+    });
   return studentTopicRequest;
 }
 
@@ -190,20 +279,37 @@ async function syncStudentShortcut(afterEvent = false) {
 
 function accountHeader() {
   if (!state.actor) {
-    accountActions.innerHTML = '<button type="button" class="button" id="login-button">' + h(t("Đăng nhập")) + '</button>';
+    accountActions.innerHTML =
+      '<button type="button" class="button" id="login-button">' + h(t("Đăng nhập")) + "</button>";
     accountActions.querySelector("button").onclick = login;
     return;
   }
-  const roles = state.actor.roles.map(role => t(roleNames[role] ?? role)).join(" · ");
-  accountActions.innerHTML = '<a href="#notifications" class="header-inbox button secondary">' + icon("bell") +
-    '<span class="header-inbox-label">' + h(t("Hộp thông báo")) + '</span><span class="alert-count" aria-hidden="true"></span></a>' +
-    '<div class="header-user"><span class="user-symbol">' + icon("user") + '</span><span class="header-user-text"><strong>' +
-    h(state.actor.fullName) + '</strong><small>' + h(roles) + '</small></span></div>' +
-    '<button type="button" class="button secondary" id="logout">' + h(t("Đăng xuất")) + '</button>';
+  const roles = state.actor.roles.map((role) => t(roleNames[role] ?? role)).join(" · ");
+  accountActions.innerHTML =
+    '<a href="#notifications" class="header-inbox button secondary">' +
+    icon("bell") +
+    '<span class="header-inbox-label">' +
+    h(t("Hộp thông báo")) +
+    '</span><span class="alert-count" aria-hidden="true"></span></a>' +
+    '<div class="header-user"><span class="user-symbol">' +
+    icon("user") +
+    '</span><span class="header-user-text"><strong>' +
+    h(state.actor.fullName) +
+    "</strong><small>" +
+    h(roles) +
+    "</small></span></div>" +
+    '<button type="button" class="button secondary" id="logout">' +
+    h(t("Đăng xuất")) +
+    "</button>";
   updateUnreadIndicator();
   accountActions.querySelector("button").onclick = async () => {
-    try { await post("/auth/logout"); await endSession(); }
-    catch (error) { if (error.status === 401) await endSession(); else toast(error.message, true); }
+    try {
+      await post("/auth/logout");
+      await endSession();
+    } catch (error) {
+      if (error.status === 401) await endSession();
+      else toast(error.message, true);
+    }
   };
 }
 
@@ -213,8 +319,10 @@ function updateUnreadIndicator() {
   const count = inbox.querySelector(".alert-count");
   count.hidden = state.unread === 0;
   count.textContent = state.unread;
-  inbox.setAttribute("aria-label", state.unread ?
-    t("Hộp thông báo, {count} chưa đọc", { count: state.unread }) : t("Hộp thông báo"));
+  inbox.setAttribute(
+    "aria-label",
+    state.unread ? t("Hộp thông báo, {count} chưa đọc", { count: state.unread }) : t("Hộp thông báo")
+  );
 }
 
 async function updateInbox() {
@@ -223,7 +331,7 @@ async function updateInbox() {
   try {
     const inbox = await get("/notifications");
     if (state.actor?.id !== actor) return;
-    state.unread = inbox.filter(row => !row.read_at).length;
+    state.unread = inbox.filter((row) => !row.read_at).length;
     updateUnreadIndicator();
     return inbox;
   } catch (error) {
@@ -245,7 +353,7 @@ function startStream() {
   stream.addEventListener("notification", async (event) => {
     const inbox = await syncSessionPanels(true);
     if (!inbox) return;
-    const notification = inbox.find(row => row.notification_id === event.data);
+    const notification = inbox.find((row) => row.notification_id === event.data);
     if (!notification) return;
     const target = notificationTarget(notification);
     if (notification?.research_chat_message_id) {
@@ -256,7 +364,8 @@ function startStream() {
     }
     const chat = notification.research_chat_message_id;
     toast(t(chat ? "Bạn vừa nhận một tin nhắn mới." : "Bạn vừa nhận một thông báo mới."), false, {
-      href: target, label: t(chat ? "Mở hội thoại" : target.startsWith("#notifications/") ? "Xem nội dung" : "Mở mục liên quan")
+      href: target,
+      label: t(chat ? "Mở hội thoại" : target.startsWith("#notifications/") ? "Xem nội dung" : "Mở mục liên quan")
     });
   });
   stream.addEventListener("revoked", () => syncSessionPanels(true));
@@ -295,7 +404,7 @@ function restoreFormFields(previous, focused = -1) {
     if (field.type === "file") field.files = old.files;
     else if (field.type === "checkbox" || field.type === "radio") field.checked = old.checked;
     else if (field instanceof HTMLSelectElement) {
-      const selected = new Set(Array.from(old.selectedOptions, option => option.value));
+      const selected = new Set(Array.from(old.selectedOptions, (option) => option.value));
       for (const option of field.options) option.selected = selected.has(option.value);
     } else field.value = old.value;
     if (index === focused) field.focus({ preventScroll: true });
@@ -353,10 +462,12 @@ async function render({ retainFormFields = false } = {}) {
   }
   navigation(current, arg);
   accountHeader();
-  main.innerHTML = '<div class="loading" role="status">' + h(t("Đang tải dữ liệu…")) + '</div>';
+  main.innerHTML = '<div class="loading" role="status">' + h(t("Đang tải dữ liệu…")) + "</div>";
   const roles = current === "workspace" ? ["STUDENT", "LECTURER"] : routes[current]?.[3];
   if (!can(roles)) {
-    main.innerHTML = page(t("Quyền truy cập")) + empty(t("Hãy đăng nhập với vai trò phù hợp để sử dụng chức năng này.")) +
+    main.innerHTML =
+      page(t("Quyền truy cập")) +
+      empty(t("Hãy đăng nhập với vai trò phù hợp để sử dụng chức năng này.")) +
       (!state.actor ? action(t("Đăng nhập"), login, "") : "");
     return;
   }
@@ -377,7 +488,8 @@ async function render({ retainFormFields = false } = {}) {
     }
   } catch (error) {
     if (id !== renderId) return;
-    if (error instanceof ApiError && error.status === 401 && state.actor) await endSession(t("Phiên đăng nhập đã hết hạn."));
+    if (error instanceof ApiError && error.status === 401 && state.actor)
+      await endSession(t("Phiên đăng nhập đã hết hạn."));
     else main.innerHTML = page(t("Không tải được dữ liệu"), error.message) + action(t("Tải lại"), render, "secondary");
   }
 }
@@ -396,7 +508,9 @@ setInterval(() => {
   syncStudentShortcut();
   if (stream?.readyState !== EventSource.OPEN) updateInbox();
 }, 5000);
-try { state.actor = await get("/auth/me"); } catch (error) {
+try {
+  state.actor = await get("/auth/me");
+} catch (error) {
   if (!(error instanceof ApiError && error.status === 401)) toast(error.message, true);
 }
 startStream();

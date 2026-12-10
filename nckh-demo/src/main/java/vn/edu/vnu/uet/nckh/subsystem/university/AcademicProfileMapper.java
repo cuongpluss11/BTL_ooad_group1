@@ -9,15 +9,22 @@ import vn.edu.vnu.uet.nckh.subsystem.interfaces.IUniversityDBSystem.AcademicProf
 @Component
 class AcademicProfileMapper {
     AcademicProfile validateAndMap(AcademicProfile profile) {
-        if (profile == null || profile.className() == null || profile.className().length() > 64 ||
-            profile.academicYear() == null || profile.academicYear().length() > 32 ||
-            !validScore(profile.gpa()) || !validScore(profile.cpa())) {
+        if (profile == null
+                || profile.className() == null
+                || profile.className().length() > 64
+                || profile.academicYear() == null
+                || profile.academicYear().length() > 32
+                || !validScore(profile.gpa())
+                || !validScore(profile.cpa())) {
             throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "Dữ liệu học vụ từ Trường không hợp lệ.");
         }
         return profile;
     }
 
     private static boolean validScore(BigDecimal score) {
-        return score != null && score.scale() <= 2 && score.signum() >= 0 && score.compareTo(BigDecimal.valueOf(4)) <= 0;
+        return score != null
+                && score.scale() <= 2
+                && score.signum() >= 0
+                && score.compareTo(BigDecimal.valueOf(4)) <= 0;
     }
 }

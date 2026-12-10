@@ -5,7 +5,11 @@ import { renderCouncilAssignment } from "./forms/CouncilAssignmentForm.js";
 import { renderRegistrationShiftManagement } from "./forms/RegistrationShiftManagementForm.js";
 import { renderUserAccounts, renderAccountAudit } from "./forms/UserAccountManagementForm.js";
 import { renderNotificationInbox, renderAnnouncements } from "./views/NotificationView.js";
-import { renderErrorReport, renderErrorReportManagement, renderSystemConfig } from "./forms/SystemConfigAndErrorForm.js";
+import {
+  renderErrorReport,
+  renderErrorReportManagement,
+  renderSystemConfig
+} from "./forms/SystemConfigAndErrorForm.js";
 import { renderPeriodReport } from "./views/PeriodReportStatisticalView.js";
 
 export const oversightViews = {

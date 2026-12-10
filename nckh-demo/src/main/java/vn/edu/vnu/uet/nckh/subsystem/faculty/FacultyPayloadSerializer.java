@@ -10,10 +10,15 @@ import org.springframework.stereotype.Component;
 class FacultyPayloadSerializer {
     private final ObjectMapper json;
 
-    FacultyPayloadSerializer(ObjectMapper json) { this.json=json; }
+    FacultyPayloadSerializer(ObjectMapper json) {
+        this.json = json;
+    }
 
-    String serialize(String shift, List<Map<String,Object>> topics) {
-        try { return json.writeValueAsString(Map.of("shiftId",shift,"topics",topics)); }
-        catch (JsonProcessingException error) { throw new IllegalStateException("Không thể mã hóa dữ liệu đồng bộ Khoa.",error); }
+    String serialize(String shift, List<Map<String, Object>> topics) {
+        try {
+            return json.writeValueAsString(Map.of("shiftId", shift, "topics", topics));
+        } catch (JsonProcessingException error) {
+            throw new IllegalStateException("Không thể mã hóa dữ liệu đồng bộ Khoa.", error);
+        }
     }
 }

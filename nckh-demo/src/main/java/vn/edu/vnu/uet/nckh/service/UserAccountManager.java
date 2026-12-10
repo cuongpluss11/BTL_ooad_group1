@@ -1,5 +1,7 @@
 package vn.edu.vnu.uet.nckh.service;
 
+import static vn.edu.vnu.uet.nckh.domain.model.Rules.*;
+
 import java.util.List;
 import java.util.Map;
 import org.springframework.http.HttpStatus;
@@ -14,7 +16,6 @@ import vn.edu.vnu.uet.nckh.security.SessionTokenStore;
 import vn.edu.vnu.uet.nckh.subsystem.interfaces.AuditLogFilter;
 import vn.edu.vnu.uet.nckh.subsystem.interfaces.IAuditLogSystem;
 import vn.edu.vnu.uet.nckh.subsystem.interfaces.INotificationSystem;
-import static vn.edu.vnu.uet.nckh.domain.model.Rules.*;
 
 @Service
 public class UserAccountManager {
@@ -24,20 +25,26 @@ public class UserAccountManager {
     private final IAuditLogSystem audit;
 
     UserAccountManager(UserDB users, SessionTokenStore sessions, INotificationSystem notify, IAuditLogSystem audit) {
-        this.users = users; this.sessions = sessions; this.notify = notify; this.audit = audit;
+        this.users = users;
+        this.sessions = sessions;
+        this.notify = notify;
+        this.audit = audit;
     }
 
-    public List<Map<String,Object>> audit(AuditLogFilter filter) {
+    public List<Map<String, Object>> audit(AuditLogFilter filter) {
         return audit.retrieveAuditLogs(filter);
     }
 
-    public List<Map<String,Object>> list(String q, String role, String status, int page) {
+    public List<Map<String, Object>> list(String q, String role, String status, int page) {
         return users.findAccountsByFilter(q, role, status, page);
     }
 
     @Transactional
     public void roles(String actor, String account, List<RoleCode> roles) {
-        require(roles != null && !roles.isEmpty() && !roles.contains(null), HttpStatus.BAD_REQUEST, "Chọn ít nhất một vai trò.");
+        require(
+                roles != null && !roles.isEmpty() && !roles.contains(null),
+                HttpStatus.BAD_REQUEST,
+                "Chọn ít nhất một vai trò.");
         var target = lockAdminMutation(actor, account);
         if (!roles.contains(RoleCode.ADMIN)) protectLastAdmin(account, target);
         users.saveAccountAndRoles(account, actor, roles.stream().map(Enum::name).toList());
@@ -55,25 +62,37 @@ public class UserAccountManager {
         audit.record(actor, lock ? "ACCOUNT_LOCKED" : "ACCOUNT_UNLOCKED", "Account", account, Map.of("reason", reason));
     }
 
-    private Map<String,Object> lockAdminMutation(String actor, String account) {
+    private Map<String, Object> lockAdminMutation(String actor, String account) {
         users.lockAdminRole();
         var self = users.lock(actor);
-        require(AccountStatusEnum.ACTIVE.name().equals(self.get("status")) && users.roles(actor).contains("ADMIN"),
-            HttpStatus.FORBIDDEN, "Vai trò quản trị đã thay đổi.");
+        require(
+                AccountStatusEnum.ACTIVE.name().equals(self.get("status"))
+                        && users.roles(actor).contains("ADMIN"),
+                HttpStatus.FORBIDDEN,
+                "Vai trò quản trị đã thay đổi.");
         return users.lock(account);
     }
 
-    private void protectLastAdmin(String account, Map<String,Object> target) {
-        require(!AccountStatusEnum.ACTIVE.name().equals(target.get("status")) || !users.roles(account).contains("ADMIN") ||
-            users.activeWithRole("ADMIN").size() > 1, HttpStatus.CONFLICT, "Cần giữ ít nhất một quản trị viên đang hoạt động.");
+    private void protectLastAdmin(String account, Map<String, Object> target) {
+        require(
+                !AccountStatusEnum.ACTIVE.name().equals(target.get("status"))
+                        || !users.roles(account).contains("ADMIN")
+                        || users.activeWithRole("ADMIN").size() > 1,
+                HttpStatus.CONFLICT,
+                "Cần giữ ít nhất một quản trị viên đang hoạt động.");
     }
 
     private void invalidate(String account) {
         sessions.revokeDbSessionsInTx(account);
         TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
-            @Override public void afterCommit() {
-                try { notify.closeAccount(account); }
-                catch (RuntimeException e) { org.slf4j.LoggerFactory.getLogger(UserAccountManager.class).warn("SSE sẽ được đóng ở kiểm tra phiên kế tiếp", e); }
+            @Override
+            public void afterCommit() {
+                try {
+                    notify.closeAccount(account);
+                } catch (RuntimeException e) {
+                    org.slf4j.LoggerFactory.getLogger(UserAccountManager.class)
+                            .warn("SSE sẽ được đóng ở kiểm tra phiên kế tiếp", e);
+                }
             }
         });
     }

@@ -15,19 +15,28 @@ final class HttpFiles {
     private HttpFiles() {}
 
     static Upload upload(MultipartFile part) throws IOException {
-        return part==null || part.isEmpty()?null:new Upload(part.getOriginalFilename(),part.getSize(),part.getInputStream());
+        return part == null || part.isEmpty()
+                ? null
+                : new Upload(part.getOriginalFilename(), part.getSize(), part.getInputStream());
     }
 
     static ResponseEntity<Resource> download(Download file) {
-        return ResponseEntity.ok().contentType(MediaType.APPLICATION_OCTET_STREAM)
-            .header(HttpHeaders.CONTENT_DISPOSITION,ContentDisposition.attachment().filename(file.name(),StandardCharsets.UTF_8).build().toString())
-            .header(HttpHeaders.CACHE_CONTROL,"private, no-store")
-            .body(file.resource());
+        return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_OCTET_STREAM)
+                .header(
+                        HttpHeaders.CONTENT_DISPOSITION,
+                        ContentDisposition.attachment()
+                                .filename(file.name(), StandardCharsets.UTF_8)
+                                .build()
+                                .toString())
+                .header(HttpHeaders.CACHE_CONTROL, "private, no-store")
+                .body(file.resource());
     }
 
     static ResponseEntity<Resource> previewCv(Download file) {
         if (!supportsInlinePreview(file)) {
-            throw new ResponseStatusException(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "Không thể xem trước định dạng CV này.");
+            throw new ResponseStatusException(
+                    HttpStatus.UNSUPPORTED_MEDIA_TYPE, "Không thể xem trước định dạng CV này.");
         }
         return inline(file);
     }
@@ -41,9 +50,15 @@ final class HttpFiles {
     }
 
     static ResponseEntity<Resource> inline(Download file) {
-        return ResponseEntity.ok().contentType(MediaType.parseMediaType(file.contentType()))
-            .header(HttpHeaders.CONTENT_DISPOSITION, ContentDisposition.inline().filename(file.name(), StandardCharsets.UTF_8).build().toString())
-            .header(HttpHeaders.CACHE_CONTROL, "private, no-store")
-            .body(file.resource());
+        return ResponseEntity.ok()
+                .contentType(MediaType.parseMediaType(file.contentType()))
+                .header(
+                        HttpHeaders.CONTENT_DISPOSITION,
+                        ContentDisposition.inline()
+                                .filename(file.name(), StandardCharsets.UTF_8)
+                                .build()
+                                .toString())
+                .header(HttpHeaders.CACHE_CONTROL, "private, no-store")
+                .body(file.resource());
     }
 }

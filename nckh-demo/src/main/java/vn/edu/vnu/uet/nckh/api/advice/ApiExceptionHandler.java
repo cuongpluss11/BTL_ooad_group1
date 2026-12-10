@@ -5,22 +5,24 @@ import java.util.Map;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.PessimisticLockingFailureException;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.AccessDeniedException;
-import vn.edu.vnu.uet.nckh.security.SecurityIntrusionRecorder;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.web.bind.MissingRequestHeaderException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.multipart.support.MissingServletRequestPartException;
-import org.springframework.web.bind.MissingRequestHeaderException;
-import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.server.ResponseStatusException;
+import vn.edu.vnu.uet.nckh.security.SecurityIntrusionRecorder;
 
 @RestControllerAdvice
 class ApiExceptionHandler {
     private final SecurityIntrusionRecorder recorder;
 
-    ApiExceptionHandler(SecurityIntrusionRecorder recorder) { this.recorder = recorder; }
+    ApiExceptionHandler(SecurityIntrusionRecorder recorder) {
+        this.recorder = recorder;
+    }
 
     @ExceptionHandler(ResponseStatusException.class)
     ResponseEntity<?> status(ResponseStatusException error, HttpServletRequest request) {
@@ -32,17 +34,25 @@ class ApiExceptionHandler {
     @ExceptionHandler(AccessDeniedException.class)
     ResponseEntity<?> denied(HttpServletRequest request) {
         recorder.record(request, "ACCESS_DENIED", "Access denied");
-        return ResponseEntity.status(403).body(Map.of("message", "Bạn không có quyền thực hiện thao tác này hoặc phiên yêu cầu đã hết hạn."));
+        return ResponseEntity.status(403)
+                .body(Map.of("message", "Bạn không có quyền thực hiện thao tác này hoặc phiên yêu cầu đã hết hạn."));
     }
 
-    @ExceptionHandler({DataIntegrityViolationException.class, PessimisticLockingFailureException.class,
-        ObjectOptimisticLockingFailureException.class})
+    @ExceptionHandler({
+        DataIntegrityViolationException.class,
+        PessimisticLockingFailureException.class,
+        ObjectOptimisticLockingFailureException.class
+    })
     ResponseEntity<?> conflict() {
-        return ResponseEntity.status(409).body(Map.of("message", "Dữ liệu đã thay đổi hoặc bị trùng. Vui lòng tải lại và thử lại."));
+        return ResponseEntity.status(409)
+                .body(Map.of("message", "Dữ liệu đã thay đổi hoặc bị trùng. Vui lòng tải lại và thử lại."));
     }
 
-    @ExceptionHandler({HttpMessageNotReadableException.class, MissingServletRequestPartException.class,
-        MissingRequestHeaderException.class})
+    @ExceptionHandler({
+        HttpMessageNotReadableException.class,
+        MissingServletRequestPartException.class,
+        MissingRequestHeaderException.class
+    })
     ResponseEntity<?> badRequest() {
         return ResponseEntity.badRequest().body(Map.of("message", "Dữ liệu gửi lên thiếu hoặc sai định dạng."));
     }

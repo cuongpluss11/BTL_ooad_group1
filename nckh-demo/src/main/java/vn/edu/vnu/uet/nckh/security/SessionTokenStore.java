@@ -40,9 +40,15 @@ public class SessionTokenStore {
         if (account == null || (touch && !users.touchSession(hash, now, cutoff))) return null;
         try {
             var roles = new com.fasterxml.jackson.databind.ObjectMapper()
-                .readerForListOf(String.class).<java.util.List<String>>readValue(account.get("active_roles_json").toString());
-            return new PrincipalAccount((String) account.get("account_id"), (String) account.get("username"),
-                (String) account.get("full_name"), roles, hash);
+                    .readerForListOf(String.class)
+                    .<java.util.List<String>>readValue(
+                            account.get("active_roles_json").toString());
+            return new PrincipalAccount(
+                    (String) account.get("account_id"),
+                    (String) account.get("username"),
+                    (String) account.get("full_name"),
+                    roles,
+                    hash);
         } catch (java.io.IOException error) {
             throw new IllegalStateException("Phiên có định dạng sai", error);
         }
@@ -58,7 +64,8 @@ public class SessionTokenStore {
 
     public static String digest(String raw) {
         try {
-            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(raw.getBytes(StandardCharsets.UTF_8)));
+            return HexFormat.of()
+                    .formatHex(MessageDigest.getInstance("SHA-256").digest(raw.getBytes(StandardCharsets.UTF_8)));
         } catch (NoSuchAlgorithmException e) {
             throw new IllegalStateException(e);
         }

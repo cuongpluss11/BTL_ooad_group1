@@ -1,5 +1,7 @@
 package vn.edu.vnu.uet.nckh.service;
 
+import static vn.edu.vnu.uet.nckh.domain.model.Rules.*;
+
 import java.time.Clock;
 import java.time.LocalDateTime;
 import java.util.*;
@@ -12,7 +14,6 @@ import vn.edu.vnu.uet.nckh.domain.enums.TopicStatusEnum;
 import vn.edu.vnu.uet.nckh.persistence.ResearchTopicDB;
 import vn.edu.vnu.uet.nckh.persistence.UserDB;
 import vn.edu.vnu.uet.nckh.subsystem.interfaces.*;
-import static vn.edu.vnu.uet.nckh.domain.model.Rules.*;
 
 @Service
 public class TopicRegistrationManager {
@@ -27,9 +28,20 @@ public class TopicRegistrationManager {
     private final Clock clock;
     private final TopicEligibility eligibility;
 
-    TopicRegistrationManager(ResearchTopicDB db, UserDB users, INotificationSystem notify, IFileSecurityAndStorageSystem files,
-                             IAuditLogSystem audit, Clock clock, TopicEligibility eligibility) {
-        this.db = db; this.users = users; this.notify = notify; this.files = files; this.audit = audit; this.clock = clock;
+    TopicRegistrationManager(
+            ResearchTopicDB db,
+            UserDB users,
+            INotificationSystem notify,
+            IFileSecurityAndStorageSystem files,
+            IAuditLogSystem audit,
+            Clock clock,
+            TopicEligibility eligibility) {
+        this.db = db;
+        this.users = users;
+        this.notify = notify;
+        this.files = files;
+        this.audit = audit;
+        this.clock = clock;
         this.eligibility = eligibility;
     }
 
@@ -44,12 +56,15 @@ public class TopicRegistrationManager {
     }
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
-    public Map<String,Object> register(String student, String topicId, String rawKey, String explanation) {
+    public Map<String, Object> register(String student, String topicId, String rawKey, String explanation) {
         String key = text(rawKey, 128, "Idempotency-Key");
         users.lock(student);
         var saved = db.findIdempotencyRecord(student, REGISTER_TOPIC, key);
         if (saved != null) {
-            require(topicId.equals(saved.get("target_resource_id")), HttpStatus.CONFLICT, "Khóa yêu cầu đã dùng cho đề tài khác.");
+            require(
+                    topicId.equals(saved.get("target_resource_id")),
+                    HttpStatus.CONFLICT,
+                    "Khóa yêu cầu đã dùng cho đề tài khác.");
             return Map.of("registrationId", str(saved, "response_id"), "status", RegistrationStatusEnum.PENDING.name());
         }
         String blockedReason = registrationBlock(student, topicId);
@@ -57,13 +72,18 @@ public class TopicRegistrationManager {
         ensureShift(topicId);
         var topic = db.lockTopic(topicId);
         String period = str(topic, "period_id");
-        require(TopicStatusEnum.APPROVED.name().equals(topic.get("status")) && number(topic, "current_approved_students") < number(topic, "max_quota"),
-            HttpStatus.CONFLICT, "Đề tài chưa nhận đăng ký hoặc đã đủ chỉ tiêu.");
+        require(
+                TopicStatusEnum.APPROVED.name().equals(topic.get("status"))
+                        && number(topic, "current_approved_students") < number(topic, "max_quota"),
+                HttpStatus.CONFLICT,
+                "Đề tài chưa nhận đăng ký hoặc đã đủ chỉ tiêu.");
         var snapshot = users.findStudentProfileSnapshot(student);
         var result = eligibility.check(topic, snapshot);
         boolean exception = !result.warnings().isEmpty();
-        require(!exception || (explanation != null && !explanation.isBlank()), HttpStatus.UNPROCESSABLE_ENTITY,
-            "Tiêu chí đối chiếu yêu cầu lý do đăng ký ngoại lệ.");
+        require(
+                !exception || (explanation != null && !explanation.isBlank()),
+                HttpStatus.UNPROCESSABLE_ENTITY,
+                "Tiêu chí đối chiếu yêu cầu lý do đăng ký ngoại lệ.");
         String exceptionReason = exception ? text(explanation, 2000, "Lý do đăng ký ngoại lệ") : null;
         snapshot.put("study_year", result.studyYear());
         snapshot.put("minimum_gpa", topic.get("minimum_gpa"));
@@ -72,10 +92,19 @@ public class TopicRegistrationManager {
         String registered = id();
         db.insertRegistration(registered, topicId, student, period, snapshot, exceptionReason);
         db.saveIdempotencyRecord(id(), student, REGISTER_TOPIC, key, topicId, registered);
-        notify.sendLinked(student, List.of(str(topic, "supervisor_id")),
-            exception ? "Có đăng ký đề tài ngoại lệ" : "Có đăng ký đề tài mới",
-            topicLabel(topic), "WEB", "#applicants/" + registered);
-        audit.record(student, "TOPIC_REGISTERED", "TopicRegistration", registered, Map.of("topicId", topicId, "exception", exception));
+        notify.sendLinked(
+                student,
+                List.of(str(topic, "supervisor_id")),
+                exception ? "Có đăng ký đề tài ngoại lệ" : "Có đăng ký đề tài mới",
+                topicLabel(topic),
+                "WEB",
+                "#applicants/" + registered);
+        audit.record(
+                student,
+                "TOPIC_REGISTERED",
+                "TopicRegistration",
+                registered,
+                Map.of("topicId", topicId, "exception", exception));
         return Map.of("registrationId", registered, "status", RegistrationStatusEnum.PENDING.name());
     }
 
@@ -85,17 +114,20 @@ public class TopicRegistrationManager {
         return null;
     }
 
-    public List<Map<String,Object>> mine(String student) {
+    public List<Map<String, Object>> mine(String student) {
         return db.findRegistrationsByStudent(student);
     }
 
-    public List<Map<String,Object>> applicants(String lecturer) {
+    public List<Map<String, Object>> applicants(String lecturer) {
         return db.findApplicantsBySupervisor(lecturer);
     }
 
     public IFileSecurityAndStorageSystem.Download applicantCv(String lecturer, String registration, String file) {
         var row = db.findApplicantCvMeta(registration);
-        require(lecturer.equals(row.get("supervisor_id")), HttpStatus.FORBIDDEN, "Bạn không được truy cập hồ sơ của đề tài này.");
+        require(
+                lecturer.equals(row.get("supervisor_id")),
+                HttpStatus.FORBIDDEN,
+                "Bạn không được truy cập hồ sơ của đề tài này.");
         require(file.equals(row.get("submitted_cv")), HttpStatus.NOT_FOUND, "Tệp không thuộc hồ sơ đã gửi.");
         return files.load("PROFILE", str(row, "profile_id"), file);
     }
@@ -112,14 +144,20 @@ public class TopicRegistrationManager {
         String period = str(topic, "period_id");
         String target = "#registrations/" + registration;
         if (action.equals("unassign")) {
-            require(RegistrationStatusEnum.APPROVED.name().equals(request.get("status")) && db.countReportsByTopic(topicId) == 0,
-                HttpStatus.CONFLICT, "Không thể hủy phân công khi đề tài đã nộp báo cáo hoặc hồ sơ chưa được duyệt.");
+            require(
+                    RegistrationStatusEnum.APPROVED.name().equals(request.get("status"))
+                            && db.countReportsByTopic(topicId) == 0,
+                    HttpStatus.CONFLICT,
+                    "Không thể hủy phân công khi đề tài đã nộp báo cáo hoặc hồ sơ chưa được duyệt.");
             db.deactivateMembership(student, topicId);
             db.decrementTopicApprovedCount(topicId);
             setStatus(registration, RegistrationStatusEnum.UNASSIGNED.name(), text(reason, 1000, "Lý do"));
             notify.sendLinked(lecturer, List.of(student), "Đã hủy phân công", reason, "BOTH", target);
         } else {
-            require(RegistrationStatusEnum.PENDING.name().equals(request.get("status")), HttpStatus.CONFLICT, "Đơn đã được xử lý.");
+            require(
+                    RegistrationStatusEnum.PENDING.name().equals(request.get("status")),
+                    HttpStatus.CONFLICT,
+                    "Đơn đã được xử lý.");
             if (action.equals("reject")) {
                 setStatus(registration, RegistrationStatusEnum.REJECTED.name(), text(reason, 1000, "Lý do"));
                 notify.sendLinked(lecturer, List.of(student), "Đăng ký đề tài bị từ chối", reason, "BOTH", target);
@@ -127,29 +165,54 @@ public class TopicRegistrationManager {
                 approve(lecturer, registration, student, topicId, period, topic, optional(reason, 1000));
             }
         }
-        audit.record(lecturer, "REGISTRATION_" + action.toUpperCase(Locale.ROOT), "TopicRegistration", registration, Map.of("topicId", topicId));
+        audit.record(
+                lecturer,
+                "REGISTRATION_" + action.toUpperCase(Locale.ROOT),
+                "TopicRegistration",
+                registration,
+                Map.of("topicId", topicId));
     }
 
-    private void approve(String lecturer, String registration, String student, String topicId, String period,
-                         Map<String,Object> topic, String review) {
+    private void approve(
+            String lecturer,
+            String registration,
+            String student,
+            String topicId,
+            String period,
+            Map<String, Object> topic,
+            String review) {
         int next = number(topic, "current_approved_students") + 1, max = number(topic, "max_quota");
-        require(TopicStatusEnum.APPROVED.name().equals(topic.get("status")) && next <= max, HttpStatus.CONFLICT, "Đề tài đã đủ chỉ tiêu.");
-        require(!db.hasAcceptedTopic(student), HttpStatus.CONFLICT, "Sinh viên đã được duyệt vào một đề tài đang tham gia.");
+        require(
+                TopicStatusEnum.APPROVED.name().equals(topic.get("status")) && next <= max,
+                HttpStatus.CONFLICT,
+                "Đề tài đã đủ chỉ tiêu.");
+        require(
+                !db.hasAcceptedTopic(student),
+                HttpStatus.CONFLICT,
+                "Sinh viên đã được duyệt vào một đề tài đang tham gia.");
         db.saveMembership(id(), student, period, topicId);
         setStatus(registration, RegistrationStatusEnum.APPROVED.name(), null);
         if (review != null && !review.isBlank()) db.saveRegistrationReview(registration, review.strip());
         db.cancelOtherPendingRegistrations(student);
-        db.updateTopicApprovedCountAndStatus(topicId, next, (next == max ? TopicStatusEnum.FULL_QUOTA : TopicStatusEnum.APPROVED).name());
+        db.updateTopicApprovedCountAndStatus(
+                topicId, next, (next == max ? TopicStatusEnum.FULL_QUOTA : TopicStatusEnum.APPROVED).name());
         if (next == max) {
             List<String> remaining = db.findPendingStudentsForTopicForUpdate(topicId);
             db.rejectRemainingPendingForTopic(topicId, "Đề tài đã đủ chỉ tiêu");
-            if (!remaining.isEmpty()) notify.sendLinked(lecturer, remaining, "Đề tài đã đủ chỉ tiêu", topicLabel(topic), "BOTH", "#registrations");
+            if (!remaining.isEmpty())
+                notify.sendLinked(
+                        lecturer, remaining, "Đề tài đã đủ chỉ tiêu", topicLabel(topic), "BOTH", "#registrations");
         }
-        notify.sendLinked(lecturer, List.of(student), "Đăng ký đề tài được chấp thuận", topicLabel(topic),
-            "BOTH", "#registrations/" + registration);
+        notify.sendLinked(
+                lecturer,
+                List.of(student),
+                "Đăng ký đề tài được chấp thuận",
+                topicLabel(topic),
+                "BOTH",
+                "#registrations/" + registration);
     }
 
-    private static String topicLabel(Map<String,Object> topic) {
+    private static String topicLabel(Map<String, Object> topic) {
         return str(topic, "topic_code") + " · " + str(topic, "title");
     }
 
@@ -160,7 +223,11 @@ public class TopicRegistrationManager {
     private void ensureShift(String topic) {
         var now = LocalDateTime.now(clock);
         var shift = db.findOpenShiftForTopicForUpdate(topic, now);
-        require(shift != null && !now.isBefore(time(shift, "registration_start_date")) && now.isBefore(time(shift, "registration_end_date")),
-            HttpStatus.CONFLICT, "Ca đăng ký đang đóng hoặc chưa đến thời gian xử lý.");
+        require(
+                shift != null
+                        && !now.isBefore(time(shift, "registration_start_date"))
+                        && now.isBefore(time(shift, "registration_end_date")),
+                HttpStatus.CONFLICT,
+                "Ca đăng ký đang đóng hoặc chưa đến thời gian xử lý.");
     }
 }

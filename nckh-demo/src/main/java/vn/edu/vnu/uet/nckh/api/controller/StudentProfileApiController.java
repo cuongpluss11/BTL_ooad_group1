@@ -19,7 +19,9 @@ import vn.edu.vnu.uet.nckh.service.StudentProfileManager.ProfileInput;
 class StudentProfileApiController {
     private final StudentProfileManager profiles;
 
-    StudentProfileApiController(StudentProfileManager profiles) { this.profiles = profiles; }
+    StudentProfileApiController(StudentProfileManager profiles) {
+        this.profiles = profiles;
+    }
 
     @GetMapping
     StudentProfileDTO get(@AuthenticationPrincipal PrincipalAccount actor) {
@@ -32,9 +34,11 @@ class StudentProfileApiController {
     }
 
     @PutMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    StudentProfileDTO update(@AuthenticationPrincipal PrincipalAccount actor,
-                             @RequestPart(value = "data", required = false) ProfileInput input,
-                             @RequestPart(value = "file", required = false) MultipartFile file) throws IOException {
+    StudentProfileDTO update(
+            @AuthenticationPrincipal PrincipalAccount actor,
+            @RequestPart(value = "data", required = false) ProfileInput input,
+            @RequestPart(value = "file", required = false) MultipartFile file)
+            throws IOException {
         return StudentProfileDTO.from(profiles.update(actor.id(), input, HttpFiles.upload(file)));
     }
 

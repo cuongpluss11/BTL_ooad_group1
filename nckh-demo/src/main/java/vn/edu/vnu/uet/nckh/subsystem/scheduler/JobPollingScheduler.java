@@ -9,7 +9,9 @@ import org.springframework.stereotype.Component;
 class JobPollingScheduler {
     private final ScheduledJobHandler handler;
 
-    JobPollingScheduler(ScheduledJobHandler handler) { this.handler = handler; }
+    JobPollingScheduler(ScheduledJobHandler handler) {
+        this.handler = handler;
+    }
 
     @EventListener(ApplicationReadyEvent.class)
     void onStartup() {

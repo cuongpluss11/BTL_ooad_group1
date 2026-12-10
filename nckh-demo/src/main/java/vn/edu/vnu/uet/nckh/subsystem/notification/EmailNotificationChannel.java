@@ -8,7 +8,9 @@ import org.springframework.stereotype.Component;
 class EmailNotificationChannel {
     private final JavaMailSender mail;
 
-    EmailNotificationChannel(JavaMailSender mail) { this.mail = mail; }
+    EmailNotificationChannel(JavaMailSender mail) {
+        this.mail = mail;
+    }
 
     void sendEmail(String to, String subject, String content) {
         var email = new SimpleMailMessage();

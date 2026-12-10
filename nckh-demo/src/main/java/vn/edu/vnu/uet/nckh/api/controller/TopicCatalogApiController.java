@@ -23,15 +23,23 @@ import vn.edu.vnu.uet.nckh.service.TopicCatalogManager.TopicInput;
 class TopicCatalogApiController {
     private final TopicCatalogManager topics;
 
-    TopicCatalogApiController(TopicCatalogManager topics) { this.topics = topics; }
+    TopicCatalogApiController(TopicCatalogManager topics) {
+        this.topics = topics;
+    }
 
     @GetMapping
-    PageDTO search(@RequestParam(defaultValue = "") String q, @RequestParam(defaultValue = "") String area,
-                   @RequestParam(defaultValue = "") String period, @RequestParam(defaultValue = "") String status,
-                   @RequestParam(defaultValue = "0") int page) {
+    PageDTO search(
+            @RequestParam(defaultValue = "") String q,
+            @RequestParam(defaultValue = "") String area,
+            @RequestParam(defaultValue = "") String period,
+            @RequestParam(defaultValue = "") String status,
+            @RequestParam(defaultValue = "0") int page) {
         var result = topics.search(q, area, period, status, page);
-        return new PageDTO(result.items().stream().map(TopicSummaryDTO::from).toList(),
-            result.page(), result.pageSize(), result.total());
+        return new PageDTO(
+                result.items().stream().map(TopicSummaryDTO::from).toList(),
+                result.page(),
+                result.pageSize(),
+                result.total());
     }
 
     @GetMapping("/{id}")
@@ -44,31 +52,45 @@ class TopicCatalogApiController {
         return HttpFiles.download(topics.file(id, file));
     }
 
-    @GetMapping("/supervision") @PreAuthorize("hasRole('LECTURER')")
+    @GetMapping("/supervision")
+    @PreAuthorize("hasRole('LECTURER')")
     List<TopicSummaryDTO> own(@AuthenticationPrincipal PrincipalAccount actor) {
         return topics.own(actor.id()).stream().map(TopicSummaryDTO::from).toList();
     }
 
-    @GetMapping("/supervision/{id}/files") @PreAuthorize("hasRole('LECTURER')")
+    @GetMapping("/supervision/{id}/files")
+    @PreAuthorize("hasRole('LECTURER')")
     List<GuidanceFileDTO> ownFiles(@PathVariable String id, @AuthenticationPrincipal PrincipalAccount actor) {
-        return topics.ownFiles(actor.id(), id).stream().map(GuidanceFileDTO::from).toList();
+        return topics.ownFiles(actor.id(), id).stream()
+                .map(GuidanceFileDTO::from)
+                .toList();
     }
 
-    @DeleteMapping("/{id}/files/{file}") @PreAuthorize("hasRole('LECTURER')")
-    void removeFile(@PathVariable String id, @PathVariable String file, @AuthenticationPrincipal PrincipalAccount actor) {
+    @DeleteMapping("/{id}/files/{file}")
+    @PreAuthorize("hasRole('LECTURER')")
+    void removeFile(
+            @PathVariable String id, @PathVariable String file, @AuthenticationPrincipal PrincipalAccount actor) {
         topics.removeFile(actor.id(), id, file);
     }
 
-    @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE) @PreAuthorize("hasRole('LECTURER')")
-    Identifier propose(@AuthenticationPrincipal PrincipalAccount actor, @RequestPart("data") TopicInput input,
-                       @RequestPart(value = "file", required = false) MultipartFile file) throws IOException {
+    @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PreAuthorize("hasRole('LECTURER')")
+    Identifier propose(
+            @AuthenticationPrincipal PrincipalAccount actor,
+            @RequestPart("data") TopicInput input,
+            @RequestPart(value = "file", required = false) MultipartFile file)
+            throws IOException {
         return new Identifier(topics.propose(actor.id(), input, HttpFiles.upload(file)));
     }
 
-    @PutMapping(path = "/{id}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE) @PreAuthorize("hasRole('LECTURER')")
-    void edit(@PathVariable String id, @AuthenticationPrincipal PrincipalAccount actor,
-              @RequestPart(value = "data", required = false) TopicInput input,
-              @RequestPart(value = "file", required = false) MultipartFile file) throws IOException {
+    @PutMapping(path = "/{id}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PreAuthorize("hasRole('LECTURER')")
+    void edit(
+            @PathVariable String id,
+            @AuthenticationPrincipal PrincipalAccount actor,
+            @RequestPart(value = "data", required = false) TopicInput input,
+            @RequestPart(value = "file", required = false) MultipartFile file)
+            throws IOException {
         topics.edit(actor.id(), id, input, HttpFiles.upload(file));
     }
 }

@@ -1,11 +1,12 @@
 package vn.edu.vnu.uet.nckh.subsystem.scheduler;
 
+import static vn.edu.vnu.uet.nckh.domain.model.Rules.id;
+
 import java.time.LocalDateTime;
 import java.util.List;
 import org.springframework.stereotype.Component;
 import vn.edu.vnu.uet.nckh.persistence.AdminDB;
 import vn.edu.vnu.uet.nckh.subsystem.interfaces.IBackgroundJobSchedulerSystem;
-import static vn.edu.vnu.uet.nckh.domain.model.Rules.id;
 
 @Component
 public class BackgroundJobSchedulerSystem implements IBackgroundJobSchedulerSystem {

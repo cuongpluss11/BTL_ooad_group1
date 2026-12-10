@@ -18,7 +18,8 @@ final class ScoreMaskingFilter {
             });
             return copy;
         }
-        if (value instanceof Collection<?> list) return list.stream().map(ScoreMaskingFilter::mask).toList();
+        if (value instanceof Collection<?> list)
+            return list.stream().map(ScoreMaskingFilter::mask).toList();
         return value;
     }
 }
