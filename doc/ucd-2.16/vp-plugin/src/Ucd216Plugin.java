@@ -207,11 +207,11 @@ public class Ucd216Plugin implements VPPlugin, VPPluginCommandLineSupport {
     /** Đoạn dài hơn giới hạn này được ngắt tiếp tại chữ hoa. */
     private static int tokenLimit = 999;
 
-    /** Các đoạn không được ngắt: tách tại dấu cách, trước "(", sau "." và "/". */
+    /** Các đoạn không được ngắt: tách tại dấu cách, trước "(" và sau "/". */
     private static List<String> tokens(String text) {
         List<String> result = new ArrayList<>();
         for (String word : text.split(" ")) {
-            String[] parts = word.split("(?<=[^(])(?=\\((?!\\)))|(?<=[./])(?=.)");
+            String[] parts = word.split("(?<=[^(])(?=\\((?!\\)))|(?<=/)(?=.)");
             for (int i = 0; i < parts.length; i++) {
                 List<String> pieces = textWidth(parts[i]) > tokenLimit
                     ? nameRows(parts[i], tokenLimit) : Collections.singletonList(parts[i]);
@@ -299,11 +299,12 @@ public class Ucd216Plugin implements VPPlugin, VPPluginCommandLineSupport {
             return -1;
         }
         List<String> rows;
-        int half() { return isActor ? 28 : (widest(rows) + 18) / 2; }
+        int half() { return isActor ? 28 : (Math.max(widest(rows), textWidth(": " + rows.get(0))) + 18) / 2; }
     }
 
     private static final class Msg {
-        Line from, to; String text, label; int y, rows = 1, slot, width; boolean isReturn; Object operand;
+        Line from, to; String text, label, number; int y, rows = 1, slot, width; boolean isReturn; Object operand;
+        String full() { return number.isEmpty() ? text : number + ": " + text; }
     }
 
     private static final class Note {
@@ -397,7 +398,7 @@ public class Ucd216Plugin implements VPPlugin, VPPluginCommandLineSupport {
             fragment.operands.add(operand);
         }
 
-        private static final int NOTE_PAD = 34, TAG = 31;
+        private static final int NOTE_PAD = 34, TAG = 31, NOTE_TEXT = 190; // dòng ghi chú ngắn hơn NOTE_TEXT giữ nguyên
 
         /** Bề ngang ô nhãn cho đoạn chữ rộng w: VP cắt chữ thành "..." nếu ô sát quá. */
         private int box(int w) { return w * 21 / 20 + 20; }
@@ -413,7 +414,7 @@ public class Ucd216Plugin implements VPPlugin, VPPluginCommandLineSupport {
                 if (lead(line) > 0) x = Math.max(x, previous.x + lead(line) + 12);
                 for (int number = 1; number <= messages.size(); number++) {
                     Msg message = messages.get(number - 1);
-                    String text = number + ": " + message.text;
+                    String text = message.full();
                     int need = box(Math.max(longestToken(text), Math.min(textWidth(text), target))) + 12;
                     int a = order.indexOf(message.from), b = order.indexOf(message.to);
                     if (a == b) {
@@ -431,7 +432,7 @@ public class Ucd216Plugin implements VPPlugin, VPPluginCommandLineSupport {
                         longest = Math.max(longest, longestToken(source));
                         full = Math.max(full, textWidth(source));
                     }
-                    x = Math.max(x, previous.x + Math.max(longest, Math.min(full, Math.max(target, 125))) + NOTE_PAD + 18);
+                    x = Math.max(x, previous.x + Math.max(longest, Math.min(full, Math.max(target, NOTE_TEXT))) + NOTE_PAD + 18);
                 }
                 for (Fragment fragment : fragments) {
                     if (fragment.first != previous || lead(fragment) != TAG) continue;
@@ -441,7 +442,7 @@ public class Ucd216Plugin implements VPPlugin, VPPluginCommandLineSupport {
             }
             for (int number = 1; number <= messages.size(); number++) {
                 Msg message = messages.get(number - 1);
-                String text = number + ": " + message.text;
+                String text = message.full();
                 int a = order.indexOf(message.from), b = order.indexOf(message.to);
                 int span;
                 if (a == b) {
@@ -467,7 +468,7 @@ public class Ucd216Plugin implements VPPlugin, VPPluginCommandLineSupport {
             for (Note note : notes) {
                 int full = 0;
                 for (String source : note.source) full = Math.max(full, textWidth(source));
-                int limit = room(note.at, Math.min(full, Math.max(target, 125)) + NOTE_PAD + 18) - NOTE_PAD - 16;
+                int limit = room(note.at, Math.min(full, Math.max(target, NOTE_TEXT)) + NOTE_PAD + 18) - NOTE_PAD - 16;
                 List<String> rows = new ArrayList<>();
                 for (String source : note.source) rows.addAll(wrap(source, limit));
                 note.rows = rows;
@@ -573,8 +574,45 @@ public class Ucd216Plugin implements VPPlugin, VPPluginCommandLineSupport {
             }
         }
 
+        /**
+         * Đánh số phân tầng: lời gọi mở một thanh kích hoạt có số n thì các lời gọi đi từ thanh đó
+         * là n.1, n.2... Lời gọi của tác nhân là cấp ngoài cùng; thông điệp trả về không đánh số.
+         */
+        private void numberMessages() {
+            // mỗi thanh kích hoạt nhớ các lời gọi đi vào nó: lời đầu tiên, và lời của từng nhánh alt khác
+            Map<String, List<Msg>> callers = new HashMap<>();
+            Map<String, Integer> count = new HashMap<>();
+            for (Msg message : messages) {
+                if (message.isReturn) { message.number = ""; continue; }
+                int span = message.from.isActor ? -1 : message.from.at(message.y);
+                String parent = "";
+                if (span >= 0) {
+                    for (Msg caller : callers.getOrDefault(message.from.id + "#" + span, Collections.emptyList())) {
+                        Operand branch = branch(caller);
+                        boolean first = parent.isEmpty();
+                        if (first || branch != null && message.y >= branch.top && message.y <= branch.bottom) parent = caller.number;
+                    }
+                }
+                int next = count.merge(parent, 1, Integer::sum);
+                message.number = parent.isEmpty() ? String.valueOf(next) : parent + "." + next;
+                if (message.from != message.to) {
+                    int opened = message.to.at(message.y);
+                    if (opened >= 0) callers.computeIfAbsent(message.to.id + "#" + opened, key -> new ArrayList<>()).add(message);
+                }
+            }
+        }
+
+        /** Nhánh alt trong cùng chứa thông điệp, null nếu nằm ngoài mọi khung. */
+        private Operand branch(Msg message) {
+            for (Fragment fragment : fragments) {
+                for (Operand operand : fragment.operands) if (operand.messages.contains(message)) return operand;
+            }
+            return null;
+        }
+
         /** Chọn cách xuống dòng cho cỡ chữ lớn nhất khi đặt vừa một trang. */
         private void arrange(String figure) {
+            numberMessages();
             widenOuterFrames();
             int best = 70, bestName = 999;
             double bestSize = 0;
@@ -721,7 +759,7 @@ public class Ucd216Plugin implements VPPlugin, VPPluginCommandLineSupport {
         private IMessage draw(IDiagramUIModel diagram, int number, Msg row) {
             IMessage message = factory.createMessage();
             message.setName(row.label);
-            message.setSequenceNumber(String.valueOf(number));
+            message.setSequenceNumber(row.number.isEmpty() ? null : row.number);
             message.setActionType(row.isReturn ? factory.createActionTypeReturn() : factory.createActionTypeCall());
             message.setFrom(row.from.model);
             message.setTo(row.to.model);

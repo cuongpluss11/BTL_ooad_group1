@@ -415,6 +415,31 @@ Bổ sung cùng đợt — dọn mã, giữ nguyên hành vi:
 
 Kiểm chứng sau khi dọn: `mvn -B test` qua 11/11; `check-demo.py` trên stack QA riêng in 19 dòng `PASS`; API tìm đề tài trả đúng khi lọc và phân trang; trang tra cứu đề tài hiển thị được ở chế độ khách.
 
+### 4.24. 10/12/2026 UTC+7 — Sơ đồ tuần tự: đánh số phân tầng và sửa lỗi trình bày (Hoàng Xuân Lực)
+
+Thay đổi ở cả 20 sơ đồ tuần tự của UC 2.5, 2.9, 2.16, 2.18 (nội dung thông điệp giữ nguyên):
+
+- Đánh số lời gọi theo tầng (1, 1.1, 1.1.1...) theo thanh kích hoạt; thông điệp trả về không đánh số. Trong mỗi nhánh `alt`, số đi theo lời gọi của đúng nhánh đó (ví dụ 3 → 3.1).
+- Không ngắt dòng tại dấu chấm (`dto.comment`, `report.attachmentFileId` đi liền).
+- Dòng ghi chú ngắn không còn bị ngắt vụn.
+- Hộp đường đời đủ rộng để dấu `:` không đứng riêng một dòng.
+
+Tệp chính: bốn plugin `doc/ucd-*/vp-plugin/src/Ucd*Plugin.java`, 20 ảnh `Hinh_*a.png` và các bản `_docs`, bốn tệp `.vpp`.
+
+Cỡ chữ khi đặt vừa trang 468x625pt:
+
+| Hình | UC 2.5 | UC 2.9 | UC 2.16 | UC 2.18 |
+| --- | --- | --- | --- | --- |
+| 1a | 7,7 | 5,4 | 7,3 | 5,0 |
+| 2a | 4,0 | 4,2 | 4,3 | 4,5 |
+| 3a | 5,6 | 3,9 | 4,4 | 3,1 |
+| 4a | 9,3 | 7,0 | 10,0 | 6,4 |
+| 5a | 2,7 | 1,8 | 2,2 | 2,1 |
+
+Ảnh hưởng vận hành: không (không đổi mã ứng dụng, image, thư viện, cổng hay migration).
+
+Kiểm chứng: bốn plugin biên dịch, xuất ảnh và lưu `.vpp`; đã xem các ảnh xuất ra. Chưa mở `.vpp` bằng giao diện Visual Paradigm. Chưa thay hình trong Google Docs.
+
 ## 5. Cách cập nhật log khi sửa mã
 
 Mỗi đợt thay đổi mã hoặc cấu hình cần một mục mới trong phần 4, hoặc một dòng bổ sung vào mục đang thực hiện nếu cùng một thay đổi. Ghi ngày theo UTC+7, chức năng hoặc lỗi, tệp chính, ảnh hưởng đến bản build/dữ liệu và kết quả kiểm chứng thực tế. Khi có phụ thuộc, image, cổng hoặc migration mới, cập nhật thêm mục 2 hoặc 3. Có thể ghi mã commit khi đã tạo commit.
