@@ -391,7 +391,7 @@ Cỡ chữ khi đặt vừa trang 468x625pt:
 
 Ảnh hưởng vận hành: không (không đổi mã ứng dụng, image, thư viện, cổng hay migration).
 
-Kiểm chứng: bốn plugin biên dịch, xuất ảnh và lưu `.vpp`; đã xem cả 20 sơ đồ tuần tự. Chưa mở `.vpp` bằng giao diện Visual Paradigm. Chưa thay hình trong Google Docs.
+Kiểm chứng: bốn plugin biên dịch, xuất ảnh và lưu `.vpp`; đã xem cả 20 sơ đồ tuần tự. Chưa mở `.vpp` bằng giao diện Visual Paradigm. Đã thay 20 sơ đồ tuần tự trong tài liệu "Thiết kế ca sử dụng" trên Google Docs bằng ảnh ở commit `9298dcb`; đọc lại tài liệu thấy đủ 20 ảnh đúng nguồn và kích thước, tổng số ảnh không đổi (44). Chưa kiểm tra ngắt trang.
 
 ### 4.23. 10/12/2026 UTC+7 — Thêm formatter và format toàn bộ mã của demo
 
