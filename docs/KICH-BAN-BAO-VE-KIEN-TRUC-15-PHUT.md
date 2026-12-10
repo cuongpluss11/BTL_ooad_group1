@@ -2,170 +2,150 @@
 
 **Nhóm 1 · Hệ thống quản lý sinh viên nghiên cứu khoa học · Assignment 03**
 
-Kịch bản đi theo một ca đăng ký được dời từ **10:00 sang 11:00**. Đến giờ đóng, danh sách được chốt trong MySQL. Khi máy chủ Khoa mất mạng hoặc mất phản hồi, kết quả đóng ca vẫn có thể tra cứu và việc chuyển dữ liệu vẫn có thể tiếp tục.
+**Một người trình bày toàn bộ.** Trong từng phần, nêu sản phẩm nhóm đã hoàn thành, chỉ vào bảng hoặc hình làm bằng chứng, rồi giải thích một quyết định thiết kế. Phần hỏi đáp bắt đầu sau 15:00.
 
-## Lịch nói và chuyển hình
+| Thời gian | Thời lượng | Kết quả cần trình bày |
+| --- | ---: | --- |
+| [00:00–00:45](#mo-dau) | 0:45 | Giới thiệu phạm vi và bốn tài liệu. |
+| [00:45–03:45](#phan-ide) | 3:00 | Ánh xạ lớp phân tích, xác định hệ thống con, phân tầng và đóng gói. |
+| [03:45–07:45](#phan-dm) | 4:00 | Đặc tả tám cơ chế, mô hình tĩnh và động, ánh xạ vai trò vào phần tử thiết kế. |
+| [07:45–11:15](#phan-ra) | 3:30 | Xây dựng 19 lát cắt, hợp nhất tiến trình và luồng, mô tả các vòng đời. |
+| [11:15–14:30](#phan-da) | 3:15 | Xây dựng mô hình triển khai, áp dụng cơ chế phân tán và mô tả cách xử lý lỗi. |
+| [14:30–15:00](#ket-luan) | 0:30 | Tóm tắt bốn kết quả bàn giao. |
+| **Tổng** | **15:00** | **Gồm thời gian chuyển hình.** |
 
-| Thời gian | Thời lượng | Người nói | Nội dung cần chốt |
-| --- | ---: | --- | --- |
-| [00:00–00:45](#mo-dau) | 0:45 | A | Nêu tình huống và bốn câu hỏi kiến trúc. |
-| [00:45–03:40](#phan-ide) | 2:55 | B | IDE xác định lớp, hợp đồng, hệ thống con và chiều phụ thuộc. |
-| [03:40–07:30](#phan-dm) | 3:50 | C | DM giải thích khóa tranh suất, phiên bản lịch và giao dịch đóng ca. |
-| [07:30–11:00](#phan-ra) | 3:30 | D | RA phân bổ sáu loại tiến trình, ba nhóm luồng và áp dụng vào UC 2.15. |
-| [11:00–14:10](#phan-da) | 3:10 | E | DA phân bổ các nút, chỉ biên mạng và giải thích tình huống Khoa mất phản hồi. |
-| [14:10–15:00](#ket-luan) | 0:50 | A | Chốt mạch liên kết và bằng chứng cần kiểm tra. |
-| **Tổng** | **15:00** | | **Gồm thời gian chuyển người và chuyển hình.** |
-
-A–E là vai trò để nhóm tự phân công. Nếu có bốn người nói, người trình bày IDE mở đầu và người trình bày DA kết luận. Khi tập, dùng mốc in đậm để chuyển hình. Bảng ghi cả **số trang in trên tài liệu** và **số trang trong trình xem PDF** của đúng bốn bản dùng để soạn kịch bản.
+Số trang dưới đây ghi theo hai cách. **Trang in** là số ở chân trang. **PDF** là thứ tự trang trong trình xem và tính cả bìa. Các liên kết ảnh mở nhanh những hình đã có trên GitHub.
 
 <a id="mo-dau"></a>
 
 ## 00:00–00:45 · Mở đầu
 
-**Chiếu** tên đề tài và ba mốc: quản trị đặt lịch, đến giờ đóng, Khoa nhận kết quả.
+**Chiếu** tên đề tài và tên bốn tài liệu.
 
-> Kính thưa thầy cô, nhóm em trình bày kiến trúc hệ thống quản lý sinh viên nghiên cứu khoa học qua một tình huống. Quản trị viên đặt giờ đóng ca lúc 10 giờ, sau đó dời sang 11 giờ. Đến lúc chốt, hệ thống Khoa lại mất kết nối.
+> Kính thưa thầy cô, em xin trình bày phần thiết kế kiến trúc của hệ thống quản lý sinh viên nghiên cứu khoa học. Trong Assignment 03, nhóm em hoàn thành bốn tài liệu. Tài liệu thứ nhất xác định các lớp và hệ thống con. Tài liệu thứ hai đặc tả những cơ chế dùng chung. Tài liệu thứ ba mô tả cách các phần tử hoạt động trong tiến trình và luồng. Tài liệu thứ tư phân bổ các đơn vị thực thi lên các nút triển khai.
 >
-> Thiết kế cần trả lời ba việc. Làm sao tránh đóng theo lịch cũ? Khi nào danh sách được xem là đã chốt? Nếu Khoa chưa nhận được thì hệ thống tiếp tục từ đâu?
->
-> Nhóm em dùng bốn tài liệu để trả lời theo thứ tự: phần tử nào chịu trách nhiệm, cơ chế nào giữ dữ liệu đúng, luồng nào chạy và dữ liệu đi qua các máy nào. Đầu tiên là phần tử thiết kế.
+> Trong từng phần, em sẽ nêu nhóm đã xây dựng được gì và giải thích các quyết định chính trên một số bảng, hình tiêu biểu.
 
 <a id="phan-ide"></a>
 
-## 00:45–03:40 · Xác định các phần tử thiết kế (IDE)
+## 00:45–03:45 · Xác định các phần tử thiết kế (IDE)
 
-### 00:45–01:50 · Bốn tầng và cách tách trách nhiệm
+### 00:45–02:05 · Ánh xạ từ phân tích sang thiết kế
 
-**Chiếu** Hình 5.1, trang in 27, PDF 28. Chỉ bốn tầng rồi chỉ cạnh Application đi trực tiếp xuống Middleware. [Mở Hình IDE 5.1](hinh-kien-truc/ide-7.png)
+**Mở** Bảng 3.1, trang in 16–20, PDF 17–21. Dừng ở các dòng tài khoản trên trang in 19, PDF 20. Sau đó chỉ Bảng 3.2 ở trang in 20, PDF 21. [Tra bảng trong báo cáo](BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md#ide)
 
-> Khi quản trị viên đổi lịch, biểu mẫu nhận giờ đóng mới và hiển thị kết quả. Lớp điều phối ở Application kiểm tra quyền và điều kiện đổi lịch. Business Services chứa trạng thái ca, hợp đồng lập lịch và lớp truy xuất. Middleware cung cấp phương tiện bảo mật, giao dịch và truy cập dữ liệu. Nếu giao diện còn giữ giờ cũ, máy chủ vẫn đọc thông tin hiện hành để quyết định.
+> Kết quả đầu tiên của nhóm là bảng truy vết từ lớp phân tích sang phần tử thiết kế. Mô hình thiết kế có 21 Form hoặc View, 11 lớp điều phối và 20 thực thể miền. Bảng cho biết lớp nào giữ nguyên trách nhiệm, nhóm trách nhiệm nào cần tách và thực thể nào được bổ sung để đáp ứng quy tắc.
 >
-> Mũi tên đi trực tiếp từ Application xuống Middleware cho phép áp dụng bảo mật và xác định ranh giới giao dịch ở ca sử dụng. Ví dụ, đổi ca và ghi việc theo giờ mới cần được phối hợp. Nếu chỉ ghi giờ mới rồi thao tác lưu việc thất bại, lịch hiển thị và việc sẽ chạy có thể lệch nhau.
+> Ví dụ, mô hình phân tích phân biệt các loại tài khoản theo vai trò. Khi thiết kế, một người có thể vừa hướng dẫn vừa làm thành viên hội đồng. Nhóm dùng Account để giữ danh tính, Role để biểu diễn vai trò và AccountRole để lưu việc gán. Khi thu hồi vai trò hội đồng, ta chỉ thay quan hệ gán và vẫn giữ được danh tính cùng lịch sử của người đó.
 >
-> Khi chuyển từ phân tích sang thiết kế, nhóm tách phần có vai trò và vòng đời khác nhau. Quản trị tài khoản tác động quyền và phiên. Quản trị ca tác động cửa sổ đăng ký và việc theo lịch. Vì vậy UserAccountManager và RegistrationShiftManager có trách nhiệm riêng.
+> Bảng 3.2 ghi thêm các phần tử phát sinh từ cơ chế thiết kế. StudentPeriodMembership giữ tư cách tham gia theo sinh viên và đợt. NotificationRecipient giữ trạng thái của từng người nhận. Các phần tử này giúp biểu diễn chính xác những điều kiện mà lớp phân tích ban đầu chưa cần mô tả chi tiết.
 
-### 01:50–03:40 · Đọc một biểu đồ bối cảnh hệ thống con
+### 02:05–03:45 · Sáu hệ thống con và bốn tầng logic
 
-**Chiếu** Hình 2.5.1, trang in 13, PDF 14. Đi theo **RegistrationShiftManager → IBackgroundJobSchedulerSystem**, rồi chỉ **ScheduledJob** ở bên phải và cạnh tới **IFacultyManagementSystem**. [Mở Hình IDE 2.5.1](hinh-kien-truc/ide-5.png)
+**Mở** Hình 5.1, trang in 27, PDF 28. Sau đó mở Hình 2.5.1, trang in 13, PDF 14, để chỉ một giao diện hệ thống con. [Hình bốn tầng](hinh-kien-truc/ide-7.png) · [Hình bối cảnh lập lịch](hinh-kien-truc/ide-5.png)
 
-> RegistrationShiftManager là lớp điều khiển của thao tác quản trị ca. Khi cần đặt lại giờ, lớp này sử dụng IBackgroundJobSchedulerSystem, tức hợp đồng của dịch vụ lập lịch. Mũi tên tam giác rỗng đi từ lớp đại diện hệ thống con lên giao diện cho biết ai thực hiện hợp đồng.
+> Kết quả thứ hai là xác định sáu hệ thống con và hợp đồng của từng hệ thống. Hai hệ thống con bọc tích hợp Nhà trường và Khoa. Nhà trường là nguồn học vụ để đọc. Khoa nhận dữ liệu đã chốt, nên cần lưu tiến độ chuyển và hỗ trợ thử lại. Bốn hệ thống còn lại dùng chung cho thông báo, an toàn tệp, lập lịch và kiểm toán.
 >
-> Bản ghi RegistrationShift giữ lịch và trạng thái nghiệp vụ của ca. ScheduledJob giữ phần việc sẽ chạy, gồm mã đối tượng, giờ thực thi và phiên bản lịch. Một ca còn tồn tại sau khi công việc đóng ca hoàn tất. Hai đối tượng cần được phân biệt để khi tìm một việc cũ, worker có thể đối chiếu lại ca hiện hành.
+> Trên hình lập lịch, nhiều lớp điều phối gọi cùng giao diện IBackgroundJobSchedulerSystem. Tam giác rỗng hướng về giao diện, cho biết BackgroundJobSchedulerSystem thực hiện hợp đồng. Manager chỉ cần biết yêu cầu lập lịch nào được cung cấp. Bản ghi ScheduledJob và cách phục hồi thuộc phía dịch vụ lập lịch.
 >
-> Hệ thống lập lịch phục vụ cả mốc của đợt nghiên cứu, ca đăng ký và lịch hẹn. Các bên gọi có thể dùng cùng cách lưu, hủy và phục hồi công việc. Khi một công việc đóng ca chạy, đường sang IFacultyManagementSystem dùng để ghi nhận yêu cầu chuyển kết quả đã chốt.
+> Nhóm sắp các phần tử vào bốn tầng. Presentation nhận thao tác. Application điều phối ca sử dụng. Business Services cung cấp mô hình miền, truy xuất và dịch vụ dùng chung. Middleware cung cấp bảo mật, giao dịch và hạ tầng kỹ thuật. Cạnh Application xuống Middleware giúp lớp điều phối áp dụng phân quyền và đặt ranh giới giao dịch quanh cả ca sử dụng.
 >
-> Ở biên ngoài, Nhà trường cung cấp thông tin học vụ để đọc. Khoa nhận kết quả đã chốt và cần lưu trạng thái gửi để thử lại. Hai luồng có nguồn và cách xử lý lỗi khác nhau, nên nhóm tách UniversityDBSystem và FacultyManagementSystem. Bốn hệ thống con còn lại gom phần dùng chung gồm thông báo, an toàn tệp, lập lịch và audit.
->
-> Như vậy IDE cho biết ai chịu trách nhiệm. Phần tiếp theo giải thích cơ chế nào giữ cho các lớp đó ra quyết định đúng khi hai thao tác xảy ra gần như đồng thời.
+> Như vậy IDE bàn giao danh sách phần tử, giao diện và cấu trúc phụ thuộc. DM tiếp tục đặc tả cách các phần tử đó cộng tác để giải quyết vấn đề kỹ thuật.
 
 <a id="phan-dm"></a>
 
-## 03:40–07:30 · Xác định các cơ chế thiết kế (DM)
+## 03:45–07:45 · Xác định các cơ chế thiết kế (DM)
 
-### 03:40–05:00 · Tranh suất cuối trước khi đóng ca
+### 03:45–04:55 · Đặc tả tám cơ chế theo ba mức
 
-**Chiếu** Hình 2.4.3c, trang in 28, PDF 29. Chỉ đoạn B chờ khóa, rồi chỉ lần B đọc lại sau khi A commit. [Mở Hình DM 2.4.3c](hinh-kien-truc/dm-15.png)
+**Mở** Bảng 2.3, trang in 7, PDF 8. Chỉ lần lượt ba cột **phân tích → thiết kế → cài đặt**. [Tra phần DM](BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md#dm)
 
-> DM đi từ vấn đề cần giải quyết, qua cách thiết kế, đến công nghệ dự kiến. Ví dụ, vấn đề là hai lượt duyệt có thể tranh một chỗ. Thiết kế dùng một điểm khóa trên tài nguyên chung và ràng buộc dữ liệu. Cài đặt dự kiến dựa trên giao dịch và khóa dòng của MySQL InnoDB.
+> Trong tài liệu này, nhóm xác định tám cơ chế gồm bảo mật, lưu trữ bền vững, giao dịch và đồng thời, giao tiếp, tiến trình chạy ngầm, tích hợp ngoài, ghi nhật ký và phân tán.
 >
-> Giả sử đề tài đã nhận bốn người trên năm suất. Nếu A và B cùng dựa vào số bốn đã đọc, cả hai có thể nhận thêm một người. Hình vẽ A vào trước, giữ khóa, đọc lại chỉ tiêu, ghi quyết định rồi commit. B chờ, sau đó đọc trạng thái mới, thấy đủ năm người và dừng.
+> Bảng 2.3 cho thấy ba mức ra quyết định. Mức phân tích hỏi hệ thống cần tính chất gì. Mức thiết kế chọn cách đáp ứng. Mức cài đặt chọn công nghệ dự kiến. Ví dụ, nhu cầu giữ dữ liệu nhất quán dẫn đến mô hình lưu trữ quan hệ và lớp truy xuất, rồi được ánh xạ sang MySQL InnoDB, JPA và JDBC. Nhóm có khung nhìn tĩnh để chỉ các thành phần, khung nhìn động để chỉ lúc chúng tương tác và bảng Pattern Binding để gắn các vai trò mẫu vào lớp của dự án.
 >
-> Ngoài chỉ tiêu theo đề tài còn có điều kiện theo sinh viên. Hai đề tài khác nhau có thể cùng duyệt một người trong một đợt. StudentPeriodMembership lưu tư cách tham gia và có ràng buộc duy nhất theo cặp sinh viên, đợt. Khóa đề tài bảo vệ số chỗ, còn ràng buộc thành viên bảo vệ điều kiện mỗi sinh viên có tối đa một đề tài trong đợt.
+> Em chọn hai hình để giải thích kỹ hơn. Một hình xử lý tranh chấp chỉ tiêu. Hình còn lại xử lý việc chạy theo lịch khi ứng dụng hoặc dữ liệu đã thay đổi.
 
-### 05:00–07:30 · Lịch đổi và ranh giới giao dịch đóng ca
+### 04:55–06:15 · Giao dịch và đồng thời
 
-**Chiếu** Hình 2.4.5b, trang in 35, PDF 36. Dùng hình trích từ PDF mới. Phóng vào bước **3.2.1 nhận việc**, **3.2.2 kiểm tra dưới khóa**, nhánh **SKIPPED** và mốc **commit**. [Mở Hình DM 2.4.5b đã cập nhật](hinh-kien-truc/dm-2-4-5b-ban-pdf.png)
+**Mở** Hình 2.4.3c, trang in 28, PDF 29. Chỉ dòng B chờ khóa và dòng B đọc lại chỉ tiêu sau commit của A. [Hình DM 2.4.3c](hinh-kien-truc/dm-15.png)
 
-> Khi quản trị viên lưu lịch, hệ thống ghi công việc theo lịch cùng thay đổi của ca. Sau commit, scheduler mới thấy việc đủ điều kiện để nhận. Vì bản ghi tồn tại trong MySQL, ứng dụng có thể tìm việc bị lỡ hoặc đang dở khi khởi động lại.
+> Ở hình này, nhóm đã đặc tả hai lượt xét duyệt tranh vị trí cuối. Giả sử đề tài đã có bốn sinh viên trên năm suất. A lấy khóa, kiểm tra chỉ tiêu hiện hành rồi duyệt người thứ năm. B đang chờ khóa. Khi A commit, B được tiếp tục, đọc lại trạng thái đủ năm người và từ chối yêu cầu của mình.
 >
-> Đến 10 giờ, giả sử worker đã nhận công việc cũ. Bước nhận nguyên tử chuyển trạng thái từ chờ sang đang chạy và xác định ai được xử lý. Worker còn phải kiểm tra ca có giữ lịch đó hay không. Ở khung giao dịch nghiệp vụ, worker khóa dòng RegistrationShift, đọc lại trạng thái, giờ đến hạn và phiên bản, rồi quyết định trong khi vẫn giữ khóa.
+> Có hai quy tắc cần bảo vệ. Một đề tài có giới hạn số thành viên. Một sinh viên cũng chỉ được tham gia một đề tài trong cùng đợt. Khóa đề tài giải quyết tranh suất ở cùng một đề tài. Ràng buộc duy nhất theo cặp sinh viên–đợt trong StudentPeriodMembership giải quyết trường hợp hai đề tài cùng nhận một người.
 >
-> Nếu lượt đổi giờ sang 11 giờ đã commit trước khi worker lấy được khóa, worker thấy phiên bản mới và đánh dấu việc 10 giờ là SKIPPED. Nếu việc còn hiệu lực, worker mới đóng ca theo phiên bản hiện hành. Điểm cần chỉ trên hình là bước đọc lại và bước ghi đều nằm trong cùng phạm vi giao dịch. Thao tác đổi lịch cũng cập nhật bản ghi ca đó.
+> Với chấm điểm, nhóm đặc tả phối hợp theo lượt chấm để tổng hợp khi đủ các thành viên được phân công. Nếu hai lượt sửa cùng một phiếu, kiểm tra phiên bản phát hiện bản sửa dựa trên dữ liệu cũ. Việc chọn khóa và phiên bản đi theo loại dữ liệu đang tranh chấp.
+
+### 06:15–07:45 · Lập lịch và công việc bền vững
+
+**Mở** Hình 2.4.5b bản cập nhật, trang in 35, PDF 36. Chỉ hai bước **nhận việc** và **kiểm tra ca dưới khóa**. [Hình DM 2.4.5b](hinh-kien-truc/dm-2-4-5b-ban-pdf.png)
+
+> Nhóm đã đặc tả cách lưu công việc theo lịch để ứng dụng có thể tiếp tục sau sự cố. Hình chia rõ bước nhận việc và bước xác nhận việc còn hợp lệ. Nhận nguyên tử giúp chỉ một worker nhận được công việc trong cùng lượt. Sau đó worker khóa bản ghi ca và kiểm tra giờ, trạng thái, phiên bản trong giao dịch cập nhật. Nếu ca đã đổi lịch, công việc mang phiên bản cũ được bỏ qua.
 >
-> Lúc đóng hợp lệ, nhóm ghi trạng thái ca, chốt danh sách và lưu FacultySyncTask trong cùng giao dịch. Audit của thay đổi cũng được ghi theo thiết kế. Nếu có thông báo, ý định phát được lưu qua outbox. Nếu giao dịch hoàn tác, tác vụ chuyển tương ứng chưa được xác nhận và worker tích hợp sẽ chưa lấy được tác vụ đó. Lỗi tạm thời có thể được ghi lại để thử lại sau khi giao dịch lỗi đã hoàn tác.
+> Nhóm cũng mô tả hai loại việc khác cần giữ qua sự cố. OutboxEvent giữ ý định phát thông báo và được ghi trong cùng giao dịch với thay đổi nghiệp vụ. FacultySyncTask giữ bản chụp kết quả cần chuyển sang Khoa và được ghi trong giao dịch đóng ca. Worker xử lý các bản ghi đã commit. Cách đặt ranh giới này giúp dữ liệu, dấu vết và công việc cần làm tiếp đều có điểm khôi phục.
 >
-> Sau commit, worker tích hợp mới dùng bản chụp để gọi Khoa. Đây là cách giữ nhất quán trong MySQL và tránh giữ khóa nghiệp vụ trong lúc chờ mạng. Để thấy ai chạy từng đoạn, em chuyển sang kiến trúc thực thi.
+> Sau khi đã xác định các cơ chế, nhóm dùng tài liệu thực thi để chỉ ra phần việc thuộc luồng nào và thời điểm bắt đầu, kết thúc của chúng.
 
 <a id="phan-ra"></a>
 
-## 07:30–11:00 · Mô tả kiến trúc thực thi (RA)
+## 07:45–11:15 · Mô tả kiến trúc thực thi (RA)
 
-### 07:30–08:55 · Từ mô hình tiến trình đến ba nhóm luồng
+### 07:45–09:30 · Hợp nhất 19 lát cắt thành mô hình tiến trình
 
-**Chiếu** Hình 3.1.1, trang in 27, PDF 28. Chỉ **ApplicationServerProcess** và cạnh **dispatches**. [Mở Hình RA 3.1.1](hinh-kien-truc/ra-20.png)
+**Mở** Hình 3.1.1, trang in 27, PDF 28. Chỉ ApplicationServerProcess và ba nhóm luồng nằm dưới. [Hình RA 3.1.1](hinh-kien-truc/ra-20.png)
 
-> Hình này tổng hợp các lát cắt ca sử dụng. Sáu loại tiến trình gồm hai ngữ cảnh Web, một tiến trình ứng dụng và ba đơn vị hỗ trợ là MySQL, ClamAV và sao lưu. Hai ngữ cảnh Web giúp phân biệt giao diện người dùng và quản trị. Quyền thao tác vẫn được kiểm tra tại máy chủ.
+> Trong RA, nhóm xây dựng 19 biểu đồ, mỗi biểu đồ là một lát cắt theo ca sử dụng. Các lát cắt được hợp nhất thành mô hình có sáu loại tiến trình. Hai ngữ cảnh Web phục vụ người dùng chung và quản trị. Ứng dụng chạy trong một tiến trình ở cấu hình cơ sở. Ba đơn vị hỗ trợ là MySQL, bộ quét ClamAV và tiến trình sao lưu.
 >
-> Nhóm đặt các lớp điều phối và sáu hệ thống con trong cùng ApplicationServerProcess. Chúng cộng tác trên cùng dữ liệu và có thể phối hợp trong giao dịch cục bộ. Một tiến trình có thể chứa nhiều luồng, còn một luồng có thể phục vụ nhiều lượt công việc trong thời gian sống của nó.
+> Việc gom các phần tử cộng tác vào cùng ứng dụng xuất phát từ thiết kế lớp và giao dịch dùng chung. Việc tách luồng xuất phát từ nguồn kích hoạt. Yêu cầu từ trình duyệt dùng HttpRequestThread. Mốc thời gian được TaskSchedulerThread phát hiện. Công việc đã sẵn sàng được AsyncWorkerThread xử lý. Trên hình, cạnh dispatches thể hiện scheduler giao việc cho worker.
 >
-> Trong khung ứng dụng có ba nguồn kích hoạt. Yêu cầu người dùng đi vào HttpRequestThread. Đồng hồ và lịch đã ghi kích hoạt TaskSchedulerThread. Khi việc đã sẵn sàng, AsyncWorkerThread thực hiện xử lý nền. Cạnh dispatches cho biết scheduler chuyển việc sang worker. Nhờ tách trách nhiệm này, một lần gọi Khoa chậm không cần chiếm luồng đang dò các ca đến hạn.
+> Đây cũng là cách giải thích sự khác nhau giữa các lát cắt. Tra cứu đề tài chủ yếu cần luồng HTTP truy vấn rồi trả dữ liệu. Nộp báo cáo cần chờ kết quả quét trước khi công nhận tệp. Gửi thông báo có thể xử lý sau khi nghiệp vụ đã hoàn thành. Vì vậy trong mỗi hình chỉ xuất hiện những đơn vị cần cho ca đó.
+>
+> Nhóm còn lập bảng ánh xạ để người đọc tìm được Form, Manager, subsystem và thành phần kỹ thuật nằm trong ngữ cảnh thực thi nào.
 
-### 08:55–11:00 · Ba lượt xử lý trong UC 2.15
+### 09:30–11:15 · Mô tả vòng đời và phục hồi
 
-**Chiếu** Hình 2.15, trang in 22, PDF 23. Chỉ lần lượt **AdminBrowserProcess → HTTP → scheduler → worker**. [Mở Hình RA 2.15](hinh-kien-truc/ra-15.png)
+**Mở** Hình 3.3.4 và phần dừng, phục hồi ngay dưới hình, trang in 36, PDF 37. [Hình RA 3.3.4](hinh-kien-truc/ra-24.png)
 
-> Lượt thứ nhất bắt đầu khi quản trị viên gửi giờ đóng mới. Luồng HTTP kiểm tra quyền và tính hợp lệ, gọi RegistrationShiftManager, lưu thay đổi và công việc theo lịch rồi trả kết quả. Sau đó luồng quay về pool. Quản trị viên có thể đóng trình duyệt, còn bản ghi lịch vẫn tồn tại.
+> RA còn đặc tả trình tự khởi tạo, xử lý yêu cầu, vòng đời công việc nền, dừng và phục hồi, cùng vòng đời của từng lượt sao lưu. Em lấy hình công việc nền để chỉ ba mốc. Đầu tiên scheduler phát hiện công việc đến hạn hoặc worker phát hiện việc sẵn sàng. Tiếp theo worker nhận việc và kiểm tra tính hợp lệ. Cuối cùng worker ghi kết quả, lịch thử lại hoặc trạng thái kết thúc, rồi luồng quay về pool.
 >
-> Lượt thứ hai bắt đầu khi đến hạn. TaskSchedulerThread tìm việc đủ điều kiện. Worker nhận việc, áp dụng kiểm tra phiên bản và thực thi đóng ca nếu hợp lệ. Nếu tiến trình dừng qua giờ đóng, phương án một ứng dụng cho phép quét việc quá hạn và việc dở khi khởi động lại, sau khi xác định tiến trình cũ đã dừng. Lúc nhận lại, worker vẫn phải dùng dữ liệu hiện hành.
+> Khi dừng có kiểm soát, ứng dụng ngừng nhận yêu cầu và việc mới, cho các lượt đang chạy thời gian hoàn tất trong giới hạn rồi mới giải phóng tài nguyên. Nếu tiến trình dừng đột ngột, bản ghi có thể vẫn ở trạng thái đang chạy. Với cấu hình một ứng dụng, cơ chế khởi động lại tìm việc dở và việc quá hạn để phục hồi sau khi tiến trình cũ đã dừng.
 >
-> Lượt thứ ba là chuyển kết quả. FacultySyncWorker nhận tác vụ đã commit, gửi bản chụp và ghi kết quả hoặc trạng thái cần thử lại. ScheduledJob trả lời cần chạy việc gì vào thời điểm nào. FacultySyncTask giữ nội dung đã chốt và tiến độ chuyển. Nếu đóng ca thành công nhưng gửi chậm, trạng thái của hai bản ghi có thể khác nhau một cách hợp lệ.
->
-> UC 2.15 dùng cả ba nhóm luồng. UC tra cứu chủ yếu cần luồng HTTP để đọc và trả kết quả. Nộp báo cáo cần kết quả quét để công nhận tệp, còn thông báo cho giảng viên có thể phát sau. Nhìn mỗi hình theo chỗ phải chờ sẽ hiểu vì sao nhóm dùng chung mô hình mà từng ca xuất hiện các thành phần khác nhau.
->
-> Sau đây là nơi những bước vừa nêu thực sự đi qua mạng.
+> Bảng 3.4 nối các phần tử này với phương án hiện thực. Ví dụ, ứng dụng dùng một JVM Spring Boot, bổ sung bộ lập lịch và bộ thực thi công việc nền, còn MySQL và ClamAV là các dịch vụ hỗ trợ. Từ mô hình thực thi đó, tài liệu phân tán tiếp tục chỉ ra mỗi đơn vị chạy ở nút nào và giao tiếp qua đường nào.
 
 <a id="phan-da"></a>
 
-## 11:00–14:10 · Mô tả kiến trúc phân tán (DA)
+## 11:15–14:30 · Mô tả kiến trúc phân tán (DA)
 
-### 11:00–12:20 · Đặt các tiến trình lên nút
+### 11:15–12:45 · Mô hình triển khai và phụ thuộc qua biên Web
 
-**Chiếu** Hình 2.1, trang in 5, PDF 6. Đi từ **Administrator Workstation → Application Server → Internal Database**. Sau đó chỉ **Khoa**, **kho tệp** và **kho sao lưu độc lập**. [Mở Hình DA 2.1](hinh-kien-truc/da-1.png)
+**Mở** Hình 2.1, trang in 5, PDF 6. Chỉ tuyến **trình duyệt → ứng dụng → CSDL**, rồi chỉ kho tệp, ClamAV và kho sao lưu. [Hình DA 2.1](hinh-kien-truc/da-1.png)
 
-> Ở trên cùng là các ngữ cảnh trình duyệt. Giao diện chạy tại máy người dùng và gọi Web API qua HTTPS. Tại biên, DTO quy định dữ liệu được truyền. Máy ứng dụng kiểm tra phiên, quyền và điều phối nghiệp vụ. Máy dữ liệu giữ MySQL trong mạng nội bộ.
+> Trong DA, nhóm hoàn thành mô hình triển khai, bảng kết nối và sơ đồ các gói sau khi áp dụng cơ chế phân tán. Cấu hình cơ sở có ba cấp chính là trình duyệt, máy ứng dụng và máy dữ liệu. Chúng trả lời về nơi chạy. Bốn tầng ở IDE trả lời về trách nhiệm phần mềm.
 >
-> Nhìn theo triển khai có ba cấp chính là trình duyệt, ứng dụng và dữ liệu. Nhìn theo trách nhiệm phần mềm có bốn tầng đã thấy ở IDE. Trên cùng sơ đồ này, bộ quét có thể chạy cạnh ứng dụng để kiểm tra tệp. Kho tệp giữ nội dung nhị phân. Kho sao lưu đặt ở miền sự cố độc lập theo phương án triển khai để còn bản phục hồi nếu lưu trữ chính mất.
+> Trình duyệt trao đổi với máy ứng dụng qua HTTPS. MySQL nằm trong mạng nội bộ. Bộ quét là một tiến trình độc lập và có thể đặt cùng máy ứng dụng. Kho tệp giữ nội dung nhị phân. Kho sao lưu nằm ở miền sự cố độc lập trong phương án triển khai để vẫn còn bản phục hồi khi mất lưu trữ chính.
 >
-> Khi quản trị viên đổi lịch, chỉ đi qua biên trình duyệt–máy chủ rồi tới MySQL. Đường sang Khoa ở bên phải chỉ phát sinh khi có dữ liệu cần chuyển. Giờ em phóng vào đúng lúc kết quả đi qua biên mạng đó.
+> Ở biên Web, nhóm dùng HTTP API và DTO để mô tả dữ liệu trao đổi. Các lớp giao diện nhận và hiển thị dữ liệu. Máy chủ vẫn kiểm tra quyền và thực hiện các thay đổi trong giao dịch. SSE bổ sung đường đẩy thông báo từ máy chủ, còn các thao tác của người dùng đi qua đường yêu cầu và phản hồi.
 
-### 12:20–14:10 · Khoa đã nhận nhưng ứng dụng chưa biết kết quả
+### 12:45–14:30 · Ba tương tác phân tán và cách xử lý lỗi
 
-**Chiếu** Hình 2.2.3.2, trang in 18, PDF 19. Chỉ đường gọi từ **FacultySyncWorker**, rồi dừng ở nhánh **timeout hoặc thử lại**. [Mở Hình DA 2.2.3.2](hinh-kien-truc/da-6.png)
+**Mở** Hình 2.2.3.3, trang in 19, PDF 20. Chỉ phần mở SSE và phần đọc bù. Khi nhắc chế độ lỗi, chuyển sang Bảng 2.3, trang in 20, PDF 21. [Hình DA 2.2.3.3](hinh-kien-truc/da-7.png)
 
-> Trước đường gọi này, ứng dụng đã commit việc đóng ca và FacultySyncTask. Nếu ứng dụng dừng ngay sau commit, tác vụ vẫn tồn tại. Worker có thể tiếp tục từ bản chụp đã chốt thay vì đóng ca thêm lần nữa.
+> Nhóm mô tả ba tương tác qua mạng bằng sơ đồ tuần tự. Thứ nhất là đăng nhập qua Web API và cấp phiên. Thứ hai là chuyển bản chụp kết quả sang Khoa sau commit. Thứ ba là phát thông báo và khôi phục kết nối SSE.
 >
-> Giả sử hệ thống Khoa ghi thành công nhưng phản hồi bị mất. Từ phía gửi, timeout chỉ cho biết kết quả chưa rõ. Lần thử lại phải mang đúng bản chụp và cùng mã chống trùng. Nếu phía Khoa nhận diện được cùng mã theo hợp đồng, lần gửi lại không tạo thêm tác động nghiệp vụ. Nếu còn lỗi tạm thời, worker lưu trạng thái và thời điểm thử tiếp. Lỗi dữ liệu hoặc hết số lần thử cần được ghi để xử lý.
+> Em chỉ vào hình thứ ba. Máy chủ kiểm tra phiên khi trình duyệt mở kênh. Khi có thông báo đã được xác nhận, worker mới phát. Nếu mạng rớt, trình duyệt kết nối lại khi phiên còn hiệu lực, rồi truy vấn những thông báo đã lưu để đọc bù và loại trùng theo định danh. Thiết kế dùng kênh đẩy cho phản hồi nhanh và đường truy vấn bền vững để bù lúc kết nối không sẵn sàng.
 >
-> Cơ chế này giữ được hai trạng thái cần theo dõi. Ca có thể đã đóng trong hệ thống NCKH, còn kết quả chuyển Khoa đang chờ. Đối với thông báo trên Web, SSE giúp đẩy sự kiện tới trình duyệt đang kết nối. Nếu rớt kết nối, ứng dụng có thể mở lại kênh và đọc bù từ dữ liệu đã lưu khi phiên còn hợp lệ.
->
-> Bản thiết kế mô tả hợp đồng giả lập và mục tiêu kiểm chứng. Để đánh giá thời gian đồng bộ hay thời gian khôi phục, nhóm cần đo với tình huống tải và lỗi cụ thể. Ví dụ, khi phục hồi phải kiểm tra cả bản ghi báo cáo và tệp vật lý liên quan.
+> Trong bảng chế độ lỗi, nhóm nêu ứng xử riêng cho từng biên. Nếu Nhà trường lỗi, thao tác đồng bộ học vụ giữ dữ liệu cục bộ. Nếu Khoa chưa phản hồi, tác vụ chuyển kết quả được giữ để thử lại theo chính sách. Nếu lưu trữ chính bị mất, việc phục hồi phải đối soát cả MySQL và tệp. Thời gian đồng bộ và chỉ tiêu phục hồi là mục tiêu của phương án. Muốn xác nhận mức đạt, nhóm cần đo tải và diễn tập khôi phục theo điều kiện đã nêu.
 
 <a id="ket-luan"></a>
 
-## 14:10–15:00 · Kết luận
+## 14:30–15:00 · Kết luận
 
-**Chiếu** lại ba mốc của tình huống mở đầu. Dừng lời ở 15:00 rồi chuyển sang phần hỏi đáp.
+**Chiếu** lại tên bốn tài liệu. Dừng ở 15:00.
 
-> Trở lại ca dời từ 10 giờ sang 11 giờ. IDE chỉ ra lớp quản lý ca và hợp đồng lập lịch. DM cho thấy worker kiểm tra phiên bản dưới khóa và lưu bản chụp cùng giao dịch đóng ca. RA phân biệt lượt người dùng đặt lịch, lượt đến hạn và lượt worker chuyển kết quả. DA chỉ ra một biên chốt dữ liệu nội bộ và một biên mạng có thể mất phản hồi.
->
-> Để kiểm tra lập luận, nhóm có thể diễn lại hai tình huống: việc 10 giờ đã được nhận sau khi ca đổi giờ, và Khoa đã ghi nhưng phía gửi bị timeout. Kết quả cần thấy là ca chạy đúng phiên bản và việc chuyển còn truy vết được. Nhóm em xin hết phần trình bày và xin mời thầy cô đặt câu hỏi.
+> Tóm lại, nhóm đã hoàn thành bốn kết quả. IDE xác định phần tử và hợp đồng. DM đặc tả tám cơ chế dùng chung. RA tổng hợp tiến trình, luồng và vòng đời. DA mô tả các nút, đường truyền và ứng xử khi lỗi. Bốn tài liệu cho phép truy từ một phần tử thiết kế tới cách nó thực sự chạy và giao tiếp trong phương án triển khai. Em xin hết phần trình bày và mời thầy cô đặt câu hỏi.
 
-## Khi tập và khi hội đồng hỏi sâu
+## Cách tập với đồng hồ
 
-- Nếu chậm hơn **20 giây** ở mốc **07:30**, rút phần so sánh ba ca ở cuối RA. Giữ đoạn đóng ca, giao dịch và thử lại vì đây là đường nối qua cả bốn tài liệu.
-- Nếu hình phức tạp, trỏ đúng vị trí đã ghi trước khi nói. Hình 2.4.5b chỉ cần phóng vào khung giao dịch và hai nhánh của nó. Hình DA 2.2.3.2 chỉ cần trỏ từ mốc commit tới đường gọi Khoa.
-- Nếu được hỏi **nhận việc nguyên tử khác khóa ca thế nào**, nói rõ đối tượng được bảo vệ. Nhận việc kiểm soát hai worker cùng nhận một ScheduledJob. Khóa ca bảo vệ quyết định đóng theo lịch còn hiệu lực.
-- Nếu được hỏi **chấm điểm đồng thời**, giải thích hai thành viên cuối có phiếu riêng nhưng cùng tranh bước tổng hợp. Người lấy khóa lượt chấm sau đọc lại tập phiếu hiện hành. [Hình DM 2.4.3d](hinh-kien-truc/dm-16.png)
-- Nếu được hỏi **trường hợp thiếu quyền**, phân biệt xác thực phiên với quyền trên từng đối tượng. Ví dụ, có vai trò giảng viên vẫn phải đúng người hướng dẫn thì mới được xử lý đề tài.
-- Nếu được hỏi **chỉ tiêu 5 phút, RPO hoặc RTO đã đạt chưa**, nêu chúng là mục tiêu thiết kế. Trình bày cách đo từ lúc đóng ca tới lúc Khoa xác nhận, hoặc từ lúc diễn tập mất dữ liệu tới lúc phục hồi nghiệp vụ và kiểm tra tệp.
-
-## Vị trí đối chiếu trong bốn PDF
-
-| Tài liệu | Vị trí sử dụng |
-| --- | --- |
-| Xác định các phần tử thiết kế | Hình 5.1, Hình 2.5.1 và Bảng 3.1 về ánh xạ phần tử. |
-| Xác định các cơ chế thiết kế | Hình 2.4.3c, Hình 2.4.5b bản cập nhật và Hình 2.4.6d về đồng bộ Khoa. |
-| Mô tả kiến trúc thực thi | Hình 3.1.1, Hình 2.15 và mục 3.3.5 về dừng, phục hồi. |
-| Mô tả kiến trúc phân tán | Hình 2.1, Hình 2.2.3.2 và Bảng 2.3 về chế độ lỗi. |
-
-[Đọc báo cáo bảo vệ đầy đủ](BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md)
+- Dùng các mốc **03:45**, **07:45**, **11:15** và **14:30** để chuyển tài liệu. Khi gần hết giờ của một phần, đọc câu nêu kết quả bàn giao rồi chuyển tiếp.
+- Nếu chậm khoảng **20 giây**, rút một ví dụ phụ ở phần đang nói. Trong DM có thể rút ví dụ sửa phiếu. Trong RA có thể rút đoạn so sánh tra cứu và nộp báo cáo. Giữ phần nêu những gì đã hoàn thành.
+- Phần hỏi đáp dùng các hình và câu trả lời theo từng tài liệu trong [báo cáo bảo vệ đầy đủ](BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md#bao-ve).
