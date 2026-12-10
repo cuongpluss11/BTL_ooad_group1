@@ -7,10 +7,10 @@
 | Thời gian | Thời lượng | Kết quả cần trình bày |
 | --- | ---: | --- |
 | [00:00–00:45](#mo-dau) | 0:45 | Giới thiệu phạm vi và bốn tài liệu. |
-| [00:45–03:45](#phan-ide) | 3:00 | Ánh xạ lớp phân tích, xác định hệ thống con, phân tầng và đóng gói. |
-| [03:45–07:45](#phan-dm) | 4:00 | Đặc tả tám cơ chế, mô hình tĩnh và động, ánh xạ vai trò vào phần tử thiết kế. |
-| [07:45–11:15](#phan-ra) | 3:30 | Xây dựng 19 lát cắt, hợp nhất tiến trình và luồng, mô tả các vòng đời. |
-| [11:15–14:30](#phan-da) | 3:15 | Xây dựng mô hình triển khai, áp dụng cơ chế phân tán và mô tả cách xử lý lỗi. |
+| [00:45–03:45](#phan-ide) | 3:00 | Sáu hệ thống con → ánh xạ lớp → phân bổ gói và tầng. |
+| [03:45–07:45](#phan-dm) | 4:00 | Nêu tám cơ chế. Giải thích hai cơ chế tiêu biểu là đồng thời và lập lịch. |
+| [07:45–11:15](#phan-ra) | 3:30 | Sáu loại tiến trình, ba nhóm luồng và phân bổ phần tử khi chạy. |
+| [11:15–14:30](#phan-da) | 3:15 | Phân bổ nút. Minh họa Web API, SSE và chuyển dữ liệu sang Khoa. |
 | [14:30–15:00](#ket-luan) | 0:30 | Tóm tắt bốn kết quả bàn giao. |
 | **Tổng** | **15:00** | **Gồm thời gian chuyển hình.** |
 
@@ -22,7 +22,7 @@ Số trang dưới đây ghi theo hai cách. **Trang in** là số ở chân tra
 
 **Chiếu** tên đề tài và tên bốn tài liệu.
 
-> Kính thưa thầy cô, em xin trình bày phần thiết kế kiến trúc của hệ thống quản lý sinh viên nghiên cứu khoa học. Trong Assignment 03, nhóm em hoàn thành bốn tài liệu. Tài liệu thứ nhất xác định các lớp và hệ thống con. Tài liệu thứ hai đặc tả những cơ chế dùng chung. Tài liệu thứ ba mô tả cách các phần tử hoạt động trong tiến trình và luồng. Tài liệu thứ tư phân bổ các đơn vị thực thi lên các nút triển khai.
+> Kính thưa thầy cô, em xin trình bày phần thiết kế kiến trúc của hệ thống quản lý sinh viên nghiên cứu khoa học. Trong Assignment 03, nhóm em hoàn thành bốn tài liệu. Tài liệu thứ nhất xác định hệ thống con, ánh xạ lớp và phân bổ vào gói, tầng. Tài liệu thứ hai đặc tả những cơ chế dùng chung. Tài liệu thứ ba mô tả cách các phần tử hoạt động trong tiến trình và luồng. Tài liệu thứ tư phân bổ các đơn vị thực thi lên các nút triển khai.
 >
 > Trong từng phần, em sẽ nêu nhóm đã xây dựng được gì và giải thích các quyết định chính trên một số bảng, hình tiêu biểu.
 
@@ -30,27 +30,31 @@ Số trang dưới đây ghi theo hai cách. **Trang in** là số ở chân tra
 
 ## 00:45–03:45 · Xác định các phần tử thiết kế (IDE)
 
-### 00:45–02:05 · Ánh xạ từ phân tích sang thiết kế
+### 00:45–01:45 · Sáu hệ thống con và giao diện
 
-**Mở** Bảng 3.1, trang in 16–20, PDF 17–21. Dừng ở các dòng tài khoản trên trang in 19, PDF 20. Sau đó chỉ Bảng 3.2 ở trang in 20, PDF 21. [Tra bảng trong báo cáo](BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md#ide)
+**Mở** Hình 2.5.1, trang in 13, PDF 14. Chỉ các lớp gọi ở phía trên, giao diện ở giữa và lớp thực hiện ở dưới. [Hình bối cảnh hệ thống con lập lịch](hinh-kien-truc/ide-5.png)
 
-> Kết quả đầu tiên của nhóm là bảng truy vết từ lớp phân tích sang phần tử thiết kế. Mô hình thiết kế có 21 Form hoặc View, 11 lớp điều phối và 20 thực thể miền. Bảng cho biết lớp nào giữ nguyên trách nhiệm, nhóm trách nhiệm nào cần tách và thực thể nào được bổ sung để đáp ứng quy tắc.
+> Trước hết, nhóm đã xác định sáu hệ thống con và giao diện của chúng. UniversityDBSystem đọc học vụ từ Nhà trường. FacultyManagementSystem chuyển dữ liệu đã chốt sang Khoa. Bốn hệ thống con dùng chung phục vụ thông báo, kiểm tra và lưu tệp, lập lịch, và ghi nhật ký kiểm toán.
 >
-> Ví dụ, mô hình phân tích phân biệt các loại tài khoản theo vai trò. Khi thiết kế, một người có thể vừa hướng dẫn vừa làm thành viên hội đồng. Nhóm dùng Account để giữ danh tính, Role để biểu diễn vai trò và AccountRole để lưu việc gán. Khi thu hồi vai trò hội đồng, ta chỉ thay quan hệ gán và vẫn giữ được danh tính cùng lịch sử của người đó.
->
-> Bảng 3.2 ghi thêm các phần tử phát sinh từ cơ chế thiết kế. StudentPeriodMembership giữ tư cách tham gia theo sinh viên và đợt. NotificationRecipient giữ trạng thái của từng người nhận. Các phần tử này giúp biểu diễn chính xác những điều kiện mà lớp phân tích ban đầu chưa cần mô tả chi tiết.
+> Em chọn hệ thống con lập lịch để minh họa cách tách trách nhiệm. Ba lớp điều phối có thể yêu cầu đặt lịch cho đợt nghiên cứu, ca đăng ký hoặc cuộc hẹn qua cùng một giao diện. Tam giác rỗng hướng về giao diện biểu diễn việc hệ thống con thực hiện hợp đồng. Chi tiết lưu ScheduledJob và phục hồi công việc nằm bên trong dịch vụ. Nhờ vậy mỗi lớp điều phối có thể tập trung vào việc cần lập lịch của ca sử dụng mình phụ trách.
 
-### 02:05–03:45 · Sáu hệ thống con và bốn tầng logic
+### 01:45–02:40 · Ánh xạ lớp phân tích sang phần tử thiết kế
 
-**Mở** Hình 5.1, trang in 27, PDF 28. Sau đó mở Hình 2.5.1, trang in 13, PDF 14, để chỉ một giao diện hệ thống con. [Hình bốn tầng](hinh-kien-truc/ide-7.png) · [Hình bối cảnh lập lịch](hinh-kien-truc/ide-5.png)
+**Mở** Bảng 3.1 ở nhóm tài khoản, trang in 19, PDF 20. [Tra bảng ánh xạ trong báo cáo](BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md#ide)
 
-> Kết quả thứ hai là xác định sáu hệ thống con và hợp đồng của từng hệ thống. Hai hệ thống con bọc tích hợp Nhà trường và Khoa. Nhà trường là nguồn học vụ để đọc. Khoa nhận dữ liệu đã chốt, nên cần lưu tiến độ chuyển và hỗ trợ thử lại. Bốn hệ thống còn lại dùng chung cho thông báo, an toàn tệp, lập lịch và kiểm toán.
+> Tiếp theo, nhóm lập bảng ánh xạ từ lớp phân tích sang phần tử thiết kế. Kết quả có 21 Form hoặc View, 11 lớp điều phối và 20 thực thể miền. Bảng cho biết trách nhiệm nào giữ nguyên, chỗ nào cần tách và phần tử nào phát sinh để đáp ứng quy tắc.
 >
-> Trên hình lập lịch, nhiều lớp điều phối gọi cùng giao diện IBackgroundJobSchedulerSystem. Tam giác rỗng hướng về giao diện, cho biết BackgroundJobSchedulerSystem thực hiện hợp đồng. Manager chỉ cần biết yêu cầu lập lịch nào được cung cấp. Bản ghi ScheduledJob và cách phục hồi thuộc phía dịch vụ lập lịch.
+> Ví dụ, một người có thể vừa hướng dẫn sinh viên vừa là thành viên hội đồng. Nhóm dùng Account giữ danh tính, Role biểu diễn vai trò và AccountRole ghi một lần gán. Khi thu hồi vai trò hội đồng, ta sửa quan hệ gán và giữ được danh tính cùng lịch sử. Đây là một ví dụ về việc tinh chỉnh lớp phân tích để mô hình thiết kế phản ánh đúng nhiệm vụ thực tế.
+
+### 02:40–03:45 · Phân bổ các phần tử vào gói và tầng
+
+**Mở** Hình 6.1, trang in 29, PDF 30. Đi từ Presentation xuống các nhóm hoạt động, rồi chỉ Domain, Persistence và ExternalSystemInterfaces. [Hình phân bổ gói và tầng IDE 6.1](hinh-kien-truc/ide-8.png)
+
+> Sau khi xác định phần tử, nhóm phân bổ chúng vào bốn tầng. Form và View nằm ở Presentation. Các lớp điều phối được gom vào sáu nhóm hoạt động ở Application. Business Services chứa Domain, Persistence, giao diện và sáu hệ thống con. Middleware chứa hạ tầng kỹ thuật.
 >
-> Nhóm sắp các phần tử vào bốn tầng. Presentation nhận thao tác. Application điều phối ca sử dụng. Business Services cung cấp mô hình miền, truy xuất và dịch vụ dùng chung. Middleware cung cấp bảo mật, giao dịch và hạ tầng kỹ thuật. Cạnh Application xuống Middleware giúp lớp điều phối áp dụng phân quyền và đặt ranh giới giao dịch quanh cả ca sử dụng.
+> Trên hình, Application dùng Domain để làm việc với dữ liệu nghiệp vụ, dùng Persistence để truy xuất và gọi hệ thống con qua ExternalSystemInterfaces. Các lớp điều phối đi qua hợp đồng, nên khi thay cách triển khai một dịch vụ, phạm vi ảnh hưởng được giới hạn. Application cũng có phụ thuộc kỹ thuật xuống Middleware để áp dụng bảo mật và quản lý giao dịch ở phạm vi ca sử dụng.
 >
-> Như vậy IDE bàn giao danh sách phần tử, giao diện và cấu trúc phụ thuộc. DM tiếp tục đặc tả cách các phần tử đó cộng tác để giải quyết vấn đề kỹ thuật.
+> IDE đã xác định ai chịu trách nhiệm và thuộc gói nào. Em chuyển sang hai cơ chế tiêu biểu mà các phần tử này áp dụng.
 
 <a id="phan-dm"></a>
 
@@ -90,51 +94,61 @@ Số trang dưới đây ghi theo hai cách. **Trang in** là số ở chân tra
 
 ## 07:45–11:15 · Mô tả kiến trúc thực thi (RA)
 
-### 07:45–09:30 · Hợp nhất 19 lát cắt thành mô hình tiến trình
+### 07:45–09:10 · Sáu loại tiến trình và ba nhóm luồng
 
-**Mở** Hình 3.1.1, trang in 27, PDF 28. Chỉ ApplicationServerProcess và ba nhóm luồng nằm dưới. [Hình RA 3.1.1](hinh-kien-truc/ra-20.png)
+**Mở** Hình 3.1.1, trang in 27, PDF 28. Chỉ ApplicationServerProcess, ba nhóm luồng và đường dispatches. [Hình tổng quan RA 3.1.1](hinh-kien-truc/ra-20.png)
 
-> Trong RA, nhóm xây dựng 19 biểu đồ, mỗi biểu đồ là một lát cắt theo ca sử dụng. Các lát cắt được hợp nhất thành mô hình có sáu loại tiến trình. Hai ngữ cảnh Web phục vụ người dùng chung và quản trị. Ứng dụng chạy trong một tiến trình ở cấu hình cơ sở. Ba đơn vị hỗ trợ là MySQL, bộ quét ClamAV và tiến trình sao lưu.
+> Trong RA, nhóm xây dựng 19 lát cắt ca sử dụng và hợp nhất thành một mô hình thực thi. Mô hình có sáu loại tiến trình. Hai ngữ cảnh Web phục vụ người dùng chung và quản trị. Ứng dụng có một tiến trình trong cấu hình cơ sở. MySQL, ClamAV và sao lưu là ba đơn vị hỗ trợ.
 >
-> Việc gom các phần tử cộng tác vào cùng ứng dụng xuất phát từ thiết kế lớp và giao dịch dùng chung. Việc tách luồng xuất phát từ nguồn kích hoạt. Yêu cầu từ trình duyệt dùng HttpRequestThread. Mốc thời gian được TaskSchedulerThread phát hiện. Công việc đã sẵn sàng được AsyncWorkerThread xử lý. Trên hình, cạnh dispatches thể hiện scheduler giao việc cho worker.
+> Bên trong tiến trình ứng dụng, nhóm phân ba loại luồng theo nguồn kích hoạt. HttpRequestThread xử lý yêu cầu đến từ trình duyệt. TaskSchedulerThread phát hiện công việc đến hạn. AsyncWorkerThread thực thi việc nền. Cạnh dispatches cho biết bộ lập lịch giao việc cho worker. Khi cuộc gọi Khoa chậm, phần chờ thuộc lượt xử lý nền, nên luồng lập lịch vẫn có thể phát hiện các việc khác.
 >
-> Đây cũng là cách giải thích sự khác nhau giữa các lát cắt. Tra cứu đề tài chủ yếu cần luồng HTTP truy vấn rồi trả dữ liệu. Nộp báo cáo cần chờ kết quả quét trước khi công nhận tệp. Gửi thông báo có thể xử lý sau khi nghiệp vụ đã hoàn thành. Vì vậy trong mỗi hình chỉ xuất hiện những đơn vị cần cho ca đó.
->
-> Nhóm còn lập bảng ánh xạ để người đọc tìm được Form, Manager, subsystem và thành phần kỹ thuật nằm trong ngữ cảnh thực thi nào.
+> Ví dụ, tra cứu đề tài chủ yếu đọc và trả kết quả bằng luồng HTTP. Nộp báo cáo phải chờ kết quả quét để công nhận tệp. Email thông báo có thể do worker gửi sau. Các lát cắt sử dụng cùng mô hình tiến trình với những nhóm tham gia khác nhau.
 
-### 09:30–11:15 · Mô tả vòng đời và phục hồi
+### 09:10–10:30 · Phân bổ Form, Manager và subsystem khi chạy
 
-**Mở** Hình 3.3.4 và phần dừng, phục hồi ngay dưới hình, trang in 36, PDF 37. [Hình RA 3.3.4](hinh-kien-truc/ra-24.png)
+**Mở** Hình 3.1.2, trang in 28, PDF 29. Chỉ hai Form trong hai ngữ cảnh Web, rồi chỉ các lớp nằm trong ApplicationServerProcess. [Hình phân bổ phần tử RA 3.1.2](hinh-kien-truc/ra-21.png)
 
-> RA còn đặc tả trình tự khởi tạo, xử lý yêu cầu, vòng đời công việc nền, dừng và phục hồi, cùng vòng đời của từng lượt sao lưu. Em lấy hình công việc nền để chỉ ba mốc. Đầu tiên scheduler phát hiện công việc đến hạn hoặc worker phát hiện việc sẵn sàng. Tiếp theo worker nhận việc và kiểm tra tính hợp lệ. Cuối cùng worker ghi kết quả, lịch thử lại hoặc trạng thái kết thúc, rồi luồng quay về pool.
+> Kết quả tiếp theo là bảng phân bổ phần tử thiết kế vào tiến trình và luồng. Hình 3.1.2 lấy các phần tử tiêu biểu. TopicSearchForm thuộc ngữ cảnh trình duyệt người dùng. UserAccountManagementForm thuộc ngữ cảnh quản trị. TopicCatalogManager và UserAccountManager đều chạy trong tiến trình ứng dụng, cùng với NotificationSystem và BackgroundJobSchedulerSystem.
 >
-> Khi dừng có kiểm soát, ứng dụng ngừng nhận yêu cầu và việc mới, cho các lượt đang chạy thời gian hoàn tất trong giới hạn rồi mới giải phóng tài nguyên. Nếu tiến trình dừng đột ngột, bản ghi có thể vẫn ở trạng thái đang chạy. Với cấu hình một ứng dụng, cơ chế khởi động lại tìm việc dở và việc quá hạn để phục hồi sau khi tiến trình cũ đã dừng.
+> Hình thoi đen ở phía tiến trình cho biết nơi chứa thể hiện của phần tử trong mô hình. Mũi tên invokes chỉ đường gọi logic từ Form tới Manager. Lời gọi thực tế đi qua biên HTTPS và Web API. Nhìn qua hai hình, em có thể giải thích cả lớp chạy ở đâu lẫn luồng nào thực hiện công việc. Ví dụ, nhận yêu cầu và lưu trạng thái dùng luồng HTTP, còn worker chuyển thông báo sau khi bản ghi đã được xác nhận.
+
+### 10:30–11:15 · Vòng đời và bảng ánh xạ cài đặt
+
+**Mở khi cần** Hình 3.3.4, trang in 36, PDF 37 và Bảng 3.4, trang in 38, PDF 39. [Hình vòng đời việc nền](hinh-kien-truc/ra-24.png)
+
+> RA còn đặc tả khởi tạo, xử lý yêu cầu, công việc nền, dừng, phục hồi và sao lưu. Với việc nền, worker nhận một bản ghi đã lưu, xử lý, ghi kết quả rồi quay về pool. Nếu tiến trình cũ đã dừng hẳn, ứng dụng có thể phục hồi những việc còn dở khi khởi động lại.
 >
-> Bảng 3.4 nối các phần tử này với phương án hiện thực. Ví dụ, ứng dụng dùng một JVM Spring Boot, bổ sung bộ lập lịch và bộ thực thi công việc nền, còn MySQL và ClamAV là các dịch vụ hỗ trợ. Từ mô hình thực thi đó, tài liệu phân tán tiếp tục chỉ ra mỗi đơn vị chạy ở nút nào và giao tiếp qua đường nào.
+> Bảng 3.4 ánh xạ các đơn vị này sang cấu trúc cài đặt dự kiến như ứng dụng Spring Boot, bộ lập lịch, bộ thực thi nền và MySQL. Phần tiếp theo đặt chúng lên các nút triển khai và xác định cách giao tiếp qua mạng.
 
 <a id="phan-da"></a>
 
 ## 11:15–14:30 · Mô tả kiến trúc phân tán (DA)
 
-### 11:15–12:45 · Mô hình triển khai và phụ thuộc qua biên Web
+### 11:15–12:25 · Các nút triển khai và đường kết nối
 
-**Mở** Hình 2.1, trang in 5, PDF 6. Chỉ tuyến **trình duyệt → ứng dụng → CSDL**, rồi chỉ kho tệp, ClamAV và kho sao lưu. [Hình DA 2.1](hinh-kien-truc/da-1.png)
+**Mở** Hình 2.1, trang in 5, PDF 6. Chỉ tuyến **trình duyệt → máy ứng dụng → MySQL**, rồi chỉ kho tệp, ClamAV và kho sao lưu. [Hình triển khai DA 2.1](hinh-kien-truc/da-1.png)
 
-> Trong DA, nhóm hoàn thành mô hình triển khai, bảng kết nối và sơ đồ các gói sau khi áp dụng cơ chế phân tán. Cấu hình cơ sở có ba cấp chính là trình duyệt, máy ứng dụng và máy dữ liệu. Chúng trả lời về nơi chạy. Bốn tầng ở IDE trả lời về trách nhiệm phần mềm.
+> Trong DA, nhóm hoàn thành mô hình triển khai và bảng kết nối. Ba cấp chính là trình duyệt, máy ứng dụng và máy dữ liệu. Bốn tầng ở IDE mô tả trách nhiệm phần mềm. Ba cấp ở đây mô tả vị trí thực thi.
 >
-> Trình duyệt trao đổi với máy ứng dụng qua HTTPS. MySQL nằm trong mạng nội bộ. Bộ quét là một tiến trình độc lập và có thể đặt cùng máy ứng dụng. Kho tệp giữ nội dung nhị phân. Kho sao lưu nằm ở miền sự cố độc lập trong phương án triển khai để vẫn còn bản phục hồi khi mất lưu trữ chính.
+> Trình duyệt gọi máy ứng dụng qua HTTPS. MySQL nằm trong mạng nội bộ. Bộ quét là một tiến trình hỗ trợ và có thể đặt cùng máy ứng dụng. Kho tệp giữ nội dung nhị phân. Theo phương án triển khai, kho sao lưu nằm ở miền sự cố độc lập để vẫn còn bản phục hồi nếu mất lưu trữ chính.
 >
-> Ở biên Web, nhóm dùng HTTP API và DTO để mô tả dữ liệu trao đổi. Các lớp giao diện nhận và hiển thị dữ liệu. Máy chủ vẫn kiểm tra quyền và thực hiện các thay đổi trong giao dịch. SSE bổ sung đường đẩy thông báo từ máy chủ, còn các thao tác của người dùng đi qua đường yêu cầu và phản hồi.
+> Khi chỉ đường nối, em nêu cả hai đầu và cơ chế giao tiếp. Em sẽ lấy đường Web API, đường đẩy thông báo và đường chuyển dữ liệu sang Khoa làm ví dụ.
 
-### 12:45–14:30 · Ba tương tác phân tán và cách xử lý lỗi
+### 12:25–13:15 · Qua biên trình duyệt bằng Web API và DTO
 
-**Mở** Hình 2.2.3.3, trang in 19, PDF 20. Chỉ phần mở SSE và phần đọc bù. Khi nhắc chế độ lỗi, chuyển sang Bảng 2.3, trang in 20, PDF 21. [Hình DA 2.2.3.3](hinh-kien-truc/da-7.png)
+**Mở** Hình 2.3a, chỉ **Presentation → Web API → nhóm hoạt động**. [Hình phân bổ gói Web API](hinh-kien-truc/da-3.png)
 
-> Nhóm mô tả ba tương tác qua mạng bằng sơ đồ tuần tự. Thứ nhất là đăng nhập qua Web API và cấp phiên. Thứ hai là chuyển bản chụp kết quả sang Khoa sau commit. Thứ ba là phát thông báo và khôi phục kết nối SSE.
+> Trước hết, nhóm áp dụng cơ chế phân tán vào cấu trúc gói. Presentation gửi yêu cầu qua Web API. Web API nhận dữ liệu, chuyển theo hợp đồng DTO và gọi nhóm hoạt động phù hợp. Ví dụ khi đăng nhập, trình duyệt gửi thông tin qua HTTPS. Phía máy chủ kiểm tra xác thực, cấp phiên khi hợp lệ và trả kết quả qua hợp đồng mạng. DTO giới hạn trường dữ liệu được trao đổi. Quyết định xác thực và nghiệp vụ vẫn thuộc các thành phần máy chủ.
+
+### 13:15–14:30 · SSE và chuyển dữ liệu sang Khoa
+
+**Mở** Hình 2.2.3.3, trang in 19, PDF 20. Chỉ lúc SSE kết nối lại và bước đọc bù. [Hình khôi phục SSE](hinh-kien-truc/da-7.png) · [Hình chuyển dữ liệu Khoa](hinh-kien-truc/da-6.png)
+
+> Với thông báo, nhóm mô tả cơ chế SSE và đọc bù. Máy chủ kiểm tra phiên khi mở kênh. Worker phát thông báo sau khi dữ liệu được xác nhận. Nếu mất kết nối, trình duyệt kết nối lại khi phiên còn hiệu lực và đọc bù từ thông báo đã lưu. Định danh thông báo giúp loại mục trùng trên giao diện.
 >
-> Em chỉ vào hình thứ ba. Máy chủ kiểm tra phiên khi trình duyệt mở kênh. Khi có thông báo đã được xác nhận, worker mới phát. Nếu mạng rớt, trình duyệt kết nối lại khi phiên còn hiệu lực, rồi truy vấn những thông báo đã lưu để đọc bù và loại trùng theo định danh. Thiết kế dùng kênh đẩy cho phản hồi nhanh và đường truy vấn bền vững để bù lúc kết nối không sẵn sàng.
+> Với Khoa, nhóm đặc tả chuyển bản chụp sau commit qua REST. Nếu hết thời gian chờ, lần thử lại dùng cùng bản chụp và mã chống trùng. Mức chống trùng đầu cuối phụ thuộc cách phía Khoa thực hiện hợp đồng.
 >
-> Trong bảng chế độ lỗi, nhóm nêu ứng xử riêng cho từng biên. Nếu Nhà trường lỗi, thao tác đồng bộ học vụ giữ dữ liệu cục bộ. Nếu Khoa chưa phản hồi, tác vụ chuyển kết quả được giữ để thử lại theo chính sách. Nếu lưu trữ chính bị mất, việc phục hồi phải đối soát cả MySQL và tệp. Thời gian đồng bộ và chỉ tiêu phục hồi là mục tiêu của phương án. Muốn xác nhận mức đạt, nhóm cần đo tải và diễn tập khôi phục theo điều kiện đã nêu.
+> Bảng chế độ lỗi của DA ghi cách xử lý khi mất mạng, khi dịch vụ phụ trợ lỗi hoặc mất dữ liệu chính. Các mức độ trễ và thời gian phục hồi là mục tiêu thiết kế cần được kiểm chứng bằng đo tải và diễn tập phục hồi.
 
 <a id="ket-luan"></a>
 
@@ -142,7 +156,7 @@ Số trang dưới đây ghi theo hai cách. **Trang in** là số ở chân tra
 
 **Chiếu** lại tên bốn tài liệu. Dừng ở 15:00.
 
-> Tóm lại, nhóm đã hoàn thành bốn kết quả. IDE xác định phần tử và hợp đồng. DM đặc tả tám cơ chế dùng chung. RA tổng hợp tiến trình, luồng và vòng đời. DA mô tả các nút, đường truyền và ứng xử khi lỗi. Bốn tài liệu cho phép truy từ một phần tử thiết kế tới cách nó thực sự chạy và giao tiếp trong phương án triển khai. Em xin hết phần trình bày và mời thầy cô đặt câu hỏi.
+> Tóm lại, nhóm đã hoàn thành bốn kết quả. IDE xác định subsystem, ánh xạ lớp và phân bổ gói. DM đặc tả tám cơ chế dùng chung. RA tổng hợp tiến trình, luồng và vòng đời. DA mô tả các nút, đường truyền và ứng xử khi lỗi. Bốn tài liệu cho phép truy từ một phần tử thiết kế tới cách nó thực sự chạy và giao tiếp trong phương án triển khai. Em xin hết phần trình bày và mời thầy cô đặt câu hỏi.
 
 ## Cách tập với đồng hồ
 
