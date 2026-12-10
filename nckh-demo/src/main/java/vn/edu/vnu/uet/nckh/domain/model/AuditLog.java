@@ -9,28 +9,45 @@ import java.util.Set;
 import vn.edu.vnu.uet.nckh.domain.enums.ActorTypeEnum;
 
 public record AuditLog(
-    String logId,
-    ActorTypeEnum actorType,
-    String actorId,
-    String username,
-    String activeRole,
-    String clientIpAddress,
-    String actionName,
-    String targetEntityName,
-    String targetEntityId,
-    Object previousDataValue,
-    Object newDataValue,
-    String outcome,
-    LocalDateTime timestamp
-) {
+        String logId,
+        ActorTypeEnum actorType,
+        String actorId,
+        String username,
+        String activeRole,
+        String clientIpAddress,
+        String actionName,
+        String targetEntityName,
+        String targetEntityId,
+        Object previousDataValue,
+        Object newDataValue,
+        String outcome,
+        LocalDateTime timestamp) {
     private static final Set<String> MASKED_KEYS = Set.of(
-        "score", "oldscore", "newscore", "newappealscore", "finaldefensescore", "processscore", "comment",
-        "lecturercomment", "councilresolutioncomment"
-    );
+            "score",
+            "oldscore",
+            "newscore",
+            "newappealscore",
+            "finaldefensescore",
+            "processscore",
+            "comment",
+            "lecturercomment",
+            "councilresolutioncomment");
 
     public AuditLog copyWithMaskedScores() {
-        return new AuditLog(logId, actorType, actorId, username, activeRole, clientIpAddress, actionName,
-            targetEntityName, targetEntityId, maskValue(previousDataValue), maskValue(newDataValue), outcome, timestamp);
+        return new AuditLog(
+                logId,
+                actorType,
+                actorId,
+                username,
+                activeRole,
+                clientIpAddress,
+                actionName,
+                targetEntityName,
+                targetEntityId,
+                maskValue(previousDataValue),
+                maskValue(newDataValue),
+                outcome,
+                timestamp);
     }
 
     private static Object maskValue(Object value) {

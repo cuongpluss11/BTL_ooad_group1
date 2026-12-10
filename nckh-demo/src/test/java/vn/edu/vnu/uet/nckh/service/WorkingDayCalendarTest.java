@@ -1,21 +1,20 @@
 package vn.edu.vnu.uet.nckh.service;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+
 import java.time.LocalDateTime;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import vn.edu.vnu.uet.nckh.persistence.AdminDB;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
 class WorkingDayCalendarTest {
 
     @Test
     void skipsWeekendsFixedAndLunarHolidays() {
         AdminDB db = mock(AdminDB.class);
-        when(db.getConfigValue("working_day_holidays"))
-            .thenReturn(Optional.of("01-01,04-30,05-01,09-02,2026-04-28"));
+        when(db.getConfigValue("working_day_holidays")).thenReturn(Optional.of("01-01,04-30,05-01,09-02,2026-04-28"));
         var calendar = new WorkingDayCalendar(db);
 
         // Published Mon 2026-04-27 10:00 ->

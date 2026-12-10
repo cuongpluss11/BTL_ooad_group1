@@ -1,7 +1,26 @@
 import { t } from "../i18n.js";
 import { get, post } from "../api.js";
-import { h, url, date, page, panel, table, action, btnLink, modal, form, field, textarea, select, inputValues,
-  done, confirmAction, empty, state, has } from "../ui.js";
+import {
+  h,
+  url,
+  date,
+  page,
+  panel,
+  table,
+  action,
+  btnLink,
+  modal,
+  form,
+  field,
+  textarea,
+  select,
+  inputValues,
+  done,
+  confirmAction,
+  empty,
+  state,
+  has
+} from "../ui.js";
 
 const legacyTargets = {
   "Có đăng ký đề tài mới": "#applicants",
@@ -40,41 +59,108 @@ export function notificationTarget(row) {
   }
   if (row.title === "Ca đăng ký đã bị hủy") return has("STUDENT") ? "#registrations" : "#applicants";
   if (Object.hasOwn(legacyTargets, row.title)) return legacyTargets[row.title];
-  if (row.title?.includes("lịch hẹn") || row.title?.startsWith("Lịch hẹn")) return has("STUDENT") ? "#booking" : "#appointments";
+  if (row.title?.includes("lịch hẹn") || row.title?.startsWith("Lịch hẹn"))
+    return has("STUDENT") ? "#booking" : "#appointments";
   return "#notifications/" + url(row.notification_id);
 }
 
 export function renderNotificationInbox({ arg, data: rows }) {
-  state.unread = rows.filter(row => !row.read_at).length;
-  const selected = rows.find(row => row.notification_id === arg);
+  state.unread = rows.filter((row) => !row.read_at).length;
+  const selected = rows.find((row) => row.notification_id === arg);
   const displayed = selected ? [selected] : rows;
-  return page(t("Hộp thông báo"), state.unread ?
-    t("Thông báo chưa đọc: {count}", { count: state.unread }) : t("Bạn đã đọc tất cả thông báo hiện có."),
-    selected ? btnLink(t("Hộp thông báo"), "#notifications") : "") +
-    (displayed.length ? panel(displayed.map(row => {
-      const target = notificationTarget(row);
-      const self = target === "#notifications" || target.startsWith("#notifications/");
-      const href = self ? "#notifications/" + url(row.notification_id) : target;
-      const open = self && selected ? "" : btnLink(t(row.research_chat_message_id ? "Mở hội thoại" :
-        self ? "Xem nội dung" : "Mở mục liên quan"), href) + ' ';
-      return '<article class="entry"><div class="section-bar"><h3>' + h(t(row.title)) + '</h3><small class="subtle">' +
-        date(row.sent_at) + '</small></div><p>' + h(row.content) + '</p>' + open +
-        (row.read_at ? "" : action(t("Đánh dấu đã đọc"),
-          async () => { await post("/notifications/" + url(row.notification_id) + "/read"); await done(); })) + '</article>';
-    }).join("")) : empty(t("Chưa có thông báo.")));
+  return (
+    page(
+      t("Hộp thông báo"),
+      state.unread
+        ? t("Thông báo chưa đọc: {count}", { count: state.unread })
+        : t("Bạn đã đọc tất cả thông báo hiện có."),
+      selected ? btnLink(t("Hộp thông báo"), "#notifications") : ""
+    ) +
+    (displayed.length
+      ? panel(
+          displayed
+            .map((row) => {
+              const target = notificationTarget(row);
+              const self = target === "#notifications" || target.startsWith("#notifications/");
+              const href = self ? "#notifications/" + url(row.notification_id) : target;
+              const open =
+                self && selected
+                  ? ""
+                  : btnLink(
+                      t(row.research_chat_message_id ? "Mở hội thoại" : self ? "Xem nội dung" : "Mở mục liên quan"),
+                      href
+                    ) + " ";
+              return (
+                '<article class="entry"><div class="section-bar"><h3>' +
+                h(t(row.title)) +
+                '</h3><small class="subtle">' +
+                date(row.sent_at) +
+                "</small></div><p>" +
+                h(row.content) +
+                "</p>" +
+                open +
+                (row.read_at
+                  ? ""
+                  : action(t("Đánh dấu đã đọc"), async () => {
+                      await post("/notifications/" + url(row.notification_id) + "/read");
+                      await done();
+                    })) +
+                "</article>"
+              );
+            })
+            .join("")
+        )
+      : empty(t("Chưa có thông báo.")))
+  );
 }
 
 export async function renderAnnouncements() {
   const rows = await get("/notifications/sent");
-  const create = action(t("Gửi thông báo"), () => modal(t("Gửi thông báo chung"), () => form(
-    field(t("Tiêu đề"), "title", { max: 200 }) + textarea(t("Nội dung"), "content") +
-    select(t("Kênh gửi"), "channel", [["BOTH", t("Web và email")], ["WEB", t("Chỉ web")], ["EMAIL", t("Chỉ email")]]),
-    t("Gửi đến tài khoản đang hoạt động"), async (element) => {
-      await post("/notifications", inputValues(element)); await done(t("Đã đưa thông báo vào hàng đợi.")); })), "");
-  return page(t("Thông báo chung"), t("Soạn, gửi và thu hồi thông báo trên cổng nghiên cứu."), create) +
-    table([t("Tiêu đề"), t("Thời gian"), t("Trạng thái"), t("Thao tác")], rows.map(row => [
-      h(row.title), date(row.sent_at), row.is_revoked ? '<span class="pill neutral">' + h(t("Đã thu hồi")) + '</span>' : '<span class="pill positive">' + h(t("Đã gửi")) + '</span>',
-      row.is_revoked ? "" : action(t("Thu hồi"), () => confirmAction(t("Thu hồi thông báo"), t("Gỡ thông báo khỏi hộp thư web?"),
-        () => post("/notifications/" + url(row.notification_id) + "/revoke"), t("Thu hồi")), "danger small")
-    ]));
+  const create = action(
+    t("Gửi thông báo"),
+    () =>
+      modal(t("Gửi thông báo chung"), () =>
+        form(
+          field(t("Tiêu đề"), "title", { max: 200 }) +
+            textarea(t("Nội dung"), "content") +
+            select(t("Kênh gửi"), "channel", [
+              ["BOTH", t("Web và email")],
+              ["WEB", t("Chỉ web")],
+              ["EMAIL", t("Chỉ email")]
+            ]),
+          t("Gửi đến tài khoản đang hoạt động"),
+          async (element) => {
+            await post("/notifications", inputValues(element));
+            await done(t("Đã đưa thông báo vào hàng đợi."));
+          }
+        )
+      ),
+    ""
+  );
+  return (
+    page(t("Thông báo chung"), t("Soạn, gửi và thu hồi thông báo trên cổng nghiên cứu."), create) +
+    table(
+      [t("Tiêu đề"), t("Thời gian"), t("Trạng thái"), t("Thao tác")],
+      rows.map((row) => [
+        h(row.title),
+        date(row.sent_at),
+        row.is_revoked
+          ? '<span class="pill neutral">' + h(t("Đã thu hồi")) + "</span>"
+          : '<span class="pill positive">' + h(t("Đã gửi")) + "</span>",
+        row.is_revoked
+          ? ""
+          : action(
+              t("Thu hồi"),
+              () =>
+                confirmAction(
+                  t("Thu hồi thông báo"),
+                  t("Gỡ thông báo khỏi hộp thư web?"),
+                  () => post("/notifications/" + url(row.notification_id) + "/revoke"),
+                  t("Thu hồi")
+                ),
+              "danger small"
+            )
+      ])
+    )
+  );
 }

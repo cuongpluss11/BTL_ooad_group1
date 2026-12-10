@@ -1,5 +1,7 @@
 package vn.edu.vnu.uet.nckh.persistence;
 
+import static vn.edu.vnu.uet.nckh.domain.model.Rules.number;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -9,7 +11,6 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 import vn.edu.vnu.uet.nckh.domain.model.EvaluationRecord;
 import vn.edu.vnu.uet.nckh.persistence.repo.EvaluationRecordRepository;
-import static vn.edu.vnu.uet.nckh.domain.model.Rules.number;
 
 @Repository
 public class EvaluationDB extends SqlStore {
@@ -20,132 +21,211 @@ public class EvaluationDB extends SqlStore {
         this.records = records;
     }
 
-    public EvaluationRecord findRecord(String id) { return records.findById(id).orElseThrow(); }
-    public void save(EvaluationRecord record) { records.saveAndFlush(record); }
-
-    public boolean isCouncilMemberAssigned(String topicId, String memberId) {
-        return count("SELECT COUNT(*) FROM council_assignments WHERE topic_id=? AND council_member_id=?", topicId, memberId) > 0;
+    public EvaluationRecord findRecord(String id) {
+        return records.findById(id).orElseThrow();
     }
 
-    public List<Map<String,Object>> findDefenseAssignmentsByMember(String memberId) {
-        return list("""
+    public void save(EvaluationRecord record) {
+        records.saveAndFlush(record);
+    }
+
+    public boolean isCouncilMemberAssigned(String topicId, String memberId) {
+        return count(
+                        "SELECT COUNT(*) FROM council_assignments WHERE topic_id=? AND council_member_id=?",
+                        topicId,
+                        memberId)
+                > 0;
+    }
+
+    public List<Map<String, Object>> findDefenseAssignmentsByMember(String memberId) {
+        return list(
+                """
             SELECT a.assignment_id,a.topic_id,a.defense_room_or_link,a.defense_time,a.session_order,
             t.topic_code,t.title,t.status,e.score,e.comment,e.version,p.defense_date,p.result_publish_date
             FROM council_assignments a JOIN research_topics t USING(topic_id) JOIN research_periods p USING(period_id)
             LEFT JOIN evaluation_records e ON e.assignment_id=a.assignment_id AND e.evaluation_round='INITIAL_DEFENSE'
             WHERE a.council_member_id=? AND a.council_type='DEFENSE' ORDER BY t.topic_code
-            """, memberId);
+            """,
+                memberId);
     }
 
-    public Map<String,Object> findAssignment(String topicId, String memberId, String councilType) {
-        return optional("""
+    public Map<String, Object> findAssignment(String topicId, String memberId, String councilType) {
+        return optional(
+                """
             SELECT assignment_id FROM council_assignments WHERE topic_id=? AND council_member_id=? AND council_type=?
-            """, topicId, memberId, councilType);
+            """,
+                topicId,
+                memberId,
+                councilType);
     }
 
-    public Map<String,Object> findAppealAssignment(String appealId, String memberId) {
-        return optional("""
+    public Map<String, Object> findAppealAssignment(String appealId, String memberId) {
+        return optional(
+                """
             SELECT assignment_id FROM council_assignments WHERE appeal_id=? AND council_member_id=? AND council_type='APPEAL'
-            """, appealId, memberId);
+            """,
+                appealId,
+                memberId);
     }
 
     public int countAssignmentsByScope(String topicId, String councilType, String scope) {
-        return count("SELECT COUNT(*) FROM council_assignments WHERE topic_id=? AND council_type=? AND round_scope=?",
-            topicId, councilType, scope);
+        return count(
+                "SELECT COUNT(*) FROM council_assignments WHERE topic_id=? AND council_type=? AND round_scope=?",
+                topicId,
+                councilType,
+                scope);
     }
 
     public List<String> findDefenseMemberIdsForTopic(String topicId) {
-        return strings("SELECT council_member_id FROM council_assignments WHERE topic_id=? AND council_type='DEFENSE'", topicId);
+        return strings(
+                "SELECT council_member_id FROM council_assignments WHERE topic_id=? AND council_type='DEFENSE'",
+                topicId);
     }
 
-    public void insertAssignment(String assignmentId, String topicId, String memberId, String deanId, String type,
-                                 Integer sessionOrder, String roomOrLink, LocalDateTime defenseTime, String appealId) {
-        run("""
+    public void insertAssignment(
+            String assignmentId,
+            String topicId,
+            String memberId,
+            String deanId,
+            String type,
+            Integer sessionOrder,
+            String roomOrLink,
+            LocalDateTime defenseTime,
+            String appealId) {
+        run(
+                """
             INSERT INTO council_assignments(assignment_id,topic_id,council_member_id,assigned_by_dean_id,council_type,
             session_order,defense_room_or_link,defense_time,appeal_id) VALUES(?,?,?,?,?,?,?,?,?)
-            """, assignmentId, topicId, memberId, deanId, type, sessionOrder, roomOrLink, defenseTime, appealId);
+            """,
+                assignmentId,
+                topicId,
+                memberId,
+                deanId,
+                type,
+                sessionOrder,
+                roomOrLink,
+                defenseTime,
+                appealId);
     }
 
-    public Map<String,Object> findInitialEvaluationMeta(String topicId, String evaluatorId) {
-        return optional("""
+    public Map<String, Object> findInitialEvaluationMeta(String topicId, String evaluatorId) {
+        return optional(
+                """
             SELECT evaluation_id,version,score FROM evaluation_records WHERE topic_id=? AND evaluator_id=? AND evaluation_round='INITIAL_DEFENSE'
-            """, topicId, evaluatorId);
+            """,
+                topicId,
+                evaluatorId);
     }
 
-    public Map<String,Object> findAppealEvaluationMetaForUpdate(String assignmentId) {
-        return optional("SELECT evaluation_id,version FROM evaluation_records WHERE assignment_id=? AND evaluation_round='APPEAL' FOR UPDATE",
-            assignmentId);
+    public Map<String, Object> findAppealEvaluationMetaForUpdate(String assignmentId) {
+        return optional(
+                "SELECT evaluation_id,version FROM evaluation_records WHERE assignment_id=? AND evaluation_round='APPEAL' FOR UPDATE",
+                assignmentId);
     }
 
     public BigDecimal calculateRoundAverage(String topicId, String councilType, String round, String scope) {
-        var counts = one("""
+        var counts = one(
+                """
             SELECT COUNT(*) expected_count,COUNT(e.evaluation_id) scored_count,ROUND(AVG(e.score),2) mean_score
             FROM council_assignments a LEFT JOIN evaluation_records e ON e.assignment_id=a.assignment_id
              AND e.topic_id=a.topic_id AND e.evaluator_id=a.council_member_id AND e.evaluation_round=? AND e.is_finalized
             WHERE a.topic_id=? AND a.council_type=? AND a.round_scope=?
-            """, round, topicId, councilType, scope);
+            """,
+                round,
+                topicId,
+                councilType,
+                scope);
         int required = number(counts, "expected_count");
-        return required > 0 && required == number(counts, "scored_count") ? (BigDecimal) counts.get("mean_score") : null;
+        return required > 0 && required == number(counts, "scored_count")
+                ? (BigDecimal) counts.get("mean_score")
+                : null;
     }
 
     public boolean existsOpenAppealForTopic(String topicId) {
-        return count("SELECT COUNT(*) FROM grade_appeals WHERE topic_id=? AND status IN ('PENDING','UNDER_REVIEW')", topicId) > 0;
+        return count(
+                        "SELECT COUNT(*) FROM grade_appeals WHERE topic_id=? AND status IN ('PENDING','UNDER_REVIEW')",
+                        topicId)
+                > 0;
     }
 
     public int countOpenAppealsInPeriod(String periodId) {
-        return count("""
+        return count(
+                """
             SELECT COUNT(*) FROM grade_appeals g JOIN research_topics t USING(topic_id)
             WHERE t.period_id=? AND g.status IN ('PENDING','UNDER_REVIEW')
-            """, periodId);
+            """,
+                periodId);
     }
 
-    public Map<String,Object> findPendingAppealForTopicForUpdate(String topicId) {
-        return optional("SELECT appeal_id FROM grade_appeals WHERE topic_id=? AND status='PENDING' FOR UPDATE", topicId);
+    public Map<String, Object> findPendingAppealForTopicForUpdate(String topicId) {
+        return optional(
+                "SELECT appeal_id FROM grade_appeals WHERE topic_id=? AND status='PENDING' FOR UPDATE", topicId);
     }
 
-    public void insertGradeAppeal(String appealId, String topicId, String studentId, String reason, String fileId, Object oldScore) {
-        run("""
+    public void insertGradeAppeal(
+            String appealId, String topicId, String studentId, String reason, String fileId, Object oldScore) {
+        run(
+                """
             INSERT INTO grade_appeals(appeal_id,topic_id,student_id,target_score_category,appeal_reason,evidence_file_id,old_score)
             VALUES(?,?,?,'DEFENSE',?,?,?)
-            """, appealId, topicId, studentId, reason, fileId, oldScore);
+            """,
+                appealId,
+                topicId,
+                studentId,
+                reason,
+                fileId,
+                oldScore);
     }
 
     public void markAppealUnderReview(String appealId, String assignmentId) {
-        run("UPDATE grade_appeals SET status='UNDER_REVIEW',appeal_assignment_id=? WHERE appeal_id=?", assignmentId, appealId);
+        run(
+                "UPDATE grade_appeals SET status='UNDER_REVIEW',appeal_assignment_id=? WHERE appeal_id=?",
+                assignmentId,
+                appealId);
     }
 
-    public List<Map<String,Object>> findAppealsByStudent(String studentId) {
-        return list("""
+    public List<Map<String, Object>> findAppealsByStudent(String studentId) {
+        return list(
+                """
             SELECT g.appeal_id,g.topic_id,g.status,g.appeal_reason,g.created_at,g.resolved_at,g.old_score,g.new_appeal_score,
             g.council_resolution_comment,t.title FROM grade_appeals g JOIN research_topics t USING(topic_id)
             WHERE g.student_id=? ORDER BY g.created_at DESC
-            """, studentId);
+            """,
+                studentId);
     }
 
-    public List<Map<String,Object>> findAssignedAppealsByMember(String memberId) {
-        return list("""
+    public List<Map<String, Object>> findAssignedAppealsByMember(String memberId) {
+        return list(
+                """
             SELECT g.appeal_id,g.topic_id,g.appeal_reason,g.old_score,g.status,g.evidence_file_id,t.title,t.topic_code,
             e.score,e.comment,e.version FROM grade_appeals g JOIN research_topics t USING(topic_id)
             JOIN council_assignments a ON a.appeal_id=g.appeal_id AND a.council_type='APPEAL'
             LEFT JOIN evaluation_records e ON e.assignment_id=a.assignment_id AND e.evaluation_round='APPEAL'
             WHERE a.council_member_id=? ORDER BY g.created_at DESC
-            """, memberId);
+            """,
+                memberId);
     }
 
-    public Map<String,Object> findAppealEvidenceMeta(String appealId) {
+    public Map<String, Object> findAppealEvidenceMeta(String appealId) {
         return one("SELECT topic_id,evidence_file_id,student_id FROM grade_appeals WHERE appeal_id=?", appealId);
     }
 
-    public Map<String,Object> findAppealTopicId(String appealId) {
+    public Map<String, Object> findAppealTopicId(String appealId) {
         return one("SELECT topic_id FROM grade_appeals WHERE appeal_id=?", appealId);
     }
 
-    public Map<String,Object> lockGradeAppeal(String appealId) {
+    public Map<String, Object> lockGradeAppeal(String appealId) {
         return one("SELECT * FROM grade_appeals WHERE appeal_id=? FOR UPDATE", appealId);
     }
 
-    public void resolveGradeAppeal(String appealId, BigDecimal newScore, String comment, LocalDateTime resolvedAt, String status) {
-        run("UPDATE grade_appeals SET new_appeal_score=?,council_resolution_comment=?,resolved_at=?,status=? WHERE appeal_id=?",
-            newScore, comment, resolvedAt, status, appealId);
+    public void resolveGradeAppeal(
+            String appealId, BigDecimal newScore, String comment, LocalDateTime resolvedAt, String status) {
+        run(
+                "UPDATE grade_appeals SET new_appeal_score=?,council_resolution_comment=?,resolved_at=?,status=? WHERE appeal_id=?",
+                newScore,
+                comment,
+                resolvedAt,
+                status,
+                appealId);
     }
 }

@@ -189,6 +189,7 @@ public class Ucd218Plugin implements VPPlugin, VPPluginCommandLineSupport {
 
     // ============================== BIỂU ĐỒ TUẦN TỰ ==============================
     private static final int FONT = 14, LINE = 17;
+    private static final int ARROW_GAP = 7; // đầu mũi tên cao khoảng 10px, ô nhãn phải nằm trên nó
     private static final double PAGE_WIDTH = 468, PAGE_HEIGHT = 625; // vùng đặt hình trong trang (pt)
     private static final Font MEASURE = new Font("Arial", Font.PLAIN, FONT);
 
@@ -200,11 +201,11 @@ public class Ucd218Plugin implements VPPlugin, VPPluginCommandLineSupport {
     /** Đoạn dài hơn giới hạn này được ngắt tiếp tại chữ hoa. */
     private static int tokenLimit = 999;
 
-    /** Các đoạn không được ngắt: tách tại dấu cách, sau "(", "." và "/". */
+    /** Các đoạn không được ngắt: tách tại dấu cách, trước "(", sau "." và "/". */
     private static List<String> tokens(String text) {
         List<String> result = new ArrayList<>();
         for (String word : text.split(" ")) {
-            String[] parts = word.split("(?<=\\()(?!\\))|(?<=[./])(?=.)");
+            String[] parts = word.split("(?<=[^(])(?=\\((?!\\)))|(?<=[./])(?=.)");
             for (int i = 0; i < parts.length; i++) {
                 List<String> pieces = textWidth(parts[i]) > tokenLimit
                     ? nameRows(parts[i], tokenLimit) : Collections.singletonList(parts[i]);
@@ -227,6 +228,16 @@ public class Ucd218Plugin implements VPPlugin, VPPluginCommandLineSupport {
             }
         }
         rows.add(row);
+        return rows;
+    }
+
+    /** Nhãn phải xuống dòng thì cả cụm trong ngoặc bắt đầu ở dòng dưới; cặp ngoặc rỗng "()" đi liền tên. */
+    private static List<String> wrapLabel(String text, int limit) {
+        int open = text.indexOf('(');
+        while (open >= 0 && text.startsWith("()", open)) open = text.indexOf('(', open + 2);
+        if (open <= 0 || textWidth(text) <= limit) return wrap(text, limit);
+        List<String> rows = wrap(text.substring(0, open).trim(), limit);
+        rows.addAll(wrap(text.substring(open), limit));
         return rows;
     }
 
@@ -259,6 +270,11 @@ public class Ucd218Plugin implements VPPlugin, VPPluginCommandLineSupport {
         return rows;
     }
 
+    private static void transparent(IShapeUIModel shape) {
+        shape.getFillColor().setTransparency(100);
+        shape.getFillColor().applySetting();
+    }
+
     private static void font(IDiagramElement element) {
         element.getElementFont().setValues("Arial", Font.PLAIN, FONT, Color.BLACK);
     }
@@ -281,7 +297,7 @@ public class Ucd218Plugin implements VPPlugin, VPPluginCommandLineSupport {
     }
 
     private static final class Msg {
-        Line from, to; String text, label; int y, rows = 1; boolean isReturn; Object operand;
+        Line from, to; String text, label; int y, rows = 1, slot, width; boolean isReturn; Object operand;
     }
 
     private static final class Note {
@@ -326,10 +342,10 @@ public class Ucd218Plugin implements VPPlugin, VPPluginCommandLineSupport {
         }
         void call(String from, String to, String text) {
             add(from, to, text, false);
-            y += from.equals(to) ? 44 : 27;
+            y += from.equals(to) ? 53 : 36;
             if (from.equals(to)) last += 18;
         }
-        void ret(String from, String to, String text) { add(from, to, text, true); y += 27; }
+        void ret(String from, String to, String text) { add(from, to, text, true); y += 36; }
         /** Lời gọi kèm trả về, bên nhận chỉ hoạt động trong khoảng đó. */
         void pair(String from, String to, String text, String result) {
             open(to); call(from, to, text); ret(to, from, result); close(to);
@@ -346,7 +362,7 @@ public class Ucd218Plugin implements VPPlugin, VPPluginCommandLineSupport {
             Note note = new Note();
             note.at = lines.get(at); note.source = text.split("\n"); note.y = y - 14;
             notes.add(note);
-            y += note.source.length * LINE + 12;
+            y += note.source.length * LINE + 31;
         }
         void alt(String guard, String first, String end) {
             Fragment fragment = new Fragment();
@@ -355,19 +371,19 @@ public class Ucd218Plugin implements VPPlugin, VPPluginCommandLineSupport {
             fragments.add(fragment);
             stack.push(fragment);
             operand(fragment, guard, fragment.top);
-            y += 44;
+            y += 51;
         }
         void otherwise(String guard) {
             Fragment fragment = stack.peek();
             fragment.operands.get(fragment.operands.size() - 1).bottom = y - 18;
             operand(fragment, guard, y - 18);
-            y += 38;
+            y += 45;
         }
         void end() {
             Fragment fragment = stack.pop();
-            fragment.bottom = y - 16;
+            fragment.bottom = y - 22;
             fragment.operands.get(fragment.operands.size() - 1).bottom = fragment.bottom;
-            y += 14;
+            y += 30;
         }
         private void operand(Fragment fragment, String guard, int top) {
             Operand operand = new Operand();
@@ -375,48 +391,138 @@ public class Ucd218Plugin implements VPPlugin, VPPluginCommandLineSupport {
             fragment.operands.add(operand);
         }
 
-        /** Đặt đường đời; nhãn được phép rộng tới target, rộng hơn thì xuống dòng. */
+        private static final int NOTE_PAD = 34, TAG = 31;
+
+        /** Bề ngang ô nhãn cho đoạn chữ rộng w: VP cắt chữ thành "..." nếu ô sát quá. */
+        private int box(int w) { return w * 21 / 20 + 20; }
+
+        /** Đặt đường đời sao cho mỗi nhãn, ghi chú và điều kiện khung nằm gọn giữa hai đường đời. */
         private void place(int target, int nameLimit) {
             List<Line> order = new ArrayList<>(lines.values());
             for (Line line : order) line.rows = nameRows(line.name, nameLimit);
-            order.get(0).x = 30;
+            order.get(0).x = Math.max(30, lead(order.get(0)) + 4);
             for (int k = 1; k < order.size(); k++) {
                 Line line = order.get(k), previous = order.get(k - 1);
                 int x = previous.x + previous.half() + line.half() + 4;
+                if (lead(line) > 0) x = Math.max(x, previous.x + lead(line) + 12);
                 for (int number = 1; number <= messages.size(); number++) {
                     Msg message = messages.get(number - 1);
-                    String text = number + ":\u00a0" + message.text;
-                    int need = Math.max(longestToken(text) + 6, Math.min(textWidth(text) + 16, target));
+                    String text = number + ": " + message.text;
+                    int need = box(Math.max(longestToken(text), Math.min(textWidth(text), target))) + 12;
                     int a = order.indexOf(message.from), b = order.indexOf(message.to);
                     if (a == b) {
-                        if (a == k - 1) x = Math.max(x, previous.x + need + 24);
+                        if (a == k - 1) x = Math.max(x, previous.x + need + 16);
                     } else if (Math.max(a, b) == k) {
-                        x = Math.max(x, order.get(Math.min(a, b)).x + need);
+                        boolean fits = false;
+                        for (int i = Math.min(a, b); i < k - 1; i++) if (order.get(i + 1).x - order.get(i).x >= need) fits = true;
+                        if (!fits) x = Math.max(x, previous.x + need);
                     }
+                }
+                for (Note note : notes) {
+                    if (note.at != previous) continue;
+                    int longest = 0, full = 0;
+                    for (String source : note.source) {
+                        longest = Math.max(longest, longestToken(source));
+                        full = Math.max(full, textWidth(source));
+                    }
+                    x = Math.max(x, previous.x + Math.max(longest, Math.min(full, Math.max(target, 125))) + NOTE_PAD + 18);
+                }
+                for (Fragment fragment : fragments) {
+                    if (fragment.first != previous || lead(fragment) != TAG) continue;
+                    for (Operand operand : fragment.operands) x = Math.max(x, previous.x + textWidth("[" + operand.guard + "]") + 26);
                 }
                 line.x = x;
             }
             for (int number = 1; number <= messages.size(); number++) {
                 Msg message = messages.get(number - 1);
-                String text = number + ":\u00a0" + message.text;
-                int span = message.from == message.to ? room(message.from, target) : Math.abs(message.to.x - message.from.x) - 12;
-                List<String> rows = wrap(text, span);
+                String text = number + ": " + message.text;
+                int a = order.indexOf(message.from), b = order.indexOf(message.to);
+                int span;
+                if (a == b) {
+                    message.slot = a;
+                    span = room(message.from, box(Math.max(longestToken(text), Math.min(textWidth(text), target))) + 28) - 16;
+                } else {
+                    // khoảng trống đầu tiên tính từ bên gửi đủ cho nhãn một dòng; không có thì lấy khoảng rộng nhất
+                    int step = b > a ? 1 : -1, chosen = -1, widestGap = -1;
+                    for (int i = step > 0 ? a : a - 1; step > 0 ? i < b : i >= b; i += step) {
+                        int gap = order.get(i + 1).x - order.get(i).x;
+                        if (gap >= box(textWidth(text)) + 12) { chosen = i; widestGap = gap; break; }
+                        if (gap > widestGap) { chosen = i; widestGap = gap; }
+                    }
+                    message.slot = chosen;
+                    span = widestGap;
+                }
+                List<String> rows = wrapLabel(text, (span - 32) * 20 / 21);
                 message.rows = rows.size();
+                message.width = box(widest(rows));
                 String joined = String.join("\n", rows);
-                message.label = joined.substring(joined.indexOf('\u00a0') + 1);
+                message.label = joined.substring(joined.indexOf(' ') + 1);
             }
             for (Note note : notes) {
+                int full = 0;
+                for (String source : note.source) full = Math.max(full, textWidth(source));
+                int limit = room(note.at, Math.min(full, Math.max(target, 125)) + NOTE_PAD + 18) - NOTE_PAD - 16;
                 List<String> rows = new ArrayList<>();
-                for (String source : note.source) rows.addAll(wrap(source, Math.max(room(note.at, target) - 30, 210)));
+                for (String source : note.source) rows.addAll(wrap(source, limit));
                 note.rows = rows;
             }
         }
 
-        /** Chỗ trống bên phải một đường đời. */
-        private int room(Line line, int target) {
+        /** Chỗ trống bên phải một đường đời; đường đời cuối cùng được dùng tuỳ ý tới last. */
+        private int room(Line line, int last) {
             List<Line> order = new ArrayList<>(lines.values());
             int index = order.indexOf(line);
-            return index < order.size() - 1 ? order.get(index + 1).x - line.x - 12 : Math.max(target, 150);
+            return index < order.size() - 1 ? order.get(index + 1).x - line.x : Math.max(last, 150);
+        }
+
+        private boolean inside(Fragment inner, Fragment outer) {
+            return inner != outer && inner.depth > outer.depth && inner.top >= outer.top && inner.bottom <= outer.bottom;
+        }
+
+        /**
+         * Khoảng cách từ cạnh trái khung tới đường đời đầu tiên của nó. VP luôn vẽ điều kiện cách mép trái 38px:
+         * khung đơn đặt sao cho thẻ tên nằm bên trái còn điều kiện nằm bên phải đường đời;
+         * khung bọc khung khác phải lùi ra đủ xa để cả điều kiện nằm bên trái đường đời.
+         */
+        private int lead(Fragment fragment) {
+            int inner = 0;
+            for (Fragment other : fragments) {
+                if (inside(other, fragment) && other.first == fragment.first) inner = Math.max(inner, lead(other));
+            }
+            if (inner == 0) return TAG;
+            int guard = 0;
+            for (Operand operand : fragment.operands) guard = Math.max(guard, textWidth("[" + operand.guard + "]"));
+            return Math.max(guard + 52, inner + 16);
+        }
+
+        private int lead(Line line) {
+            int result = 0;
+            for (Fragment fragment : fragments) if (fragment.first == line) result = Math.max(result, lead(fragment));
+            return result;
+        }
+
+        private int left(Fragment fragment) { return Math.max(2, fragment.first.x - lead(fragment)); }
+
+        /** Cạnh phải khung: bao hết đường đời cuối, ghi chú, nhãn tự gọi và khung con. */
+        private int right(Fragment fragment) {
+            List<Line> order = new ArrayList<>(lines.values());
+            int from = order.indexOf(fragment.first), to = order.indexOf(fragment.last);
+            int result = fragment.last.x + fragment.last.half() + 4;
+            for (Note note : notes) {
+                int index = order.indexOf(note.at);
+                if (note.y >= fragment.top && note.y <= fragment.bottom && index >= from && index <= to) {
+                    result = Math.max(result, note.at.x + 8 + noteWidth(note) + 5);
+                }
+            }
+            for (Msg message : messages) {
+                int index = order.indexOf(message.from);
+                if (message.from == message.to && message.y >= fragment.top && message.y <= fragment.bottom
+                        && index >= from && index <= to) {
+                    result = Math.max(result, message.from.x + 12 + message.width + 5);
+                }
+            }
+            for (Fragment other : fragments) if (inside(other, fragment)) result = Math.max(result, right(other) + 10);
+            return result;
         }
 
         /** Độ dãn thêm tại toạ độ gốc v do nhãn và ghi chú xuống dòng. */
@@ -427,13 +533,13 @@ public class Ucd218Plugin implements VPPlugin, VPPluginCommandLineSupport {
             return result;
         }
 
-        private int noteWidth(Note note) { return widest(note.rows) + 22; }
+        private int noteWidth(Note note) { return widest(note.rows) + NOTE_PAD; }
 
         private int totalWidth() {
             int result = 0;
             for (Line line : lines.values()) result = Math.max(result, line.x + line.half());
             for (Note note : notes) result = Math.max(result, note.at.x + 10 + noteWidth(note));
-            for (Fragment fragment : fragments) result = Math.max(result, fragment.last.x + fragment.last.half() + 10);
+            for (Fragment fragment : fragments) result = Math.max(result, right(fragment) + 4);
             return result + 4;
         }
 
@@ -446,8 +552,24 @@ public class Ucd218Plugin implements VPPlugin, VPPluginCommandLineSupport {
 
         private int totalHeight() { return y + shift(y) + head() + 10; }
 
+        /**
+         * Khung bọc một khung khác cùng bắt đầu ở một đường đời thì mở rộng sang đường đời liền trước:
+         * điều kiện của nó nằm trong khoảng trống sẵn có, đỡ phải dãn thêm hình.
+         */
+        private void widenOuterFrames() {
+            List<Line> order = new ArrayList<>(lines.values());
+            List<Fragment> deepest = new ArrayList<>(fragments);
+            deepest.sort((a, b) -> b.depth - a.depth);
+            for (Fragment fragment : deepest) {
+                while (lead(fragment) != TAG && order.indexOf(fragment.first) > 0) {
+                    fragment.first = order.get(order.indexOf(fragment.first) - 1);
+                }
+            }
+        }
+
         /** Chọn cách xuống dòng cho cỡ chữ lớn nhất khi đặt vừa một trang. */
         private void arrange(String figure) {
+            widenOuterFrames();
             int best = 70, bestName = 999;
             double bestSize = 0;
             int bestToken = 999;
@@ -501,15 +623,20 @@ public class Ucd218Plugin implements VPPlugin, VPPluginCommandLineSupport {
             diagram.setShowActivations(true);
 
             // khung alt vẽ trước để nằm dưới các thanh kích hoạt và thông điệp
+            List<IShapeUIModel> frames = new ArrayList<>();
+            Map<Fragment, ICombinedFragment> combinedModels = new LinkedHashMap<>();
             Map<Operand, IInteractionOperand> operandModels = new HashMap<>();
             for (Fragment fragment : fragments) {
                 ICombinedFragment combined = factory.createCombinedFragment();
                 combined.setInteractionOperator("alt");
-                int left = Math.max(fragment.first.x - 30, 4) + fragment.depth * 12;
-                int right = fragment.last.x + fragment.last.half() + 6 - fragment.depth * 12;
+                combinedModels.put(fragment, combined);
+                int left = left(fragment);
+                int right = right(fragment);
                 IShapeUIModel frame = (IShapeUIModel) diagrams.createDiagramElement(diagram, combined);
                 frame.setBounds(left, fragment.top, right - left, fragment.bottom - fragment.top);
                 font(frame);
+                transparent(frame); // không che đường đời
+                frames.add(frame);
                 for (Operand operand : fragment.operands) {
                     IInteractionOperand model = combined.createInteractionOperand();
                     IInteractionConstraint guard = factory.createInteractionConstraint();
@@ -522,6 +649,8 @@ public class Ucd218Plugin implements VPPlugin, VPPluginCommandLineSupport {
                     int bottom = index == fragment.operands.size() - 1 ? operand.bottom : operand.bottom - 20;
                     shape.setBounds(left, top, right - left, bottom - top);
                     font(shape);
+                    transparent(shape);
+                    frames.add(shape);
                     frame.addChild(shape);
                 }
             }
@@ -554,6 +683,13 @@ public class Ucd218Plugin implements VPPlugin, VPPluginCommandLineSupport {
                 if (line.isActor) line.spans.clear();
             }
 
+            // đường đời nằm trong khung phải được khai báo là "được bao phủ", nếu không VP che mất nét đứt
+            for (Map.Entry<Fragment, ICombinedFragment> entry : combinedModels.entrySet()) {
+                for (Line line : lines.values()) {
+                    if (line.x > left(entry.getKey()) && line.x < right(entry.getKey())) entry.getValue().addCoveredLifeLine(line.model);
+                }
+            }
+
             Map<Msg, IMessage> models = new HashMap<>();
             for (int number = 1; number <= messages.size(); number++) {
                 models.put(messages.get(number - 1), draw(diagram, number, messages.get(number - 1)));
@@ -571,6 +707,7 @@ public class Ucd218Plugin implements VPPlugin, VPPluginCommandLineSupport {
                 shape.resetCaption();
                 font(shape);
             }
+            for (int i = frames.size() - 1; i >= 0; i--) frames.get(i).sendToBack();
             export(diagram, figure);
             for (Line line : lines.values()) if (!line.isActor) classes.get(line.name).setName(line.name);
         }
@@ -600,6 +737,12 @@ public class Ucd218Plugin implements VPPlugin, VPPluginCommandLineSupport {
             IDiagramElement arrow = diagrams.createConnector(diagram, message, from, to, points);
             font(arrow);
             arrow.resetCaption();
+            List<Line> order = new ArrayList<>(lines.values());
+            int labelHeight = row.rows * LINE + 6;
+            int labelLeft = row.from == row.to ? row.from.x + 10
+                : (order.get(row.slot).x + order.get(row.slot + 1).x - row.width) / 2;
+            arrow.getCaptionUIModel().setBounds(labelLeft, row.y - labelHeight - ARROW_GAP, row.width, labelHeight);
+            arrow.setRequestResetCaption(false);
             return message;
         }
     }

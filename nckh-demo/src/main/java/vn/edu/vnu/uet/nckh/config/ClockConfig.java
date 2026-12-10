@@ -9,11 +9,13 @@ import org.springframework.web.client.RestClient;
 
 @Configuration
 class ClockConfig {
-    @Bean Clock workflowClock() {
+    @Bean
+    Clock workflowClock() {
         return Clock.system(ZoneId.of("Asia/Ho_Chi_Minh"));
     }
 
-    @Bean RestClient integrationClient(RestClient.Builder builder) {
+    @Bean
+    RestClient integrationClient(RestClient.Builder builder) {
         var factory = new SimpleClientHttpRequestFactory();
         factory.setConnectTimeout(2500);
         factory.setReadTimeout(3500);

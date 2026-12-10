@@ -38,6 +38,7 @@ Dockerfile chép `pom.xml` và chạy `mvn -B dependency:go-offline` trước kh
 | Java và Maven | Java 21, Maven 3.9 trong Dockerfile, Spring Boot parent/plugin 3.3.13, artifact `vn.edu.vnu.uet:nckh-demo:1.0.0`. |
 | Phụ thuộc trực tiếp | `spring-boot-starter-web`, `spring-boot-starter-security`, `spring-boot-starter-data-jpa`, `spring-boot-starter-mail`, `spring-boot-starter-actuator`, `flyway-mysql`, `mysql-connector-j` (runtime) và `spring-boot-starter-test` (test). |
 | Thư viện chính trong JAR | Tomcat 10.1.42, Jackson 2.17.3, Spring Security 6.3.10, Spring Data JPA 3.3.13, Hibernate 6.5.3.Final, HikariCP 5.1.0, Flyway 10.10.0, MySQL Connector/J 8.3.0, Micrometer 1.13.15 và Logback 1.5.18. |
+| Công cụ format | `spotless-maven-plugin` 2.44.0 với palantir-java-format 2.50.0 (Java); Prettier 3.3.3 chạy qua `npx` (JS, CSS). |
 | Giao diện | HTML, CSS và JavaScript ES modules trong `src/main/resources/static`. Fetch, multipart và EventSource dùng API của trình duyệt. |
 | Công cụ có sẵn ở máy kiểm chứng | Docker CLI 29.8.0, Java Temurin 21.0.13.1, Maven 3.9.16, Python 3.13.0, Node.js 24.13.0 và Git 2.50.1.Windows.1. Chrome cùng MySQL 8.4.11 chạy kiểm tra giao diện với database riêng. |
 
@@ -340,6 +341,79 @@ Cỡ chữ khi đặt vừa trang 468x625pt:
 Ảnh hưởng vận hành: không (không đổi mã ứng dụng, image, thư viện, cổng hay migration).
 
 Kiểm chứng: bốn plugin biên dịch, xuất đủ 40 ảnh và lưu `.vpp`; đã xem ảnh xuất ra. Chưa mở `.vpp` bằng giao diện Visual Paradigm. Đã thay 40 hình trong Google Docs "Thiết kế ca sử dụng" bằng ảnh của commit `80c49fa` (rộng tối đa 468pt, cao tối đa 620pt, chữ không quá 13pt; đoạn chứa hình đặt giãn dòng 1.0). Đọc lại tài liệu: 40/40 hình đúng nguồn, kích thước và chú thích. Chưa kiểm tra được ngắt trang vì bản PDF vượt giới hạn xuất của công cụ.
+
+### 4.21. 10/12/2026 UTC+7 — Sửa 20 sơ đồ tuần tự: nhãn và khung không còn đè lên đường đời (Hoàng Xuân Lực)
+
+Lỗi: ở sơ đồ tuần tự của UC 2.5, 2.9, 2.16, 2.18, nhãn thông điệp, ghi chú và khung `alt` đè lên đường đời; nét đứt của đường đời bị khuất bên trong khung.
+
+Thay đổi, chỉ ở cách trình bày (đường đời, thông điệp và điều kiện giữ nguyên):
+
+- Dãn đường đời để mỗi nhãn và ghi chú nằm trọn trong một khoảng trống.
+- Đặt mép khung `alt` sao cho thẻ `alt` và điều kiện không cắt qua đường đời; khung ngoài mở rộng sang đường đời liền trước khi lồng nhau.
+- Khai báo các đường đời được khung bao phủ (`addCoveredLifeLine`) để VP vẽ nét đứt xuyên qua khung.
+
+Tệp chính: bốn plugin `doc/ucd-*/vp-plugin/src/Ucd*Plugin.java`, 20 ảnh `Hinh_*a.png` trong `doc/ucd-*/png/`, bốn tệp `.vpp`. Bản `_docs` của 2.9.5a, 2.16.5a, 2.18.5a được tạo lại; thêm `Hinh_2_5_5a_docs.png` vì ảnh gốc vượt 24 megapixel.
+
+Cỡ chữ khi đặt vừa trang 468x625pt (đổi lại chỗ trống cho nhãn nên nhỏ hơn mục 4.20; biểu đồ lớp không đổi):
+
+| Hình | UC 2.5 | UC 2.9 | UC 2.16 | UC 2.18 |
+| --- | --- | --- | --- | --- |
+| 1a | 8,2 | 6,0 | 8,2 | 5,4 |
+| 2a | 4,2 | 4,5 | 4,6 | 5,0 |
+| 3a | 6,0 | 4,5 | 5,0 | 3,6 |
+| 4a | 10,5 | 8,1 | 11,0 | 7,1 |
+| 5a | 2,9 | 2,1 | 2,3 | 2,4 |
+
+Ảnh hưởng vận hành: không (không đổi mã ứng dụng, image, thư viện, cổng hay migration).
+
+Kiểm chứng: bốn plugin biên dịch, xuất ảnh và lưu `.vpp`; đã xem cả 20 sơ đồ tuần tự. Chưa mở `.vpp` bằng giao diện Visual Paradigm. Đã thay 20 sơ đồ tuần tự trong Google Docs "Thiết kế ca sử dụng" bằng ảnh của commit `72bf109` (rộng tối đa 468pt, cao tối đa 620pt). Đọc lại tài liệu: 20/20 hình đúng nguồn và kích thước, vẫn đứng trước đúng chú thích, tổng số ảnh không đổi (44). Chưa kiểm tra ngắt trang.
+
+### 4.22. 10/12/2026 UTC+7 — Sơ đồ tuần tự: nhãn không đè mũi tên, ngoặc tham số xuống dòng dưới (Hoàng Xuân Lực)
+
+Lỗi: ô nhãn che nửa trên của đầu mũi tên; nhiều nhãn bị ngắt ngay sau dấu `(`.
+
+Thay đổi ở cả 20 sơ đồ tuần tự của UC 2.5, 2.9, 2.16, 2.18 (nội dung giữ nguyên):
+
+- Đặt ô nhãn cách mũi tên 7px và tăng khoảng cách dọc giữa các thông điệp, khung, ghi chú tương ứng.
+- Nhãn phải xuống dòng thì cả cụm trong ngoặc bắt đầu ở dòng dưới; cặp ngoặc rỗng `()` vẫn đi liền tên.
+
+Tệp chính: bốn plugin `doc/ucd-*/vp-plugin/src/Ucd*Plugin.java`, 20 ảnh `Hinh_*a.png` và các bản `_docs`, bốn tệp `.vpp`.
+
+Cỡ chữ khi đặt vừa trang 468x625pt:
+
+| Hình | UC 2.5 | UC 2.9 | UC 2.16 | UC 2.18 |
+| --- | --- | --- | --- | --- |
+| 1a | 8,4 | 5,4 | 7,3 | 5,1 |
+| 2a | 4,2 | 4,3 | 4,3 | 4,9 |
+| 3a | 5,6 | 3,9 | 4,4 | 3,1 |
+| 4a | 9,4 | 6,9 | 10,1 | 6,5 |
+| 5a | 2,8 | 1,8 | 2,2 | 2,1 |
+
+Ảnh hưởng vận hành: không (không đổi mã ứng dụng, image, thư viện, cổng hay migration).
+
+Kiểm chứng: bốn plugin biên dịch, xuất ảnh và lưu `.vpp`; đã xem cả 20 sơ đồ tuần tự. Chưa mở `.vpp` bằng giao diện Visual Paradigm. Đã thay 20 sơ đồ tuần tự trong tài liệu "Thiết kế ca sử dụng" trên Google Docs bằng ảnh ở commit `9298dcb`; đọc lại tài liệu thấy đủ 20 ảnh đúng nguồn và kích thước, tổng số ảnh không đổi (44). Chưa kiểm tra ngắt trang.
+
+### 4.23. 10/12/2026 UTC+7 — Thêm formatter và format toàn bộ mã của demo
+
+Thay đổi, chỉ ở cách trình bày:
+
+- Thêm `.editorconfig`, `.prettierrc.json` và plugin `spotless-maven-plugin` 2.44.0 (palantir-java-format 2.50.0, bỏ import thừa).
+- Format mã Java bằng `mvn spotless:apply`; format JS, CSS bằng `npx prettier@3.3.3 --write "src/main/resources/static/**/*.{js,css}" scripts/load-test.js`.
+- Không đụng tới migration SQL và HTML.
+
+Tệp chính: `nckh-demo/pom.xml`, `nckh-demo/src/`.
+
+Ảnh hưởng vận hành: thêm một plugin Maven, không gắn vào vòng đời build; không đổi image, cổng hay migration.
+
+Kiểm chứng: `mvn -B test` trong image `maven:3.9-eclipse-temurin-21` qua 11/11 trước và sau khi format; `node --check` qua mọi tệp JS. Chưa chạy `check-demo.py` và chưa xem giao diện.
+
+Bổ sung cùng đợt — dọn mã, giữ nguyên hành vi:
+
+- `ResearchTopicDB`: gộp mệnh đề `WHERE` dùng chung của tìm và đếm đề tài; cỡ trang thành hằng `TOPIC_PAGE_SIZE`.
+- `AppointmentCoordinator`: tách điều kiện khung giờ rảnh hợp lệ thành `isUpcomingSlot`.
+- `ui.js`: đổi tên biến `local` thành `hasTimezone`.
+
+Kiểm chứng sau khi dọn: `mvn -B test` qua 11/11; `check-demo.py` trên stack QA riêng in 19 dòng `PASS`; API tìm đề tài trả đúng khi lọc và phân trang; trang tra cứu đề tài hiển thị được ở chế độ khách.
 
 ## 5. Cách cập nhật log khi sửa mã
 

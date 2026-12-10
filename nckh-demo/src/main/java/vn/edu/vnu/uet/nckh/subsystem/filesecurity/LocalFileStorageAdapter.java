@@ -1,5 +1,7 @@
 package vn.edu.vnu.uet.nckh.subsystem.filesecurity;
 
+import static vn.edu.vnu.uet.nckh.domain.model.Rules.require;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
@@ -13,7 +15,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
-import static vn.edu.vnu.uet.nckh.domain.model.Rules.require;
 
 @Component
 class LocalFileStorageAdapter {
@@ -25,16 +26,22 @@ class LocalFileStorageAdapter {
         this.root = Path.of(root).toAbsolutePath().normalize();
     }
 
-    Path tempPath(String fileId) { return root.resolve(fileId + ".upload"); }
-    Path permanentPath(String fileId) { return root.resolve(fileId); }
+    Path tempPath(String fileId) {
+        return root.resolve(fileId + ".upload");
+    }
 
-    StoredTemp writeTempWithDigest(String fileId, InputStream content, long limitBytes) throws IOException, NoSuchAlgorithmException {
+    Path permanentPath(String fileId) {
+        return root.resolve(fileId);
+    }
+
+    StoredTemp writeTempWithDigest(String fileId, InputStream content, long limitBytes)
+            throws IOException, NoSuchAlgorithmException {
         Files.createDirectories(root);
         Path temp = tempPath(fileId);
         var digest = MessageDigest.getInstance("SHA-256");
         long size = 0;
         try (var input = new DigestInputStream(content, digest);
-             var output = Files.newOutputStream(temp, StandardOpenOption.CREATE_NEW)) {
+                var output = Files.newOutputStream(temp, StandardOpenOption.CREATE_NEW)) {
             byte[] buffer = new byte[32768];
             int copied;
             while ((copied = input.read(buffer)) != -1) {
@@ -65,7 +72,11 @@ class LocalFileStorageAdapter {
 
     void deleteQuietly(Path path) {
         if (path == null) return;
-        try { Files.deleteIfExists(path); }
-        catch (IOException error) { LoggerFactory.getLogger(LocalFileStorageAdapter.class).warn("Không thể dọn tệp {}", path.getFileName(), error); }
+        try {
+            Files.deleteIfExists(path);
+        } catch (IOException error) {
+            LoggerFactory.getLogger(LocalFileStorageAdapter.class)
+                    .warn("Không thể dọn tệp {}", path.getFileName(), error);
+        }
     }
 }

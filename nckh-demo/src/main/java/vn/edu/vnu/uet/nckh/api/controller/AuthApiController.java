@@ -1,5 +1,7 @@
 package vn.edu.vnu.uet.nckh.api.controller;
 
+import static vn.edu.vnu.uet.nckh.domain.model.Rules.require;
+
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.*;
@@ -12,7 +14,6 @@ import vn.edu.vnu.uet.nckh.api.dto.AuthResultDTO.CsrfTokenDTO;
 import vn.edu.vnu.uet.nckh.security.PrincipalAccount;
 import vn.edu.vnu.uet.nckh.security.SessionTokenStore;
 import vn.edu.vnu.uet.nckh.service.AuthenticationManager;
-import static vn.edu.vnu.uet.nckh.domain.model.Rules.require;
 
 @RestController
 @RequestMapping("/api/v1/auth")
@@ -26,15 +27,21 @@ class AuthApiController {
     }
 
     @GetMapping("/csrf")
-    CsrfTokenDTO csrf(CsrfToken csrf) { return new CsrfTokenDTO(csrf.getToken()); }
+    CsrfTokenDTO csrf(CsrfToken csrf) {
+        return new CsrfTokenDTO(csrf.getToken());
+    }
 
     @PostMapping("/login")
     ResponseEntity<AuthResultDTO> login(@RequestBody Login credentials, HttpServletRequest request) {
         var outcome = auth.login(credentials.username(), credentials.password(), request.getRemoteAddr());
-        require(outcome != null, HttpStatus.UNAUTHORIZED, "Thông tin đăng nhập không hợp lệ hoặc tài khoản đang bị khóa.");
-        return ResponseEntity.ok().header(HttpHeaders.SET_COOKIE, cookie(outcome.token()).build().toString())
-            .cacheControl(CacheControl.noStore())
-            .body(new AuthResultDTO(outcome.id(), outcome.username(), outcome.name(), outcome.roles()));
+        require(
+                outcome != null,
+                HttpStatus.UNAUTHORIZED,
+                "Thông tin đăng nhập không hợp lệ hoặc tài khoản đang bị khóa.");
+        return ResponseEntity.ok()
+                .header(HttpHeaders.SET_COOKIE, cookie(outcome.token()).build().toString())
+                .cacheControl(CacheControl.noStore())
+                .body(new AuthResultDTO(outcome.id(), outcome.username(), outcome.name(), outcome.roles()));
     }
 
     @GetMapping("/me")
@@ -45,10 +52,16 @@ class AuthApiController {
     @PostMapping("/logout")
     ResponseEntity<Void> logout(@AuthenticationPrincipal PrincipalAccount actor) {
         auth.logout(actor);
-        return ResponseEntity.noContent().header(HttpHeaders.SET_COOKIE, cookie("").maxAge(0).build().toString()).build();
+        return ResponseEntity.noContent()
+                .header(HttpHeaders.SET_COOKIE, cookie("").maxAge(0).build().toString())
+                .build();
     }
 
     private ResponseCookie.ResponseCookieBuilder cookie(String value) {
-        return ResponseCookie.from(SessionTokenStore.COOKIE, value).path("/").httpOnly(true).sameSite("Lax").secure(secure);
+        return ResponseCookie.from(SessionTokenStore.COOKIE, value)
+                .path("/")
+                .httpOnly(true)
+                .sameSite("Lax")
+                .secure(secure);
     }
 }

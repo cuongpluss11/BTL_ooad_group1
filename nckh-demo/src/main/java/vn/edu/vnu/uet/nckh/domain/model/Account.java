@@ -3,8 +3,8 @@ package vn.edu.vnu.uet.nckh.domain.model;
 import java.time.LocalDateTime;
 import vn.edu.vnu.uet.nckh.domain.enums.AccountStatusEnum;
 
-public record Account(String id, String username, String fullName, AccountStatusEnum status,
-                      LoginFailures loginFailures) {
+public record Account(
+        String id, String username, String fullName, AccountStatusEnum status, LoginFailures loginFailures) {
     public record LockoutPolicy(int maxAttempts, int windowMinutes, int lockoutMinutes) {}
 
     public record LoginFailures(int count, LocalDateTime windowStart, LocalDateTime lockedUntil) {
@@ -14,10 +14,13 @@ public record Account(String id, String username, String fullName, AccountStatus
 
         public LoginFailures recordFailure(LocalDateTime now, int maxAttempts, int windowMinutes, int lockoutMinutes) {
             if (lockedAt(now)) return this;
-            boolean inWindow = lockedUntil == null && windowStart != null && now.isBefore(windowStart.plusMinutes(windowMinutes));
+            boolean inWindow =
+                    lockedUntil == null && windowStart != null && now.isBefore(windowStart.plusMinutes(windowMinutes));
             int nextCount = inWindow ? count + 1 : 1;
-            return new LoginFailures(nextCount, inWindow ? windowStart : now,
-                nextCount >= maxAttempts ? now.plusMinutes(lockoutMinutes) : null);
+            return new LoginFailures(
+                    nextCount,
+                    inWindow ? windowStart : now,
+                    nextCount >= maxAttempts ? now.plusMinutes(lockoutMinutes) : null);
         }
     }
 
@@ -26,7 +29,12 @@ public record Account(String id, String username, String fullName, AccountStatus
     }
 
     public Account recordFailedLogin(LocalDateTime now, int maxAttempts, int windowMinutes, int lockoutMinutes) {
-        return new Account(id, username, fullName, status, loginFailures.recordFailure(now, maxAttempts, windowMinutes, lockoutMinutes));
+        return new Account(
+                id,
+                username,
+                fullName,
+                status,
+                loginFailures.recordFailure(now, maxAttempts, windowMinutes, lockoutMinutes));
     }
 
     public Account lockByAdmin() {
