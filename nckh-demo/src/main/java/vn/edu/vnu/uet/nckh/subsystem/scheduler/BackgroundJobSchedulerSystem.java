@@ -9,7 +9,7 @@ import vn.edu.vnu.uet.nckh.persistence.AdminDB;
 import vn.edu.vnu.uet.nckh.subsystem.interfaces.IBackgroundJobSchedulerSystem;
 
 @Component
-public class BackgroundJobSchedulerSystem implements IBackgroundJobSchedulerSystem {
+class BackgroundJobSchedulerSystem implements IBackgroundJobSchedulerSystem {
     private final AdminDB db;
     private final ScheduledJobHandler handler;
 

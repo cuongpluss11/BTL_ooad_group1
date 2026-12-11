@@ -16,7 +16,7 @@ import vn.edu.vnu.uet.nckh.persistence.InteractionDB;
 import vn.edu.vnu.uet.nckh.subsystem.interfaces.INotificationSystem;
 
 @Component
-public class NotificationSystem implements INotificationSystem {
+class NotificationSystem implements INotificationSystem {
     private final InteractionDB db;
     private final SsePublisherRegistry registry;
 

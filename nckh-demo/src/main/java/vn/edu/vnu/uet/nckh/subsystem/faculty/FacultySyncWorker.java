@@ -29,8 +29,9 @@ class FacultySyncWorker {
         db.recoverFacultyTasks(now);
         for (var row : db.claimPendingFacultyTasks(now)) {
             String task = str(row, "task_id");
-            var lease = now.plusMinutes(2);
-            if (!db.leaseFacultyTask(task, now, lease)) continue;
+            var claimedAt = LocalDateTime.now(clock).truncatedTo(ChronoUnit.MILLIS);
+            var lease = claimedAt.plusMinutes(2);
+            if (!db.leaseFacultyTask(task, claimedAt, lease)) continue;
             var result = client.sync(str(row, "idempotency_key"), str(row, "approved_payload"));
             recovery.finish(task, str(row, "shift_id"), lease, number(row, "retry_count"), result);
         }

@@ -11,8 +11,10 @@ class AcademicProfileMapper {
     AcademicProfile validateAndMap(AcademicProfile profile) {
         if (profile == null
                 || profile.className() == null
+                || profile.className().isBlank()
                 || profile.className().length() > 64
                 || profile.academicYear() == null
+                || profile.academicYear().isBlank()
                 || profile.academicYear().length() > 32
                 || !validScore(profile.gpa())
                 || !validScore(profile.cpa())) {

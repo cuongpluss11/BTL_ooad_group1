@@ -163,16 +163,25 @@ def run(args):
     assert profile["gpa"] == 3.72 and "Data analysis" in profile["skills_json"] and "warning" not in profile
     university = Client(args.wiremock, csrf_required=False)
     outage = str(uuid4())
-    university.call("POST", "/__admin/mappings", {
+    mapping = {
         "id": outage, "priority": 1,
         "request": {"method": "GET", "urlPath": f"/university/students/{STUDENT_USERNAMES[0]}/academic"},
-        "response": {"status": 503},
-    }, expected=201)
-    try:
-        fallback = sv.call("POST", "/profile/sync")
-        assert fallback.pop("warning") and fallback == profile and sv.call("GET", "/profile") == profile
-    finally:
-        university.call("DELETE", f"/__admin/mappings/{outage}")
+    }
+    responses = [
+        ({"status": 503}, "Chưa thể lấy dữ liệu học vụ từ Trường."),
+        ({"status": 404}, "Không tìm thấy hồ sơ học vụ tại Trường."),
+        ({"status": 200, "headers": {"Content-Type": "application/json"},
+          "jsonBody": {"className": " ", "academicYear": "2024–2028", "gpa": 3.5, "cpa": 3.5}},
+         "Dữ liệu học vụ từ Trường không hợp lệ."),
+    ]
+    for response, warning in responses:
+        university.call("POST", "/__admin/mappings", {**mapping, "response": response}, expected=201)
+        try:
+            fallback = sv.call("POST", "/profile/sync")
+            assert fallback.pop("warning") == warning
+            assert fallback == profile and sv.call("GET", "/profile") == profile
+        finally:
+            university.call("DELETE", f"/__admin/mappings/{outage}")
     preview = "/profile/cv/" + profile["cv_file_id"] + "/preview"
     with sv.opener.open(base + preview, timeout=18) as response:
         assert response.headers.get_content_type() == "application/pdf"

@@ -22,7 +22,7 @@ import vn.edu.vnu.uet.nckh.subsystem.interfaces.AuditLogFilter;
 import vn.edu.vnu.uet.nckh.subsystem.interfaces.IAuditLogSystem;
 
 @Component
-public class AuditLogSystem implements IAuditLogSystem {
+class AuditLogSystem implements IAuditLogSystem {
     private final AdminDB db;
     private final UserDB users;
     private final ObjectMapper mapper;

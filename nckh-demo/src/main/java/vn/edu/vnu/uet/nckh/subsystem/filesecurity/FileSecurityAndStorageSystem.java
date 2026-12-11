@@ -18,7 +18,7 @@ import vn.edu.vnu.uet.nckh.subsystem.interfaces.FileData;
 import vn.edu.vnu.uet.nckh.subsystem.interfaces.IFileSecurityAndStorageSystem;
 
 @Component
-public class FileSecurityAndStorageSystem implements IFileSecurityAndStorageSystem {
+class FileSecurityAndStorageSystem implements IFileSecurityAndStorageSystem {
     private final AttachmentDB attachments;
     private final FileValidationPolicy policy;
     private final ClamAvScanClient scanner;

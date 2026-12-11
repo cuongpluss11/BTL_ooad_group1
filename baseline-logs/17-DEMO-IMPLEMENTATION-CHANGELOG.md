@@ -475,6 +475,15 @@ Các truy vấn lấy bản ghi phản hồi dùng khóa định danh và chạy
 
 - **Kiểm chứng.** Maven trong Docker đạt 14/14 bài, không lỗi và không bỏ qua. E2E `scripts/check-demo.py` trên image cuối đạt DS-01 đến DS-10, các ca mở rộng và phục hồi B3. Stack QA dùng MySQL, WireMock, Mailpit và profile mô phỏng ClamAV của repo. Đã kiểm tra cú pháp Python, JavaScript và chạy `git diff --check`.
 
+### 4.27. 11/12/2026 UTC+7 — Đồng bộ mã với thiết kế hệ thống con 2.1
+
+- **Ranh giới hệ thống con.** Sáu lớp triển khai trong audit, faculty, filesecurity, notification, scheduler và university chuyển sang tầm nhìn gói. Manager và các hệ thống con vẫn nhận phụ thuộc qua các giao diện I*System.
+- **UC 2.3.** UniversityDBSystem, UniversityApiAdapter và AcademicProfileMapper kiểm tra mã sinh viên, lớp, năm học và xử lý riêng hồ sơ vắng ở Nhà trường, dữ liệu lỗi, dịch vụ không sẵn sàng. POST /api/v1/profile/sync tiếp tục trả HTTP 200 kèm hồ sơ hiện có và warning ở các nhánh lỗi.
+- **UC 2.15 và 2.18.** FacultySyncWorker tính thời hạn lease hai phút từ lúc nhận từng tác vụ, với độ chính xác mili-giây. AppointmentCoordinator dùng scheduleAppointmentReminder và cancelAppointmentReminder qua IBackgroundJobSchedulerSystem.
+- **Vận hành.** Bản build dùng lược đồ, cấu hình, cổng và route Web API hiện có.
+- **Kiểm chứng.** Maven đạt 16 bài với 0 lỗi. AcademicProfileMapperTest kiểm tra dữ liệu hợp lệ và trường học vụ rỗng. scripts/check-demo.py đạt 19 kịch bản, gồm DS-01–DS-10 và phục hồi B3, trên MySQL, WireMock, Mailpit và cấu hình ClamAV mô phỏng. DS-02 đối chiếu thêm phản hồi nguồn 404, 503 và phản hồi 200 có dữ liệu không hợp lệ.
+- **Bàn giao.** [Bản phân công hệ thống con](../doc/PHAN-CHIA-CONG-VIEC-THIET-KE-HE-THONG-CON.md) · [Nhật ký Word và XML](20-SUBSYSTEM-DESIGN-RUP-2.0-CHANGELOG.md)
+
 ## 5. Cách cập nhật log khi sửa mã
 
 Mỗi đợt thay đổi mã hoặc cấu hình cần một mục mới trong phần 4, hoặc một dòng bổ sung vào mục đang thực hiện nếu cùng một thay đổi. Ghi ngày theo UTC+7, chức năng hoặc lỗi, tệp chính, ảnh hưởng đến bản build/dữ liệu và kết quả kiểm chứng thực tế. Khi có phụ thuộc, image, cổng hoặc migration mới, cập nhật thêm mục 2 hoặc 3. Có thể ghi mã commit khi đã tạo commit.
@@ -513,7 +522,7 @@ Mẫu ngắn cho mục tiếp theo
    - Các phương thức SQL thô trong `SqlStore` để `protected` — trình biên dịch sẽ báo lỗi ngay nếu lớp ngoài gói `persistence` gọi SQL trực tiếp.
    - Baseline đối soát Assignment 03 có **27 bảng**. `DS-10` kiểm tra **28 bảng** của demo, tính thêm `research_topic_messages`. Tham số cấu hình tiếp tục lưu trong `system_configs`.
 5. **Tầng Subsystem (`subsystem/`):**
-   - 6 facade `public` tương ứng 6 interface `I*System` (`UniversityDBSystem`, `FacultyManagementSystem`, `NotificationSystem`, `FileSecurityAndStorageSystem`, `BackgroundJobSchedulerSystem`, `AuditLogSystem`).
+   - 6 lớp triển khai có tầm nhìn gói, tương ứng 6 giao diện công khai `I*System` (`UniversityDBSystem`, `FacultyManagementSystem`, `NotificationSystem`, `FileSecurityAndStorageSystem`, `BackgroundJobSchedulerSystem`, `AuditLogSystem`).
    - Mọi lớp trợ giúp bên trong (`*Adapter`, `*Client`, `*Worker`, `*Handler`, `*Policy`, `*Sanitizer`, `*Filter`, `*Registry`) để **package-private** (`Zero Public Internal Visibility`).
    - **Không gọi ngược lên `service/` (`R-12`):** `ScheduledJobHandler` xử lý trực tiếp qua `*DB` và `I*System`.
 

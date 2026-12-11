@@ -205,7 +205,7 @@ public class AppointmentCoordinator {
                     HttpStatus.CONFLICT,
                     "Yêu cầu đã được xử lý.");
             checkOverlap(student, lecturer, start, time(entry, "end_time"));
-            jobs.schedule("APPOINTMENT_REMINDER", appointment, start.minusMinutes(30), version);
+            jobs.scheduleAppointmentReminder(appointment, start.minusMinutes(30), version);
             newStatus = AppointmentStatusEnum.CONFIRMED.name();
         } else if (action.equals("reject")) {
             require(
@@ -220,7 +220,7 @@ public class AppointmentCoordinator {
                     HttpStatus.CONFLICT,
                     "Chỉ có thể hủy lịch đã được xác nhận.");
             reason = text(reason, 1000, "Lý do", HttpStatus.UNPROCESSABLE_ENTITY);
-            jobs.cancel(appointment);
+            jobs.cancelAppointmentReminder(appointment);
             newStatus = AppointmentStatusEnum.CANCELLED.name();
         }
         db.updateAppointmentDecision(appointment, newStatus, version, action.equals("confirm") ? null : reason);

@@ -10,7 +10,7 @@ import vn.edu.vnu.uet.nckh.persistence.AdminDB;
 import vn.edu.vnu.uet.nckh.subsystem.interfaces.IFacultyManagementSystem;
 
 @Component
-public class FacultyManagementSystem implements IFacultyManagementSystem {
+class FacultyManagementSystem implements IFacultyManagementSystem {
     private final AdminDB db;
     private final FacultyPayloadSerializer payload;
 

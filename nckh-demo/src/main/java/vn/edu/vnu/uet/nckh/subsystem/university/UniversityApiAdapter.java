@@ -5,6 +5,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
+import org.springframework.web.client.RestClientResponseException;
 import org.springframework.web.server.ResponseStatusException;
 import vn.edu.vnu.uet.nckh.subsystem.interfaces.IUniversityDBSystem.AcademicProfile;
 
@@ -24,8 +25,17 @@ class UniversityApiAdapter {
                     .uri(base + "/students/{code}/academic", studentCode)
                     .retrieve()
                     .body(AcademicProfile.class);
+        } catch (RestClientResponseException error) {
+            if (error.getStatusCode() == HttpStatus.NOT_FOUND) {
+                throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "Không tìm thấy hồ sơ học vụ tại Trường.");
+            }
+            throw unavailable();
         } catch (RestClientException error) {
-            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Chưa thể lấy dữ liệu học vụ từ Trường.");
+            throw unavailable();
         }
+    }
+
+    private static ResponseStatusException unavailable() {
+        return new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Chưa thể lấy dữ liệu học vụ từ Trường.");
     }
 }

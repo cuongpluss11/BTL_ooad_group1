@@ -38,3 +38,23 @@ Ghi nhận ngày **11/12/2026 (UTC+7)** cho 06 hệ thống con của Assignment
 | `2.4.xml` | `14m46VauM-zWDB6SB_-CyOccj9VdRYh4f` | `65c98b9d707cb373a3b4e69c675b2ce08a08b6ad6c311047c87d6214f82dfc67` |
 | `2.5.xml` | `1yX7bM87LyiRKeeEdkY-GDveeTZc5el4T` | `549ad133fdb82a0af94e4106af2cbbb1649196ddaf376ff19ce0ee62ef554f04` |
 | `2.6.xml` | `1RLDHSPGh33NAINn9LPilwgbdi4A3hGZJ` | `64846344618c355a436babb0dd2f3e9448e0b01ae6672855b9855a7a431f89f7` |
+
+## 4. Đồng bộ thiết kế và mã v2.1 ngày 11/12/2026 (UTC+7)
+
+- Rà chữ ký và thông điệp tại ranh giới của sáu hệ thống con. Cập nhật kiểu AcademicProfile, taskId, notificationId, fileId, Download, thời điểm và phiên bản lập lịch, cùng kiểu kết quả tra cứu nhật ký. Bỏ bốn phản hồi xác nhận thừa hoặc phản hồi void trong các biểu đồ tuần tự. Rà các lời gọi REST giữa demo và Nhà trường/Khoa, gồm đường dẫn, khóa chống gửi trùng và các nhánh lỗi.
+- Thay sáu tệp XML 2.1–2.6 tại liên kết Drive hiện có và nhập lại bằng Visual Paradigm 18.1. Word v2.1 dùng 37 hình kết xuất từ sáu XML đó và giữ hình phụ thuộc tổng thể 1.1. Đã đối chiếu 38 hình, 25 biểu đồ tuần tự, 174 lời gọi phân cấp, 113 phản hồi giữ lại và bố cục 58 trang.
+- Cập nhật chú giải, ma trận truy vết 19 thao tác và 6 luồng nền, và bảng ánh xạ phần tử thiết kế logic sang lớp Java thực thi. Các lớp lưu trữ hoặc luồng nền được trừu tượng hóa trong mô hình có phần ánh xạ ở Mục 3.3.
+- Lâm phụ trách tệp, Lực phụ trách thông báo, Dũng phụ trách đồng bộ Khoa và Duy Anh phụ trách nhật ký. Cường phụ trách tích hợp Nhà trường, lập lịch, hình phụ thuộc chung và gộp Word. [Phân công và quy cách bàn giao](../doc/PHAN-CHIA-CONG-VIEC-THIET-KE-HE-THONG-CON.md) · [Thay đổi mã và kiểm thử](17-DEMO-IMPLEMENTATION-CHANGELOG.md#427-11122026-utc7--đồng-bộ-mã-với-thiết-kế-hệ-thống-con-21)
+
+### Mã băm của phiên bản đã xác minh trên Drive
+
+| Tệp | Drive ID | SHA-256 |
+| --- | --- | --- |
+| Word v2.1 | `1OO_DM6gmj1DHjZp98pbeb_OWEJDiAA_z` | `30ab9547d312e5c5e8f373243a88def32491c81dac46083c474669ff25eea170` |
+| `1.1.xml` | `1erBe_x9h7MPYo1QjOWJRNM2qgFhlS8Mq` | `420cd815a0dc1a14977e3a3f23a89e51383301b739c7993b98a569376c72a725` |
+| `2.1.xml` | `1Ily2W1XHZ7Tb7IjEzgl2nBeXgNeP62Fu` | `86d232a389a808db50fb1534ae5eef008b1ff31bd04759f6cfb82436af9363c0` |
+| `2.2.xml` | `1GmkA4fs7TSMpk5VPrpm_aX_5hKZ2cu2W` | `6eafcd682fe9e820895f99bd5229fe74fe33d5f0de3cae3d75612502b1aa97dc` |
+| `2.3.xml` | `1W0khkUF4byvZiylbq2xfpOUVcEkuZfW2` | `182ee4511413cac30b6cb9f08fea29412d2dd7d85d74abcec24d9c1d4cdd7fe0` |
+| `2.4.xml` | `14m46VauM-zWDB6SB_-CyOccj9VdRYh4f` | `472cf1b90cc6eec2f5051dd805197d628a41bb2f8416946b63b1fe7c18fccb10` |
+| `2.5.xml` | `1yX7bM87LyiRKeeEdkY-GDveeTZc5el4T` | `5ba99add02daf3a673e1d199347309c2a00a28016060d6a1465bcda80b2527df` |
+| `2.6.xml` | `1RLDHSPGh33NAINn9LPilwgbdi4A3hGZJ` | `bd1f644037432d1db13076ad88c0780a1b596d9763d06c49fd08e9524af4524a` |
