@@ -53,3 +53,32 @@ Các sửa đổi trực tiếp trên hình ở đợt đối chiếu gồm tên
 - Cập nhật ảnh của 93 Sequence cùng VOPC 2.5.4b trong bản Word hiện có. Rà mục lục, đủ 188 chú thích đúng mã trên bản kết xuất 253 trang, không có trang trắng. Đối chiếu SHA-256 của bản Word trên Drive với bản đã kiểm.
 - Dùng bản Word 2.2 và XML tương ứng làm nguồn vẽ và đối soát. Bàn giao Google Docs theo mẫu của nhóm, kèm liên kết dự án Visual Paradigm, PNG, danh sách thao tác cần hợp nhất và PR nếu có thay đổi mã.
 - Cập nhật phân công theo số hình thực tế là 32, 38, 40, 38 và 40. Hạn chót chung chốt lúc **23:59 ngày 15/11**, với các mốc chuẩn bị và ghép bản đặt theo hạn chót này.
+
+## 5. Đồng bộ hợp đồng Web API với mã nguồn main (11/12/2026 UTC+7)
+
+Đối chiếu Word 2.2 và XML của 19 UC với Controller, DTO, xử lý ngoại lệ và luồng giao diện tại commit `fbf4695`. Phần diễn giải phân tán của mỗi UC ghi đường dẫn đầy đủ, dữ liệu gửi/nhận và mã phản hồi. Sequence dùng cùng đường dẫn và mã HTTP ở biên. VOPC dùng tên thao tác, tham số nghiệp vụ và kiểu trả về của Java, lược các đối tượng Spring tự cấp. Các route POST dùng biến `action` cùng trỏ về một thao tác trên VOPC. [Mã nguồn đối chiếu](https://github.com/cuongpluss11/BTL_ooad_group1/tree/fbf4695631d4891c0721fa2e11e29120b26e102e/nckh-demo) · [Đợt đồng bộ mã](17-DEMO-IMPLEMENTATION-CHANGELOG.md#426-11122026-utc7--đối-chiếu-15-ca-sử-dụng-còn-lại-với-bản-22)
+
+| UC | Điểm đối chiếu trong Word và XML |
+| --- | --- |
+| 2.1 | `POST /api/v1/auth/login` nhận `LoginRequestDTO`. 200 trả `AuthResultDTO` và `Set-Cookie`, 401 dùng trường `message`. Tách `LoginOutcome` nội bộ khỏi dữ liệu trả về. |
+| 2.2 | `GET /api/v1/topics` nhận query, trả `PageDTO` có `items` dạng `TopicSummaryDTO`. Tải qua `/api/v1/topics/{id}/files/{file}`. |
+| 2.3 | `PUT /api/v1/profile` nhận multipart `ProfileInput` và CV. `POST /api/v1/profile/sync` trả 200 `ProfileSyncResponse`, có `warning` khi đồng bộ Nhà trường thất bại. |
+| 2.4 | `POST /api/v1/registrations/topics/{topic}` trả `ReceiptDTO` với 201 khi tạo mới hoặc 200 khi phát lại. |
+| 2.5 | `GET /api/v1/reports/topics/{topic}/context` trả `ReportContextDTO`. POST cùng nhánh topic dùng `ReportInput` và tệp, truyền khóa riêng qua header. Trả `Identifier {id}` với 201 hoặc 200. |
+| 2.6 | `POST /api/v1/appeals/topics/{topic}` nhận multipart `AppealInput` và minh chứng, trả 201 với các trường `GradeAppealDTO` và `id`. |
+| 2.7 | `POST /api/v1/topics` nhận `TopicInput` multipart, trả 201 với các trường `TopicDetailDTO` và `id`. |
+| 2.8 | `POST /api/v1/registrations/{id}/approve` và `/reject` dùng `decide`, trả 200 `RegistrationDTO`. Lý do từ chối dùng `Reason`. |
+| 2.9 | `PUT /api/v1/reports/{id}/evaluation` nhận `TrackingInput`, trả 200 `ProgressReportDTO`. `POST /api/v1/reports/topics/{topic}/remind` trả 204. |
+| 2.10 | Duyệt và từ chối dùng `POST /api/v1/evaluations/topics/{topic}/{action}`, trả 200 `TopicDetailDTO`. |
+| 2.11 | `PUT /api/v1/evaluations/topics/{topic}` nhận `EvaluationInput`, trả 200 `ReceiptDTO` với dữ liệu phiếu cùng `evaluationId` và `completed`. |
+| 2.12 | Tải minh chứng qua `GET /api/v1/appeals/{id}/files/{file}`. Giải quyết qua `POST /api/v1/appeals/{id}/resolve`, nhận `EvaluationInput` và trả 200 `ResolutionDTO`. |
+| 2.13 | `POST /api/v1/periods` nhận `PeriodInput`, trả 201 với các trường `ResearchPeriodDTO` và `id`. |
+| 2.14 | `POST /api/v1/councils/assignments` nhận `AssignmentInput`, trả 201 danh sách `CouncilAssignmentDTO`. |
+| 2.15 | Tạo ca, hủy ca và thử lại trả 200. Đóng ca qua `POST /api/v1/admin/shifts/{id}/close` trả 202 `CloseShiftResponse` gồm `id` và các trường `SyncTaskStatusDTO`. Giữ luồng gửi sang Khoa sau commit. |
+| 2.16 | `GET /api/v1/appointments/schedule-note/{lecturer}` trả 200 `ScheduleNoteDTO`. `POST /api/v1/appointments` nhận `AppointmentInput`, trả 201 với các trường `AppointmentDTO` và `id`. |
+| 2.17 | `PUT /api/v1/topics/{id}` nhận multipart `TopicInput` và tệp tùy chọn, trả 200 `TopicDetailDTO`. Vi phạm khóa trường cốt lõi trả 409. |
+| 2.18 | `POST /api/v1/appointments/{id}/{action}` dùng `decide`, trả 200 `AppointmentDTO`. Từ chối hoặc hủy yêu cầu lý do hợp lệ. |
+| 2.19 | Cập nhật vai trò dùng `Roles`, khóa/mở dùng `Reason`. Các endpoint quản trị trả 200 `AccountSummaryDTO`. Thu hồi phiên trong giao tác và đóng SSE sau commit. |
+
+- **Kiểm chứng.** Đối chiếu 37 tổ hợp phương thức HTTP và route trên sơ đồ với annotation của Controller. Nhập 19 XML đã sửa vào Visual Paradigm 18.1. Kiểm tra 93 Sequence, 890 lời gọi và 936 phản hồi theo quy tắc đánh số hiện hành. Bản Word cập nhật 80 hình. Bản kết xuất có 254 trang, đủ 188 hình và chú thích cùng trang, không có trang trắng.
+- **Tài liệu đích.** Đã cập nhật tại liên kết gốc và đối chiếu SHA-256 sau khi tải lên cho Word cùng cả 19 XML. SHA-256 của Word là `ee818a41cc005fad626929d3f094d0ebce685bd87cc15b65fec5fc87dfa7eca6`. [Bản Word 2.2](https://drive.google.com/file/d/1uJPJ43jUUlScFhgXwlkoBKHbDirBMTQS/view) · [Bộ XML Visual Paradigm](https://drive.google.com/drive/folders/1DSHUnOBKddT4zFrD_WGCaUdXkB_mBpnL)
