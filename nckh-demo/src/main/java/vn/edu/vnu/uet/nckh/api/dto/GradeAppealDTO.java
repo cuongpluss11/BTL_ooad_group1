@@ -4,6 +4,7 @@ import static vn.edu.vnu.uet.nckh.api.dto.RowValues.*;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonUnwrapped;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.Map;
@@ -25,12 +26,8 @@ public record GradeAppealDTO(
         BigDecimal score,
         String comment,
         Long version) {
-    public record ResolutionDTO(String evaluationId, Long version, boolean completed) {
-        public static ResolutionDTO from(Map<String, Object> row) {
-            return new ResolutionDTO(
-                    str(row, "evaluationId"), longVal(row, "version"), Boolean.TRUE.equals(bool(row, "completed")));
-        }
-    }
+    public record ResolutionDTO(
+            String evaluationId, Long version, boolean completed, @JsonUnwrapped GradeAppealDTO appeal) {}
 
     public static GradeAppealDTO from(Map<String, Object> row) {
         return new GradeAppealDTO(

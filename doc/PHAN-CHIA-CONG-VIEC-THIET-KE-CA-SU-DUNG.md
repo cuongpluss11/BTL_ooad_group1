@@ -257,6 +257,8 @@ Repo dùng tiền tố `/api/v1`. Khi đường dẫn hoặc tên thao tác trê
 | 2.5 | `GET /api/v1/reports/topics/{topic}/context` đọc ngữ cảnh. `POST /api/v1/reports/topics/{topic}` nhận multipart với phần `data` dạng JSON và phần `file` chứa tệp. | GET trả `ReportContextDTO` cho sinh viên thuộc đề tài. POST trả `{id}` với HTTP 201 khi nộp mới và 200 khi gửi lại cùng khóa. Đọc danh sách báo cáo để lấy `ProgressReportDTO`. |
 | 2.15 | `POST /api/v1/admin/shifts/{id}/close` chốt ca và ghi tác vụ đồng bộ. | HTTP 202 với `id`, `task_id` và trạng thái lúc xếp hàng. Tra trạng thái hiện tại tại `GET /api/v1/admin/faculty-sync`. Worker gửi sang Khoa sau commit. |
 
+Các UC còn lại có bảng đối chiếu riêng với route thật, cặp hình tích hợp và mã HTTP của từng ca. [Baseline Log 17, mục 4.26](../baseline-logs/17-DEMO-IMPLEMENTATION-CHANGELOG.md#426-11122026-utc7--đối-chiếu-15-ca-sử-dụng-còn-lại-với-bản-22)
+
 ### 5.2. Commit, push nhánh và mở PR trên GitHub
 
 Tạo nhánh từ `main` mới nhất. Ví dụ dưới đây dùng UC 2.4. Nếu đã có nhánh đang làm, chuyển sang nhánh đó và tích hợp `origin/main` theo quy ước của nhóm trước khi mở PR.

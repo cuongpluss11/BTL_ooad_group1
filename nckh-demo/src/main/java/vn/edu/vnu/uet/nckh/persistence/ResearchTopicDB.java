@@ -14,8 +14,6 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public class ResearchTopicDB extends SqlStore {
-    public static final int TOPIC_PAGE_SIZE = 12;
-
     private static final String VISIBLE =
             "('APPROVED','FULL_QUOTA','IN_PROGRESS','UNDER_EVALUATION','EVALUATED','UNDER_APPEAL')";
     private static final String SUMMARY =
@@ -47,10 +45,10 @@ public class ResearchTopicDB extends SqlStore {
     }
 
     // --- Topics ---
-    public List<Map<String, Object>> searchTopics(String q, String area, String period, String status, int page) {
+    public List<Map<String, Object>> searchTopics(String q, String area, String period, String status, int page, int size) {
         var arguments = new ArrayList<>(List.of(searchArguments(q, area, period, status)));
-        arguments.add(TOPIC_PAGE_SIZE);
-        arguments.add(page * TOPIC_PAGE_SIZE);
+        arguments.add(size);
+        arguments.add(page * size);
         return list(SUMMARY + SEARCH_FILTER + " ORDER BY t.topic_code LIMIT ? OFFSET ?", arguments.toArray());
     }
 
@@ -73,6 +71,10 @@ public class ResearchTopicDB extends SqlStore {
 
     public Map<String, Object> findVisibleTopicDetail(String topicId) {
         return one(SUMMARY + " WHERE t.topic_id=? AND t.status IN " + VISIBLE, topicId);
+    }
+
+    public Map<String, Object> findTopicDetail(String topicId) {
+        return one(SUMMARY + " WHERE t.topic_id=?", topicId);
     }
 
     public void ensureVisibleTopic(String topicId) {
@@ -552,15 +554,18 @@ public class ResearchTopicDB extends SqlStore {
                 studentId);
     }
 
-    public List<Map<String, Object>> findApplicantsBySupervisor(String lecturerId) {
-        return list(
-                """
+    private static final String APPLICANT_DETAILS = """
             SELECT r.registration_id,r.status,r.registered_at,r.rejection_or_cancel_reason,r.profile_snapshot_json,r.exception_reason,r.review_note,
             r.student_id,t.topic_id,t.topic_code,t.title,a.full_name
             FROM topic_registrations r JOIN research_topics t USING(topic_id) JOIN accounts a ON a.account_id=r.student_id
-            WHERE t.supervisor_id=? ORDER BY r.registered_at DESC
-            """,
-                lecturerId);
+            """;
+
+    public List<Map<String, Object>> findApplicantsBySupervisor(String lecturerId) {
+        return list(APPLICANT_DETAILS + " WHERE t.supervisor_id=? ORDER BY r.registered_at DESC", lecturerId);
+    }
+
+    public Map<String, Object> findApplicant(String registrationId) {
+        return one(APPLICANT_DETAILS + " WHERE r.registration_id=?", registrationId);
     }
 
     public Map<String, Object> findApplicantCvMeta(String registrationId) {
@@ -881,23 +886,28 @@ public class ResearchTopicDB extends SqlStore {
                 studentId);
     }
 
+    private static final String REPORT_DETAILS = """
+            SELECT r.report_id,r.topic_id,r.report_type,r.phase_number,r.progress_note,r.attachment_file_id,r.submitted_at,
+            r.lecturer_comment,r.process_score,r.submission_status,r.version_no,t.title,a.full_name AS submitted_name,p.report_deadline
+            FROM progress_reports r JOIN research_topics t USING(topic_id) JOIN research_periods p USING(period_id)
+            JOIN accounts a ON a.account_id=r.submitted_by
+            """;
+
     public List<Map<String, Object>> findReportsByActor(String actorId, boolean staff, String topicId) {
         String scope = staff
                 ? "t.supervisor_id=?"
                 : """
             EXISTS(SELECT 1 FROM student_period_memberships m WHERE m.topic_id=t.topic_id AND m.student_id=? AND m.is_active)
             """;
-        return list(
-                """
-            SELECT r.report_id,r.topic_id,r.report_type,r.phase_number,r.progress_note,r.attachment_file_id,r.submitted_at,
-            r.lecturer_comment,r.process_score,r.submission_status,r.version_no,t.title,a.full_name AS submitted_name,p.report_deadline
-            FROM progress_reports r JOIN research_topics t USING(topic_id) JOIN research_periods p USING(period_id)
-            JOIN accounts a ON a.account_id=r.submitted_by WHERE
-            """
-                        + scope + " AND (? IS NULL OR r.topic_id=?) ORDER BY r.submitted_at DESC LIMIT 150",
+        return list(REPORT_DETAILS + " WHERE " + scope
+                        + " AND (? IS NULL OR r.topic_id=?) ORDER BY r.submitted_at DESC LIMIT 150",
                 actorId,
                 topicId,
                 topicId);
+    }
+
+    public Map<String, Object> findReportDetail(String reportId) {
+        return one(REPORT_DETAILS + " WHERE r.report_id=?", reportId);
     }
 
     public Map<String, Object> findLatestReportForUpdate(String topicId, String reportType, int phaseNumber) {

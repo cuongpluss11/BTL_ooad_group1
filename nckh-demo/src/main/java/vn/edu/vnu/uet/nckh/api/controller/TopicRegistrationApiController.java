@@ -79,7 +79,7 @@ class TopicRegistrationApiController {
 
     @PostMapping("/{id}/{action}")
     @PreAuthorize("hasRole('LECTURER')")
-    void decide(
+    RegistrationDTO decide(
             @AuthenticationPrincipal PrincipalAccount actor,
             @PathVariable String id,
             @PathVariable String action,
@@ -88,6 +88,6 @@ class TopicRegistrationApiController {
                 Set.of("approve", "reject", "unassign").contains(action),
                 HttpStatus.NOT_FOUND,
                 "Thao tác không tồn tại.");
-        registrations.decide(actor.id(), id, action, reason == null ? null : reason.reason());
+        return RegistrationDTO.from(registrations.decide(actor.id(), id, action, reason == null ? null : reason.reason()));
     }
 }

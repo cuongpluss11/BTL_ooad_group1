@@ -157,7 +157,7 @@ public class ReportTrackingManager {
     }
 
     @Transactional
-    public void scoreReport(String lecturer, String reportId, TrackingInput dto) {
+    public Map<String, Object> scoreReport(String lecturer, String reportId, TrackingInput dto) {
         var relation = topics.findReportTopicId(reportId);
         var topic = topics.lockTopic(str(relation, "topic_id"));
         require(
@@ -175,7 +175,7 @@ public class ReportTrackingManager {
                                 .contains(report.get("submission_status")),
                 HttpStatus.CONFLICT,
                 "Báo cáo chưa được nộp hoặc đề tài đã chốt điểm.");
-        String comment = text(dto.comment(), 8000, "Nhận xét");
+        String comment = text(dto.comment(), 8000, "Nhận xét", HttpStatus.UNPROCESSABLE_ENTITY);
         BigDecimal newScore = score(dto.score());
         topics.updateProgressReportEvaluation(reportId, newScore, comment);
         var previous = new LinkedHashMap<String, Object>();
@@ -196,6 +196,7 @@ public class ReportTrackingManager {
                 str(topic, "title"),
                 "WEB",
                 "#workspace/" + str(topic, "topic_id") + "/reports");
+        return topics.findReportDetail(reportId);
     }
 
     @Transactional

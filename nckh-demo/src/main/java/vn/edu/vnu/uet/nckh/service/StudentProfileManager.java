@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
+import org.springframework.web.server.ResponseStatusException;
 import vn.edu.vnu.uet.nckh.persistence.UserDB;
 import vn.edu.vnu.uet.nckh.subsystem.interfaces.*;
 
@@ -40,9 +41,17 @@ public class StudentProfileManager {
         return db.findStudentProfileByAccountId(account);
     }
 
-    public Map<String, Object> sync(String account) {
+    public record SyncResult(Map<String, Object> profile, String warning) {}
+
+    public SyncResult sync(String account) {
         var profile = get(account);
-        var academic = university.readAcademicProfile(str(profile, "student_code"));
+        IUniversityDBSystem.AcademicProfile academic;
+        try {
+            academic = university.readAcademicProfile(str(profile, "student_code"));
+        } catch (ResponseStatusException error) {
+            if (!error.getStatusCode().is5xxServerError()) throw error;
+            return new SyncResult(profile, error.getReason());
+        }
         return tx.execute(status -> {
             db.updateReadOnlyAcademicFields(
                     account, academic.className(), academic.academicYear(), academic.gpa(), academic.cpa());
@@ -52,7 +61,7 @@ public class StudentProfileManager {
                     "StudentProfile",
                     str(profile, "profile_id"),
                     Map.of("source", "UniversityAPI"));
-            return get(account);
+            return new SyncResult(get(account), null);
         });
     }
 

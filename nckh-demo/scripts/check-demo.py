@@ -126,6 +126,9 @@ def run(args):
     catalog = anonymous.call("GET", "/topics")
     assert catalog["total"] == 8, "Use a fresh demo DB."
     assert {row["topic_code"] for row in catalog["items"]} >= {"NCKH-007", "NCKH-008", "NCKH-009"}
+    by_keyword = anonymous.call("GET", "/topics?keyword=NCKH-004&page=0&size=1")
+    assert by_keyword["total"] == by_keyword["pageSize"] == 1 and by_keyword["items"][0]["topic_id"] == "topic-report"
+    assert not anonymous.call("GET", "/topics?keyword=NCKH-004&page=1&size=1")["items"]
     assert anonymous.call("GET", "/periods/current")["period_id"] == "period-registration"
     accounts = {name: Client(base) for name in (*STUDENT_USERNAMES[:2], "gv01", "gv02", "hd01", "hd02", "hd03", "dean01", "admin01", "admin02")}
     for name, client in accounts.items():
@@ -157,7 +160,19 @@ def run(args):
     sv.call("PUT", "/profile", {"phoneNumber": "0900000001", "skills": ["Data analysis"], "experiences": "Prior project",
         "researchInterests": ["IoT"]}, file=FILE)
     profile = sv.call("POST", "/profile/sync")
-    assert profile["gpa"] == 3.72 and "Data analysis" in profile["skills_json"]
+    assert profile["gpa"] == 3.72 and "Data analysis" in profile["skills_json"] and "warning" not in profile
+    university = Client(args.wiremock, csrf_required=False)
+    outage = str(uuid4())
+    university.call("POST", "/__admin/mappings", {
+        "id": outage, "priority": 1,
+        "request": {"method": "GET", "urlPath": f"/university/students/{STUDENT_USERNAMES[0]}/academic"},
+        "response": {"status": 503},
+    }, expected=201)
+    try:
+        fallback = sv.call("POST", "/profile/sync")
+        assert fallback.pop("warning") and fallback == profile and sv.call("GET", "/profile") == profile
+    finally:
+        university.call("DELETE", f"/__admin/mappings/{outage}")
     preview = "/profile/cv/" + profile["cv_file_id"] + "/preview"
     with sv.opener.open(base + preview, timeout=18) as response:
         assert response.headers.get_content_type() == "application/pdf"
@@ -180,11 +195,22 @@ def run(args):
     gv.call("POST", "/topics", proposal, multipart=True, expected=400)
     gv.call("POST", "/topics", {**proposal, "admissionCriteria": {"minimumGpa": 3.2, "studyYears": []}},
         multipart=True, expected=400)
-    proposed = gv.call("POST", "/topics", {**proposal, "admissionCriteria": {"minimumGpa": 3.2, "studyYears": [1, 2, 3]}},
-        file=FILE)["id"]
+    created_topic = gv.call("POST", "/topics", {**proposal, "admissionCriteria": {"minimumGpa": 3.2, "studyYears": [1, 2, 3]}},
+        file=FILE, expected=201)
+    proposed = created_topic["id"]
+    assert created_topic["topic_id"] == proposed and created_topic["status"] == "PENDING_APPROVAL"
+    attachment = created_topic["guidance_files"][0]["file_id"]
+    sv.call("GET", f"/topics/{proposed}/files/{attachment}", expected=404)
     gv.call("POST", f"/evaluations/topics/{proposed}/approve", expected=403)
-    hd1.call("POST", f"/evaluations/topics/{proposed}/approve")
-    gv.call("PUT", f"/topics/{proposed}", {"selectionCriteria": "GPA >= 3.2", "expectedProducts": "1 paper + demo"}, multipart=True)
+    hd1.call("POST", f"/evaluations/topics/{proposed}/reject", {"reason": " "}, expected=422)
+    approved_topic = hd1.call("POST", f"/evaluations/topics/{proposed}/approve")
+    assert approved_topic["status"] == "APPROVED" and approved_topic["is_core_locked"]
+    anonymous.call("GET", f"/topics/{proposed}/files/{attachment}", expected=401)
+    assert sv.call("GET", f"/topics/{proposed}/files/{attachment}") == FILE
+    sv.call("GET", f"/topics/topic-report/files/{attachment}", expected=404)
+    edited = gv.call("PUT", f"/topics/{proposed}",
+        {"selectionCriteria": "GPA >= 3.2", "expectedProducts": "1 paper + demo"}, multipart=True)
+    assert edited["topic_id"] == proposed and edited["selection_criteria"] == "GPA >= 3.2"
     gv.call("PUT", f"/topics/{proposed}", {"title": "changed", "maxQuota": 5}, file=FILE, expected=409)
     public = anonymous.call("GET", f"/topics/{proposed}")
     assert public["is_core_locked"] and public["max_quota"] == 1
@@ -253,6 +279,7 @@ def run(args):
         student.call("POST", f"/registrations/topics/{proposed}", {"exceptionReason": reason}, key=uuid4().hex, expected=201)
         ids.append(result["registrationId"])
     gv2.call("POST", f"/registrations/{ids[0]}/approve", expected=403)
+    gv.call("POST", f"/registrations/{ids[0]}/reject", {"reason": " "}, expected=422)
     with ThreadPoolExecutor(max_workers=20) as pool:
         results = list(pool.map(lambda i: gv.call("POST", f"/registrations/{ids[i % 2]}/approve",
             {"reason": "Please prepare a brief reading plan."}, expected=(200, 403, 409)), range(20)))
@@ -268,6 +295,11 @@ def run(args):
         else:
             outsider = student
     assert winner is not None and outsider is not None
+    other_application = next(row for row in outsider.call("GET", "/registrations") if row["topic_id"] == "topic-other")
+    rejected = gv2.call("POST", f"/registrations/{other_application['registration_id']}/reject",
+        {"reason": "Selection complete"})
+    assert rejected["registration_id"] == other_application["registration_id"] and rejected["status"] == "REJECTED"
+    assert rejected["rejection_or_cancel_reason"] == "Selection complete"
     assert winner.call("GET", f"/registrations/topics/{proposed}/eligibility")["blockedReason"]
     winner.call("POST", f"/registrations/topics/{proposed}", {"exceptionReason": reason}, key=uuid4().hex, expected=409)
     approved = next(row for row in winner.call("GET", "/registrations") if row["topic_id"] == "topic-slot")
@@ -385,6 +417,16 @@ def run(args):
 
     # UC 2.5, 2.9, 2.16 and 2.18
     report_path = "/reports/topics/topic-report"
+    reminder = report_path + "/remind"
+    gv2.call("POST", reminder, expected=403)
+    gv.call("POST", reminder, expected=409)
+    deadline = mysql(args.project, "SELECT report_deadline FROM research_periods WHERE period_id='period-execution'").strip()
+    mysql(args.project, "UPDATE research_periods SET report_deadline=NOW(3)-INTERVAL 1 MINUTE WHERE period_id='period-execution'")
+    try:
+        assert gv.call("POST", reminder, expected=204) is None
+        gv.call("POST", reminder, expected=409)
+    finally:
+        mysql(args.project, f"UPDATE research_periods SET report_deadline='{deadline}' WHERE period_id='period-execution'")
     context = sv.call("GET", report_path + "/context")
     assert context["submissionsOpen"] and "PERIODIC" in context["reportTypes"]
     gv2.call("GET", report_path + "/context", expected=403)
@@ -396,7 +438,10 @@ def run(args):
     versions = {r["version_no"] for r in sv.call("GET", "/reports") if r["topic_id"] == "topic-report"}
     assert versions == {1, 2}
     gv2.call("PUT", f"/reports/{report}/evaluation", {"score": 9, "comment": "test"}, expected=403)
-    gv.call("PUT", f"/reports/{report}/evaluation", {"score": 8.5, "comment": "Good progress"})
+    gv.call("PUT", f"/reports/{report}/evaluation", {"score": 11, "comment": "Bad score"}, expected=422)
+    evaluated = gv.call("PUT", f"/reports/{report}/evaluation", {"score": 8.5, "comment": "Good progress"})
+    assert evaluated["report_id"] == report and evaluated["process_score"] == 8.5
+    assert evaluated["submission_status"] == "EVALUATED"
     assert any(r["process_score"] == 8.5 for r in sv.call("GET", "/reports"))
     meeting = datetime.now(VIETNAM) + timedelta(days=1)
     slot_start = meeting.strftime("%Y-%m-%dT09:00:00")
@@ -408,23 +453,28 @@ def run(args):
     appointment_data = {"topicId": "topic-report", "lecturerId": "gv01", "startTime": meeting.strftime("%Y-%m-%dT%H:%M:%S"),
         "endTime": (meeting + timedelta(minutes=40)).strftime("%Y-%m-%dT%H:%M:%S"),
         "meetingMode": "OFFLINE", "location": "Room 302", "content": "Discuss report"}
-    appointment = sv.call("POST", "/appointments", appointment_data)["id"]
+    booked = sv.call("POST", "/appointments", appointment_data, expected=201)
+    appointment = booked["id"]
+    assert booked["appointment_id"] == appointment and booked["status"] == "PENDING"
     sv.call("POST", "/appointments", appointment_data, expected=409)
     notice = next(n for n in gv.call("GET", "/notifications") if n["title"] == "Yêu cầu lịch hẹn mới")
     assert meeting.strftime("%H:%M %d/%m/%Y") in notice["content"]
     gv2.call("POST", f"/appointments/{appointment}/confirm", expected=403)
-    gv.call("POST", f"/appointments/{appointment}/confirm")
+    confirmed = gv.call("POST", f"/appointments/{appointment}/confirm")
+    assert confirmed["appointment_id"] == appointment and confirmed["status"] == "CONFIRMED"
     meeting_time = meeting.strftime("%H:%M %d/%m/%Y")
     notice = next(n for n in sv.call("GET", "/notifications") if n["title"] == "Lịch hẹn đã được xác nhận")
     assert meeting_time in notice["content"]
     sv.call("POST", "/appointments", appointment_data, expected=409)
-    sv.call("POST", f"/appointments/{appointment}/cancel", {"reason": "Timetable updated"})
+    sv.call("POST", f"/appointments/{appointment}/cancel", {"reason": ""}, expected=422)
+    cancelled = sv.call("POST", f"/appointments/{appointment}/cancel", {"reason": "Timetable updated"})
+    assert cancelled["status"] == "CANCELLED" and cancelled["rejection_reason"] == "Timetable updated"
     notice = next(n for n in gv.call("GET", "/notifications") if n["title"] == "Lịch hẹn đã bị hủy")
     assert meeting_time in notice["content"] and "Lý do: Timetable updated" in notice["content"]
-    expired = sv.call("POST", "/appointments", appointment_data)["id"]
+    expired = sv.call("POST", "/appointments", appointment_data, expected=201)["id"]
     mysql(args.project, f"UPDATE appointments SET start_time=NOW(3) - INTERVAL 2 HOUR, end_time=NOW(3) - INTERVAL 1 HOUR WHERE appointment_id='{expired}'")
     gv.call("POST", f"/appointments/{expired}/confirm", expected=409)
-    gv.call("POST", f"/appointments/{expired}/reject", {"reason": "Request expired"})
+    assert gv.call("POST", f"/appointments/{expired}/reject", {"reason": "Request expired"})["status"] == "REJECTED"
     assert mysql(args.project, f"SELECT status FROM appointments WHERE appointment_id='{expired}'").strip() == "REJECTED"
     print("PASS reports and appointments: repeat uploads, object authorization, calendar conflict", flush=True)
 
@@ -432,6 +482,7 @@ def run(args):
     initial = next(row for row in hd1.call("GET", "/evaluations/assigned") if row["topic_id"] == "topic-defense")
     evaluation = {"score": 8, "comment": "Signed review", "version": initial["version"]}
     saved = hd1.call("PUT", "/evaluations/topics/topic-defense", evaluation)
+    assert saved["topic_id"] == "topic-defense" and saved["assignment_id"] and saved["evaluationId"]
     assert saved["version"] > initial["version"]
     hd1.call("PUT", "/evaluations/topics/topic-defense", evaluation, expected=409)
     assert hd2.call("PUT", "/evaluations/topics/topic-defense", {"score": 9, "comment": "Second review"})["completed"]
@@ -442,13 +493,21 @@ def run(args):
 
     # DS-06
     assert sv.call("GET", "/appeals/topics/topic-appeal/window")["eligible"]
-    appeal = sv.call("POST", "/appeals/topics/topic-appeal", {"reason": "Check the calculation"}, file=FILE)["id"]
+    sv.call("POST", "/appeals/topics/topic-appeal", {"reason": ""}, file=FILE, expected=422)
+    created_appeal = sv.call("POST", "/appeals/topics/topic-appeal", {"reason": "Check the calculation"}, file=FILE, expected=201)
+    appeal = created_appeal["id"]
+    assert created_appeal["appeal_id"] == appeal and created_appeal["status"] == "PENDING"
     sv.call("POST", "/appeals/topics/topic-appeal", {"reason": "Second open appeal"}, file=FILE, expected=409)
     payload = {"topicId": "topic-appeal", "type": "APPEAL", "memberIds": ["hd01"]}
-    dean.call("POST", "/councils/assignments", payload, expected=400)
-    dean.call("POST", "/councils/assignments", {**payload, "memberIds": ["hd02", "hd03"]})
-    assert not hd2.call("POST", f"/appeals/{appeal}/resolve", {"score": 8.2, "comment": "First review"})["completed"]
-    assert hd3.call("POST", f"/appeals/{appeal}/resolve", {"score": 8.8, "comment": "Second review"})["completed"]
+    dean.call("POST", "/councils/assignments", payload, expected=422)
+    assignments = dean.call("POST", "/councils/assignments", {**payload, "memberIds": ["hd02", "hd03"]}, expected=201)
+    assert {row["council_member_id"] for row in assignments} == {"hd02", "hd03"}
+    assert all(row["appeal_id"] == appeal and row["council_type"] == "APPEAL" for row in assignments)
+    hd1.call("POST", f"/appeals/{appeal}/resolve", {"score": 8, "comment": "Not assigned"}, expected=403)
+    first = hd2.call("POST", f"/appeals/{appeal}/resolve", {"score": 8.2, "comment": "First review"})
+    assert not first["completed"] and first["appeal_id"] == appeal and first["status"] == "UNDER_REVIEW"
+    resolved = hd3.call("POST", f"/appeals/{appeal}/resolve", {"score": 8.8, "comment": "Second review"})
+    assert resolved["completed"] and resolved["status"] == "RESOLVED" and resolved["new_appeal_score"] == 8.5
     assert sv.call("GET", "/topics/topic-appeal")["final_defense_score"] == 8.5
     scores = mysql(args.project, "SELECT evaluation_round,score FROM evaluation_records WHERE topic_id='topic-appeal' ORDER BY evaluation_round,score")
     assert "INITIAL_DEFENSE\t7.50" in scores and scores.count("APPEAL") == 2, scores
@@ -518,13 +577,21 @@ def run(args):
     # DS-09
     with sv2.sse() as live:
         event(live, "ready")
-        admin.call("POST", "/admin/accounts/sv02/lock", {"reason": "Session revocation test"})
+        assert admin.call("POST", "/admin/accounts/sv02/lock", {"reason": "Session revocation test"})["status"] == "LOCKED"
         event(live, "session-ended")
         sv2.call("GET", "/auth/me", expected=401)
     admin.call("POST", "/admin/accounts/admin02/lock", {"reason": "Last-admin test"})
     admin.call("POST", "/admin/accounts/admin01/lock", {"reason": "Must fail"}, expected=409)
     admin2.call("GET", "/admin/accounts", expected=401)
-    admin.call("POST", "/admin/accounts/sv02/unlock", {"reason": "Restore after lock test"})
+    unlocked = admin.call("POST", "/admin/accounts/sv02/unlock", {"reason": "Restore after lock test"})
+    assert unlocked["status"] == "ACTIVE" and unlocked["account_id"] == "sv02"
+    sv2.login(STUDENT_USERNAMES[1])
+    updated_roles = admin.call("PUT", "/admin/accounts/sv02/roles", {"roles": ["STUDENT", "LECTURER"]})
+    assert set(updated_roles["roles"].split(",")) == {"STUDENT", "LECTURER"}
+    sv2.call("GET", "/auth/me", expected=401)
+    sv2.login(STUDENT_USERNAMES[1])
+    assert any(row["title"] == "Vai trò tài khoản đã thay đổi" for row in sv2.call("GET", "/notifications"))
+    admin.call("PUT", "/admin/accounts/sv02/roles", {"roles": ["STUDENT"]})
     sv2.login(STUDENT_USERNAMES[1])
     print("PASS DS-09: revoke persisted session and SSE, keep one active admin", flush=True)
 
@@ -543,7 +610,11 @@ def run(args):
                   "reportDeadline", "defenseDate", "resultPublishDate")
     dates = {key: (now + timedelta(days=index + 1)).strftime("%Y-%m-%dT%H:%M:%S")
              for index, key in enumerate(milestones)}
-    new_period = dean.call("POST", "/periods", {"name": "Next research period", "academicYear": "2026–2027", **dates})["id"]
+    period_input = {"name": "Next research period", "academicYear": "2026–2027", **dates}
+    dean.call("POST", "/periods", {**period_input, "proposalEnd": dates["proposalStart"]}, expected=422)
+    published = dean.call("POST", "/periods", period_input, expected=201)
+    new_period = published["id"]
+    assert published["period_id"] == new_period and published["period_name"] == period_input["name"]
     assert anonymous.call("GET", "/periods/current")["period_id"] == new_period
     assert winner.call("GET", "/workspaces/current", expected=204) is None
     assert winner.call("GET", "/workspaces/shortcut")["topic_id"] == "topic-slot"

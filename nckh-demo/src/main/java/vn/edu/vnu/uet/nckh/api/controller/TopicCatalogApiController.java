@@ -3,13 +3,14 @@ package vn.edu.vnu.uet.nckh.api.controller;
 import java.io.IOException;
 import java.util.List;
 import org.springframework.core.io.Resource;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-import vn.edu.vnu.uet.nckh.api.dto.Actions.Identifier;
+import vn.edu.vnu.uet.nckh.api.dto.CreatedResource;
 import vn.edu.vnu.uet.nckh.api.dto.TopicDetailDTO;
 import vn.edu.vnu.uet.nckh.api.dto.TopicDetailDTO.GuidanceFileDTO;
 import vn.edu.vnu.uet.nckh.api.dto.TopicSummaryDTO;
@@ -30,11 +31,13 @@ class TopicCatalogApiController {
     @GetMapping
     PageDTO search(
             @RequestParam(defaultValue = "") String q,
+            @RequestParam(required = false) String keyword,
             @RequestParam(defaultValue = "") String area,
             @RequestParam(defaultValue = "") String period,
             @RequestParam(defaultValue = "") String status,
-            @RequestParam(defaultValue = "0") int page) {
-        var result = topics.search(q, area, period, status, page);
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "" + TopicCatalogManager.DEFAULT_PAGE_SIZE) int size) {
+        var result = topics.search(keyword == null ? q : keyword, area, period, status, page, size);
         return new PageDTO(
                 result.items().stream().map(TopicSummaryDTO::from).toList(),
                 result.page(),
@@ -75,22 +78,23 @@ class TopicCatalogApiController {
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @PreAuthorize("hasRole('LECTURER')")
-    Identifier propose(
+    ResponseEntity<CreatedResource<TopicDetailDTO>> propose(
             @AuthenticationPrincipal PrincipalAccount actor,
             @RequestPart("data") TopicInput input,
             @RequestPart(value = "file", required = false) MultipartFile file)
             throws IOException {
-        return new Identifier(topics.propose(actor.id(), input, HttpFiles.upload(file)));
+        var topic = TopicDetailDTO.from(topics.propose(actor.id(), input, HttpFiles.upload(file)));
+        return ResponseEntity.status(HttpStatus.CREATED).body(new CreatedResource<>(topic.topicId(), topic));
     }
 
     @PutMapping(path = "/{id}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @PreAuthorize("hasRole('LECTURER')")
-    void edit(
+    TopicDetailDTO edit(
             @PathVariable String id,
             @AuthenticationPrincipal PrincipalAccount actor,
             @RequestPart(value = "data", required = false) TopicInput input,
             @RequestPart(value = "file", required = false) MultipartFile file)
             throws IOException {
-        topics.edit(actor.id(), id, input, HttpFiles.upload(file));
+        return TopicDetailDTO.from(topics.edit(actor.id(), id, input, HttpFiles.upload(file)));
     }
 }

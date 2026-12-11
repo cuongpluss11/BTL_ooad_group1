@@ -21,6 +21,8 @@ import vn.edu.vnu.uet.nckh.subsystem.interfaces.*;
 
 @Service
 public class TopicCatalogManager {
+    public static final int DEFAULT_PAGE_SIZE = 12;
+
     private final ResearchTopicDB db;
     private final AttachmentDB attachments;
     private final EvaluationDB evaluations;
@@ -61,11 +63,12 @@ public class TopicCatalogManager {
 
     public record Page(List<Map<String, Object>> items, int page, int pageSize, int total) {}
 
-    public Page search(String q, String area, String period, String status, int page) {
+    public Page search(String q, String area, String period, String status, int page, int size) {
         int pageIndex = Math.clamp(page, 0, 1000);
-        var results = db.searchTopics(q, area, period, status, pageIndex);
+        int pageSize = Math.clamp(size, 1, 100);
+        var results = db.searchTopics(q, area, period, status, pageIndex, pageSize);
         int total = db.countTopics(q, area, period, status);
-        return new Page(results, pageIndex, ResearchTopicDB.TOPIC_PAGE_SIZE, total);
+        return new Page(results, pageIndex, pageSize, total);
     }
 
     public List<Map<String, Object>> own(String lecturer) {
@@ -110,7 +113,7 @@ public class TopicCatalogManager {
     }
 
     @Transactional
-    public String propose(String actor, TopicInput input, IFileSecurityAndStorageSystem.Upload upload) {
+    public Map<String, Object> propose(String actor, TopicInput input, IFileSecurityAndStorageSystem.Upload upload) {
         var criteria = input.admissionCriteria();
         require(
                 criteria != null && criteria.minimumGpa() != null,
@@ -152,11 +155,11 @@ public class TopicCatalogManager {
                 "WEB",
                 "#approvals");
         audit.record(actor, "TOPIC_PROPOSED", "ResearchTopic", topic, Map.of("title", title(input)));
-        return topic;
+        return mutationDetail(topic);
     }
 
     @Transactional
-    public void edit(String actor, String topicId, TopicInput input, IFileSecurityAndStorageSystem.Upload upload) {
+    public Map<String, Object> edit(String actor, String topicId, TopicInput input, IFileSecurityAndStorageSystem.Upload upload) {
         var topic = db.lockTopic(topicId);
         require(
                 actor.equals(topic.get("supervisor_id")),
@@ -200,6 +203,13 @@ public class TopicCatalogManager {
             files.store(actor, "TOPIC", topicId, IFileSecurityAndStorageSystem.Purpose.GUIDANCE_DOC, upload);
         audit.record(
                 actor, "TOPIC_UPDATED", "ResearchTopic", topicId, Map.of("coreLocked", flag(topic, "is_core_locked")));
+        return mutationDetail(topicId);
+    }
+
+    Map<String, Object> mutationDetail(String topicId) {
+        var topic = db.findTopicDetail(topicId);
+        topic.put("guidance_files", attachments.findGuidanceFilesByTopic(topicId, false));
+        return topic;
     }
 
     private void saveAdmissionCriteria(String topic, TopicInput input) {

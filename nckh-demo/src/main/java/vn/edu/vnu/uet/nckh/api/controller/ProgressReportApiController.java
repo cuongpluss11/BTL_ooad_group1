@@ -73,14 +73,15 @@ class ProgressReportApiController {
 
     @PutMapping("/{id}/evaluation")
     @PreAuthorize("hasRole('LECTURER')")
-    void evaluate(
+    ProgressReportDTO evaluate(
             @AuthenticationPrincipal PrincipalAccount actor,
             @PathVariable String id,
             @RequestBody TrackingInput input) {
-        reports.scoreReport(actor.id(), id, input);
+        return ProgressReportDTO.from(reports.scoreReport(actor.id(), id, input));
     }
 
     @PostMapping("/topics/{topic}/remind")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     @PreAuthorize("hasRole('LECTURER')")
     void remind(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String topic) {
         reports.remind(actor.id(), topic);

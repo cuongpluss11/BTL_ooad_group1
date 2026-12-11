@@ -135,7 +135,7 @@ public class AppointmentCoordinator {
     }
 
     @Transactional
-    public String book(String student, AppointmentInput dto) {
+    public Map<String, Object> book(String student, AppointmentInput dto) {
         require(
                 dto.startTime() != null
                         && dto.endTime() != null
@@ -180,11 +180,11 @@ public class AppointmentCoordinator {
                         + " · Mở Lịch hẹn để phản hồi.",
                 "WEB",
                 "#appointments");
-        return appointment;
+        return db.findAppointmentDetail(appointment);
     }
 
     @Transactional
-    public void decide(String actor, String appointment, String action, String reason) {
+    public Map<String, Object> decide(String actor, String appointment, String action, String reason) {
         var relation = db.findAppointmentParticipants(appointment);
         String student = str(relation, "student_id"), lecturer = str(relation, "lecturer_id");
         require(
@@ -212,14 +212,14 @@ public class AppointmentCoordinator {
                     AppointmentStatusEnum.PENDING.name().equals(entry.get("status")),
                     HttpStatus.CONFLICT,
                     "Yêu cầu đã được xử lý.");
-            reason = text(reason, 1000, "Lý do");
+            reason = text(reason, 1000, "Lý do", HttpStatus.UNPROCESSABLE_ENTITY);
             newStatus = AppointmentStatusEnum.REJECTED.name();
         } else {
             require(
                     AppointmentStatusEnum.CONFIRMED.name().equals(entry.get("status")),
                     HttpStatus.CONFLICT,
                     "Chỉ có thể hủy lịch đã được xác nhận.");
-            reason = text(reason, 1000, "Lý do");
+            reason = text(reason, 1000, "Lý do", HttpStatus.UNPROCESSABLE_ENTITY);
             jobs.cancel(appointment);
             newStatus = AppointmentStatusEnum.CANCELLED.name();
         }
@@ -239,6 +239,7 @@ public class AppointmentCoordinator {
                 "BOTH",
                 actor.equals(lecturer) ? "#booking" : "#appointments");
         audit.record(actor, "APPOINTMENT_" + newStatus, "Appointment", appointment, Map.of());
+        return db.findAppointmentDetail(appointment);
     }
 
     private void lockParticipants(String student, String lecturer) {

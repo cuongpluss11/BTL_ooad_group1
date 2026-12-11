@@ -77,7 +77,7 @@ public class ScheduleAndCouncilManager {
     }
 
     @Transactional
-    public String publish(String dean, PeriodInput input) {
+    public Map<String, Object> publish(String dean, PeriodInput input) {
         var dates = Arrays.asList(
                 input.proposalStart(),
                 input.proposalEnd(),
@@ -89,12 +89,12 @@ public class ScheduleAndCouncilManager {
                 input.resultPublishDate());
         require(
                 !dates.contains(null) && input.proposalEnd().isAfter(LocalDateTime.now(clock)),
-                HttpStatus.BAD_REQUEST,
+                HttpStatus.UNPROCESSABLE_ENTITY,
                 "Điền đủ các mốc và đặt hạn đề xuất trong tương lai.");
         for (int i = 1; i < dates.size(); i++)
             require(
                     dates.get(i).isAfter(dates.get(i - 1)),
-                    HttpStatus.BAD_REQUEST,
+                    HttpStatus.UNPROCESSABLE_ENTITY,
                     "Các mốc thời gian phải tăng theo thứ tự.");
         String period = id();
         String name = text(input.name(), 150, "Tên đợt");
@@ -127,7 +127,7 @@ public class ScheduleAndCouncilManager {
         var recipients = users.activeAccountIds();
         notify.sendLinked(dean, recipients, "Đã công bố đợt nghiên cứu", name, "WEB", "#periods");
         audit.record(dean, "PERIOD_PUBLISHED", "ResearchPeriod", period, Map.of("name", name));
-        return period;
+        return db.findPeriodById(period);
     }
 
     public Map<String, Object> candidates(String type) {
@@ -143,7 +143,7 @@ public class ScheduleAndCouncilManager {
     }
 
     @Transactional
-    public void assign(String dean, AssignmentInput input) {
+    public List<Map<String, Object>> assign(String dean, AssignmentInput input) {
         String type = text(input.type(), 20, "Loại hội đồng");
         require(
                 Set.of(CouncilTypeEnum.DEFENSE.name(), CouncilTypeEnum.APPEAL.name())
@@ -193,7 +193,7 @@ public class ScheduleAndCouncilManager {
                             && !member.equals(dean)
                             && !member.equals(topic.get("supervisor_id"))
                             && (!CouncilTypeEnum.APPEAL.name().equals(type) || !initial.contains(member)),
-                    HttpStatus.BAD_REQUEST,
+                    HttpStatus.UNPROCESSABLE_ENTITY,
                     "Thành viên không hợp lệ hoặc có xung đột lợi ích.");
             String assignment = id();
             if (first == null) first = assignment;
@@ -219,6 +219,7 @@ public class ScheduleAndCouncilManager {
                 appeal == null ? "#defense" : "#review");
         audit.record(
                 dean, "COUNCIL_ASSIGNED", "ResearchTopic", topicId, Map.of("type", type, "members", input.memberIds()));
+        return evaluations.findAssignmentsByScope(topicId, type, scope);
     }
 
     public Map<String, Object> summary(String periodId) {

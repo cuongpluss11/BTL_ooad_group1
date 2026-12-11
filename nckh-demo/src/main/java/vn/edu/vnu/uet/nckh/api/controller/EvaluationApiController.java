@@ -14,6 +14,7 @@ import vn.edu.vnu.uet.nckh.api.dto.Actions.Reason;
 import vn.edu.vnu.uet.nckh.api.dto.EvaluationRecordDTO;
 import vn.edu.vnu.uet.nckh.api.dto.EvaluationRecordDTO.ReceiptDTO;
 import vn.edu.vnu.uet.nckh.api.dto.ProgressReportDTO.DefenseReportDTO;
+import vn.edu.vnu.uet.nckh.api.dto.TopicDetailDTO;
 import vn.edu.vnu.uet.nckh.api.dto.TopicSummaryDTO;
 import vn.edu.vnu.uet.nckh.security.PrincipalAccount;
 import vn.edu.vnu.uet.nckh.service.CouncilEvaluationManager;
@@ -38,13 +39,14 @@ class EvaluationApiController {
 
     @PostMapping("/topics/{topic}/{action}")
     @PreAuthorize("hasAnyRole('COUNCIL_MEMBER','DEAN')")
-    void decide(
+    TopicDetailDTO decide(
             @AuthenticationPrincipal PrincipalAccount actor,
             @PathVariable String topic,
             @PathVariable String action,
             @RequestBody(required = false) Reason reason) {
         require(Set.of("approve", "reject").contains(action), HttpStatus.NOT_FOUND, "Thao tác không tồn tại.");
-        evaluations.decide(actor.id(), topic, action.equals("approve"), reason == null ? null : reason.reason());
+        return TopicDetailDTO.from(
+                evaluations.decide(actor.id(), topic, action.equals("approve"), reason == null ? null : reason.reason()));
     }
 
     @GetMapping("/assigned")
@@ -76,6 +78,7 @@ class EvaluationApiController {
             @AuthenticationPrincipal PrincipalAccount actor,
             @PathVariable String topic,
             @RequestBody EvaluationInput input) {
-        return ReceiptDTO.from(evaluations.evaluate(actor.id(), topic, input));
+        var result = evaluations.evaluate(actor.id(), topic, input);
+        return new ReceiptDTO(result.evaluationId(), result.completed(), EvaluationRecordDTO.from(result.detail()));
     }
 }

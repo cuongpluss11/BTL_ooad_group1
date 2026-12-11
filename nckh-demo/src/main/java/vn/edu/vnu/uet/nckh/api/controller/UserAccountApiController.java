@@ -39,18 +39,19 @@ class UserAccountApiController {
     }
 
     @PutMapping("/accounts/{id}/roles")
-    void roles(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String id, @RequestBody Roles input) {
-        users.roles(actor.id(), id, input.roles());
+    AccountSummaryDTO roles(
+            @AuthenticationPrincipal PrincipalAccount actor, @PathVariable String id, @RequestBody Roles input) {
+        return AccountSummaryDTO.from(users.roles(actor.id(), id, input.roles()));
     }
 
     @PostMapping("/accounts/{id}/{action}")
-    void lock(
+    AccountSummaryDTO lock(
             @AuthenticationPrincipal PrincipalAccount actor,
             @PathVariable String id,
             @PathVariable String action,
             @RequestBody Reason input) {
         require(Set.of("lock", "unlock").contains(action), HttpStatus.NOT_FOUND, "Thao tác không tồn tại.");
-        users.lock(actor.id(), id, action.equals("lock"), input.reason());
+        return AccountSummaryDTO.from(users.lock(actor.id(), id, action.equals("lock"), input.reason()));
     }
 
     @GetMapping("/audit")

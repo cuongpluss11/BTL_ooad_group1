@@ -78,7 +78,7 @@ public class GradeAppealManager {
     }
 
     @Transactional
-    public String submit(
+    public Map<String, Object> submit(
             String student, String topicId, AppealInput input, IFileSecurityAndStorageSystem.Upload evidence) {
         var topic = topics.lockTopic(topicId);
         require(
@@ -86,11 +86,12 @@ public class GradeAppealManager {
                 HttpStatus.CONFLICT,
                 "Chưa đến hoặc đã hết cửa sổ phúc khảo, hoặc đề tài đang có đơn mở.");
         require(evidence != null, HttpStatus.BAD_REQUEST, "Hãy đính kèm minh chứng.");
+        String reason = text(input.reason(), 8000, "Lý do", HttpStatus.UNPROCESSABLE_ENTITY);
         String appeal = id();
         String file =
                 files.store(student, "APPEAL", appeal, IFileSecurityAndStorageSystem.Purpose.APPEAL_EVIDENCE, evidence);
         db.insertGradeAppeal(
-                appeal, topicId, student, text(input.reason(), 8000, "Lý do"), file, topic.get("final_defense_score"));
+                appeal, topicId, student, reason, file, topic.get("final_defense_score"));
         topics.updateTopicStatus(topicId, TopicStatusEnum.UNDER_APPEAL.name());
         notify.sendLinked(
                 student,
@@ -100,7 +101,7 @@ public class GradeAppealManager {
                 "BOTH",
                 "#councils/APPEAL");
         audit.record(student, "APPEAL_SUBMITTED", "GradeAppeal", appeal, Map.of("topicId", topicId));
-        return appeal;
+        return db.findAppealDetail(appeal);
     }
 
     public List<Map<String, Object>> mine(String actor) {
@@ -121,13 +122,19 @@ public class GradeAppealManager {
         return files.load("APPEAL", appealId, file);
     }
 
+    public record Resolution(String evaluationId, Long version, boolean completed, Map<String, Object> appeal) {}
+
     @Transactional
-    public Map<String, Object> resolve(String actor, String appealId, CouncilEvaluationManager.EvaluationInput input) {
+    public Resolution resolve(String actor, String appealId, CouncilEvaluationManager.EvaluationInput input) {
         var ref = db.findAppealTopicId(appealId);
         String topicId = str(ref, "topic_id");
         topics.lockTopic(topicId);
         var appeal = db.lockGradeAppeal(appealId);
         var assignment = assignment(actor, appealId);
+        require(
+                !db.findDefenseMemberIdsForTopic(topicId).contains(actor),
+                HttpStatus.FORBIDDEN,
+                "Thành viên hội đồng nghiệm thu không được chấm phúc khảo cùng đề tài.");
         require(
                 AppealStatusEnum.UNDER_REVIEW.name().equals(appeal.get("status")),
                 HttpStatus.CONFLICT,
@@ -144,7 +151,7 @@ public class GradeAppealManager {
                         id(), topicId, str(assignment, "assignment_id"), actor, EvaluationRoundEnum.APPEAL.name())
                 : db.findRecord(str(earlier, "evaluation_id"));
         var now = LocalDateTime.now(clock);
-        String comment = text(input.comment(), 8000, "Nhận xét phúc khảo");
+        String comment = text(input.comment(), 8000, "Nhận xét phúc khảo", HttpStatus.UNPROCESSABLE_ENTITY);
         BigDecimal score = score(input.score());
         entry.evaluate(score, comment, now);
         db.save(entry);
@@ -173,7 +180,7 @@ public class GradeAppealManager {
                     Map.of("score", appeal.get("old_score"), "status", str(appeal, "status")),
                     Map.of("score", outcome, "status", status));
         }
-        return Map.of("evaluationId", entry.id(), "version", entry.version(), "completed", outcome != null);
+        return new Resolution(entry.id(), entry.version(), outcome != null, db.findAppealDetail(appealId));
     }
 
     private Map<String, Object> assignment(String member, String appeal) {

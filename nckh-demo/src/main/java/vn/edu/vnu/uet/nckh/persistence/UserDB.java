@@ -84,13 +84,17 @@ public class UserDB extends SqlStore {
         return strings("SELECT account_id FROM accounts WHERE status='ACTIVE'");
     }
 
-    public List<Map<String, Object>> findAccountsByFilter(String q, String role, String status, int page) {
-        return list(
-                """
+    private static final String ACCOUNT_SUMMARY = """
             SELECT a.account_id,a.username,a.full_name,a.email,a.status,
             (SELECT GROUP_CONCAT(r.role_code ORDER BY r.role_code) FROM roles r JOIN account_roles x USING(role_id)
              WHERE x.account_id=a.account_id) roles
-            FROM accounts a WHERE (a.username LIKE ? OR a.full_name LIKE ?) AND (?='' OR a.status=?)
+            FROM accounts a
+            """;
+
+    public List<Map<String, Object>> findAccountsByFilter(String q, String role, String status, int page) {
+        return list(
+                ACCOUNT_SUMMARY + """
+             WHERE (a.username LIKE ? OR a.full_name LIKE ?) AND (?='' OR a.status=?)
             AND (?='' OR EXISTS(SELECT 1 FROM account_roles y JOIN roles rr USING(role_id)
                  WHERE y.account_id=a.account_id AND rr.role_code=?))
             ORDER BY a.username LIMIT 50 OFFSET ?
@@ -102,6 +106,10 @@ public class UserDB extends SqlStore {
                 role,
                 role,
                 Math.clamp(page, 0, 1000) * 50);
+    }
+
+    public Map<String, Object> findAccountSummary(String accountId) {
+        return one(ACCOUNT_SUMMARY + " WHERE a.account_id=?", accountId);
     }
 
     public void lockAdminRole() {

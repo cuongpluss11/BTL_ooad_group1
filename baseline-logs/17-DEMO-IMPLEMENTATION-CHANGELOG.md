@@ -449,6 +449,32 @@ Kiểm chứng: bốn plugin biên dịch, xuất ảnh và lưu `.vpp`; đã xe
 - **Ảnh hưởng vận hành.** Các client kiểm tra đúng mã HTTP cần cập nhật kỳ vọng 201 cho lần tạo đơn/báo cáo và 202 cho yêu cầu đóng ca. Giữ đường dẫn POST và trường định danh cho client đang dùng. Không cần migration hoặc cấu hình mới.
 - **Kiểm chứng.** Maven trong Docker chạy 14 bài, gồm 3 bài hợp đồng Controller, với 0 lỗi và 0 bài bỏ qua. `scripts/check-demo.py` đạt DS-01 đến DS-10, các ca mở rộng và phục hồi B3 trên stack QA độc lập dùng profile mô phỏng ClamAV của repo. Kiểm tra cú pháp JavaScript và Python đều đạt. [Baseline Log 19 và hình thiết kế 2.2](19-USE-CASE-DESIGN-RUP-2.2-CHANGELOG.md) · [Điểm vào API trong hướng dẫn phân công](../doc/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md#51-hiện-thực-hóa-và-làm-gọn-mã-theo-từng-uc)
 
+### 4.26. 11/12/2026 UTC+7 — Đối chiếu 15 ca sử dụng còn lại với bản 2.2
+
+Đối chiếu phần diễn giải trong Word với Sequence/VOPC phân tán và tích hợp cuối trong XML, sau đó lần từ Form/View đến Controller, Manager và nơi lưu dữ liệu hoặc giao diện hệ thống con. Bảng dưới đây ghi điểm vào và kết quả đối chiếu cho từng UC. Các đường dẫn API trong bảng dùng tiền tố `/api/v1`. [Bản Word 2.2](https://drive.google.com/file/d/1uJPJ43jUUlScFhgXwlkoBKHbDirBMTQS/view) · [XML Visual Paradigm](https://drive.google.com/drive/folders/1DSHUnOBKddT4zFrD_WGCaUdXkB_mBpnL) · [Danh mục mã hình](19-USE-CASE-DESIGN-RUP-2.2-CHANGELOG.md)
+
+| UC và cặp tích hợp cuối | Điểm vào trong demo | Thay đổi và điểm đã đối chiếu |
+| --- | --- | --- |
+| 2.2 · 2.2.4a/b | `GET /topics`, `GET /topics/{id}/files/{file}` | Nhận `keyword`, `page` và `size`, giữ `q` và cỡ trang mặc định cho giao diện hiện có. Nội dung tệp cần phiên hợp lệ, đề tài hiển thị được và đúng liên kết tệp. Kiểm chứng lại ẩn điểm đối với người chưa được xem. |
+| 2.3 · 2.3.5a/b | `POST /profile/sync`, `PUT /profile` | Khi Nhà trường lỗi, trả hồ sơ hiện có với `warning` theo Word/XML. Giao diện hiển thị cảnh báo và dữ liệu học vụ đã có được giữ. Cuộc gọi Nhà trường nằm trước giao tác cập nhật cục bộ. |
+| 2.6 · 2.6.5a/b | `POST /appeals/topics/{topic}` | Kiểm tra lý do trước khi quét tệp. Trả 201 với `GradeAppealDTO` và giữ `id`. Kiểm tra quyền thành viên, cửa sổ bảy ngày làm việc và đơn đang mở dưới khóa đề tài. |
+| 2.7 · 2.7.5a/b | `POST /topics` | Trả 201 với `TopicDetailDTO`, gồm trạng thái chờ duyệt và tệp đã lưu nếu có. Giữ `id`. Giữ kiểm tra vai trò, mốc đề xuất, chỉ tiêu và hàng đợi thông báo. |
+| 2.8 · 2.8.5a/b | `POST /registrations/{id}/{action}` | Trả `RegistrationDTO` sau quyết định, báo 422 nếu từ chối thiếu lý do hợp lệ. Rà khóa sinh viên rồi đề tài, vòng đời đơn và chỉ tiêu bằng kịch bản duyệt đồng thời. |
+| 2.9 · 2.9.5a/b | `PUT /reports/{id}/evaluation`, `POST /reports/topics/{topic}/remind` | Trả `ProgressReportDTO` sau khi chấm, 422 cho điểm hoặc nhận xét không hợp lệ, 204 khi nhận yêu cầu nhắc thành công. Kiểm thử tải theo quyền, nhắc khi quá hạn và chặn nhắc lặp. |
+| 2.10 · 2.10.5a/b | `POST /evaluations/topics/{topic}/{action}` | Trả `TopicDetailDTO` sau duyệt hoặc từ chối. Kiểm tra khóa trường cốt lõi, quyền quyết định và lý do từ chối. Endpoint dùng quyền Hội đồng hoặc Trưởng khoa theo demo. |
+| 2.11 · 2.11.5a/b | `PUT /evaluations/topics/{topic}` | Trả dữ liệu `EvaluationRecordDTO` sau lưu, giữ `evaluationId`, `version`, `score` và `completed` cho client. Giữ kiểm tra phiên bản và chỉ tổng hợp đủ phiếu trong cùng giao tác. |
+| 2.12 · 2.12.5a/b | `POST /appeals/{id}/resolve` | Trả `GradeAppealDTO` kèm mã, phiên bản phiếu vừa lưu và cờ hoàn tất. Kiểm tra độc lập với hội đồng nghiệm thu khi chấm. Chỉ cập nhật điểm đề tài khi đủ phiếu, bảo toàn phiếu nghiệm thu. |
+| 2.13 · 2.13.4a/b | `POST /periods` | Trả 201 với `ResearchPeriodDTO` và `id`. Mốc thiếu hoặc sai thứ tự trả 422. Các job chuyển giai đoạn và nhắc hạn dùng cơ chế lập lịch bền vững đang có. |
+| 2.14 · 2.14.4a/b | `POST /councils/assignments` | Trả 201 với danh sách `CouncilAssignmentDTO` đã lưu cho vòng tương ứng. Xung đột lợi ích trả 422. Kiểm chứng danh sách trả về và việc tách hội đồng nghiệm thu/phúc khảo. |
+| 2.16 · 2.16.5a/b | `GET /appointments/schedule-note/{lecturer}`, `POST /appointments` | Trả 201 với `AppointmentDTO` trạng thái `PENDING` và `id`. Giữ kiểm tra quan hệ hướng dẫn, khung giờ và lịch trùng. |
+| 2.17 · 2.17.5a/b | `PUT /topics/{id}` | Trả `TopicDetailDTO` đã cập nhật. Rà danh sách trường được sửa khi đề tài đã khóa và luồng quét/lưu tệp multipart. Thử lại sửa trường cốt lõi và xác nhận bị từ chối. |
+| 2.18 · 2.18.5a/b | `POST /appointments/{id}/{action}` | Trả `AppointmentDTO` sau xác nhận, từ chối hoặc hủy. Lý do bắt buộc phải hợp lệ, trả 422 nếu thiếu. Giữ lịch nhắc theo phiên bản và quyền theo đối tượng. |
+| 2.19 · 2.19.5a/b | `PUT /admin/accounts/{id}/roles`, `POST /admin/accounts/{id}/{action}` | Trả `AccountSummaryDTO`. Khi vai trò thực sự đổi, lưu thông báo cho tài khoản. Giữ thu hồi phiên trong giao tác và đóng SSE sau commit, cùng bảo vệ quản trị viên hoạt động cuối cùng. |
+
+Các truy vấn lấy bản ghi phản hồi dùng khóa định danh và chạy sau thao tác ghi trong cùng giao tác. Endpoint tạo vẫn trả `id` để các Form hiện có hoạt động, đồng thời bổ sung các trường DTO và mã 201. Các API cập nhật trả DTO ngay để client có thể dùng trạng thái mới. Demo tiếp tục dùng các route ổn định ở trên. Lỗi JSON hoặc multipart sai cấu trúc trả 400, còn các kiểm tra nghiệp vụ đã nêu trả 422. Không cần migration hay thay đổi cấu hình triển khai.
+
+- **Kiểm chứng.** Maven trong Docker đạt 14/14 bài, không lỗi và không bỏ qua. E2E `scripts/check-demo.py` trên image cuối đạt DS-01 đến DS-10, các ca mở rộng và phục hồi B3. Stack QA dùng MySQL, WireMock, Mailpit và profile mô phỏng ClamAV của repo. Đã kiểm tra cú pháp Python, JavaScript và chạy `git diff --check`.
+
 ## 5. Cách cập nhật log khi sửa mã
 
 Mỗi đợt thay đổi mã hoặc cấu hình cần một mục mới trong phần 4, hoặc một dòng bổ sung vào mục đang thực hiện nếu cùng một thay đổi. Ghi ngày theo UTC+7, chức năng hoặc lỗi, tệp chính, ảnh hưởng đến bản build/dữ liệu và kết quả kiểm chứng thực tế. Khi có phụ thuộc, image, cổng hoặc migration mới, cập nhật thêm mục 2 hoặc 3. Có thể ghi mã commit khi đã tạo commit.

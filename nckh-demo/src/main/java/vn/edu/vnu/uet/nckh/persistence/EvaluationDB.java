@@ -37,16 +37,20 @@ public class EvaluationDB extends SqlStore {
                 > 0;
     }
 
-    public List<Map<String, Object>> findDefenseAssignmentsByMember(String memberId) {
-        return list(
-                """
+    private static final String DEFENSE_DETAILS = """
             SELECT a.assignment_id,a.topic_id,a.defense_room_or_link,a.defense_time,a.session_order,
             t.topic_code,t.title,t.status,e.score,e.comment,e.version,p.defense_date,p.result_publish_date
             FROM council_assignments a JOIN research_topics t USING(topic_id) JOIN research_periods p USING(period_id)
             LEFT JOIN evaluation_records e ON e.assignment_id=a.assignment_id AND e.evaluation_round='INITIAL_DEFENSE'
-            WHERE a.council_member_id=? AND a.council_type='DEFENSE' ORDER BY t.topic_code
-            """,
+            """;
+
+    public List<Map<String, Object>> findDefenseAssignmentsByMember(String memberId) {
+        return list(DEFENSE_DETAILS + " WHERE a.council_member_id=? AND a.council_type='DEFENSE' ORDER BY t.topic_code",
                 memberId);
+    }
+
+    public Map<String, Object> findDefenseDetail(String assignmentId) {
+        return one(DEFENSE_DETAILS + " WHERE a.assignment_id=?", assignmentId);
     }
 
     public Map<String, Object> findAssignment(String topicId, String memberId, String councilType) {
@@ -66,6 +70,15 @@ public class EvaluationDB extends SqlStore {
             """,
                 appealId,
                 memberId);
+    }
+
+    public List<Map<String, Object>> findAssignmentsByScope(String topicId, String councilType, String scope) {
+        return list("""
+                SELECT assignment_id,topic_id,council_member_id,council_type,session_order,
+                       defense_room_or_link,defense_time,appeal_id
+                FROM council_assignments WHERE topic_id=? AND council_type=? AND round_scope=?
+                ORDER BY council_member_id
+                """, topicId, councilType, scope);
     }
 
     public int countAssignmentsByScope(String topicId, String councilType, String scope) {
@@ -184,14 +197,17 @@ public class EvaluationDB extends SqlStore {
                 appealId);
     }
 
-    public List<Map<String, Object>> findAppealsByStudent(String studentId) {
-        return list(
-                """
+    private static final String APPEAL_DETAILS = """
             SELECT g.appeal_id,g.topic_id,g.status,g.appeal_reason,g.created_at,g.resolved_at,g.old_score,g.new_appeal_score,
             g.council_resolution_comment,t.title FROM grade_appeals g JOIN research_topics t USING(topic_id)
-            WHERE g.student_id=? ORDER BY g.created_at DESC
-            """,
-                studentId);
+            """;
+
+    public List<Map<String, Object>> findAppealsByStudent(String studentId) {
+        return list(APPEAL_DETAILS + " WHERE g.student_id=? ORDER BY g.created_at DESC", studentId);
+    }
+
+    public Map<String, Object> findAppealDetail(String appealId) {
+        return one(APPEAL_DETAILS + " WHERE g.appeal_id=?", appealId);
     }
 
     public List<Map<String, Object>> findAssignedAppealsByMember(String memberId) {

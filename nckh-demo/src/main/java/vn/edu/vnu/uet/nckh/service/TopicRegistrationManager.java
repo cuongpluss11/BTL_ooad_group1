@@ -135,7 +135,7 @@ public class TopicRegistrationManager {
     }
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
-    public void decide(String lecturer, String registration, String action, String reason) {
+    public Map<String, Object> decide(String lecturer, String registration, String action, String reason) {
         var reference = db.findRegistrationRef(registration);
         String student = str(reference, "student_id"), topicId = str(reference, "topic_id");
         users.lock(student);
@@ -161,8 +161,9 @@ public class TopicRegistrationManager {
                     HttpStatus.CONFLICT,
                     "Đơn đã được xử lý.");
             if (action.equals("reject")) {
-                setStatus(registration, RegistrationStatusEnum.REJECTED.name(), text(reason, 1000, "Lý do"));
-                notify.sendLinked(lecturer, List.of(student), "Đăng ký đề tài bị từ chối", reason, "BOTH", target);
+                String rejection = text(reason, 1000, "Lý do", HttpStatus.UNPROCESSABLE_ENTITY);
+                setStatus(registration, RegistrationStatusEnum.REJECTED.name(), rejection);
+                notify.sendLinked(lecturer, List.of(student), "Đăng ký đề tài bị từ chối", rejection, "BOTH", target);
             } else {
                 approve(lecturer, registration, student, topicId, period, topic, optional(reason, 1000));
             }
@@ -173,6 +174,7 @@ public class TopicRegistrationManager {
                 "TopicRegistration",
                 registration,
                 Map.of("topicId", topicId));
+        return db.findApplicant(registration);
     }
 
     private void approve(

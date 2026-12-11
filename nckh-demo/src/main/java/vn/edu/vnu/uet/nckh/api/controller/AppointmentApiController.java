@@ -5,12 +5,14 @@ import static vn.edu.vnu.uet.nckh.domain.model.Rules.require;
 import java.util.List;
 import java.util.Set;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import vn.edu.vnu.uet.nckh.api.dto.Actions.*;
 import vn.edu.vnu.uet.nckh.api.dto.AppointmentDTO;
 import vn.edu.vnu.uet.nckh.api.dto.AppointmentDTO.ScheduleNoteDTO;
+import vn.edu.vnu.uet.nckh.api.dto.CreatedResource;
 import vn.edu.vnu.uet.nckh.security.PrincipalAccount;
 import vn.edu.vnu.uet.nckh.service.AppointmentCoordinator;
 import vn.edu.vnu.uet.nckh.service.AppointmentCoordinator.AppointmentInput;
@@ -60,13 +62,15 @@ class AppointmentApiController {
 
     @PostMapping
     @PreAuthorize("hasRole('STUDENT')")
-    Identifier book(@AuthenticationPrincipal PrincipalAccount actor, @RequestBody AppointmentInput input) {
-        return new Identifier(appointments.book(actor.id(), input));
+    ResponseEntity<CreatedResource<AppointmentDTO>> book(
+            @AuthenticationPrincipal PrincipalAccount actor, @RequestBody AppointmentInput input) {
+        var appointment = AppointmentDTO.from(appointments.book(actor.id(), input));
+        return ResponseEntity.status(HttpStatus.CREATED).body(new CreatedResource<>(appointment.appointmentId(), appointment));
     }
 
     @PostMapping("/{id}/{action}")
     @PreAuthorize("hasAnyRole('LECTURER','STUDENT')")
-    void decide(
+    AppointmentDTO decide(
             @AuthenticationPrincipal PrincipalAccount actor,
             @PathVariable String id,
             @PathVariable String action,
@@ -79,6 +83,6 @@ class AppointmentApiController {
                 action.equals("cancel") || actor.has("LECTURER"),
                 HttpStatus.FORBIDDEN,
                 "Bạn không có quyền xử lý yêu cầu.");
-        appointments.decide(actor.id(), id, action, reason == null ? null : reason.reason());
+        return AppointmentDTO.from(appointments.decide(actor.id(), id, action, reason == null ? null : reason.reason()));
     }
 }

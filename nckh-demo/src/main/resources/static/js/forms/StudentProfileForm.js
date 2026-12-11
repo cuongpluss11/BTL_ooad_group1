@@ -29,8 +29,8 @@ export async function renderStudentProfile() {
   const sync = action(
     t("Đồng bộ từ Nhà trường"),
     async () => {
-      await post("/profile/sync");
-      await done(t("Đã đồng bộ thông tin học vụ."));
+      const profile = await post("/profile/sync");
+      await done(t(profile.warning ?? "Đã đồng bộ thông tin học vụ."));
     },
     ""
   );

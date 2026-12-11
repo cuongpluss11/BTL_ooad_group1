@@ -20,9 +20,13 @@ public final class Rules {
     }
 
     public static String text(String value, int max, String label) {
+        return text(value, max, label, HttpStatus.BAD_REQUEST);
+    }
+
+    public static String text(String value, int max, String label, HttpStatus status) {
         require(
                 value != null && !value.isBlank() && value.strip().length() <= max,
-                HttpStatus.BAD_REQUEST,
+                status,
                 label + " là bắt buộc (tối đa " + max + " ký tự).");
         return value.strip();
     }
@@ -35,7 +39,7 @@ public final class Rules {
     public static BigDecimal score(BigDecimal score) {
         require(
                 score != null && score.scale() <= 2 && score.signum() >= 0 && score.compareTo(BigDecimal.TEN) <= 0,
-                HttpStatus.BAD_REQUEST,
+                HttpStatus.UNPROCESSABLE_ENTITY,
                 "Điểm phải trong khoảng 0 đến 10, tối đa hai chữ số thập phân.");
         return score;
     }

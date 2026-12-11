@@ -1,5 +1,7 @@
 package vn.edu.vnu.uet.nckh.api.controller;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonUnwrapped;
 import java.io.IOException;
 import org.springframework.core.io.Resource;
 import org.springframework.http.MediaType;
@@ -28,9 +30,14 @@ class StudentProfileApiController {
         return StudentProfileDTO.from(profiles.get(actor.id()));
     }
 
+    record ProfileSyncResponse(
+            @JsonUnwrapped StudentProfileDTO profile,
+            @JsonInclude(JsonInclude.Include.NON_NULL) String warning) {}
+
     @PostMapping("/sync")
-    StudentProfileDTO sync(@AuthenticationPrincipal PrincipalAccount actor) {
-        return StudentProfileDTO.from(profiles.sync(actor.id()));
+    ProfileSyncResponse sync(@AuthenticationPrincipal PrincipalAccount actor) {
+        var result = profiles.sync(actor.id());
+        return new ProfileSyncResponse(StudentProfileDTO.from(result.profile()), result.warning());
     }
 
     @PutMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)

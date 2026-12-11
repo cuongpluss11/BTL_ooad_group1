@@ -1,11 +1,13 @@
 package vn.edu.vnu.uet.nckh.api.controller;
 
 import java.util.List;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
-import vn.edu.vnu.uet.nckh.api.dto.Actions.Identifier;
+import vn.edu.vnu.uet.nckh.api.dto.CouncilAssignmentDTO;
+import vn.edu.vnu.uet.nckh.api.dto.CreatedResource;
 import vn.edu.vnu.uet.nckh.api.dto.PeriodSummaryDTO;
 import vn.edu.vnu.uet.nckh.api.dto.ResearchPeriodDTO;
 import vn.edu.vnu.uet.nckh.api.dto.ResearchPeriodDTO.CouncilCandidatesDTO;
@@ -40,8 +42,10 @@ class ScheduleAndCouncilApiController {
 
     @PostMapping("/periods")
     @PreAuthorize("hasRole('DEAN')")
-    Identifier publish(@AuthenticationPrincipal PrincipalAccount actor, @RequestBody PeriodInput input) {
-        return new Identifier(schedule.publish(actor.id(), input));
+    ResponseEntity<CreatedResource<ResearchPeriodDTO>> publish(
+            @AuthenticationPrincipal PrincipalAccount actor, @RequestBody PeriodInput input) {
+        var period = ResearchPeriodDTO.from(schedule.publish(actor.id(), input));
+        return ResponseEntity.status(HttpStatus.CREATED).body(new CreatedResource<>(period.periodId(), period));
     }
 
     @GetMapping("/periods/{id}/summary")
@@ -64,7 +68,8 @@ class ScheduleAndCouncilApiController {
 
     @PostMapping("/councils/assignments")
     @PreAuthorize("hasRole('DEAN')")
-    void assign(@AuthenticationPrincipal PrincipalAccount actor, @RequestBody AssignmentInput input) {
-        schedule.assign(actor.id(), input);
+    @ResponseStatus(HttpStatus.CREATED)
+    List<CouncilAssignmentDTO> assign(@AuthenticationPrincipal PrincipalAccount actor, @RequestBody AssignmentInput input) {
+        return schedule.assign(actor.id(), input).stream().map(CouncilAssignmentDTO::from).toList();
     }
 }

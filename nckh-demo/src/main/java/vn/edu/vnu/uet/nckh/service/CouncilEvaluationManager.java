@@ -20,6 +20,7 @@ import vn.edu.vnu.uet.nckh.subsystem.interfaces.*;
 public class CouncilEvaluationManager {
     private final ResearchTopicDB topics;
     private final EvaluationDB evaluations;
+    private final TopicCatalogManager catalog;
     private final IFileSecurityAndStorageSystem files;
     private final INotificationSystem notify;
     private final IAuditLogSystem audit;
@@ -28,12 +29,14 @@ public class CouncilEvaluationManager {
     CouncilEvaluationManager(
             ResearchTopicDB topics,
             EvaluationDB evaluations,
+            TopicCatalogManager catalog,
             IFileSecurityAndStorageSystem files,
             INotificationSystem notify,
             IAuditLogSystem audit,
             Clock clock) {
         this.topics = topics;
         this.evaluations = evaluations;
+        this.catalog = catalog;
         this.files = files;
         this.notify = notify;
         this.audit = audit;
@@ -42,12 +45,14 @@ public class CouncilEvaluationManager {
 
     public record EvaluationInput(BigDecimal score, String comment, Long version) {}
 
+    public record EvaluationResult(String evaluationId, boolean completed, Map<String, Object> detail) {}
+
     public List<Map<String, Object>> pending(String council) {
         return topics.findPendingTopicsForCouncil(council);
     }
 
     @Transactional
-    public void decide(String actor, String topicId, boolean approved, String reason) {
+    public Map<String, Object> decide(String actor, String topicId, boolean approved, String reason) {
         var topic = topics.lockTopic(topicId);
         require(
                 !actor.equals(topic.get("supervisor_id")),
@@ -62,7 +67,7 @@ public class CouncilEvaluationManager {
                 LocalDateTime.now(clock).isBefore(time(period, "approval_end_date")),
                 HttpStatus.CONFLICT,
                 "Đã quá hạn phê duyệt.");
-        String rejection = approved ? null : text(reason, 1000, "Lý do");
+        String rejection = approved ? null : text(reason, 1000, "Lý do", HttpStatus.UNPROCESSABLE_ENTITY);
         topics.updateTopicDecision(
                 topicId, (approved ? TopicStatusEnum.APPROVED : TopicStatusEnum.REJECTED).name(), approved, rejection);
         notify.sendLinked(
@@ -78,6 +83,7 @@ public class CouncilEvaluationManager {
                 "ResearchTopic",
                 topicId,
                 Map.of("coreLocked", approved));
+        return catalog.mutationDetail(topicId);
     }
 
     public List<Map<String, Object>> assigned(String actor) {
@@ -96,7 +102,7 @@ public class CouncilEvaluationManager {
     }
 
     @Transactional
-    public Map<String, Object> evaluate(String actor, String topicId, EvaluationInput input) {
+    public EvaluationResult evaluate(String actor, String topicId, EvaluationInput input) {
         var topic = topics.lockTopic(topicId);
         var assignment = assignment(actor, topicId, CouncilTypeEnum.DEFENSE.name());
         String assignId = str(assignment, "assignment_id");
@@ -136,15 +142,7 @@ public class CouncilEvaluationManager {
                     Map.of("status", str(topic, "status")),
                     Map.of("finalDefenseScore", finalScore, "status", TopicStatusEnum.EVALUATED.name()));
         }
-        return Map.of(
-                "evaluationId",
-                record.id(),
-                "version",
-                record.version(),
-                "score",
-                score,
-                "completed",
-                finalScore != null);
+        return new EvaluationResult(record.id(), finalScore != null, evaluations.findDefenseDetail(assignId));
     }
 
     Map<String, Object> assignment(String member, String topic, String type) {

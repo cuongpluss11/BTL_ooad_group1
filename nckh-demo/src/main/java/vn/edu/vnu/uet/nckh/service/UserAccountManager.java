@@ -4,6 +4,8 @@ import static vn.edu.vnu.uet.nckh.domain.model.Rules.*;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -40,26 +42,35 @@ public class UserAccountManager {
     }
 
     @Transactional
-    public void roles(String actor, String account, List<RoleCode> roles) {
+    public Map<String, Object> roles(String actor, String account, List<RoleCode> roles) {
         require(
-                roles != null && !roles.isEmpty() && !roles.contains(null),
-                HttpStatus.BAD_REQUEST,
+                roles != null && !roles.isEmpty() && roles.stream().noneMatch(Objects::isNull),
+                HttpStatus.UNPROCESSABLE_ENTITY,
                 "Chọn ít nhất một vai trò.");
         var target = lockAdminMutation(actor, account);
         if (!roles.contains(RoleCode.ADMIN)) protectLastAdmin(account, target);
-        users.saveAccountAndRoles(account, actor, roles.stream().map(Enum::name).toList());
+        var roleCodes = roles.stream().map(Enum::name).distinct().toList();
+        boolean changed = !Set.copyOf(users.roles(account)).equals(Set.copyOf(roleCodes));
+        users.saveAccountAndRoles(account, actor, roleCodes);
         invalidate(account);
-        audit.record(actor, "ACCOUNT_ROLES_UPDATED", "Account", account, Map.of("roles", roles));
+        audit.record(actor, "ACCOUNT_ROLES_UPDATED", "Account", account, Map.of("roles", roleCodes));
+        if (changed) {
+            notify.sendLinked(
+                    actor, List.of(account), "Vai trò tài khoản đã thay đổi",
+                    "Đăng nhập lại để sử dụng quyền hiện tại.", "WEB", "#notifications");
+        }
+        return users.findAccountSummary(account);
     }
 
     @Transactional
-    public void lock(String actor, String account, boolean lock, String reason) {
-        reason = text(reason, 1000, "Lý do");
+    public Map<String, Object> lock(String actor, String account, boolean lock, String reason) {
+        reason = text(reason, 1000, "Lý do", HttpStatus.UNPROCESSABLE_ENTITY);
         var target = lockAdminMutation(actor, account);
         if (lock) protectLastAdmin(account, target);
         users.updateAccountStatus(account, (lock ? AccountStatusEnum.LOCKED : AccountStatusEnum.ACTIVE).name());
         if (lock) invalidate(account);
         audit.record(actor, lock ? "ACCOUNT_LOCKED" : "ACCOUNT_UNLOCKED", "Account", account, Map.of("reason", reason));
+        return users.findAccountSummary(account);
     }
 
     private Map<String, Object> lockAdminMutation(String actor, String account) {

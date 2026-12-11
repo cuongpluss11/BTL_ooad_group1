@@ -14,16 +14,21 @@ public class InteractionDB extends SqlStore {
     }
 
     // --- Appointments ---
-    public List<Map<String, Object>> findAppointmentsByParticipant(String accountId, boolean lecturer) {
-        return list(
-                """
+    private static final String APPOINTMENT_DETAILS = """
             SELECT p.*,t.title,a.full_name AS student_name,b.full_name AS lecturer_name
             FROM appointments p JOIN research_topics t USING(topic_id)
             JOIN accounts a ON a.account_id=p.student_id JOIN accounts b ON b.account_id=p.lecturer_id
-            WHERE
-            """
-                        + (lecturer ? "p.lecturer_id=?" : "p.student_id=?") + " ORDER BY p.start_time DESC LIMIT 100",
+            """;
+
+    public List<Map<String, Object>> findAppointmentsByParticipant(String accountId, boolean lecturer) {
+        return list(
+                APPOINTMENT_DETAILS + (lecturer ? " WHERE p.lecturer_id=?" : " WHERE p.student_id=?")
+                        + " ORDER BY p.start_time DESC LIMIT 100",
                 accountId);
+    }
+
+    public Map<String, Object> findAppointmentDetail(String appointmentId) {
+        return one(APPOINTMENT_DETAILS + " WHERE p.appointment_id=?", appointmentId);
     }
 
     public void saveAppointment(
