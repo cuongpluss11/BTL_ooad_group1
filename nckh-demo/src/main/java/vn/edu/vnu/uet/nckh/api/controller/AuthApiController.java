@@ -8,9 +8,9 @@ import org.springframework.http.*;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.web.bind.annotation.*;
-import vn.edu.vnu.uet.nckh.api.dto.Actions.Login;
 import vn.edu.vnu.uet.nckh.api.dto.AuthResultDTO;
 import vn.edu.vnu.uet.nckh.api.dto.AuthResultDTO.CsrfTokenDTO;
+import vn.edu.vnu.uet.nckh.api.dto.LoginRequestDTO;
 import vn.edu.vnu.uet.nckh.security.PrincipalAccount;
 import vn.edu.vnu.uet.nckh.security.SessionTokenStore;
 import vn.edu.vnu.uet.nckh.service.AuthenticationManager;
@@ -32,7 +32,7 @@ class AuthApiController {
     }
 
     @PostMapping("/login")
-    ResponseEntity<AuthResultDTO> login(@RequestBody Login credentials, HttpServletRequest request) {
+    ResponseEntity<AuthResultDTO> login(@RequestBody LoginRequestDTO credentials, HttpServletRequest request) {
         var outcome = auth.login(credentials.username(), credentials.password(), request.getRemoteAddr());
         require(
                 outcome != null,

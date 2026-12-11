@@ -3,6 +3,7 @@ package vn.edu.vnu.uet.nckh.api.controller;
 import java.io.IOException;
 import java.util.List;
 import org.springframework.core.io.Resource;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -12,6 +13,7 @@ import org.springframework.web.multipart.MultipartFile;
 import vn.edu.vnu.uet.nckh.api.dto.Actions.Identifier;
 import vn.edu.vnu.uet.nckh.api.dto.ProgressReportDTO;
 import vn.edu.vnu.uet.nckh.api.dto.ProgressReportDTO.StudentGroupDTO;
+import vn.edu.vnu.uet.nckh.api.dto.ReportContextDTO;
 import vn.edu.vnu.uet.nckh.security.PrincipalAccount;
 import vn.edu.vnu.uet.nckh.service.ReportTrackingManager;
 import vn.edu.vnu.uet.nckh.service.ReportTrackingManager.*;
@@ -47,16 +49,26 @@ class ProgressReportApiController {
                 .toList();
     }
 
+    @GetMapping("/topics/{topic}/context")
+    @PreAuthorize("hasRole('STUDENT')")
+    ReportContextDTO getSubmissionContext(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String topic) {
+        var context = reports.getSubmissionContext(actor.id(), topic);
+        return new ReportContextDTO(
+                context.reportDeadline(), context.submissionsOpen(), context.phaseNumber(), context.reportTypes());
+    }
+
     @PostMapping(path = "/topics/{topic}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @PreAuthorize("hasRole('STUDENT')")
-    Identifier submit(
+    ResponseEntity<Identifier> submit(
             @AuthenticationPrincipal PrincipalAccount actor,
             @PathVariable String topic,
             @RequestPart("data") ReportInput data,
             @RequestPart("file") MultipartFile file,
             @RequestHeader(value = "Idempotency-Key", required = false) String key)
             throws IOException {
-        return new Identifier(reports.submit(actor.id(), topic, data, HttpFiles.upload(file), key));
+        var receipt = reports.submit(actor.id(), topic, data, HttpFiles.upload(file), key);
+        return ResponseEntity.status(receipt.created() ? HttpStatus.CREATED : HttpStatus.OK)
+                .body(new Identifier(receipt.id()));
     }
 
     @PutMapping("/{id}/evaluation")

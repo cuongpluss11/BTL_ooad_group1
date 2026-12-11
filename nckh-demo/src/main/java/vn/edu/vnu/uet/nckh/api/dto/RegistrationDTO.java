@@ -21,11 +21,7 @@ public record RegistrationDTO(
         @JsonProperty("topic_code") String topicCode,
         String title,
         @JsonProperty("full_name") String fullName) {
-    public record ReceiptDTO(String registrationId, String status) {
-        public static ReceiptDTO from(Map<String, Object> row) {
-            return new ReceiptDTO(str(row, "registrationId"), str(row, "status"));
-        }
-    }
+    public record ReceiptDTO(String registrationId, String status) {}
 
     public static RegistrationDTO from(Map<String, Object> row) {
         return new RegistrationDTO(

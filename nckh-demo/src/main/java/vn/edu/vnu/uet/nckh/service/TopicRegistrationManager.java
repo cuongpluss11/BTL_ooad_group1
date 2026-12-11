@@ -55,8 +55,10 @@ public class TopicRegistrationManager {
         return new RegistrationEligibility(result.studyYear(), result.warnings(), null);
     }
 
+    public record RegistrationReceipt(String registrationId, RegistrationStatusEnum status, boolean created) {}
+
     @Transactional(isolation = Isolation.READ_COMMITTED)
-    public Map<String, Object> register(String student, String topicId, String rawKey, String explanation) {
+    public RegistrationReceipt register(String student, String topicId, String rawKey, String explanation) {
         String key = text(rawKey, 128, "Idempotency-Key");
         users.lock(student);
         var saved = db.findIdempotencyRecord(student, REGISTER_TOPIC, key);
@@ -65,7 +67,7 @@ public class TopicRegistrationManager {
                     topicId.equals(saved.get("target_resource_id")),
                     HttpStatus.CONFLICT,
                     "Khóa yêu cầu đã dùng cho đề tài khác.");
-            return Map.of("registrationId", str(saved, "response_id"), "status", RegistrationStatusEnum.PENDING.name());
+            return new RegistrationReceipt(str(saved, "response_id"), RegistrationStatusEnum.PENDING, false);
         }
         String blockedReason = registrationBlock(student, topicId);
         require(blockedReason == null, HttpStatus.CONFLICT, blockedReason);
@@ -105,7 +107,7 @@ public class TopicRegistrationManager {
                 "TopicRegistration",
                 registered,
                 Map.of("topicId", topicId, "exception", exception));
-        return Map.of("registrationId", registered, "status", RegistrationStatusEnum.PENDING.name());
+        return new RegistrationReceipt(registered, RegistrationStatusEnum.PENDING, true);
     }
 
     private String registrationBlock(String student, String topicId) {

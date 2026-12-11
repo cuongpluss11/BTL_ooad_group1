@@ -26,7 +26,7 @@ class TopicRegistrationApiController {
         this.registrations = registrations;
     }
 
-    record ApplicationInput(String exceptionReason) {}
+    record RegistrationRequestDTO(String exceptionReason) {}
 
     @GetMapping
     @PreAuthorize("hasRole('STUDENT')")
@@ -38,13 +38,15 @@ class TopicRegistrationApiController {
 
     @PostMapping("/topics/{topic}")
     @PreAuthorize("hasRole('STUDENT')")
-    ReceiptDTO register(
+    ResponseEntity<ReceiptDTO> register(
             @AuthenticationPrincipal PrincipalAccount actor,
             @PathVariable String topic,
             @RequestHeader("Idempotency-Key") String key,
-            @RequestBody(required = false) ApplicationInput input) {
-        return ReceiptDTO.from(
-                registrations.register(actor.id(), topic, key, input == null ? null : input.exceptionReason()));
+            @RequestBody(required = false) RegistrationRequestDTO input) {
+        var receipt = registrations.register(actor.id(), topic, key, input == null ? null : input.exceptionReason());
+        var status = receipt.created() ? HttpStatus.CREATED : HttpStatus.OK;
+        return ResponseEntity.status(status)
+                .body(new ReceiptDTO(receipt.registrationId(), receipt.status().name()));
     }
 
     @GetMapping("/topics/{topic}/eligibility")

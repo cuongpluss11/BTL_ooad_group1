@@ -9,8 +9,6 @@ public final class Actions {
 
     public record Reason(String reason) {}
 
-    public record Login(String username, String password) {}
-
     public record Roles(List<RoleCode> roles) {}
 
     public record ScheduleSlot(LocalDateTime startTime, LocalDateTime endTime) {}

@@ -440,6 +440,15 @@ Cỡ chữ khi đặt vừa trang 468x625pt:
 
 Kiểm chứng: bốn plugin biên dịch, xuất ảnh và lưu `.vpp`; đã xem các ảnh xuất ra. Chưa mở `.vpp` bằng giao diện Visual Paradigm. Đã thay 20 sơ đồ tuần tự trong tài liệu "Thiết kế ca sử dụng" trên Google Docs bằng ảnh ở commit `2a5fe4a`; đọc lại tài liệu thấy đủ 20 ảnh đúng nguồn và kích thước, tổng số ảnh không đổi (44). Chưa kiểm tra ngắt trang.
 
+### 4.25. 11/12/2026 UTC+7 — Đồng bộ hợp đồng API với thiết kế ca sử dụng 2.2
+
+- **UC 2.1.** `AuthApiController` nhận `LoginRequestDTO`. Dữ liệu nội bộ `LoginOutcome` được ánh xạ ra `AuthResultDTO`, còn token phiên đi qua cookie. JSON đầu vào vẫn gồm `username` và `password`.
+- **UC 2.4.** `TopicRegistrationManager` trả kết quả có kiểu để Controller phân biệt tạo mới (201) và phát lại cùng khóa (200). Giữ hợp đồng JSON `registrationId` và `status` của phiếu nhận và quy tắc 409 khi khóa đã dùng cho đề tài khác.
+- **UC 2.5.** Thêm GET ngữ cảnh nộp báo cáo vào `ProgressReportApiController`. `ReportSubmissionForm.js` dùng loại báo cáo và mốc do máy chủ trả về. POST multipart giữ trường `id`, trả 201 khi tạo phiên bản mới và 200 khi phát lại kết quả cùng khóa. Kiểm tra thành viên, quy tắc thời hạn, ghi phiên bản và quét tệp tiếp tục do máy chủ thực thi.
+- **UC 2.15.** `AdminShiftApiController` trả 202 kèm mã và trạng thái xếp hàng của tác vụ. Giữ trường `id` trong JSON và thêm `task_id`, `shift_id`, `status`, `retry_count`. Worker lấy tác vụ đã commit và gửi lại cùng payload và khóa khi cần retry. Xem tiến trình bằng endpoint danh sách tác vụ.
+- **Ảnh hưởng vận hành.** Các client kiểm tra đúng mã HTTP cần cập nhật kỳ vọng 201 cho lần tạo đơn/báo cáo và 202 cho yêu cầu đóng ca. Giữ đường dẫn POST và trường định danh cho client đang dùng. Không cần migration hoặc cấu hình mới.
+- **Kiểm chứng.** Maven trong Docker chạy 14 bài, gồm 3 bài hợp đồng Controller, với 0 lỗi và 0 bài bỏ qua. `scripts/check-demo.py` đạt DS-01 đến DS-10, các ca mở rộng và phục hồi B3 trên stack QA độc lập dùng profile mô phỏng ClamAV của repo. Kiểm tra cú pháp JavaScript và Python đều đạt. [Baseline Log 19 và hình thiết kế 2.2](19-USE-CASE-DESIGN-RUP-2.2-CHANGELOG.md) · [Điểm vào API trong hướng dẫn phân công](../doc/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md#51-hiện-thực-hóa-và-làm-gọn-mã-theo-từng-uc)
+
 ## 5. Cách cập nhật log khi sửa mã
 
 Mỗi đợt thay đổi mã hoặc cấu hình cần một mục mới trong phần 4, hoặc một dòng bổ sung vào mục đang thực hiện nếu cùng một thay đổi. Ghi ngày theo UTC+7, chức năng hoặc lỗi, tệp chính, ảnh hưởng đến bản build/dữ liệu và kết quả kiểm chứng thực tế. Khi có phụ thuộc, image, cổng hoặc migration mới, cập nhật thêm mục 2 hoặc 3. Có thể ghi mã commit khi đã tạo commit.

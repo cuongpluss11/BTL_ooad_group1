@@ -23,6 +23,8 @@ import vn.edu.vnu.uet.nckh.subsystem.interfaces.*;
 @Service
 public class ReportTrackingManager {
     private static final String SUBMIT_REPORT = "SUBMIT_REPORT";
+    private static final int REPORT_PHASE = 1;
+    private static final List<ReportTypeEnum> SUBMISSION_TYPES = List.of(ReportTypeEnum.PERIODIC, ReportTypeEnum.FINAL);
     private final ResearchTopicDB topics;
     private final UserDB users;
     private final AdminDB admin;
@@ -52,6 +54,22 @@ public class ReportTrackingManager {
 
     public record TrackingInput(BigDecimal score, String comment) {}
 
+    public record SubmissionContext(
+            LocalDateTime reportDeadline, boolean submissionsOpen, int phaseNumber, List<ReportTypeEnum> reportTypes) {}
+
+    public record SubmissionReceipt(String id, boolean created) {}
+
+    @Transactional(readOnly = true)
+    public SubmissionContext getSubmissionContext(String student, String topicId) {
+        require(topics.member(student, topicId), HttpStatus.FORBIDDEN, "Bạn không thuộc nhóm nghiên cứu này.");
+        var topic = topics.findWorkspaceTopic(topicId);
+        return new SubmissionContext(
+                time(topic, "report_deadline"),
+                submissionsOpen(topic, time(topic, "defense_date")),
+                REPORT_PHASE,
+                SUBMISSION_TYPES);
+    }
+
     public List<Map<String, Object>> myTopics(String student) {
         return topics.findStudentActiveTopics(student);
     }
@@ -71,7 +89,7 @@ public class ReportTrackingManager {
     }
 
     @Transactional
-    public String submit(
+    public SubmissionReceipt submit(
             String actor, String topicId, ReportInput dto, IFileSecurityAndStorageSystem.Upload upload, String rawKey) {
         String key = rawKey == null ? null : text(rawKey, 128, "Idempotency-Key");
         if (key != null) users.lock(actor);
@@ -84,16 +102,13 @@ public class ReportTrackingManager {
                         topicId.equals(saved.get("target_resource_id")),
                         HttpStatus.CONFLICT,
                         "Idempotency-Key đã dùng cho đề tài khác.");
-                return str(saved, "response_id");
+                return new SubmissionReceipt(str(saved, "response_id"), false);
             }
         }
         require(upload != null, HttpStatus.BAD_REQUEST, "Chọn tệp báo cáo.");
         require(
-                dto.reportType() != null
-                        && Set.of(ReportTypeEnum.PERIODIC.name(), ReportTypeEnum.FINAL.name())
-                                .contains(dto.reportType())
-                        && dto.phaseNumber() != null
-                        && dto.phaseNumber() == 1,
+                SUBMISSION_TYPES.stream().anyMatch(type -> type.name().equals(dto.reportType()))
+                        && Integer.valueOf(REPORT_PHASE).equals(dto.phaseNumber()),
                 HttpStatus.BAD_REQUEST,
                 "Đợt này sử dụng mốc 1 cho báo cáo định kỳ và báo cáo tổng kết.");
         var period = topics.findPeriodById(str(topic, "period_id"));
@@ -138,7 +153,7 @@ public class ReportTrackingManager {
                 "WEB",
                 "#tracking/" + report);
         audit.record(actor, "REPORT_SUBMITTED", "ProgressReport", report, Map.of("topicId", topicId, "timing", status));
-        return report;
+        return new SubmissionReceipt(report, true);
     }
 
     @Transactional

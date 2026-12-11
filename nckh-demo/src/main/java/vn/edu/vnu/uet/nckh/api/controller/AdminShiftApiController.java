@@ -1,6 +1,8 @@
 package vn.edu.vnu.uet.nckh.api.controller;
 
+import com.fasterxml.jackson.annotation.JsonUnwrapped;
 import java.util.List;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
@@ -50,9 +52,13 @@ class AdminShiftApiController {
         shifts.cancel(actor.id(), id, input.reason());
     }
 
+    record CloseShiftResponse(String id, @JsonUnwrapped SyncTaskStatusDTO task) {}
+
     @PostMapping("/shifts/{id}/close")
-    Identifier close(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String id) {
-        return new Identifier(shifts.close(actor.id(), id));
+    ResponseEntity<CloseShiftResponse> close(@AuthenticationPrincipal PrincipalAccount actor, @PathVariable String id) {
+        String taskId = shifts.close(actor.id(), id);
+        var queuedTask = new SyncTaskStatusDTO(taskId, id, "PENDING", 0, null, null);
+        return ResponseEntity.accepted().body(new CloseShiftResponse(taskId, queuedTask));
     }
 
     @GetMapping("/faculty-sync")

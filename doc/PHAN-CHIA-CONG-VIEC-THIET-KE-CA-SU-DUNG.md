@@ -246,6 +246,17 @@ Khi cần chỉnh sửa mã nguồn `nckh-demo` trong lúc đối chiếu ánh x
 3. **Đối chiếu lại sơ đồ sau khi sửa.** Nếu tên hàm trên hình và trong code khác nhau nhưng cùng hành vi, ghi cặp tên theo Mục 3.3. Nếu luồng nghiệp vụ thực sự đổi theo thiết kế đã thống nhất, cập nhật các cặp Sequence/VOPC, đoạn diễn giải và bảng hợp nhất bị ảnh hưởng. Ghi riêng thay đổi Demo/UX theo Mục 4.6.
 4. **Chạy kiểm thử và ghi nhật ký.** Chạy `mvn -B test`, kiểm tra cú pháp JS khi sửa giao diện và chạy `python scripts/check-demo.py --project nckh-qa` theo Mục 7.2. Đối với UC 2.4, chẳng hạn, kiểm tra cả đăng ký hợp lệ và gửi lại cùng `Idempotency-Key` để chắc chắn chỉ tạo một lượt đăng ký. Cập nhật [Baseline Log 17](../baseline-logs/17-DEMO-IMPLEMENTATION-CHANGELOG.md) trong cùng PR, ghi ngày UTC+7, nội dung thay đổi, tệp chính, ảnh hưởng vận hành và kết quả kiểm chứng.
 
+**Các hợp đồng API cần đối chiếu trước khi sửa**
+
+Repo dùng tiền tố `/api/v1`. Khi đường dẫn hoặc tên thao tác trên sơ đồ được viết gọn, dùng route và chữ ký dưới đây để tìm code. Kiểm tra các luồng phản hồi tương ứng trong `nckh-demo/scripts/check-demo.py`.
+
+| UC | Điểm vào trong demo | Phản hồi cần kiểm tra |
+| --- | --- | --- |
+| 2.1 | `POST /api/v1/auth/login` nhận `LoginRequestDTO`. | HTTP 200 với `AuthResultDTO` và cookie phiên qua `Set-Cookie`. Lỗi thông tin xác thực trả 401. |
+| 2.4 | `POST /api/v1/registrations/topics/{topic}` nhận `RegistrationRequestDTO` và `Idempotency-Key`. | HTTP 201 khi tạo và 200 khi gửi lại cùng khóa. `RegistrationDTO.ReceiptDTO` giữ `registrationId` và `status`. Khóa dùng lại cho đề tài khác trả 409. |
+| 2.5 | `GET /api/v1/reports/topics/{topic}/context` đọc ngữ cảnh. `POST /api/v1/reports/topics/{topic}` nhận multipart với phần `data` dạng JSON và phần `file` chứa tệp. | GET trả `ReportContextDTO` cho sinh viên thuộc đề tài. POST trả `{id}` với HTTP 201 khi nộp mới và 200 khi gửi lại cùng khóa. Đọc danh sách báo cáo để lấy `ProgressReportDTO`. |
+| 2.15 | `POST /api/v1/admin/shifts/{id}/close` chốt ca và ghi tác vụ đồng bộ. | HTTP 202 với `id`, `task_id` và trạng thái lúc xếp hàng. Tra trạng thái hiện tại tại `GET /api/v1/admin/faculty-sync`. Worker gửi sang Khoa sau commit. |
+
 ### 5.2. Commit, push nhánh và mở PR trên GitHub
 
 Tạo nhánh từ `main` mới nhất. Ví dụ dưới đây dùng UC 2.4. Nếu đã có nhánh đang làm, chuyển sang nhánh đó và tích hợp `origin/main` theo quy ước của nhóm trước khi mở PR.

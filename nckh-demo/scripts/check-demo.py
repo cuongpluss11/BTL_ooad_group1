@@ -172,7 +172,7 @@ def run(args):
     for name, teammate in teammates.items():
         assert teammate.login(name)["roles"] == ["STUDENT"]
         assert teammate.call("POST", "/profile/sync")["student_code"] == name
-    print("PASS DS-02: read-only academic sync and real ClamAV blocking", flush=True)
+    print("PASS DS-02: read-only academic sync and scanner blocking", flush=True)
 
     # DS-03
     proposal = {"periodId": "period-proposal", "title": "NCKH demo approval",
@@ -214,7 +214,7 @@ def run(args):
     assert not any(row["topic_id"] == "topic-slot" for row in registration_student.call("GET", "/registrations"))
     reason = "I want to explore optimization and can commit time to the prerequisites."
     submitted_key = uuid4().hex
-    exception = registration_student.call("POST", "/registrations/topics/topic-slot", {"exceptionReason": reason}, key=submitted_key)
+    exception = registration_student.call("POST", "/registrations/topics/topic-slot", {"exceptionReason": reason}, key=submitted_key, expected=201)
     assert registration_student.call("POST", "/registrations/topics/topic-slot", key=submitted_key) == exception
     submitted_id = exception["registrationId"]
     target_notification = next(row for row in gv.call("GET", "/notifications") if row.get("target_path") == f"#applicants/{submitted_id}")
@@ -245,11 +245,12 @@ def run(args):
         """)
     for student in (registration_student, sv2):
         key = submitted_key if student is registration_student else uuid4().hex
-        result = student.call("POST", "/registrations/topics/topic-slot", key=key)
+        expected = 200 if student is registration_student else 201
+        result = student.call("POST", "/registrations/topics/topic-slot", key=key, expected=expected)
         assert student.call("POST", "/registrations/topics/topic-slot", key=key) == result
         student.call("POST", "/registrations/topics/topic-other", key=key, expected=409)
-        student.call("POST", "/registrations/topics/topic-other", key=uuid4().hex)
-        student.call("POST", f"/registrations/topics/{proposed}", {"exceptionReason": reason}, key=uuid4().hex)
+        student.call("POST", "/registrations/topics/topic-other", key=uuid4().hex, expected=201)
+        student.call("POST", f"/registrations/topics/{proposed}", {"exceptionReason": reason}, key=uuid4().hex, expected=201)
         ids.append(result["registrationId"])
     gv2.call("POST", f"/registrations/{ids[0]}/approve", expected=403)
     with ThreadPoolExecutor(max_workers=20) as pool:
@@ -383,9 +384,15 @@ def run(args):
     print("PASS workspace: group materials and announcements, chat attachments, previews and SSE", flush=True)
 
     # UC 2.5, 2.9, 2.16 and 2.18
-    report_input = {"reportType": "PERIODIC", "phaseNumber": 1, "note": "Progress"}
-    report = sv.call("POST", "/reports/topics/topic-report", report_input, file=FILE)["id"]
-    sv.call("POST", "/reports/topics/topic-report", report_input, file=FILE)
+    report_path = "/reports/topics/topic-report"
+    context = sv.call("GET", report_path + "/context")
+    assert context["submissionsOpen"] and "PERIODIC" in context["reportTypes"]
+    gv2.call("GET", report_path + "/context", expected=403)
+    report_input = {"reportType": "PERIODIC", "phaseNumber": context["phaseNumber"], "note": "Progress"}
+    report_key = uuid4().hex
+    report = sv.call("POST", report_path, report_input, file=FILE, key=report_key, expected=201)["id"]
+    assert sv.call("POST", report_path, report_input, file=FILE, key=report_key)["id"] == report
+    sv.call("POST", report_path, report_input, file=FILE, expected=201)
     versions = {r["version_no"] for r in sv.call("GET", "/reports") if r["topic_id"] == "topic-report"}
     assert versions == {1, 2}
     gv2.call("PUT", f"/reports/{report}/evaluation", {"score": 9, "comment": "test"}, expected=403)
@@ -470,7 +477,9 @@ def run(args):
 
     before = public_shifts()["shift-demo"]
     assert before["status"] == "OPEN" and datetime.fromisoformat(before["close_time"]) > datetime.now(VIETNAM).replace(tzinfo=None)
-    admin.call("POST", "/admin/shifts/shift-demo/close")
+    queued = admin.call("POST", "/admin/shifts/shift-demo/close", expected=202)
+    assert queued["id"] == queued["task_id"] and queued["shift_id"] == "shift-demo"
+    assert queued["status"] == "PENDING" and queued["retry_count"] == 0
     after = public_shifts()["shift-demo"]
     assert after["status"] == "CLOSED" and after["close_time"] == before["close_time"]
     assert not anonymous.call("GET", "/topics/topic-other")["is_registration_open"]
