@@ -112,10 +112,8 @@ public class ReportTrackingManager {
                 HttpStatus.BAD_REQUEST,
                 "Đợt này sử dụng mốc 1 cho báo cáo định kỳ và báo cáo tổng kết.");
         var period = topics.findPeriodById(str(topic, "period_id"));
-        require(
-                submissionsOpen(topic, time(period, "defense_date")),
-                HttpStatus.CONFLICT,
-                "Đề tài hiện không nhận báo cáo.");
+        LocalDateTime defenseDate = time(period, "defense_date");
+        require(submissionsOpen(topic, defenseDate), HttpStatus.CONFLICT, "Đề tài hiện không nhận báo cáo.");
         var prior = topics.findLatestReportForUpdate(topicId, dto.reportType(), dto.phaseNumber());
         boolean replacePlaceholder =
                 prior != null && ReportStatusEnum.NOT_SUBMITTED.name().equals(prior.get("submission_status"));
@@ -124,6 +122,7 @@ public class ReportTrackingManager {
         String file =
                 files.store(actor, "REPORT", report, IFileSecurityAndStorageSystem.Purpose.PROGRESS_REPORT, upload);
         LocalDateTime submitted = LocalDateTime.now(clock);
+        require(submitted.isBefore(defenseDate), HttpStatus.CONFLICT, "Đề tài hiện không nhận báo cáo.");
         String status = (submitted.isAfter(time(period, "report_deadline"))
                         ? ReportStatusEnum.LATE
                         : ReportStatusEnum.ON_TIME)

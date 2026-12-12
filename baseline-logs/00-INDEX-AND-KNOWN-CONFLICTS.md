@@ -27,6 +27,7 @@
 | **[18-DISTRIBUTION-MECHANISM-2.4.8-CHANGELOG.md](18-DISTRIBUTION-MECHANISM-2.4.8-CHANGELOG.md)** | Bổ sung Mục `2.4.8 Phân tán` (`Hình 2.4.8a`–`2.4.8b`) & thư mục Drive `1FYboIdk5cLlI9NQZeKcqD7sq0F3119Cn` | Tra cứu cơ chế Phân tán mức mẫu thiết kế (`<<role>>`) bổ sung theo chuẩn IBM/RUP (`Eg_08` + `Eg_10`), bảng Pattern Binding 5 vai trò mới và liên kết tệp PNG/PUML/Doc trên Drive |
 | **[19-USE-CASE-DESIGN-RUP-2.2-CHANGELOG.md](19-USE-CASE-DESIGN-RUP-2.2-CHANGELOG.md)** | Bản Word RUP 2.2 và bộ XML hiện hành | Tra 93 cặp Sequence/VOPC, quy ước số lời gọi, ánh xạ phân tích–thiết kế, kiểm tra phân tán của 19 UC và hướng dẫn bàn giao. |
 | **[20-SUBSYSTEM-DESIGN-RUP-2.0-CHANGELOG.md](20-SUBSYSTEM-DESIGN-RUP-2.0-CHANGELOG.md)** | Bản Word SSD v2.0 và 07 XML hiện hành (`38 sơ đồ`) | Tra rà soát và chuẩn hóa 06 hệ thống con theo UCD RUP v2.2, Lecture 12, quy chuẩn VP 16.1, đối chiếu `nckh-demo` và mã SHA-256 trên Drive. |
+| **[21-CLASS-DESIGN-RUP-1.1-CHANGELOG.md](21-CLASS-DESIGN-RUP-1.1-CHANGELOG.md)** | Bản Word Thiết kế lớp 1.1, `cd.xml` và `sm.xml` | Tra thay đổi của 16 sơ đồ Visual Paradigm, ánh xạ lớp sang demo và kiểm chứng UC 2.5. |
 
 ### Xác nhận độ phủ kiểm kê nguồn PDF
 - `Report _ Assignment 1\Glossary.pdf`: 9 trang, 2 ảnh bìa → Đọc **100%**.
