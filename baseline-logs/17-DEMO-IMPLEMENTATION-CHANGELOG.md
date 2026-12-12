@@ -484,6 +484,13 @@ Các truy vấn lấy bản ghi phản hồi dùng khóa định danh và chạy
 - **Kiểm chứng.** Maven đạt 16 bài với 0 lỗi. AcademicProfileMapperTest kiểm tra dữ liệu hợp lệ và trường học vụ rỗng. scripts/check-demo.py đạt 19 kịch bản, gồm DS-01–DS-10 và phục hồi B3, trên MySQL, WireMock, Mailpit và cấu hình ClamAV mô phỏng. DS-02 đối chiếu thêm phản hồi nguồn 404, 503 và phản hồi 200 có dữ liệu không hợp lệ.
 - **Bàn giao.** [Bản phân công hệ thống con](../doc/PHAN-CHIA-CONG-VIEC-THIET-KE-HE-THONG-CON.md) · [Nhật ký Word và XML](20-SUBSYSTEM-DESIGN-RUP-2.0-CHANGELOG.md)
 
+### 4.28. 12/12/2026 (UTC+7) — Kiểm tra mốc đóng nhận báo cáo sau khi quét tệp
+
+- UC 2.5 đã kiểm tra giờ bảo vệ trước khi quét tệp. Nếu quá trình quét đi qua mốc này, ứng dụng vẫn có thể ghi báo cáo với thời điểm sau giờ đóng nhận.
+- `ReportTrackingManager.submit` dùng cùng một thời điểm máy chủ sau khi quét để kiểm tra giờ đóng nhận và xác định `ON_TIME` hoặc `LATE`. Từ giờ bảo vệ, yêu cầu mới nhận HTTP 409, giao dịch được rollback và cơ chế lưu tệp dọn dữ liệu đã ghi trong giao dịch. Yêu cầu phát lại hợp lệ theo `Idempotency-Key` vẫn trả biên nhận hiện có.
+- Tệp chính `nckh-demo/src/main/java/vn/edu/vnu/uet/nckh/service/ReportTrackingManager.java`. Kiểm thử `ReportTrackingManagerTest` mô phỏng lượt quét hoàn tất đúng giờ bảo vệ, xác nhận HTTP 409 và không gửi thông báo hay ghi nhật ký nộp thành công. Maven chạy 17 kiểm thử, 0 lỗi.
+- [Đối chiếu thiết kế lớp và kiểm chứng XML](21-CLASS-DESIGN-RUP-1.1-CHANGELOG.md).
+
 ## 5. Cách cập nhật log khi sửa mã
 
 Mỗi đợt thay đổi mã hoặc cấu hình cần một mục mới trong phần 4, hoặc một dòng bổ sung vào mục đang thực hiện nếu cùng một thay đổi. Ghi ngày theo UTC+7, chức năng hoặc lỗi, tệp chính, ảnh hưởng đến bản build/dữ liệu và kết quả kiểm chứng thực tế. Khi có phụ thuộc, image, cổng hoặc migration mới, cập nhật thêm mục 2 hoặc 3. Có thể ghi mã commit khi đã tạo commit.
