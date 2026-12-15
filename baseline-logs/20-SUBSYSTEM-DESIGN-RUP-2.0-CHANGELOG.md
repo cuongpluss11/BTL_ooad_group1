@@ -58,3 +58,25 @@ Ghi nhận ngày **11/12/2026 (UTC+7)** cho 06 hệ thống con của Assignment
 | `2.4.xml` | `14m46VauM-zWDB6SB_-CyOccj9VdRYh4f` | `472cf1b90cc6eec2f5051dd805197d628a41bb2f8416946b63b1fe7c18fccb10` |
 | `2.5.xml` | `1yX7bM87LyiRKeeEdkY-GDveeTZc5el4T` | `5ba99add02daf3a673e1d199347309c2a00a28016060d6a1465bcda80b2527df` |
 | `2.6.xml` | `1RLDHSPGh33NAINn9LPilwgbdi4A3hGZJ` | `bd1f644037432d1db13076ad88c0780a1b596d9763d06c49fd08e9524af4524a` |
+
+## 5. Kiểm chứng và chuẩn hóa Phương án A v2.2 ngày 15/12/2026 (UTC+7)
+
+- Kiểm chứng bản mẫu v2.1 theo lý thuyết RUP Lecture 12 (`slide_12_SubsystemDesign`, `Eg_12_SSDesignSolutionRpt`), bộ Thiết kế Kiến trúc (`DE`, `DM`, `RT`, `DA` và 50 XML), bộ Thiết kế Chi tiết (UCD RUP v2.2 21 XML, `cd.xml`/`sm.xml`, `erd.xml`) và mã nguồn `nckh-demo` tại commit `dc00116`.
+- Chốt và áp dụng đồng bộ **Phương án A** trên bản Word và 07 tệp XML Visual Paradigm (`1.1.xml`, `2.1.xml`–`2.6.xml`): thống nhất chữ ký mức logic (Entity Domain) cho 19 thao tác trên 06 giao diện `I*System` khớp Thiết kế Kiến trúc và UCD v2.2 (giữ nguyên hai bổ sung đã chốt là `IAuditLogSystem.recordRejectedLog` và `INotificationSystem.closeAccount`).
+- Chuẩn hóa đóng gói và cấu trúc XML theo Lecture 12 Slide 28: chuyển cả 06 lớp `<<subsystem proxy>>` và 25 lớp nội bộ sang tầm nhìn gói (`package` `~`), loại bỏ thẻ `<visibility>` trùng lặp trên 106 thao tác để chỉ giữ `+` cho thao tác hiện thực giao diện trên proxy, bổ sung thao tác của lớp cộng tác (`DBManager`, `InteractionDB`, `ResearchTopicDB`, `SessionTokenStore`, `SecurityContext`), đồng bộ số tham số và kiểu trả về giữa Sequence và Class Diagram (gồm `recordRejectedLog` ở nhánh lỗi `Hình 2.2.3`, mũi tên trả về `true`/`false` ở `Hình 2.3.3` và `savedLog : AuditLog` ở `Hình 2.6.1`), cập nhật đầy đủ thuộc tính `AttachmentMetadata` (13 trường), `OutboxEvent` (9 trường) và `ScheduledJob.scheduleVersion : long` khớp `cd.xml`.
+- Xử lý lỗi kết xuất hình ảnh: hợp nhất các lớp trùng tên trong `SequenceParticipants` (loại bỏ hậu tố số rác như `NotificationSystem3`, `ScheduledJobRepository7`, `IAuditLogSystem2`), chuẩn hóa mã hóa thực thể HTML cho 66 `TextBox` khắc phục vỡ dấu tiếng Việt `?`, sửa màu đường sống `Hình 2.4.1`, hiển thị nhãn sở hữu gói `(from <Package>)` trên 06 Class Diagram và nắn lại kích thước hộp lớp cùng đường nối trực giao trên 38 ảnh PNG độ phân giải 2x.
+- Cập nhật trực tiếp bản mẫu Word (trang bìa v2.2, Lịch sử sửa đổi, 42 đoạn văn bản Mục 1–3, Bảng 3.1, Bảng 3.2, Bảng 3.3 đối chiếu trung thực mã nguồn `nckh-demo` commit `dc00116`, nhúng 38 ảnh 2x đúng tỷ lệ) và tải đè tại liên kết gốc trên Drive. Kiểm tra tự động đạt 0 lỗi trùng visibility, 0 lớp nội bộ công khai, 0 trùng lặp `SequenceParticipants`, 19/19 chữ ký Mục 2 và Bảng 3.1 khớp Phương án A, và 8/8 mã SHA-256 khớp sau khi tải ngược từ Drive.
+
+### Mã băm SHA-256 bản v2.2 đã xác minh trên Drive
+
+| Tệp | Drive ID | SHA-256 |
+| :--- | :--- | :--- |
+| Bản mẫu Word (nội dung v2.2) | `1OO_DM6gmj1DHjZp98pbeb_OWEJDiAA_z` | `f83ce34db53da4649579d2a4c70868d5f8017bae2323d3fe1ba80fc2937d8fd6` |
+| `1.1.xml` | `1erBe_x9h7MPYo1QjOWJRNM2qgFhlS8Mq` | `8c4ffab9df87b6dc449944305f5be230ef36d780c3fe059f49defc4b31cb813e` |
+| `2.1.xml` | `1Ily2W1XHZ7Tb7IjEzgl2nBeXgNeP62Fu` | `8c5b5ed345b82c2bf0589df71c14b250f7a81853eb4853f0ac8204012f3c7301` |
+| `2.2.xml` | `1GmkA4fs7TSMpk5VPrpm_aX_5hKZ2cu2W` | `ed5638462772a09946ff97c83fa39d080be3ef9098f6602a938786ce99b8a0c1` |
+| `2.3.xml` | `1W0khkUF4byvZiylbq2xfpOUVcEkuZfW2` | `bb2d209e3f44e22f0bbbedefbbf24797f8342f8d2c3ce298767d00f3a97f5ad3` |
+| `2.4.xml` | `14m46VauM-zWDB6SB_-CyOccj9VdRYh4f` | `80e276142068a5d7be7108d6c331fb47b2c5ec4c81c5a5901eb96856874cd6dd` |
+| `2.5.xml` | `1yX7bM87LyiRKeeEdkY-GDveeTZc5el4T` | `dbc295b5fc250e67acdd4d1e691e042bb1e76b69acb6911805663262c1fbd8e2` |
+| `2.6.xml` | `1RLDHSPGh33NAINn9LPilwgbdi4A3hGZJ` | `ea2cc40761c09f5670e01ba7665a2a6f7ba2866fffee5b712f69cec50ecacd7d` |
+
