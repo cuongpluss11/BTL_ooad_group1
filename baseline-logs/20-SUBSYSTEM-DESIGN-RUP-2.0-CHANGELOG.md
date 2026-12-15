@@ -80,3 +80,42 @@ Ghi nhận ngày **11/12/2026 (UTC+7)** cho 06 hệ thống con của Assignment
 | `2.5.xml` | `1yX7bM87LyiRKeeEdkY-GDveeTZc5el4T` | `dbc295b5fc250e67acdd4d1e691e042bb1e76b69acb6911805663262c1fbd8e2` |
 | `2.6.xml` | `1RLDHSPGh33NAINn9LPilwgbdi4A3hGZJ` | `ea2cc40761c09f5670e01ba7665a2a6f7ba2866fffee5b712f69cec50ecacd7d` |
 
+## 6. Đối chiếu 38 sơ đồ với Java và xuất lại hình ngày 15/12/2026 (UTC+7)
+
+**Kết luận.** Bản mẫu đáp ứng yêu cầu [mỗi thao tác có một sơ đồ tuần tự](https://docs.google.com/document/d/1kdHeuonYny029thFJu8fKOu0rUcKLQu6dsEsvYsL9rw/edit) trong phạm vi 19 thao tác đã chọn. Bảng 3.1 khớp 19/19 chữ ký trên giao diện và proxy trong XML. Java có đủ 19 tên phương thức, trong đó **8 phương thức khác kiểu trả về**. Khi bảo vệ, dùng Mục 2 để giải thích thiết kế logic và Bảng 3.3 để giải thích demo. Cần giới hạn nhận định “Đạt 100%” ở Bảng 3.2 theo đúng tiêu chí kiểm tra.
+
+- [PDF tra cứu từng hình và dòng Java](https://drive.google.com/file/d/1NSMmPqNl7VIte1z92ifN-eOje8TmZrQ4/view?usp=drivesdk) có mục lục liên kết, chữ ký hai bên và ghi chú cho từng hình.
+- [Gói hình, XML và bảng đối chiếu CSV](https://drive.google.com/file/d/1eXlciJfenFtL_4SyTwvjROntETUa7fkp/view?usp=drivesdk) chứa 38 PNG dàn lại để chèn báo cáo, 38 ảnh xuất từ VP CE 18.1 để đối chứng và 7 XML có thể nhập lại. Hình 1.1 được trình bày thành ma trận. Sáu hình lớp tách bảng quan hệ khỏi hộp lớp để tránh đường nối che chữ. Một số ảnh gốc do VP xuất vẫn có nhãn bị rút gọn hoặc đường nối chồng chữ.
+- Mốc đối chiếu là [`d010565`](https://github.com/cuongpluss11/BTL_ooad_group1/commit/d01056509394d8ac2bcff883d3d3c727b7730b9a). Thư mục `nckh-demo` không đổi so với `dc00116`. Đợt này chỉ cập nhật tài liệu. Không sửa mã, cấu hình hay phụ thuộc của demo.
+
+### 6.1. Những điểm cần làm rõ trong Word
+
+| Hình | Đối chiếu với mã thực thi |
+| --- | --- |
+| 2.1.1 | [Học vụ](../nckh-demo/src/main/java/vn/edu/vnu/uet/nckh/subsystem/interfaces/IUniversityDBSystem.java#L5) trả `AcademicProfile` thay cho `StudentProfile`. |
+| 2.2.1–2.2.4 | [Đồng bộ Khoa](../nckh-demo/src/main/java/vn/edu/vnu/uet/nckh/subsystem/faculty/FacultyManagementSystem.java#L23) nhận mã ca, phiên bản và danh sách dữ liệu đã duyệt. [Thử lại](../nckh-demo/src/main/java/vn/edu/vnu/uet/nckh/persistence/AdminDB.java#L149) đặt `next_retry_at=NULL`. [Worker](../nckh-demo/src/main/java/vn/edu/vnu/uet/nckh/subsystem/faculty/FacultySyncWorker.java#L26) thu hồi tác vụ hết hạn ở đầu mỗi lượt. |
+| 2.3.1–2.3.3, 2.3.7 | [Gửi đơn và gửi hàng loạt](../nckh-demo/src/main/java/vn/edu/vnu/uet/nckh/subsystem/interfaces/INotificationSystem.java#L9) trả `String` thay cho `void`. Thu hồi trả `void` thay cho `boolean`. [Outbox](../nckh-demo/src/main/java/vn/edu/vnu/uet/nckh/subsystem/notification/NotificationWorker.java#L42) phục hồi theo kênh ở mỗi lượt phát. |
+| 2.4.1–2.4.3 | [Tải lên và tải xuống](../nckh-demo/src/main/java/vn/edu/vnu/uet/nckh/subsystem/filesecurity/FileSecurityAndStorageSystem.java#L42) trả `String` và `Download` thay cho `AttachmentMetadata` và `FileData`. [Đối soát](../nckh-demo/src/main/java/vn/edu/vnu/uet/nckh/subsystem/filesecurity/AttachmentReconciliationService.java#L35) dọn tệp mồ côi trước khi kiểm tra checksum. |
+| 2.5.6–2.5.7 | Sửa câu “bù 100%” trong phần tổng quan. [Khi khởi động](../nckh-demo/src/main/java/vn/edu/vnu/uet/nckh/subsystem/scheduler/JobPollingScheduler.java#L16), handler gọi [AdminDB](../nckh-demo/src/main/java/vn/edu/vnu/uet/nckh/persistence/AdminDB.java#L310) để đưa các dòng `IN_PROGRESS` của ba bảng job, Outbox và Khoa về `PENDING`. Mỗi lượt lấy tối đa 30 job đến hạn. Lượt sau xử lý tiếp. Khi ca đã đổi phiên bản, [handler](../nckh-demo/src/main/java/vn/edu/vnu/uet/nckh/subsystem/scheduler/ScheduledJobHandler.java#L66) có thể bỏ qua nghiệp vụ nhưng vẫn ghi `COMPLETED`. |
+| 2.6.1–2.6.3 | [Ghi và tra cứu nhật ký](../nckh-demo/src/main/java/vn/edu/vnu/uet/nckh/subsystem/audit/AuditLogSystem.java#L50) trả `void` và `List<Map<String, Object>>` thay cho `AuditLog` và `List<AuditLog>`. Chỉ `ACCESS_DENIED` phát sự kiện trong `recordRejectedLog`. Quyền ADMIN được kiểm tra tại [controller](../nckh-demo/src/main/java/vn/edu/vnu/uet/nckh/api/controller/UserAccountApiController.java#L22). |
+
+**Cách đếm lớp.** Trong 76 ô lớp, đếm theo thuộc tính `visibility=package` của model được mỗi ô tham chiếu cho kết quả lần lượt 3, 7, 7, 6, 5 và 4, tổng cộng **32** gồm 6 proxy. Word nêu 6 proxy và 25 lớp nội bộ. Cần nêu rõ lớp được loại trừ nếu giữ số 31. Không thể kiểm chứng theo tên lớp Java một cách máy móc vì các vai trò như `OutboxRepository` và `ScheduledJobRepository` được gộp vào lớp lưu trữ.
+
+### 6.2. Sửa hình trên bản sao và kiểm chứng
+
+- **Hình 2.3.3** có phản hồi `true` trùng tọa độ với `existing`. Bản sao giãn đường đời và đặt `true` sau bước 1.4 ở nhánh hợp lệ.
+- **Hình 2.6.1** có hai phản hồi `savedLog` dùng chung ID `CRTN000000000140` và tọa độ của `cleanAuditLog`. Bản sao tách ID, cập nhật tham chiếu và đặt hai phản hồi sau `insertAuditLog`, từ AdminDB về proxy rồi về bên gọi. Đã nhập lại cả hai XML và kiểm tra ảnh xuất bằng VP CE 18.1. Tên và hai đầu gửi nhận của thông điệp giữ nguyên.
+- **Phạm vi kiểm tra** gồm 25 hình tuần tự (19 thao tác và 6 luồng nền), 6 hình lớp và 7 hình phụ thuộc. PDF có đủ nội dung 174 lời gọi, 116 phản hồi và 66 nhãn điều kiện dạng TextBox. Đã so khớp thuộc tính và thao tác lớp trong PDF với XML, kiểm tra toàn vẹn ZIP và đối chiếu SHA-256 của hai sản phẩm trên Drive.
+- **Kiểm thử Java** bằng `mvn -o -B test` trong `nckh-demo` đạt 17/17, không lỗi và không bỏ qua. Chưa chạy kiểm thử đầu cuối cho toàn bộ 25 luồng.
+
+### 6.3. Dấu vết phiên bản
+
+[Word trên Drive](https://docs.google.com/document/d/1OO_DM6gmj1DHjZp98pbeb_OWEJDiAA_z/edit) vẫn mang tên v2.1, bìa ghi v2.2. Hai bản Drive lúc 12:38 và 17:22 ngày 15/12 có cùng văn bản trích xuất, khác dung lượng. SHA-256 ở Mục 5 là mốc lịch sử. Cả [7 XML nguồn](https://drive.google.com/drive/folders/115Q-hwiTohQWVEFa8PCSqmT9ROk9AQAK) khớp Mục 5. Word và XML gốc được giữ nguyên.
+
+| Tệp | SHA-256 |
+| --- | --- |
+| Word lúc 17:22 (UTC+7) | `2c7e15fe4d22b75264bad7b7147054de872e21f077991ee929d22fbc599da18d` |
+| 2.3.xml trong ZIP | `be226fe790740353a11a998fe318454a0fbfec6a20651b322295f05519d4b7fb` |
+| 2.6.xml trong ZIP | `0b950c8f298bc76819fc69337b6a8657957a69e9ffee67ded6ef50b0ed4d2122` |
+| PDF | `3b0e31a4a8b477aca6778619b6a7dd0493f2d8f2f5a6950d661da5735b256ad8` |
+| ZIP | `55cf6555359db64d693d5ff432a6774c1b27c517fc666de8685fe725d98f686a` |
