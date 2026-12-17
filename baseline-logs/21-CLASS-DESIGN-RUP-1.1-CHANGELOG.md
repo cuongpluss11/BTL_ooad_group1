@@ -53,4 +53,31 @@ Ngày 12/12/2026 (UTC+7). Phạm vi gồm 8 biểu đồ lớp và 8 biểu đ�
 | --- | --- | --- | --- |
 | `Báo cáo kiểm chứng Thiết kế lớp v1.1 (Class Design).docx` | `1ApsgzNtq06-npBL1d7g_BqNBYeNqjJBR` | `f1093bcc7748cf95f8dd4e240aabc0d8409af1a2e30ebda86c1241c7a3a73568` | Bản cập nhật 17/12/2026 19:24 UTC+7 theo `verify-diagrams-against-xml.md` (bản trước: `dff58b84...`) |
 
+## Hoàn thiện Thiết kế lớp v1.2 (Word, `cd.xml`, `sm.xml`) ngày 17/12/2026 21:03 (UTC+7)
+
+- Cập nhật đồng bộ bản mẫu [Thiết kế lớp (Bản mẫu hoàn chỉnh - Class Design).docx](https://docs.google.com/document/d/1nMF9c9P6HuRT_wlqMry4BsGTxAyikTak/edit) lên **v1.2** cùng hai tệp nguồn Visual Paradigm (`cd.xml`, `sm.xml`) trong thư mục [diagrams-class-design-16-xml](https://drive.google.com/drive/folders/1J0ptdOpc14NGtA5R3HodsW1v2DDHaaC1) theo toàn bộ các mục khắc phục trong Báo cáo kiểm chứng v1.1.
+- **Thay đổi trên `cd.xml` (8 biểu đồ lớp, 91 lớp/Enum, 96 shape, 68 connector):**
+  - `X-01`: xóa sạch chuỗi rác `alerts Admin\n<= 1 min` trên cả 15 `Dependency` (`cd_01`, `cd_03`, `cd_04`, `cd_07`).
+  - `X-02`: loại bỏ toàn bộ thẻ `<visibility>` trùng lặp trên 114 thao tác và chốt `public` cho 3 thao tác của `AttachmentDB`.
+  - `X-03`: chuyển toàn bộ 13 tên vai trò từ `Association.name` sang `AssociationEnd.name`, thiết lập `navigable="true"` cho cả 17 liên kết miền/tái cấu trúc (`cd_01`–`cd_04`, `cd_08`) và đặt `multiplicity="1"` cho 15 liên kết tầng Application (`cd_06`).
+  - `X-04` & đồng bộ UCD v2.2 / SSD v2.3 / CSDL v1.1: bổ sung đủ 11 Enum còn thiếu (`cd_02` 6 Enum, `cd_05` 5 Enum) và giá trị `DeliveryStatusEnum.CANCELLED` (`cd_04`); bổ sung `Account.hasStudentProfile()`, `hasStaffProfile()`, `GradeAppeal.hasAppealCouncil()`, `ProgressReport.versionNo`, `CouncilAssignment.appealId`; đảo chiều và sửa bội số `GradeAppeal (1) --> (0..*) CouncilAssignment` (`ASSC000000000061`); thêm liên kết `SystemErrorReport (0..*) --> AttachmentMetadata (0..1)` (`cd_05`); đồng bộ chữ ký 11 Controllers theo UCD v2.2 và điền đầy đủ thao tác cho 11 Service Managers + 4 lớp Security (`cd_06`, 0 lớp rỗng); sửa `InteractionDB.existsConfirmedOverlap(studentId, lecturerId, startTime, endTime)` và bổ sung 10 thao tác quản lý 5 thực thể kỹ thuật trên `UserDB`, `ResearchTopicDB`, `InteractionDB`, `AdminDB` (`cd_07`); gắn `{overlapping}` cho cụm `Generalization` phần Analysis (`cd_08`).
+- **Thay đổi trên `sm.xml` (8 máy trạng thái, 76 chuyển tiếp, giữ quy chuẩn `Transition2@name` theo `visual-paradigm-xml-diagrams.md` Mục 7.3):**
+  - `sm_02`: chuẩn hóa `OPEN -> CLOSED` theo Phương án A (`exportApprovedTopicsAndGroups(shift, approvedTopics)`) kèm nhánh đóng thủ công, và bổ sung chuyển tiếp `UPCOMING -> CLOSED` khi bỏ lỡ lượt mở ca.
+  - `sm_04`: sửa chuỗi có dấu `"Đề tài đã đủ chỉ tiêu"` và mở rộng guard `[otherTopicApprovedInOpenPeriod]` khớp Flyway V14.
+  - `sm_07`: đồng bộ Phương án A SSD v2.3 (`scheduleAppointmentReminder(appointment)` và `cancelAppointmentReminder(appointment)`).
+  - `sm_08`: đổi `afterCommit: closeSSE()` sang `afterCommit: closeAccount(accountId)` (SSD v2.3) và đổi `executeSuccess() / HTTP 200` sang `executeSuccess() / markCompleted()`.
+- **Thay đổi trên Word v1.2:**
+  - Nâng trang bìa và Bảng 0.1 lên `v1.2 (17/12/2026)`; sửa toàn bộ `W-01`–`W-06` (khôi phục 8 dấu `*` bội số ở Mục 5.1 và Bảng 5.1; thống nhất `InteractionDB.existsConfirmedOverlap`; thống nhất 8 cơ chế thiết kế; cập nhật viện dẫn sang `Thiết kế hệ thống con 2.3`; sửa style `Caption1` thừa trước Bảng 2.1 và Bảng 6.2; đồng bộ tên hình Bảng P.1).
+  - Bổ sung **Bảng 3.3** đặc tả tiền/hậu điều kiện 5 phương thức cốt lõi của Mục 3.3–3.5 (`EvaluationRecord`, `GradeAppeal`, `Notification`, `AuditLog`, `UserSession`); cập nhật Bảng 3.2 và `NS-03`/`NS-05` khớp hành vi HTTP `409 Conflict` và che nhận xét điểm; mở rộng **Bảng 7.2** công bố minh bạch đầy đủ kiến trúc cài đặt và mở rộng V3–V15 của `nckh-demo` tại commit `b366c5b` (`21/21` kiểm thử, đã bổ sung `LoginAttemptPersistenceHelper`, trạng thái `SKIPPED`, hợp nhất `RoleCodeEnum`).
+- **Ảnh hưởng và kiểm chứng:** Không làm thay đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`. Kiểm chứng tự động đạt 100%: `cd.xml` (1.339 ID định nghĩa, 0 trùng lặp, 0 tham chiếu lỗi, 20/20 Enum, 0 lớp rỗng ở `cd_06`), `sm.xml` (322 ID định nghĩa, 0 trùng lặp, 0 tham chiếu lỗi, 76 chuyển tiếp, 1 cạnh khởi tạo/InitialPseudoState), Word v1.2 (giữ nguyên 18 tệp media, 13 bảng, 0 lỗi `W-01`–`W-06`). Các ảnh sơ đồ nhúng giữ nguyên vị trí để nhóm xuất lại thủ công từ Visual Paradigm bản cuối theo `verify-diagrams-against-xml.md`.
+
+### Phiên bản v1.2 đã xác minh trên Drive (17/12/2026 21:03 UTC+7)
+
+| Tệp | Drive ID | SHA-256 |
+| --- | --- | --- |
+| `Thiết kế lớp (Bản mẫu hoàn chỉnh - Class Design).docx` (v1.2) | `1nMF9c9P6HuRT_wlqMry4BsGTxAyikTak` | `2424773621742c5399cfd6cab9ecc92bd4befee2824f30244c3708940f5c8ef5` |
+| `cd.xml` (v1.2) | `1e4RLVDoHggoP0WWnrcNZS-zm7GtPN7us` | `0b5ade19ba8c3d35ecc5601c4e6d171240128a3d5e5e8b98a58d61a49b2cf66d` |
+| `sm.xml` (v1.2) | `1dgvRdwpAlK8lnCqs0SuTHzaE4atlhUAo` | `87a8ba5459c9cf6ad6257e26d33d3519616144d1c1603a242c3bdf805f717c4e` |
+
+
 
