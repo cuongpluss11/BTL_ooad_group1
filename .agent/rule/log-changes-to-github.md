@@ -14,3 +14,4 @@ description: Bắt buộc ghi nhận mọi thay đổi (mã nguồn, cấu hình
   - Tóm tắt cụ thể các thay đổi và danh sách tệp chính (kèm Drive ID và mã băm `SHA-256` nếu có tệp tải lên Google Drive).
   - Ảnh hưởng kỹ thuật/vận hành và kết quả kiểm chứng thực tế.
 - **Lưu vết lên GitHub:** Sau khi cập nhật log, bắt buộc `git commit` và `git push` lên GitHub (nếu nhánh `main` bị khóa bảo vệ thì đẩy nhánh mới và mở Pull Request) để toàn bộ lịch sử thay đổi được đồng bộ trên GitHub, không chỉ lưu cục bộ hoặc trên Google Drive.
+- **Mặc định tác giả commit Git:** Mọi commit tạo từ môi trường đám mây lên GitHub đều phải dùng tác giả `cuongpluss11 <24020052@vnu.edu.vn>` (`git config user.name "cuongpluss11"` và `git config user.email "24020052@vnu.edu.vn"`).

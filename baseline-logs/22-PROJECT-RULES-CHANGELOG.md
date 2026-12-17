@@ -38,3 +38,20 @@
 - **Kết quả kiểm chứng thực tế:**
   - Đã tải tệp lên Google Drive (`1L0ygzPzV1Bx1BVWNDl0EPhIKDFC3Sr-L`), khớp `SHA-256` giữa 3 bản cục bộ và kiểm chứng 0 mũi tên reply dạng phương thức trên 93/93 sơ đồ tuần tự UCD.
 
+## 18/12/2026 00:55 (UTC+7) — Đặt tác giả commit Git mặc định là `cuongpluss11 <24020052@vnu.edu.vn>`
+
+- **Tóm tắt thay đổi:**
+  - Cấu hình `git config --global` và `--local` trên cả hai kho (`BTL_ooad_group1`, `assignment-03-nckh`) với `user.name = cuongpluss11`, `user.email = 24020052@vnu.edu.vn`.
+  - Bổ sung quy định bắt buộc dùng tác giả commit `cuongpluss11 <24020052@vnu.edu.vn>` vào rule `log-changes-to-github.md` (`SHA-256`: `a384da80a052704bb734aecfd32b7232ca5d3e10244aece6a28df9147d5fc252`).
+- **Danh sách tệp chính:**
+  - Kho `cuongpluss11/BTL_ooad_group1`:
+    - [`.agents/rules/log-changes-to-github.md`](../.agents/rules/log-changes-to-github.md)
+    - [`.agent/rule/log-changes-to-github.md`](../.agent/rule/log-changes-to-github.md)
+    - [`baseline-logs/22-PROJECT-RULES-CHANGELOG.md`](./22-PROJECT-RULES-CHANGELOG.md)
+  - Kho `cuongpluss11/assignment-03-nckh`:
+    - `.agents/rules/log-changes-to-github.md`
+- **Ảnh hưởng kỹ thuật / vận hành:**
+  - Mọi commit từ môi trường đám mây lên GitHub về sau đều đứng tên `cuongpluss11 <24020052@vnu.edu.vn>`. Không làm thay đổi mã nguồn `nckh-demo`.
+- **Kết quả kiểm chứng thực tế:**
+  - Đã kiểm tra `git config --global --list` và push trực tiếp bằng tác giả `cuongpluss11 <24020052@vnu.edu.vn>` trên cả hai kho.
+
