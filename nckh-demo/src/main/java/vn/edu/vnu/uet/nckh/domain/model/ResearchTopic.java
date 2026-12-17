@@ -82,6 +82,16 @@ public final class ResearchTopic {
         this.version++;
     }
 
+    public void rejectWithReason(String reason) {
+        require(
+                status == TopicStatusEnum.PENDING_APPROVAL,
+                HttpStatus.CONFLICT,
+                "Chỉ từ chối được đề tài đang chờ phê duyệt.");
+        this.rejectionReason = text(reason, 1000, "Lý do từ chối", HttpStatus.UNPROCESSABLE_ENTITY);
+        this.status = TopicStatusEnum.REJECTED;
+        this.version++;
+    }
+
     public boolean incrementApprovedStudents() {
         if (status != TopicStatusEnum.APPROVED || currentApprovedStudents >= maxQuota) return false;
         currentApprovedStudents++;
@@ -99,6 +109,16 @@ public final class ResearchTopic {
             status = TopicStatusEnum.APPROVED;
         }
         version++;
+    }
+
+    public void finalizeDefenseScore(BigDecimal avgScore) {
+        require(
+                status == TopicStatusEnum.UNDER_EVALUATION || status == TopicStatusEnum.UNDER_APPEAL,
+                HttpStatus.CONFLICT,
+                "Đề tài chưa ở giai đoạn chốt điểm nghiệm thu hoặc phúc khảo.");
+        this.finalDefenseScore = score(avgScore);
+        this.status = TopicStatusEnum.EVALUATED;
+        this.version++;
     }
 
     public void updateSupervisedInfo(UpdateCommand input) {

@@ -11,4 +11,19 @@ public record StaffProfile(
         String expertiseArea,
         String facultyName,
         String termPeriod,
-        String adminLevel) {}
+        String adminLevel) {
+    public StaffProfile updateGeneralScheduleNote(String note) {
+        return new StaffProfile(
+                staffProfileId,
+                accountId,
+                lecturerCode,
+                academicTitle,
+                specialization,
+                Rules.optional(note, 10000),
+                councilRole,
+                expertiseArea,
+                facultyName,
+                termPeriod,
+                adminLevel);
+    }
+}

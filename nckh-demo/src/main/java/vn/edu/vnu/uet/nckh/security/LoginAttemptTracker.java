@@ -2,6 +2,8 @@ package vn.edu.vnu.uet.nckh.security;
 
 import java.time.LocalDateTime;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 import vn.edu.vnu.uet.nckh.domain.model.Account.LockoutPolicy;
 import vn.edu.vnu.uet.nckh.domain.model.Account.LoginFailures;
 import vn.edu.vnu.uet.nckh.persistence.AdminDB;
@@ -14,6 +16,7 @@ public class LoginAttemptTracker {
         this.admin = admin;
     }
 
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     public boolean unknownAttempt(String ip, LocalDateTime now, LockoutPolicy policy) {
         String key = "login_ip:" + SessionTokenStore.digest(ip);
         String[] parts = admin.lockLoginIpCounter(key).split("\\|");

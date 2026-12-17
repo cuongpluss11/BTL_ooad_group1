@@ -12,4 +12,9 @@ public record Notification(
         NotificationTypeEnum notificationType,
         LocalDateTime sentAt,
         boolean revoked,
-        LocalDateTime revokedAt) {}
+        LocalDateTime revokedAt) {
+    public Notification revoke(LocalDateTime now) {
+        if (revoked) return this;
+        return new Notification(notificationId, senderId, topicId, title, content, notificationType, sentAt, true, now);
+    }
+}

@@ -13,4 +13,12 @@ public record CouncilAssignment(
         String defenseRoomOrLink,
         LocalDateTime defenseTime,
         LocalDateTime assignedAt,
-        String appealId) {}
+        String appealId) {
+    public boolean isDefenseCouncil() {
+        return councilType == CouncilTypeEnum.DEFENSE;
+    }
+
+    public boolean isAppealCouncil() {
+        return councilType == CouncilTypeEnum.APPEAL;
+    }
+}

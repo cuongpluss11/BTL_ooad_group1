@@ -74,8 +74,8 @@ class ScheduledJobHandler {
                 String type = str(job, "job_type");
                 String targetId = str(job, "target_id");
                 long version = ((Number) job.get("schedule_version")).longValue();
-                tx.executeWithoutResult(status -> dispatch(type, targetId, version));
-                admin.updateJobStatus(jobId, "COMPLETED", null, null);
+                boolean executed = Boolean.TRUE.equals(tx.execute(status -> dispatch(type, targetId, version)));
+                admin.updateJobStatus(jobId, executed ? "COMPLETED" : "SKIPPED", null, null);
             } catch (RuntimeException error) {
                 LoggerFactory.getLogger(getClass()).warn("Không thể hoàn thành tác vụ {}", jobId, error);
                 admin.updateJobStatus(
@@ -84,23 +84,24 @@ class ScheduledJobHandler {
         }
     }
 
-    private void dispatch(String type, String targetId, long version) {
-        switch (type) {
+    private boolean dispatch(String type, String targetId, long version) {
+        return switch (type) {
             case "SHIFT_OPEN" -> handleShift(targetId, version, true);
             case "SHIFT_CLOSE" -> handleShift(targetId, version, false);
             case "PERIOD_REFRESH" -> refreshPeriod(targetId, version);
             case "REPORT_DEADLINE" -> {
-                refreshPeriod(targetId, version);
-                markOverdueReports(targetId, version);
+                boolean refreshed = refreshPeriod(targetId, version);
+                boolean marked = markOverdueReports(targetId, version);
+                yield refreshed || marked;
             }
             case "APPOINTMENT_REMINDER" -> remindAppointment(targetId, version);
             default -> throw new IllegalArgumentException("Loại tác vụ không hợp lệ: " + type);
-        }
+        };
     }
 
-    private void handleShift(String shiftId, long version, boolean opening) {
+    private boolean handleShift(String shiftId, long version, boolean opening) {
         var shift = topics.lockShift(shiftId);
-        if (version != ((Number) shift.get("schedule_version")).longValue()) return;
+        if (version != ((Number) shift.get("schedule_version")).longValue()) return false;
         String status = str(shift, "status");
         var now = LocalDateTime.now(clock);
         if (opening
@@ -116,7 +117,7 @@ class ScheduledJobHandler {
                     "WEB",
                     "#topics");
             audit.record(null, "SHIFT_OPENED", "RegistrationShift", shiftId, Map.of());
-            return;
+            return true;
         }
         if (!opening
                 && Set.of(ShiftStatusEnum.OPEN.name(), ShiftStatusEnum.UPCOMING.name())
@@ -162,14 +163,16 @@ class ScheduledJobHandler {
                     "RegistrationShift",
                     shiftId,
                     Map.of("syncTaskId", task, "groups", approved.size()));
+            return true;
         }
+        return false;
     }
 
-    private void refreshPeriod(String periodId, long version) {
+    private boolean refreshPeriod(String periodId, long version) {
         var period = topics.lockPeriod(periodId);
         if (version != ((Number) period.get("schedule_version")).longValue()
                 || Set.of(PeriodStatusEnum.DRAFT.name(), PeriodStatusEnum.SUMMARIZED.name())
-                        .contains(period.get("status"))) return;
+                        .contains(period.get("status"))) return false;
         var now = LocalDateTime.now(clock);
         String status;
         if (!now.isBefore(time(period, "result_publish_date"))) status = PeriodStatusEnum.RESULTS_PUBLISHED.name();
@@ -183,12 +186,13 @@ class ScheduledJobHandler {
             topics.updatePeriodStatus(periodId, status);
             audit.record(null, "PERIOD_PHASE_CHANGED", "ResearchPeriod", periodId, Map.of("status", status));
         }
+        return true;
     }
 
-    private void markOverdueReports(String periodId, long version) {
+    private boolean markOverdueReports(String periodId, long version) {
         var period = topics.lockPeriod(periodId);
         if (((Number) period.get("schedule_version")).longValue() != version
-                || LocalDateTime.now(clock).isBefore(time(period, "report_deadline"))) return;
+                || LocalDateTime.now(clock).isBefore(time(period, "report_deadline"))) return false;
         var groupIds = topics.findActiveTopicsInPeriod(periodId);
         for (String topicId : groupIds) {
             topics.lockTopic(topicId);
@@ -199,18 +203,20 @@ class ScheduledJobHandler {
                 topics.insertNotSubmittedReport(id(), topicId, members.getFirst(), type);
             }
         }
+        return true;
     }
 
-    private void remindAppointment(String appointmentId, long version) {
+    private boolean remindAppointment(String appointmentId, long version) {
         var row = interactions.findAppointmentByIdForUpdate(appointmentId);
         if (!AppointmentStatusEnum.CONFIRMED.name().equals(row.get("status"))
                 || flag(row, "is_reminder_sent")
                 || ((Number) row.get("schedule_version")).longValue() != version
-                || !LocalDateTime.now(clock).isBefore(time(row, "start_time"))) return;
+                || !LocalDateTime.now(clock).isBefore(time(row, "start_time"))) return false;
         interactions.markAppointmentReminderSent(appointmentId);
         String content = "Giờ hẹn " + time(row, "start_time").toString().replace('T', ' ');
         notify.sendLinked(null, List.of(str(row, "student_id")), "Lịch hẹn sắp bắt đầu", content, "BOTH", "#booking");
         notify.sendLinked(
                 null, List.of(str(row, "lecturer_id")), "Lịch hẹn sắp bắt đầu", content, "BOTH", "#appointments");
+        return true;
     }
 }

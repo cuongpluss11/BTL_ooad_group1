@@ -24,6 +24,14 @@ public record Account(
         }
     }
 
+    public boolean isActive() {
+        return status == AccountStatusEnum.ACTIVE;
+    }
+
+    public boolean isTemporarilyLocked(LocalDateTime now) {
+        return loginFailures.lockedAt(now);
+    }
+
     public boolean lockedAt(LocalDateTime now) {
         return status == AccountStatusEnum.LOCKED || loginFailures.lockedAt(now);
     }
@@ -35,6 +43,10 @@ public record Account(
                 fullName,
                 status,
                 loginFailures.recordFailure(now, maxAttempts, windowMinutes, lockoutMinutes));
+    }
+
+    public Account resetFailedAttempts() {
+        return new Account(id, username, fullName, status, new LoginFailures(0, null, null));
     }
 
     public Account lockByAdmin() {

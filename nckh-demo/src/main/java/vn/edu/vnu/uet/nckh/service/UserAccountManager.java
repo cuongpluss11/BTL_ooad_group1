@@ -12,7 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 import vn.edu.vnu.uet.nckh.domain.enums.AccountStatusEnum;
-import vn.edu.vnu.uet.nckh.domain.enums.RoleCode;
+import vn.edu.vnu.uet.nckh.domain.enums.RoleCodeEnum;
 import vn.edu.vnu.uet.nckh.persistence.UserDB;
 import vn.edu.vnu.uet.nckh.security.SessionTokenStore;
 import vn.edu.vnu.uet.nckh.subsystem.interfaces.AuditLogFilter;
@@ -42,13 +42,13 @@ public class UserAccountManager {
     }
 
     @Transactional
-    public Map<String, Object> roles(String actor, String account, List<RoleCode> roles) {
+    public Map<String, Object> roles(String actor, String account, List<RoleCodeEnum> roles) {
         require(
                 roles != null && !roles.isEmpty() && roles.stream().noneMatch(Objects::isNull),
                 HttpStatus.UNPROCESSABLE_ENTITY,
                 "Chọn ít nhất một vai trò.");
         var target = lockAdminMutation(actor, account);
-        if (!roles.contains(RoleCode.ADMIN)) protectLastAdmin(account, target);
+        if (!roles.contains(RoleCodeEnum.ADMIN)) protectLastAdmin(account, target);
         var roleCodes = roles.stream().map(Enum::name).distinct().toList();
         boolean changed = !Set.copyOf(users.roles(account)).equals(Set.copyOf(roleCodes));
         users.saveAccountAndRoles(account, actor, roleCodes);
@@ -56,8 +56,12 @@ public class UserAccountManager {
         audit.record(actor, "ACCOUNT_ROLES_UPDATED", "Account", account, Map.of("roles", roleCodes));
         if (changed) {
             notify.sendLinked(
-                    actor, List.of(account), "Vai trò tài khoản đã thay đổi",
-                    "Đăng nhập lại để sử dụng quyền hiện tại.", "WEB", "#notifications");
+                    actor,
+                    List.of(account),
+                    "Vai trò tài khoản đã thay đổi",
+                    "Đăng nhập lại để sử dụng quyền hiện tại.",
+                    "WEB",
+                    "#notifications");
         }
         return users.findAccountSummary(account);
     }

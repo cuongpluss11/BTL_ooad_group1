@@ -2,14 +2,14 @@ package vn.edu.vnu.uet.nckh.api.dto;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import vn.edu.vnu.uet.nckh.domain.enums.RoleCode;
+import vn.edu.vnu.uet.nckh.domain.enums.RoleCodeEnum;
 
 public final class Actions {
     private Actions() {}
 
     public record Reason(String reason) {}
 
-    public record Roles(List<RoleCode> roles) {}
+    public record Roles(List<RoleCodeEnum> roles) {}
 
     public record ScheduleSlot(LocalDateTime startTime, LocalDateTime endTime) {}
 

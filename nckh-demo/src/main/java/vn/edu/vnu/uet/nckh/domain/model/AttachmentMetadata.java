@@ -18,4 +18,25 @@ public record AttachmentMetadata(
         String sha256Checksum,
         ScanStatusEnum scanStatus,
         StorageStatusEnum storageStatus,
-        LocalDateTime uploadedAt) {}
+        LocalDateTime uploadedAt) {
+    public AttachmentMetadata markUnavailable() {
+        return new AttachmentMetadata(
+                fileId,
+                ownerAccountId,
+                linkedEntityType,
+                linkedEntityId,
+                attachmentType,
+                originalFileName,
+                storageKey,
+                sizeBytes,
+                contentType,
+                sha256Checksum,
+                scanStatus,
+                StorageStatusEnum.UNAVAILABLE,
+                uploadedAt);
+    }
+
+    public boolean isDownloadable() {
+        return scanStatus == ScanStatusEnum.CLEAN && storageStatus == StorageStatusEnum.AVAILABLE;
+    }
+}

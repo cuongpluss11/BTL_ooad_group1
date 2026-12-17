@@ -85,10 +85,18 @@ public class EvaluationRecord {
         return finalized;
     }
 
-    public void evaluate(BigDecimal score, String comment, LocalDateTime now) {
-        this.score = score;
-        this.comment = comment;
+    public void updateScore(BigDecimal score, String comment, LocalDateTime now) {
+        this.score = Rules.score(score);
+        this.comment = Rules.optional(comment, 5000);
         this.evaluatedAt = now;
+    }
+
+    public void finalizeRecord() {
         this.finalized = true;
+    }
+
+    public void evaluate(BigDecimal score, String comment, LocalDateTime now) {
+        updateScore(score, comment, now);
+        finalizeRecord();
     }
 }

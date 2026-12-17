@@ -7,11 +7,13 @@ import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
 import vn.edu.vnu.uet.nckh.domain.model.Account.LockoutPolicy;
 import vn.edu.vnu.uet.nckh.domain.model.Account.LoginFailures;
 import vn.edu.vnu.uet.nckh.persistence.AdminDB;
 import vn.edu.vnu.uet.nckh.persistence.UserDB;
+import vn.edu.vnu.uet.nckh.security.LoginAttemptPersistenceHelper;
 import vn.edu.vnu.uet.nckh.security.LoginAttemptTracker;
 import vn.edu.vnu.uet.nckh.security.PrincipalAccount;
 import vn.edu.vnu.uet.nckh.security.SessionTokenStore;
@@ -24,45 +26,51 @@ public class AuthenticationManager {
     private final AdminDB admin;
     private final SessionTokenStore sessions;
     private final LoginAttemptTracker tracker;
+    private final LoginAttemptPersistenceHelper loginAttempts;
     private final AuthenticationProvider provider;
     private final IAuditLogSystem audit;
     private final INotificationSystem notify;
     private final Clock clock;
+    private final TransactionTemplate tx;
 
     AuthenticationManager(
             UserDB db,
             AdminDB admin,
             SessionTokenStore sessions,
             LoginAttemptTracker tracker,
+            LoginAttemptPersistenceHelper loginAttempts,
             AuthenticationProvider provider,
             IAuditLogSystem audit,
             INotificationSystem notify,
-            Clock clock) {
+            Clock clock,
+            PlatformTransactionManager transactionManager) {
         this.db = db;
         this.admin = admin;
         this.sessions = sessions;
         this.tracker = tracker;
+        this.loginAttempts = loginAttempts;
         this.provider = provider;
         this.audit = audit;
         this.notify = notify;
         this.clock = clock;
+        this.tx = new TransactionTemplate(transactionManager);
     }
 
     public record LoginOutcome(String token, String id, String username, String name, java.util.List<String> roles) {}
 
-    @Transactional
     public LoginOutcome login(String username, String password, String ip) {
         if (username == null
                 || username.isBlank()
                 || username.length() > 64
                 || password == null
                 || password.getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 72) return null;
-        var account = db.findAccountForLogin(username.strip());
+        String normalized = username.strip();
+        var account = db.findAccountForLogin(normalized);
         var now = LocalDateTime.now(clock);
         boolean passwordMatches;
         try {
             passwordMatches = provider.authenticate(
-                            UsernamePasswordAuthenticationToken.unauthenticated(username.strip(), password))
+                            UsernamePasswordAuthenticationToken.unauthenticated(normalized, password))
                     .isAuthenticated();
         } catch (AuthenticationException refused) {
             passwordMatches = false;
@@ -81,18 +89,33 @@ public class AuthenticationManager {
         }
         if (!passwordMatches) {
             var policy = admin.loginPolicy();
-            var failed = account.recordFailedLogin(
-                            now, policy.maxAttempts(), policy.windowMinutes(), policy.lockoutMinutes())
-                    .loginFailures();
-            db.saveLoginAttemptState(id, failed);
-            audit.rejected(id, ip, "LOGIN_FAILED", "Account", id, Map.of("attempts", failed.count()));
-            if (failed.lockedUntil() != null) alert(ip, policy);
+            var outcome = loginAttempts.recordFailedLogin(normalized, now, policy);
+            if (outcome != null) {
+                audit.rejected(
+                        outcome.accountId(),
+                        ip,
+                        "LOGIN_FAILED",
+                        "Account",
+                        outcome.accountId(),
+                        Map.of("attempts", outcome.failures().count()));
+                if (outcome.justLocked()) alert(ip, policy);
+            }
             return null;
         }
-        db.saveLoginAttemptState(id, new LoginFailures(0, null, null));
-        String token = sessions.create(id);
-        audit.record(id, "LOGIN_SUCCEEDED", "Account", id, Map.of());
-        return new LoginOutcome(token, id, account.username(), account.fullName(), db.roles(id));
+        LoginOutcome result = tx.execute(status -> {
+            var lockedAccount = db.findAccountForLogin(normalized);
+            if (lockedAccount == null || lockedAccount.lockedAt(now)) return null;
+            String accountId = lockedAccount.id();
+            db.saveLoginAttemptState(accountId, new LoginFailures(0, null, null));
+            String token = sessions.create(accountId);
+            audit.record(accountId, "LOGIN_SUCCEEDED", "Account", accountId, Map.of());
+            return new LoginOutcome(
+                    token, accountId, lockedAccount.username(), lockedAccount.fullName(), db.roles(accountId));
+        });
+        if (result == null) {
+            audit.rejected(id, ip, "LOGIN_BLOCKED", "Account", id, Map.of());
+        }
+        return result;
     }
 
     public void logout(PrincipalAccount actor) {

@@ -10,4 +10,11 @@ public record UserSession(
         LocalDateTime createdAt,
         LocalDateTime lastAccessedAt,
         LocalDateTime revokedAt,
-        String status) {}
+        String status) {
+    public boolean isExpired(LocalDateTime now, int idleMin) {
+        return !"ACTIVE".equals(status)
+                || revokedAt != null
+                || lastAccessedAt == null
+                || lastAccessedAt.plusMinutes(idleMin).isBefore(now);
+    }
+}

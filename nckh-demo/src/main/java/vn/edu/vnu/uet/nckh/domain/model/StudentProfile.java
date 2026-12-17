@@ -45,4 +45,39 @@ public record StudentProfile(
                 cvFileId,
                 now);
     }
+
+    public StudentProfile updateSelfDeclaredInfo(
+            String phone, String skillsJson, String experiences, String researchInterestsJson, LocalDateTime now) {
+        return new StudentProfile(
+                profileId,
+                accountId,
+                studentCode,
+                className,
+                academicYear,
+                gpa,
+                cpa,
+                Rules.optional(phone, 20),
+                skillsJson,
+                Rules.optional(experiences, 10000),
+                researchInterestsJson,
+                cvFileId,
+                now);
+    }
+
+    public StudentProfile attachCv(String fileId, LocalDateTime now) {
+        return new StudentProfile(
+                profileId,
+                accountId,
+                studentCode,
+                className,
+                academicYear,
+                gpa,
+                cpa,
+                phoneNumber,
+                skillsJson,
+                experiences,
+                researchInterestsJson,
+                Rules.text(fileId, 36, "Mã tệp CV"),
+                now);
+    }
 }

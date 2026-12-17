@@ -9,4 +9,25 @@ public record NotificationRecipient(
         String accountId,
         LocalDateTime readAt,
         DeliveryStatusEnum webDeliveryStatus,
-        DeliveryStatusEnum emailDeliveryStatus) {}
+        DeliveryStatusEnum emailDeliveryStatus) {
+    public NotificationRecipient markRead(LocalDateTime now) {
+        return new NotificationRecipient(
+                recipientId,
+                notificationId,
+                accountId,
+                readAt != null ? readAt : now,
+                webDeliveryStatus,
+                emailDeliveryStatus);
+    }
+
+    public NotificationRecipient updateDeliveryStatus(String channel, DeliveryStatusEnum status) {
+        boolean isEmail = "EMAIL".equalsIgnoreCase(channel);
+        return new NotificationRecipient(
+                recipientId,
+                notificationId,
+                accountId,
+                readAt,
+                isEmail ? webDeliveryStatus : status,
+                isEmail ? status : emailDeliveryStatus);
+    }
+}
