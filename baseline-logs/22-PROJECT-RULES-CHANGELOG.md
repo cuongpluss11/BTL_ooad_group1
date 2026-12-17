@@ -19,3 +19,22 @@
   - Không làm thay đổi mã nguồn, cấu hình, phụ thuộc hoặc migration của `nckh-demo`.
 - **Kết quả kiểm chứng thực tế:**
   - Xác minh tệp `verify-diagrams-against-xml.md` tồn tại trên thư mục Google Drive `1LZz7nkGMOBc9pKzjTHFKkD3W0_xF5Hvo` với loại `text/markdown` và khớp nội dung/SHA-256 giữa ba bản cục bộ trên hai kho GitHub.
+
+## 18/12/2026 00:47 (UTC+7) — Bổ sung quy tắc mũi tên Reply, Lời gọi Phản thân và Tương thích Sequence ↔ VOPC
+
+- **Tóm tắt thay đổi:**
+  - Thêm tệp quy tắc `sequence-reply-and-vopc-rules.md` (`trigger: always_on`) cấm viết tên phương thức trên mũi tên reply (`ActionTypeReturn`), bắt buộc tách thao tác xử lý trước khi trả về thành lời gọi phản thân (`ActionTypeCall`, `from == to`) và yêu cầu tương thích 1-1 giữa Sequence và VOPC (lớp, thao tác, chiều liên kết).
+- **Danh sách tệp chính:**
+  - Google Drive (`rules`, folder ID `1LZz7nkGMOBc9pKzjTHFKkD3W0_xF5Hvo`): `sequence-reply-and-vopc-rules.md`
+    - Drive ID: `1L0ygzPzV1Bx1BVWNDl0EPhIKDFC3Sr-L`
+    - `SHA-256`: `1c9ac86f529006d270f364c332c345bd40c1e82ac06230ac4fce626f3a7b7454`
+  - Kho `cuongpluss11/BTL_ooad_group1`:
+    - [`.agents/rules/sequence-reply-and-vopc-rules.md`](../.agents/rules/sequence-reply-and-vopc-rules.md)
+    - [`.agent/rule/sequence-reply-and-vopc-rules.md`](../.agent/rule/sequence-reply-and-vopc-rules.md)
+  - Kho `cuongpluss11/assignment-03-nckh`:
+    - `.agents/rules/sequence-reply-and-vopc-rules.md`
+- **Ảnh hưởng kỹ thuật / vận hành:**
+  - Áp dụng trực tiếp ngay trên toàn bộ 19 tệp XML UCD (`2.1.xml`–`2.19.xml`, xem Baseline Log 19 Mục 7) và mọi phiên rà soát/sinh sơ đồ Sequence về sau. Không làm thay đổi mã nguồn `nckh-demo`.
+- **Kết quả kiểm chứng thực tế:**
+  - Đã tải tệp lên Google Drive (`1L0ygzPzV1Bx1BVWNDl0EPhIKDFC3Sr-L`), khớp `SHA-256` giữa 3 bản cục bộ và kiểm chứng 0 mũi tên reply dạng phương thức trên 93/93 sơ đồ tuần tự UCD.
+

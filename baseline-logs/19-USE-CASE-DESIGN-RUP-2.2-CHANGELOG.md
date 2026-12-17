@@ -117,3 +117,37 @@ Các sửa đổi trực tiếp trên hình ở đợt đối chiếu gồm tên
 | `2.18.xml` | `1335TJUz-CphCXmnc1iSXlOR5EPUx5a1Y` | `cffae5f2427ebf85c7f72d21ecff9af7bab725d50bed3e87b8198101733a05f7` |
 | `2.19.xml` | `1RFrScmMD8wnLmnuTb4_4epRQENZoyGAf` | `cf438493813a5f25c5e7dbf26890fd960fbfe92b0b040b48e68490fb1f1a4621` |
 
+## 7. Chuẩn hóa mũi tên Reply và Lời gọi Phản thân (Self-Call) trên 19 XML (18/12/2026 00:50 UTC+7)
+
+- **Căn cứ quy tắc:** Áp dụng quy tắc mới [`sequence-reply-and-vopc-rules.md`](../.agents/rules/sequence-reply-and-vopc-rules.md) (Drive ID `1L0ygzPzV1Bx1BVWNDl0EPhIKDFC3Sr-L`): mũi tên reply (`ActionTypeReturn`) không được mang tên phương thức; mọi thao tác xử lý trước khi trả về phải vẽ bằng lời gọi phản thân (`ActionTypeCall`, `from == to`) và có thao tác tương ứng trên VOPC.
+- **Tổng hợp thay đổi trên 19 tệp XML (`2.1.xml`–`2.19.xml`):**
+  - Chuyển đổi **121 mũi tên reply mang tên phương thức** (119 mũi tên `Form --reply--> Actor` như `displayOutcome()`, `renderOutcome()`, `showResult()`, `saveFile()`... và 2 mũi tên nội bộ trên `2.3.xml` là `displayFileSecurityError()`, `keepExistingProfileWithWarning()`) thành **121 lời gọi phản thân nét liền (`ActionTypeCall`)** trên lifeline `*Form` + nhãn dữ liệu trả về không phải phương thức trên mũi tên reply (`resultView`, `outcomeView`, `downloadedFile`, `fileSecurityError`, `profileSyncWarning`...).
+  - Bổ sung đồng bộ **83 thao tác `*Form`** còn thiếu lên các lớp biên tương ứng trong VOPC để đảm bảo 100% lời gọi phản thân đều có thao tác đích trên VOPC.
+  - Làm sạch **54 mũi tên trả dữ liệu có dấu ngoặc tròn** (`sessionContext(...)`, `authentication(...)`, `authSuccess(...)`, `badCredentials(...)`, `userNotFound()`) sang dạng dữ liệu chuẩn (`sessionContext {...}`, `userNotFound`).
+- **Ảnh hưởng và kiểm chứng:** Không sửa đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`. Kiểm chứng toàn vẹn trên cả 19 tệp XML (93/93 cặp Sequence ↔ VOPC): `0` ID định nghĩa trùng lặp (đã cấp ID riêng cho mọi `MessageEnd` và `ActionTypeCall`), `0` tham chiếu lỗi, **`0` mũi tên reply mang tên phương thức**, và `0` sai lệch tương thích Sequence ↔ VOPC (`MISSING_CLASS = 0`, `MISSING_OP = 0`, `MISSING_LINK = 0`, `REVERSED_LINK = 0`).
+
+### Bảng 19 tệp XML sau chuẩn hóa Reply & Self-Call trên Drive (18/12/2026 00:50 UTC+7)
+
+| Tệp XML | Drive ID | SHA-256 |
+| --- | --- | --- |
+| `2.1.xml` | `17b6MohxzH3Jg2bhv-GFf_qgSUxtlPCmQ` | `512205c96659277e566dfde23cba51409ebc1dab878796a5b6b8e1630656f7b2` |
+| `2.2.xml` | `1psL0f0qGOLvbaltP-_F2eyM_PaillMLN` | `ebd0e50f8d7f8cd4167f1f24e79e05dc41ac8b8b48f8aad10acd334699ddd682` |
+| `2.3.xml` | `1cNoO7Z2KiyDhYA6aSgrvZV8mw6Txzqy5` | `34208901fd0ac0429c8a07c39c2ba0aee84fd03f85bf82645e82e58462f0c9ec` |
+| `2.4.xml` | `1qtaP1NIR7_PsORcHAFFDln_MSNVedW2J` | `ab0d409ae8b9cefc90bf5e103f6b671208dd1ae271c1aa07cb4f866e055b8553` |
+| `2.5.xml` | `1hvNQjTOrdQQ67Xo9sgc2h0e9OK3WER5X` | `3a2b8e8e915f754f1bf9786c01ffcd241ff78781ab0c2c10ddb0e499b679ef29` |
+| `2.6.xml` | `1L2Vdyk6wxCRrPlm17rt8YYoGskduJ5gm` | `9e8116b5e3056e54382a196095cd056c226ed762d71242374f494056cc4942ad` |
+| `2.7.xml` | `16BrqrhU6XSCr4NAPJfVMKXwwgRWIWSrJ` | `af61ce6f37329cb6c6bf8b999a853c6fd8f5f0b814b4595b7962899bffc0f800` |
+| `2.8.xml` | `15jJ7oHk5uWZjzdd0HVm0OXeJp7sEVpAE` | `dd4eda72cc730ed86bdac9cd6382241f20d937202e815c4c908f700f0ec4e1d4` |
+| `2.9.xml` | `1FF6krZmqFYtpr3rj_MTWMmh37K1pWIO0` | `191e1d2d0ee8830973c9f4282d45cf5960f3da79c954572b1811dba3f906e36c` |
+| `2.10.xml` | `1fjbfn36dbmevAeqgjKwbcfbhwNUfX8mr` | `005c905eec52b20c7e4979f2883e4c81f5c750731923c08bcf7857f47c576fe7` |
+| `2.11.xml` | `1fb4HY0QbOt-V6LE461qcr7vvTSe_yaJJ` | `455fcdb47a3dcdfe94afbea5e83cf720e5caacb898359507b92d855249fde9ce` |
+| `2.12.xml` | `1MumMlO-clZOvP0roXc7nztADBlylMHYu` | `d634c88bd126912d33b5df9da6feb19e9a1201abcc1f1b80c400b6712ae09dff` |
+| `2.13.xml` | `1L8SC6t1Yea9zXqYmHnHIAdPqZgMBfu9Y` | `b4e2f445a0d99919546e4a040fddf8250782e12d8d692daab53804fd0e2aab85` |
+| `2.14.xml` | `1g4dhpu2Pa7Bl6WYUSBeLfaZJnADdV_fL` | `de275720c34d58aa2e9f3893571aaa22362a347760cab0351a957dc3824a2c9e` |
+| `2.15.xml` | `1iD5AzAFC_eKyTxQHmeVbF052nM8KlrZM` | `b89bf5389d88604c9aa528723da8abb1cc217d76ad5e8436136aad2a775095ea` |
+| `2.16.xml` | `1hxDd1ZdW2ldHA2DCkispXomCab9PYE-p` | `148afc873f10bbe44607f9083b99cab5341572b1523017fa42d44e4944049f02` |
+| `2.17.xml` | `13xhOdG6Jcf7LIOxffVelKsy-WG6bu7U7` | `fa324b0a7cec97de27a574fc536421c0a5e82cf2290126cf3e5d7c77ac35b4e1` |
+| `2.18.xml` | `1335TJUz-CphCXmnc1iSXlOR5EPUx5a1Y` | `89b0068cc1225c5978ae525e69095ca7704b1c24979ea61f4c505caea5ef2b24` |
+| `2.19.xml` | `1RFrScmMD8wnLmnuTb4_4epRQENZoyGAf` | `beaf5722677af18c16ba43936c741cdead006a3f811a1c15cf9cef6f49e0928a` |
+
+
