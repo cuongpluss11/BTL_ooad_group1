@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin id="nckh.ucd29" name="NCKH UC 2.9 diagrams" description="Dung so do UC 2.9" provider="Nhom 1"
+        class="Ucd29Plugin">
+    <runtime>
+        <library path="classes" relativePath="true"/>
+    </runtime>
+</plugin>
