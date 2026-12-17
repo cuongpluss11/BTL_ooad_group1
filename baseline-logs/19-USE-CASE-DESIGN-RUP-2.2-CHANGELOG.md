@@ -82,3 +82,38 @@ Các sửa đổi trực tiếp trên hình ở đợt đối chiếu gồm tên
 
 - **Kiểm chứng.** Đối chiếu 37 tổ hợp phương thức HTTP và route trên sơ đồ với annotation của Controller. Nhập 19 XML đã sửa vào Visual Paradigm 18.1. Kiểm tra 93 Sequence, 890 lời gọi và 936 phản hồi theo quy tắc đánh số hiện hành. Bản Word cập nhật 80 hình. Bản kết xuất có 254 trang, đủ 188 hình và chú thích cùng trang, không có trang trắng.
 - **Tài liệu đích.** Đã cập nhật tại liên kết gốc và đối chiếu SHA-256 sau khi tải lên cho Word cùng cả 19 XML. SHA-256 của Word là `ee818a41cc005fad626929d3f094d0ebce685bd87cc15b65fec5fc87dfa7eca6`. [Bản Word 2.2](https://drive.google.com/file/d/1uJPJ43jUUlScFhgXwlkoBKHbDirBMTQS/view) · [Bộ XML Visual Paradigm](https://drive.google.com/drive/folders/1DSHUnOBKddT4zFrD_WGCaUdXkB_mBpnL)
+
+## 6. Đồng bộ tương thích Sequence ↔ VOPC trên 93 bước tích hợp (18/12/2026 00:45 UTC+7)
+
+- **Phạm vi kiểm chứng:** Quét tự động toàn bộ **93 cặp Biểu đồ tuần tự ↔ VOPC** trên cả 19 tệp XML (`2.1.xml`–`2.19.xml`) trong thư mục Drive [`diagrams-ucd-192-xml`](https://drive.google.com/drive/folders/1DSHUnOBKddT4zFrD_WGCaUdXkB_mBpnL) theo quy tắc `verify-diagrams-against-xml.md` (bắt đầu từ trường hợp `2.3.2` do thành viên phát hiện).
+- **Tổng hợp 115 lượt sửa đã áp dụng lên 19 tệp XML:**
+  1. **Đổi tên 14 thông điệp trên Sequence (`seq_msg_renamed: 14`):** Chuẩn hóa 13 lời gọi `SecurityFilterChain.processAuthenticatedRequest(...)` (`2.3.2a`) và `processRequest(...)` (`2.4.2a`, `2.6.2a`–`2.12.2a`, `2.15.2a`, `2.17.2a`–`2.19.2a`) sang **`doFilterInternal(...)`** khớp VOPC và `cd_06`; sửa `2.16.3a` từ `AppointmentCoordinator.note(...)` sang **`getLecturerScheduleNote(...)`**.
+  2. **Đổi tên 4 thao tác trên VOPC (`vopc_op_renamed: 4`):** Chuẩn hóa `TopicCatalogManager.getTopicDetail` → **`detail`** trên 4 VOPC của `2.2.xml` khớp Sequence, `cd_06` và Java.
+  3. **Bổ sung 29 thao tác còn thiếu trên VOPC (`vopc_op_added: 29`):** Thêm 23 thao tác Entity được gọi ở bước `2.x.1a`, 4 thao tác Form gộp (`2.8.4`, `2.15.1`, `2.18.1`, `2.19.1`), `AuthenticationManager.recordFailedAttemptIn5MinWindow` (`2.1.2b`) và `ResearchTopicDB.findApprovedTopicsAndGroupsForShift` (`2.15.3b`).
+  4. **Đồng bộ chiều và đích liên kết `SecurityFilterChain` trên VOPC (`33` đảo chiều + `32` chuyển đích + `3` bổ sung mới):** Chuyển 32 liên kết `Form → Manager/ApiController` sang **`Form → SecurityFilterChain`**; đảo 33 phụ thuộc ngược `Manager/ApiController ..> SecurityFilterChain` (`protected by`) thành **`SecurityFilterChain ..> Manager/ApiController`** (`dispatches`); thêm `TopicSearchForm ..> SecurityFilterChain` ở `2.2.4b` (giữ song song nhánh công khai `TopicSearchForm ..> TopicCatalogApiController`) và thêm `SecurityFilterChain ..> ApiExceptionHandler` (`handles 401/403`) ở `2.5.2b` và `2.16.2b`.
+- **Ảnh hưởng và kiểm chứng:** Không sửa đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`. Kết quả tái kiểm chứng trên cả 19 tệp XML (93/93 cặp Sequence ↔ VOPC): `0` ID định nghĩa trùng lặp, `0` tham chiếu lỗi, `0` lớp thiếu, `0` thao tác thiếu/lệch tên, `0` liên kết thiếu và `0` liên kết ngược chiều. Sau khi nhập lại 19 tệp XML vào Visual Paradigm, nhóm xuất lại thủ công các ảnh sơ đồ đã sửa để thay thế ảnh cũ trong bản Word.
+
+### Bảng 19 tệp XML đã cập nhật trên Drive (18/12/2026 00:45 UTC+7)
+
+| Tệp XML | Drive ID | SHA-256 |
+| --- | --- | --- |
+| `2.1.xml` | `17b6MohxzH3Jg2bhv-GFf_qgSUxtlPCmQ` | `32d7f6f0e77920f81610efc140444875caddbe40dbf24365da36455d3d36d562` |
+| `2.2.xml` | `1psL0f0qGOLvbaltP-_F2eyM_PaillMLN` | `ed7d9be5a3afef9a4007c32c7e79504abd55afc5e470604fdb34a545e691b265` |
+| `2.3.xml` | `1cNoO7Z2KiyDhYA6aSgrvZV8mw6Txzqy5` | `20af1263d621d97c9c25fc67c8432055ba926ee1ae94690a768bc398ea1b23bf` |
+| `2.4.xml` | `1qtaP1NIR7_PsORcHAFFDln_MSNVedW2J` | `9f182481b95d01ba3d68b3ce52d330d9fcc9cca6d2f4844d108a1d2b48254053` |
+| `2.5.xml` | `1hvNQjTOrdQQ67Xo9sgc2h0e9OK3WER5X` | `f856adc4037481004d3b39d379ad506f9d4bd71b956552f56c3c26ae4c7eaa50` |
+| `2.6.xml` | `1L2Vdyk6wxCRrPlm17rt8YYoGskduJ5gm` | `818163eb8e7e65f11f15e737422c768ad82118a00ba76a2624f9f43a8d5258df` |
+| `2.7.xml` | `16BrqrhU6XSCr4NAPJfVMKXwwgRWIWSrJ` | `29ec90e28ef6469d6c6bfe54bdba447d882e2ce892f3e8e871e440f361d9837a` |
+| `2.8.xml` | `15jJ7oHk5uWZjzdd0HVm0OXeJp7sEVpAE` | `6fe6cfee67615e3b4440025ba24b9f507b23b22f67f5c1d9b0198fa04ac6bbdf` |
+| `2.9.xml` | `1FF6krZmqFYtpr3rj_MTWMmh37K1pWIO0` | `11ca0a4b7242e85ccf1310aacbe32ea132d7dc56eef64a1d4f6f9adc55c8b388` |
+| `2.10.xml` | `1fjbfn36dbmevAeqgjKwbcfbhwNUfX8mr` | `05ca815d016eb8ec3d7d55113cbd785dfe53e826e5782743d9838a48f4a8aa82` |
+| `2.11.xml` | `1fb4HY0QbOt-V6LE461qcr7vvTSe_yaJJ` | `a03170d69b3a5f75ec4ed6a0da7be367c25c0a4e9e252ad112d9b619b93d74b8` |
+| `2.12.xml` | `1MumMlO-clZOvP0roXc7nztADBlylMHYu` | `0a3b991b9ea77f00aea402f6327bfc4957d3fa70ade3a02657fbf2cc54fad848` |
+| `2.13.xml` | `1L8SC6t1Yea9zXqYmHnHIAdPqZgMBfu9Y` | `cba177c78a66f2e90d48356553049b95ad3880b0cd6c3268ae7278b100c591eb` |
+| `2.14.xml` | `1g4dhpu2Pa7Bl6WYUSBeLfaZJnADdV_fL` | `8de66e9a6aabde2cd373347c7daf78fdb72dacbe9cc2eceac58d6477893c2301` |
+| `2.15.xml` | `1iD5AzAFC_eKyTxQHmeVbF052nM8KlrZM` | `ba560d020a8e7458dce91ac55c59518e5850d14d10bb693616650cca70407c87` |
+| `2.16.xml` | `1hxDd1ZdW2ldHA2DCkispXomCab9PYE-p` | `ecfacbdfe693cf401ed0ceedfaf4123c023b1dcbf542b17365635671a6f0073e` |
+| `2.17.xml` | `13xhOdG6Jcf7LIOxffVelKsy-WG6bu7U7` | `76902186ad9c65a56e16c29d175bd33078f6a9ace1b8f7800f11d4d9621143ed` |
+| `2.18.xml` | `1335TJUz-CphCXmnc1iSXlOR5EPUx5a1Y` | `cffae5f2427ebf85c7f72d21ecff9af7bab725d50bed3e87b8198101733a05f7` |
+| `2.19.xml` | `1RFrScmMD8wnLmnuTb4_4epRQENZoyGAf` | `cf438493813a5f25c5e7dbf26890fd960fbfe92b0b040b48e68490fb1f1a4621` |
+
