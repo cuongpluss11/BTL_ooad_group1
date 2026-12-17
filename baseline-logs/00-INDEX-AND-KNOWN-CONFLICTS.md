@@ -29,7 +29,7 @@
 | **[20-SUBSYSTEM-DESIGN-RUP-2.0-CHANGELOG.md](20-SUBSYSTEM-DESIGN-RUP-2.0-CHANGELOG.md)** | Bản Word SSD v2.0–v2.2 và 07 XML hiện hành (`38 sơ đồ`) | Xem Mục 6 để tra PDF, PNG, bản sao XML đã sửa hình 2.3.3 và 2.6.1, cùng bảng đối chiếu 19 thao tác với Java tại d010565. |
 | **[21-CLASS-DESIGN-RUP-1.1-CHANGELOG.md](21-CLASS-DESIGN-RUP-1.1-CHANGELOG.md)** | Bản Word Thiết kế lớp v1.1–v1.2, `cd.xml` và `sm.xml` | Tra lịch sử 16 sơ đồ Visual Paradigm, báo cáo kiểm chứng v1.1 (theo `verify-diagrams-against-xml.md`) và bản hoàn thiện v1.2 đồng bộ UCD v2.2 / SSD v2.3 / `nckh-demo` (`b366c5b`). |
 | **[22-PROJECT-RULES-CHANGELOG.md](22-PROJECT-RULES-CHANGELOG.md)** | Bộ quy tắc dự án (`.agents/rules/`, `.agent/rule/`, thư mục Drive `rules` `1LZz7nkGMOBc9pKzjTHFKkD3W0_xF5Hvo`) | Tra lịch sử bổ sung/cập nhật quy tắc làm việc của dự án (kèm Drive ID và `SHA-256`), bao gồm quy tắc đối chiếu sơ đồ theo tệp XML. |
-| **[23-DETAILED-DESIGN-4DOCS-VERIFICATION.md](23-DETAILED-DESIGN-4DOCS-VERIFICATION.md)** | Kiểm chứng chéo cả 04 tài liệu Thiết kế chi tiết (UCD v2.2, SSD v2.3, CD v1.2, DB v1.1) | Tra kết quả đối chiếu 04 tài liệu với IBM Lecture 11–14, truy vết Report 1/Report 2/Kiến trúc As3 và mã nguồn `nckh-demo` (`b366c5b`) phục vụ trình bày chi tiết. |
+| **[23-DETAILED-DESIGN-4DOCS-VERIFICATION.md](23-DETAILED-DESIGN-4DOCS-VERIFICATION.md)** | Kiểm chứng chéo & chốt đồng bộ cả 04 tài liệu Thiết kế chi tiết (UCD v2.2, SSD v2.3, CD v1.2, DB v1.2 + `erd.xml`) | Tra kết quả đối chiếu 04 tài liệu với IBM Lecture 11–14, truy vết các pha trước, mã nguồn `nckh-demo` (`b366c5b`) và bảng Drive `SHA-256` chốt cuối. |
 
 ### Xác nhận độ phủ kiểm kê nguồn PDF
 - `Report _ Assignment 1\Glossary.pdf`: 9 trang, 2 ảnh bìa → Đọc **100%**.

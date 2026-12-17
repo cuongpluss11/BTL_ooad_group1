@@ -25,3 +25,23 @@ Ngày 17/12/2026 21:15 (UTC+7). Kiểm chứng chéo 04 tài liệu Thiết kế
 
 - Không sửa đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`.
 - Toàn bộ kiểm chứng thực hiện trực tiếp bằng script đối chiếu tự động trên 4 tệp `.docx`, 9 tệp XML (`cd.xml`, `sm.xml`, `erd.xml`, 7 SSD XML), 7 PDF IBM (`slide_11`–`14`, `Eg_11`–`13`) và cây mã nguồn `nckh-demo` tại `b366c5b`.
+
+## 4. Đợt cập nhật hoàn thiện các điểm còn tồn tại ngày 17/12/2026 21:29 (UTC+7)
+
+- **`erd.xml` (Drive ID `1vDrPpgMMK9elpEWGS2mB1mzUe8VtOV-_`):** Bổ sung cột sinh `active_student_period` (`varchar(73)`, `nullable="true"`, `unique="true"`, `DCOLV12000000001`) vào bảng `student_period_memberships` (`DTBL000000000027`, tăng chiều cao shape `SHAP000000000027` từ `134` lên `153px`). Kết quả kiểm chứng: `593` định danh, `0` trùng lặp, `0` broken ref, khớp **27/27 bảng và 0 lệch cột** so với `V1__init_nckh_schema.sql`.
+- **`Thiết kế cơ sở dữ liệu (Bản mẫu hoàn chỉnh - Database Design).docx` → v1.2 (Drive ID `15rVMAO9H2g2QbJ5Ctu8OvgQz8-fTp0mE`):** Nâng trang bìa và Bảng 0.1 lên `v1.2 (17/12/2026)`; cập nhật toàn bộ viện dẫn cũ sang `Thiết kế lớp 1.2` và `Thiết kế hệ thống con 2.3` (Mục 1.4 `[2]` và Mục 2). Giữ nguyên 7 tệp media.
+- **`Thiết kế hệ thống con v2.3 (6 hệ thống con - 38 sơ đồ).docx` (Drive ID `1OO_DM6gmj1DHjZp98pbeb_OWEJDiAA_z`):** Đồng bộ 6 đoạn đối chiếu mã nguồn sang commit `b366c5b` (ghi nhận `ScheduledJobHandler` nay ghi đúng trạng thái `SKIPPED` khi lệch `scheduleVersion`, xóa bỏ ghi chú cũ về `COMPLETED` tại `d010565`). Giữ nguyên 39 tệp media và giữ nguyên toàn bộ 7 tệp XML SSD.
+- **Lưu ý xuất ảnh thủ công cuối cùng:** Sau khi hoàn tất toàn bộ mô hình XML v1.2 (`cd.xml`, `sm.xml`, `erd.xml`), chỉ cần xuất lại thủ công 16 ảnh cho `Thiết kế lớp v1.2` và `Hình 3.3` (`erd_03_research_reg`) cho `Thiết kế cơ sở dữ liệu v1.2` từ Visual Paradigm để thay thế ảnh mẫu tạm theo `verify-diagrams-against-xml.md`.
+
+### Bộ 04 tài liệu & XML đã xác minh trên Drive (mốc chốt 17/12/2026 21:29 UTC+7)
+
+| Tệp | Phiên bản | Drive ID | SHA-256 |
+| --- | --- | --- | --- |
+| `Thiết kế ca sử dụng (Bản mẫu RUP - 19...).docx` | RUP v2.2 | `1uJPJ43jUUlScFhgXwlkoBKHbDirBMTQS` | `ee818a41cc005fad626929d3f094d0ebce685bd87cc15b65fec5fc87dfa7eca6` |
+| `Thiết kế hệ thống con v2.3 (6 hệ thống con - 38 sơ đồ).docx` | v2.3 (đồng bộ `b366c5b`) | `1OO_DM6gmj1DHjZp98pbeb_OWEJDiAA_z` | `864692ff720e6a3e4b98fbeb15f841fabea2fcace006a7a9eba75c044849cd1e` |
+| `Thiết kế lớp (Bản mẫu hoàn chỉnh - Class Design).docx` | v1.2 | `1nMF9c9P6HuRT_wlqMry4BsGTxAyikTak` | `2424773621742c5399cfd6cab9ecc92bd4befee2824f30244c3708940f5c8ef5` |
+| `Thiết kế cơ sở dữ liệu (Bản mẫu hoàn chỉnh - Database Design).docx` | v1.2 | `15rVMAO9H2g2QbJ5Ctu8OvgQz8-fTp0mE` | `014f07b589585f330c03fe4688ea9863f31d93a3c4c065ea24bc8679a387215f` |
+| `cd.xml` | v1.2 | `1e4RLVDoHggoP0WWnrcNZS-zm7GtPN7us` | `0b5ade19ba8c3d35ecc5601c4e6d171240128a3d5e5e8b98a58d61a49b2cf66d` |
+| `sm.xml` | v1.2 | `1dgvRdwpAlK8lnCqs0SuTHzaE4atlhUAo` | `87a8ba5459c9cf6ad6257e26d33d3519616144d1c1603a242c3bdf805f717c4e` |
+| `erd.xml` | v1.2 | `1vDrPpgMMK9elpEWGS2mB1mzUe8VtOV-_` | `1fca7cd5d0bfbf42fccead601b1f6fe3db03c032be8bab3a6276662c07c73f16` |
+
