@@ -119,3 +119,31 @@ Ghi nhận ngày **11/12/2026 (UTC+7)** cho 06 hệ thống con của Assignment
 | 2.6.xml trong ZIP | `0b950c8f298bc76819fc69337b6a8657957a69e9ffee67ded6ef50b0ed4d2122` |
 | PDF | `3b0e31a4a8b477aca6778619b6a7dd0493f2d8f2f5a6950d661da5735b256ad8` |
 | ZIP | `55cf6555359db64d693d5ff432a6774c1b27c517fc666de8685fe725d98f686a` |
+
+## 7. Chuẩn hóa 07 XML theo RUP/UML 2.5 và hoàn thiện bản Word v2.4 chính thức (18/12/2026 08:42 UTC+7)
+
+- **Phạm vi xử lý:** Rà soát và chuẩn hóa trực tiếp 07 tệp XML nguồn tại [`diagrams-ssd-36-xml`](https://drive.google.com/drive/folders/115Q-hwiTohQWVEFa8PCSqmT9ROk9AQAK), đồng bộ `3.1.xml` của UCD (xem [Log 19](19-USE-CASE-DESIGN-RUP-2.2-CHANGELOG.md)) và cập nhật bản Word chính thức lên **v2.4** (`Thiết kế hệ thống con v2.4 (6 hệ thống con - 38 sơ đồ).docx`, gỡ bỏ hoàn toàn các đoạn/bảng đối chiếu mã nguồn demo khỏi tài liệu thiết kế chính thức).
+- **Tổng hợp thay đổi trên 07 tệp XML (`1.1.xml`, `2.1.xml`–`2.6.xml`):**
+  1. **Sửa lỗi P0 cấu trúc & tọa độ trên Drive:** Khắc phục trùng định danh `CRTN000000000140` trên `Hình 2.6.1` (`2.6.xml`, cấp ID riêng `CRTN000000000141` và đặt 2 mũi tên reply `savedLog : AuditLog` sau `1.2: insertAuditLog` tại `y=252` và `y=290`); đưa reply `true` (`CRTN000000000119`) trên `Hình 2.3.3` (`2.3.xml`) về đúng vị trí sau `1.4: pushRevokeSignalAfterCommit` (`y=548`).
+  2. **Đồng bộ 1-1 Sequence ↔ Class (`sequence-reply-and-vopc-rules.md`):**
+     - `2.3.xml` (`Hinh_2_3_8`): bổ sung lớp `SecurityContext` (`Middleware::Security Framework`, `+getCurrentAccountId() : String`), chuyển phụ thuộc `NotificationSystem --> SecurityContext` và gỡ `getCurrentAccountId()` nhầm khỏi `SessionTokenStore`.
+     - `2.4.xml` (`Hinh_2_4_1`, `Hinh_2_4_4`): tách self-call gộp `1.3.1: generateStorageKey() & computeSha256(file)` thành `1.3.1: generateStorageKey()` và `1.3.2: computeSha256(file)` (dịch `writeFile` thành `1.3.3`), bổ sung `-computeSha256(file : FileData) : String` trên `LocalFileStorageAdapter`, xóa `-checkMagicBytes(file)` thừa trên `FileValidationPolicy`.
+     - `2.5.xml` (`Hinh_2_5_3`, `Hinh_2_5_8`): chuẩn hóa biểu thức gán Java `reminderTime = appointment.scheduledAt.minusMinutes(30)` thành self-call `1.2: computeReminderTime(appointment.scheduledAt)` và bổ sung `-computeReminderTime(scheduledAt : LocalDateTime) : LocalDateTime` trên `BackgroundJobSchedulerSystem`.
+  3. **Đồng bộ thuộc tính, gói thực thể kỹ thuật & chuẩn UML 2.5:** Đổi `event.recipientAccountId` → `event.accountId` (`2.3.xml`), `metadata.checksum` → `metadata.sha256Checksum` (`2.4.xml`), đồng bộ 5 thuộc tính `AuditLog` (`actionName`, `targetEntityName`, `previousDataValue`, `newDataValue`, `clientIpAddress`) khớp `cd.xml`/`erd.xml` và đổi nhãn `'creates'` → `<<create>>` (`2.6.xml`); thống nhất đặt `FacultySyncTask` (`2.2.xml`) và `ScheduledJob` (`2.5.xml`) ở gói `Business Services::Persistence` với tầm nhìn `public` khớp `OutboxEvent` (`2.3.xml`), `DM` và `cd.xml` (tổng lớp tầm nhìn gói `~` chuẩn hóa thành **30 lớp**: 06 proxy + 24 lớp nội bộ).
+  4. **Làm sạch nhãn thông điệp & kho mô hình XML:** Chuẩn hóa 16 nhãn reply có ngoặc tròn `(...)` sang dạng dữ liệu không ngoặc tròn (`syncResult {SUCCESS}`, `deliveryResult {SENT}`, `scanResult {CLEAN}`, `storedFileInfo {storageKey, checksum, size}`...); gọn hóa 05 nhãn lời gọi chèn ghi chú dài; hợp nhất **49 bản `<Model>` lớp trùng lặp** trong `SequenceParticipants`/`ROOT` và đồng bộ tên của `277` `DiagramElementRef`.
+- **Cập nhật bản Word chính thức `v2.4` (`1OO_DM6gmj1DHjZp98pbeb_OWEJDiAA_z`):** Nâng bìa và lịch sử sửa đổi lên v2.4, xóa hoàn toàn Mục 3.3 (Bảng 3.3), tài liệu tham khảo `[7]`, mục lục cached `3.3` và toàn bộ các câu/ô đối chiếu `nckh-demo` / Java / commit / kiểm thử Maven trong tài liệu; cập nhật số liệu chuẩn `30 lớp ~`, `175 lời gọi`, `116 phản hồi` và giữ nguyên 39 tệp ảnh nhúng.
+- **Ảnh hưởng và kiểm chứng:** Không sửa đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`. Kiểm chứng tự động đạt **`0` lỗi** trên cả 07 XML (`0` trùng ID, `0` broken ref, `0` trùng `visibility`, `0` trùng lớp trong `<Models>`, `0` chồng tọa độ `y`, `0` lỗi Sequence–Class, `0` reply gọi phương thức/ngoặc tròn), khớp **19/19** thao tác giao diện với UCD `3.1.xml`, đạt **`0` token đối chiếu demo** trên toàn bộ gói `.docx` và khớp **8/8 SHA-256** sau tải ngược từ Drive. Sau khi nhập lại XML đã sửa vào Visual Paradigm, nhóm xuất lại thủ công các hình đã thay đổi nội dung để thay thế ảnh nhúng cuối cùng trong bản Word.
+
+### Bảng mã băm SHA-256 bản v2.4 đã xác minh trên Drive (18/12/2026 08:42 UTC+7)
+
+| Tệp | Drive ID | SHA-256 |
+| --- | --- | --- |
+| `Thiết kế hệ thống con v2.4 (6 hệ thống con - 38 sơ đồ).docx` | `1OO_DM6gmj1DHjZp98pbeb_OWEJDiAA_z` | `24de9d13e9b57411cbf7373e667c8c5a3ef4df3ffa8359f038660616f3eb0863` |
+| `1.1.xml` | `1erBe_x9h7MPYo1QjOWJRNM2qgFhlS8Mq` | `b2bc8ba2994cd7e2dc9e1c0c6da70012b1d5a01c2c0228b1428b7dec7109a1d7` |
+| `2.1.xml` | `1Ily2W1XHZ7Tb7IjEzgl2nBeXgNeP62Fu` | `0dfc025602e44d41c273ba3119d5191fd322b77065eb3d862c93b488baa399bc` |
+| `2.2.xml` | `1GmkA4fs7TSMpk5VPrpm_aX_5hKZ2cu2W` | `457d244c03a9b66b4d0a77dfae445332ffe60a3259107b7e0e22ec331f59b39e` |
+| `2.3.xml` | `1W0khkUF4byvZiylbq2xfpOUVcEkuZfW2` | `7d9c1b542e6a77140aeff904e37eecf61daf31da09362c7a49aefcb761965c71` |
+| `2.4.xml` | `14m46VauM-zWDB6SB_-CyOccj9VdRYh4f` | `f23268329d27a27fba01c92da7816651e3366c23e34c2180a7d984a81b69b955` |
+| `2.5.xml` | `1yX7bM87LyiRKeeEdkY-GDveeTZc5el4T` | `2eec6618b25315c810d0af14dbb17f19d82dcc663e7c0a6d23607ae7672e590a` |
+| `2.6.xml` | `1RLDHSPGh33NAINn9LPilwgbdi4A3hGZJ` | `127a0c2a3ad6f0d7e691692c9bb786abe072f816218caaa4db584f82fa41eef8` |
+

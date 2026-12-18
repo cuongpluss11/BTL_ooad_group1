@@ -150,4 +150,10 @@ Các sửa đổi trực tiếp trên hình ở đợt đối chiếu gồm tên
 | `2.18.xml` | `1335TJUz-CphCXmnc1iSXlOR5EPUx5a1Y` | `89b0068cc1225c5978ae525e69095ca7704b1c24979ea61f4c505caea5ef2b24` |
 | `2.19.xml` | `1RFrScmMD8wnLmnuTb4_4epRQENZoyGAf` | `beaf5722677af18c16ba43936c741cdead006a3f811a1c15cf9cef6f49e0928a` |
 
+## 8. Đồng bộ giao diện hệ thống con trên `3.1.xml` khớp SSD v2.4 (18/12/2026 08:42 UTC+7)
+
+- **Thay đổi trên `3.1.xml` (Drive ID `1VH3g5Q9sOS4RYklKkxylhPrHWD32QMEc`):** Bổ sung `INotificationSystem.closeAccount(accountId : String) : void`, bổ sung `IAuditLogSystem.recordRejectedLog(event : AuditEvent) : void` và chuẩn hóa tên tham số thứ 2 của `IFileSecurityAndStorageSystem.uploadSecureAttachment` từ `attachmentType` sang `type : AttachmentType` để khớp 19/19 thao tác với các tệp UC đơn lẻ (`2.1`–`2.19`) và bộ XML Thiết kế Hệ thống con v2.4 ([Log 20 Mục 7](20-SUBSYSTEM-DESIGN-RUP-2.0-CHANGELOG.md)).
+- **Kiểm chứng:** `0` trùng định danh, `0` broken ref, khớp **19/19** chữ ký giao diện với SSD `2.1.xml`–`2.6.xml`. SHA-256 xác minh sau tải ngược từ Drive: `e7530aa6e4196ec1f9acfa93c80463cf7c6276299e73b13ccaf80f504912faff`.
+
+
 
