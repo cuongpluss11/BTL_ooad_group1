@@ -2,7 +2,7 @@
 
 Người bàn giao: Hoàng Xuân Lực (24020214). Người nhận: Nguyễn Mạnh Cường. Phục vụ Hình 3.1, Hình 3.2, Bảng 3.1 đến 3.3.
 
-Nguồn: mô hình dựng 40 hình trong `doc/ucd-{2.5,2.9,2.16,2.18}/vp-plugin/src/`. Danh sách là hợp của bốn UC; cột UC cho biết UC nào dùng.
+Nguồn: mô hình dựng 40 hình trong `docs/ucd-{2.5,2.9,2.16,2.18}/vp-plugin/src/`. Danh sách là hợp của bốn UC; cột UC cho biết UC nào dùng.
 
 Tổng: 27 lớp/giao diện, 102 chữ ký thao tác, 45 quan hệ.
 

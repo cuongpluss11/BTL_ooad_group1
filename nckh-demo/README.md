@@ -10,7 +10,7 @@
 ![Frontend](https://img.shields.io/badge/HTML5%20%7C%20CSS3%20%7C%20Vanilla%20JS-SSE-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 ![k6](https://img.shields.io/badge/k6-Load%20Test-7D64FF?style=flat-square&logo=k6&logoColor=white)
 
-Ứng dụng demo song ngữ (**Tiếng Việt / English**) cho **Hệ thống quản lý sinh viên nghiên cứu khoa học** của Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội (Nhóm 1 — OOAD). Mã nguồn nằm trong `nckh-demo/` của kho lưu trữ `BTL_ooad_group1`, tài liệu thiết kế và nhật ký đồng bộ nằm trong [baseline-logs](../baseline-logs) và [doc](../doc).
+Ứng dụng demo song ngữ (**Tiếng Việt / English**) cho **Hệ thống quản lý sinh viên nghiên cứu khoa học** của Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội (Nhóm 1 — OOAD). Mã nguồn nằm trong `nckh-demo/` của kho lưu trữ `BTL_ooad_group1`, tài liệu thiết kế và nhật ký đồng bộ nằm trong [baseline-logs](../baseline-logs) và [doc](../docs).
 
 ---
 

@@ -1,6 +1,6 @@
 # Baseline Log 19 — Rà soát Thiết kế ca sử dụng RUP v2.1–v2.2
 
-Ghi nhận ngày **11/12/2026 (UTC+7)** cho 19 ca sử dụng của Assignment 03. [Bản Word 2.2 trên Drive](https://drive.google.com/file/d/1uJPJ43jUUlScFhgXwlkoBKHbDirBMTQS/view) · [Bộ XML Visual Paradigm](https://drive.google.com/drive/folders/1DSHUnOBKddT4zFrD_WGCaUdXkB_mBpnL) · [Phân công và bàn giao](../doc/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md)
+Ghi nhận ngày **11/12/2026 (UTC+7)** cho 19 ca sử dụng của Assignment 03. [Bản Word 2.2 trên Drive](https://drive.google.com/file/d/1uJPJ43jUUlScFhgXwlkoBKHbDirBMTQS/view) · [Bộ XML Visual Paradigm](https://drive.google.com/drive/folders/1DSHUnOBKddT4zFrD_WGCaUdXkB_mBpnL) · [Phân công và bàn giao](../docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md)
 
 ## 1. Khôi phục các bước tích hợp trong v2.1
 

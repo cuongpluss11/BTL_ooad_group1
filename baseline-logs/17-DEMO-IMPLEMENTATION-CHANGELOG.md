@@ -107,9 +107,9 @@ Thêm log 17 vào chỉ mục baseline và ghi quy tắc cập nhật trong `AGE
 
 | Hạng mục | Phân loại | Thay đổi đã thực hiện | Tệp chính & kiểm chứng |
 | --- | --- | --- | --- |
-| Tài liệu phân công & hướng dẫn Docker | `[Quản trị dự án]` | Thêm tài liệu phân chia hiện thực hóa 19 UC / 192 sơ đồ và bổ sung Mục 7 hướng dẫn chạy `nckh-demo` bằng Docker (`docker compose up -d --build`, `compose.mock-clamav.yml`, `mvn test`, `check-demo.py`). | `doc/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md`. |
+| Tài liệu phân công & hướng dẫn Docker | `[Quản trị dự án]` | Thêm tài liệu phân chia hiện thực hóa 19 UC / 192 sơ đồ và bổ sung Mục 7 hướng dẫn chạy `nckh-demo` bằng Docker (`docker compose up -d --build`, `compose.mock-clamav.yml`, `mvn test`, `check-demo.py`). | `docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md`. |
 | Cập nhật `README.md` & sửa mã hóa `AGENTS.md` | `[Mở rộng Demo/UX]` | Bổ sung badges và bảng **Công nghệ sử dụng** chi tiết vào `nckh-demo/README.md`, cập nhật đường dẫn thư mục `BTL_ooad_group1/nckh-demo`, bổ sung mô tả migration `V5`, các UC/NFR mở rộng, 17 kiểm chứng `check-demo.py` và lệnh đo tải `k6`; sửa lại UTF-8 cho `nckh-demo/AGENTS.md`. | `nckh-demo/README.md`, `nckh-demo/AGENTS.md`. |
-| Đồng bộ quy tắc nhóm `.agent/` | `[Quản trị dự án]` | Đưa thư mục quy tắc làm việc `.agent/rule/` lên kho GitHub để các thành viên dùng chung quy chuẩn baseline logs, formatting và rà soát tài liệu. | `.agent/rule/{always-reread-working-doc,gdocs-doc-formatting,humanizer,use-baseline-logs}.md`. |
+| Đồng bộ quy tắc nhóm `.agent/` | `[Quản trị dự án]` | Đưa thư mục quy tắc làm việc `.agents/rules/` lên kho GitHub để các thành viên dùng chung quy chuẩn baseline logs, formatting và rà soát tài liệu. | `.agents/rules/{always-reread-working-doc,gdocs-doc-formatting,humanizer,use-baseline-logs}.md`. |
 
 ### 4.8. 07/12/2026 — `[Mở rộng Demo/UX]` Khung giờ rảnh theo ngày, giờ cho Giảng viên & đồng bộ Đặt lịch Sinh viên
 
@@ -129,13 +129,13 @@ Thêm log 17 vào chỉ mục baseline và ghi quy tắc cập nhật trong `AGE
 
 | Hạng mục | Thay đổi và tệp chính |
 | --- | --- |
-| Ánh xạ 21 Form/View | Tạo 20 mô-đun mang đúng tên Form UML trong `static/js/forms/`. `static/js/views/PeriodReportStatisticalView.js` hiện thực bảng tổng hợp đợt. Hai tài liệu trong `doc/` chứa liên kết tới mô-đun của đủ 19 UC và hai Form/View mở rộng. |
+| Ánh xạ 21 Form/View | Tạo 20 mô-đun mang đúng tên Form UML trong `static/js/forms/`. `static/js/views/PeriodReportStatisticalView.js` hiện thực bảng tổng hợp đợt. Hai tài liệu trong `docs/` chứa liên kết tới mô-đun của đủ 19 UC và hai Form/View mở rộng. |
 | Điểm tích hợp | `research.js` và `oversight.js` khai báo ánh xạ route. `app.js` điều phối phiên, điều hướng, SSE và tải dữ liệu định kỳ. `TopicSearchForm` gọi `TopicRegistrationForm` ở trang chi tiết. `TopicSupervisionForm` gọi `TopicProposalForm`. `ResearchWorkspaceView` gọi `ReportSubmissionForm` ở tab báo cáo và các phần quản lý tài liệu, thông báo ở `TopicSupervisionForm`. |
 | Thành phần dùng chung | `HomeView`, `ResearchWorkspaceView` và `NotificationView` chứa các màn hình tổng hợp hoặc dùng chung. `components/` chứa bảng báo cáo, bảng lịch hẹn, biểu mẫu nhập điểm và phần trình bày đề tài. `api.js` và `ui.js` dùng chung thao tác multipart, xử lý JSON, trường ngày/số và liên kết tải tệp. |
 | Ảnh hưởng vận hành | Thay đổi nằm ở tài nguyên tĩnh Spring Boot. Các route, quyền hiển thị, nhãn Việt/Anh, payload API và cơ chế CSRF/idempotency dùng hợp đồng hiện có. Bản build ứng dụng đóng gói thêm các mô-đun ES, theo quy trình Docker Compose hiện có. |
 | Kiểm chứng | `node --check` đạt trên 35 mô-đun. Node VM so sánh HTML của 32 route và tab với phiên bản trước, kiểm tra giới hạn theo vai trò và các luồng đăng nhập, đăng ký, tải báo cáo, đề xuất, nhập điểm nghiệm thu và thông báo workspace với API mô phỏng. Đối chiếu đủ 19 UC, 21 Form/View và liên kết trong tài liệu. Chrome headless không khởi tạo được trang trong môi trường kiểm tra, nên kết quả đợt này ở mức mô-đun giao diện và API mô phỏng. |
 
-[Báo cáo kỹ thuật kiến trúc NCKH](../doc/BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md) · [Phân chia công việc thiết kế ca sử dụng](../doc/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md)
+[Báo cáo kỹ thuật kiến trúc NCKH](../docs/BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md) · [Phân chia công việc thiết kế ca sử dụng](../docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md)
 
 ### 4.10. 07/12/2026 UTC+7 — Trang khách, dữ liệu nhóm, xem trước CV và trao đổi đề tài
 
@@ -150,11 +150,11 @@ Thêm log 17 vào chỉ mục baseline và ghi quy tắc cập nhật trong `AGE
 | Vận hành | Build lại backend để Flyway áp dụng `V7` và `V8` trên volume hiện có. Khởi động lại `external-mock` trên stack đã chạy để WireMock nạp năm mã sinh viên. Tài khoản sinh viên demo dùng MSSV và mật khẩu demo chung. Tệp CV đã tải và dữ liệu người dùng liên kết qua các ID hiện có. |
 | Kiểm chứng | Maven đạt 11/11 kiểm thử. `node --check` đạt trên 37 mô-đun và Python kiểm tra cú pháp `check-demo.py` thành công. MySQL 8.4 độc lập áp dụng `V1`–`V8`, xác nhận 5 MSSV, 6 đề tài LLM, thành viên mẫu và 28 bảng. Kiểm tra Spring Boot xác nhận năm lượt đăng nhập/đồng bộ, xem trước CV đúng MIME và quyền, chặn người ngoài nhóm, gửi tin hai chiều và tải lịch sử. Chrome kiểm tra trang khách ở 1440 px và 390 px, đăng nhập bằng preset, mở hộp xem CV và nhận tin khi tab chat đang mở. |
 
-[Hướng dẫn chạy và tài khoản demo](../nckh-demo/README.md) · [Báo cáo kỹ thuật](../doc/BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md) · [Phân chia công việc](../doc/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md)
+[Hướng dẫn chạy và tài khoản demo](../nckh-demo/README.md) · [Báo cáo kỹ thuật](../docs/BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md) · [Phân chia công việc](../docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md)
 
 ### 4.11. 07/12/2026 UTC+7 — Tệp chat, thông báo tin nhắn và đề tài mô hình hóa phần mềm
 
-**Mở rộng demo ngoài Assignment 03.** Khi đối soát, dùng bộ 19 UC, 192 sơ đồ, sáu subsystem và 27 bảng cho baseline thiết kế. Các endpoint, DTO, giá trị enum, cột và bảng được liệt kê ở mục 4.10–4.11 có nguồn truy vết ở mã demo, migration và bài kiểm chứng dưới đây. Việc dùng lại subsystem và bảng lõi thể hiện điểm tích hợp của demo. Số bảng của ứng dụng sau `V10` là **28**, gồm 27 bảng baseline và một bảng mở rộng `research_topic_messages`. [Báo cáo kỹ thuật, mục 2.5 và 5.4](../doc/BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md) · [Phân chia công việc](../doc/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md)
+**Mở rộng demo ngoài Assignment 03.** Khi đối soát, dùng bộ 19 UC, 192 sơ đồ, sáu subsystem và 27 bảng cho baseline thiết kế. Các endpoint, DTO, giá trị enum, cột và bảng được liệt kê ở mục 4.10–4.11 có nguồn truy vết ở mã demo, migration và bài kiểm chứng dưới đây. Việc dùng lại subsystem và bảng lõi thể hiện điểm tích hợp của demo. Số bảng của ứng dụng sau `V10` là **28**, gồm 27 bảng baseline và một bảng mở rộng `research_topic_messages`. [Báo cáo kỹ thuật, mục 2.5 và 5.4](../docs/BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md) · [Phân chia công việc](../docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md)
 
 | Hạng mục | Thay đổi, ánh xạ và ảnh hưởng vận hành |
 | --- | --- |
@@ -172,7 +172,7 @@ Thêm log 17 vào chỉ mục baseline và ghi quy tắc cập nhật trong `AGE
 
 `GET /api/v1/workspaces/{id}/messages/{message}/file/preview` đi qua `ResearchWorkspaceApiController` và `ResearchWorkspaceManager`, dùng cùng quyền với đường tải tệp. `HttpFiles` trả ảnh và PDF theo MIME đã xác định khi quét. `SecurityConfig` cho phép nhúng cùng origin ở đúng đường dẫn xem trước. File Security dùng `ChatDocumentPreview` để đọc XML với thực thể ngoài bị tắt, giới hạn 512 KiB XML mỗi phần, 12.000 ký tự mỗi phần, 20 slide hoặc 200 mục ZIP. Bản xem trước có nhãn nếu bị cắt theo giới hạn. Luồng này dùng bảng, volume và quyền tệp của `V9`.
 
-Maven đạt 11/11 kiểm thử. Spring Boot và MySQL kiểm tra tải và xem trước ảnh/PDF, trích chữ DOCX/PPTX, liệt kê ZIP và từ chối yêu cầu xem từ người ngoài nhóm. Chrome mở được từng dạng xem ngay trong hội thoại. Kịch bản tích hợp trong `scripts/check-demo.py` kiểm tra tiêu đề MIME, quyền và dữ liệu trả về. [Báo cáo kỹ thuật, mục 2.5](../doc/BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md) · [Kịch bản kiểm chứng](../nckh-demo/scripts/check-demo.py)
+Maven đạt 11/11 kiểm thử. Spring Boot và MySQL kiểm tra tải và xem trước ảnh/PDF, trích chữ DOCX/PPTX, liệt kê ZIP và từ chối yêu cầu xem từ người ngoài nhóm. Chrome mở được từng dạng xem ngay trong hội thoại. Kịch bản tích hợp trong `scripts/check-demo.py` kiểm tra tiêu đề MIME, quyền và dữ liệu trả về. [Báo cáo kỹ thuật, mục 2.5](../docs/BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md) · [Kịch bản kiểm chứng](../nckh-demo/scripts/check-demo.py)
 
 ### 4.13. 07/12/2026 UTC+7 — Sửa đồng bộ học vụ và danh tính hồ sơ demo cũ
 
@@ -184,7 +184,7 @@ Maven đạt 11/11 kiểm thử. Spring Boot và MySQL kiểm tra tải và xem 
 | **Hồ sơ tại thời điểm đăng ký** hiện tên và MSSV demo cũ | `V7` đổi `accounts` và `student_profiles`, trong khi màn hình giảng viên đọc `topic_registrations.profile_snapshot_json` đã lưu trước đó. `V11` dùng `student_id` ổn định và MSSV cũ để sửa hai khóa JSON `full_name` và `student_code` cho `sv01`–`sv03`. Điểm, CV, kỹ năng, trạng thái, thời điểm nộp và các bản chụp ngoài phạm vi được giữ. Schema demo có 28 bảng. |
 | Vận hành và kiểm chứng | Build lại `backend` và `external-mock` trên stack `nckh-demo` hiện có và Flyway áp dụng `V11`. WireMock trả HTTP 200 cho cả 5 MSSV. `POST /api/v1/profile/sync` trả 200 cho tài khoản `24020052`. API giảng viên trả bản chụp hiện có của tài khoản này với tên và MSSV đã sửa. Bài kiểm tra MySQL 8.4 độc lập nâng cấp từ V10 xác nhận cả ba bản chụp cũ được sửa, giữ điểm, CV, kỹ năng, trạng thái và bỏ qua các bản chụp đã đúng hoặc thuộc tài khoản khác. |
 
-[Docker Compose](../nckh-demo/docker-compose.yml) · [Migration V11](../nckh-demo/src/main/resources/db/migration/V11__align_legacy_demo_registration_identity.sql) · [Báo cáo kỹ thuật](../doc/BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md)
+[Docker Compose](../nckh-demo/docker-compose.yml) · [Migration V11](../nckh-demo/src/main/resources/db/migration/V11__align_legacy_demo_registration_identity.sql) · [Báo cáo kỹ thuật](../docs/BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md)
 
 ### 4.14. 07/12/2026 UTC+7 — Hồ sơ ứng tuyển, tiêu chí ngoại lệ và đồng bộ nhiều vai trò
 
@@ -197,7 +197,7 @@ Maven đạt 11/11 kiểm thử. Spring Boot và MySQL kiểm tra tải và xem 
 | Vận hành | Flyway `V13` bổ sung các cột nullable trên `research_topics`, `topic_registrations`, `notifications`. Lược đồ Assignment 03 có 27 bảng, bản demo có 28 bảng. Backend Docker trên cổng `8080` đã áp dụng `V13` trên volume hiện có. Health check trả `UP`, API đọc hồ sơ, nhóm và lối tắt sinh viên, hồ sơ ứng tuyển và thông báo đều hoạt động. |
 | Kiểm chứng | JUnit 11 ca và kiểm tra cú pháp 37 mô-đun JS đạt. `check-demo.py` trên stack `nckh-review-qa` qua 18 kịch bản gồm đối chiếu GPA/năm học, bắt buộc lý do ngoại lệ, phân quyền CV, bản chụp sau khi chỉnh hồ sơ, 20 yêu cầu duyệt đồng thời, SSE, xử lý báo cáo, lịch hẹn, hội đồng, phúc khảo, thu hồi phiên, chuyển đợt và 28 bảng. Chrome với hai phiên độc lập xác nhận giảng viên đặt tiêu chí, sinh viên thấy cảnh báo ngay ở chi tiết đề tài, giảng viên mở đúng hồ sơ từ Inbox, sinh viên nhận nhận xét và thấy thanh bên đổi mã sau duyệt rồi trở về danh sách sau hủy phân công. |
 
-[Migration V13](../nckh-demo/src/main/resources/db/migration/V13__application_review_and_notification_links.sql) · [Kịch bản kiểm thử Docker](../nckh-demo/scripts/check-demo.py) · [Báo cáo kỹ thuật](../doc/BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md)
+[Migration V13](../nckh-demo/src/main/resources/db/migration/V13__application_review_and_notification_links.sql) · [Kịch bản kiểm thử Docker](../nckh-demo/scripts/check-demo.py) · [Báo cáo kỹ thuật](../docs/BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md)
 
 ### 4.15. 07/12/2026 UTC+7 — Duyệt một đề tài và giao báo cáo theo đề tài
 
@@ -209,11 +209,11 @@ Maven đạt 11/11 kiểm thử. Spring Boot và MySQL kiểm tra tải và xem 
 | `[Mở rộng Demo]` Báo cáo được giao | Giảng viên hướng dẫn tạo mục có tên, yêu cầu và hạn riêng theo UTC+7. Thành viên đang hoạt động nộp tệp cho nhóm tại đề tài đã duyệt thuộc đợt chưa tổng kết. Mỗi lượt nộp có người nộp, thời điểm và trạng thái đúng hạn hoặc nộp trễ. Hai sự kiện `REPORT_ASSIGNMENT_CREATED` và `REPORT_ASSIGNMENT_SUBMITTED` xuất hiện trong nhật ký quản trị. Thông báo liên kết đến tab Báo cáo. |
 | Vận hành và kiểm chứng | Flyway áp dụng đủ `V1`–`V15` trên MySQL 8.4.11 thử nghiệm. JUnit đạt 11/11, 38 mô-đun JavaScript qua kiểm tra cú pháp. Chạy các kịch bản tới `DS-06` với MySQL riêng, API học vụ và trình quét mô phỏng. Kiểm tra dữ liệu cũ của `V14`, 20 yêu cầu duyệt đồng thời, hai giảng viên duyệt cùng sinh viên ở hai đợt, phân quyền tệp báo cáo và nhật ký. Chrome xác nhận biểu mẫu đề xuất bắt buộc GPA và năm học, chặn đăng ký sau duyệt, tạo và tải tệp báo cáo từ hai tài khoản. |
 
-[UC 2.5 và 2.9](../doc/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md) · [Migration V14](../nckh-demo/src/main/resources/db/migration/V14__cancel_pending_after_topic_approval.sql) · [Migration V15](../nckh-demo/src/main/resources/db/migration/V15__workspace_report_assignments.sql) · [Kiểm chứng tích hợp](../nckh-demo/scripts/check-demo.py)
+[UC 2.5 và 2.9](../docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md) · [Migration V14](../nckh-demo/src/main/resources/db/migration/V14__cancel_pending_after_topic_approval.sql) · [Migration V15](../nckh-demo/src/main/resources/db/migration/V15__workspace_report_assignments.sql) · [Kiểm chứng tích hợp](../nckh-demo/scripts/check-demo.py)
 
 ### 4.16. 07/12/2026 UTC+7 — Sơ đồ thiết kế UC 2.5 dựng bằng Visual Paradigm (Hoàng Xuân Lực)
 
-Phạm vi là tài liệu Thiết kế ca sử dụng; mã nguồn, cấu hình và phụ thuộc của `nckh-demo` giữ nguyên. Gồm đủ 10 hình 2.5.1a đến 2.5.5b (a: tuần tự, b: VOPC) cho năm bước giao diện hệ thống con, bảo mật, lưu trữ và giao tác, phân tán Web API, thiết kế tích hợp. Hình do plugin [Ucd25Plugin.java](../doc/ucd-2.5/vp-plugin/src/Ucd25Plugin.java) dựng trong Visual Paradigm CE 18.1 từ một mô hình lớp dùng chung, lưu tại [UC2.5-Nop-bao-cao.vpp](../doc/ucd-2.5/UC2.5-Nop-bao-cao.vpp), ảnh xuất ở `doc/ucd-2.5/png/`. Mỗi VOPC chỉ hiện thao tác của bước tương ứng. Plugin chỉ dùng khi vẽ, đặt trong thư mục plugin `nckh.ucd25` của Visual Paradigm trên máy người vẽ và không tham gia bản build.
+Phạm vi là tài liệu Thiết kế ca sử dụng; mã nguồn, cấu hình và phụ thuộc của `nckh-demo` giữ nguyên. Gồm đủ 10 hình 2.5.1a đến 2.5.5b (a: tuần tự, b: VOPC) cho năm bước giao diện hệ thống con, bảo mật, lưu trữ và giao tác, phân tán Web API, thiết kế tích hợp. Hình do plugin [Ucd25Plugin.java](../docs/ucd-2.5/vp-plugin/src/Ucd25Plugin.java) dựng trong Visual Paradigm CE 18.1 từ một mô hình lớp dùng chung, lưu tại [UC2.5-Nop-bao-cao.vpp](../docs/ucd-2.5/UC2.5-Nop-bao-cao.vpp), ảnh xuất ở `docs/ucd-2.5/png/`. Mỗi VOPC chỉ hiện thao tác của bước tương ứng. Plugin chỉ dùng khi vẽ, đặt trong thư mục plugin `nckh.ucd25` của Visual Paradigm trên máy người vẽ và không tham gia bản build.
 
 So với hình mẫu ở Log `10a`:
 
@@ -232,7 +232,7 @@ Bổ sung cùng ngày sau khi đối chiếu với mã nguồn (không sửa mã
 
 Các điểm này khác hình mẫu `10a` và bảng chữ ký chuẩn ở Log `10`; phần mô tả trong tài liệu thiết kế cần cập nhật theo.
 
-Tên phương thức giữ theo tài liệu thiết kế; `createWithDeadlineTag` tương ứng `markSubmitted` trong Thiết kế lớp (Log `14`) và mã nguồn. Endpoint, chữ ký ba giao diện hệ thống con và mã trả về trên hình theo thiết kế, khác mã Java hiện tại; VOPC không hiện nhãn `(from ...)` theo cấu hình Visual Paradigm trong [Phân chia công việc, mục 3.1](../doc/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md).
+Tên phương thức giữ theo tài liệu thiết kế; `createWithDeadlineTag` tương ứng `markSubmitted` trong Thiết kế lớp (Log `14`) và mã nguồn. Endpoint, chữ ký ba giao diện hệ thống con và mã trả về trên hình theo thiết kế, khác mã Java hiện tại; VOPC không hiện nhãn `(from ...)` theo cấu hình Visual Paradigm trong [Phân chia công việc, mục 3.1](../docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md).
 
 Kiểm chứng: plugin xuất đủ 10 ảnh và lưu `.vpp`. Đối chiếu tự động trên mã dựng hình cho thấy mọi đường đời có lớp trong VOPC cùng bước và mọi thông điệp gọi thao tác đều có thao tác khớp tên, số tham số trên lớp nhận. Thông điệp HTTP được xem là giao thức nên các thao tác controller tương ứng không xuất hiện dưới dạng lời gọi ở 4a. Lời gọi đi qua `SecurityFilterChain` (kể cả đến `ApiExceptionHandler` ở 2a) ở 2a, 5a không có quan hệ trực tiếp trên VOPC (chỉ ghi `protected by`). 5b gộp cả luồng lấy biểu mẫu đã vẽ ở 4a. Chưa mở `.vpp` bằng giao diện Visual Paradigm. Ảnh có dòng chữ của bản Community.
 
@@ -240,7 +240,7 @@ Kiểm chứng: plugin xuất đủ 10 ảnh và lưu `.vpp`. Đối chiếu t�
 
 ### 4.17. 07/12/2026 UTC+7 — Sơ đồ thiết kế UC 2.9 dựng bằng Visual Paradigm (Hoàng Xuân Lực)
 
-Phạm vi là tài liệu Thiết kế ca sử dụng; mã nguồn, cấu hình và phụ thuộc của `nckh-demo` giữ nguyên. Gồm đủ 10 hình 2.9.1a đến 2.9.5b (a: tuần tự, b: VOPC) của UC Theo dõi báo cáo, theo cùng năm bước như UC 2.5. Hình do plugin [Ucd29Plugin.java](../doc/ucd-2.9/vp-plugin/src/Ucd29Plugin.java) dựng trong Visual Paradigm CE 18.1, lưu tại [UC2.9-Theo-doi-bao-cao.vpp](../doc/ucd-2.9/UC2.9-Theo-doi-bao-cao.vpp), ảnh xuất ở `doc/ucd-2.9/png/`. Plugin chỉ dùng khi vẽ (thư mục plugin `nckh.ucd29`), không tham gia bản build.
+Phạm vi là tài liệu Thiết kế ca sử dụng; mã nguồn, cấu hình và phụ thuộc của `nckh-demo` giữ nguyên. Gồm đủ 10 hình 2.9.1a đến 2.9.5b (a: tuần tự, b: VOPC) của UC Theo dõi báo cáo, theo cùng năm bước như UC 2.5. Hình do plugin [Ucd29Plugin.java](../docs/ucd-2.9/vp-plugin/src/Ucd29Plugin.java) dựng trong Visual Paradigm CE 18.1, lưu tại [UC2.9-Theo-doi-bao-cao.vpp](../docs/ucd-2.9/UC2.9-Theo-doi-bao-cao.vpp), ảnh xuất ở `docs/ucd-2.9/png/`. Plugin chỉ dùng khi vẽ (thư mục plugin `nckh.ucd29`), không tham gia bản build.
 
 So với hình mẫu ở Log `10b` và bảng chữ ký chuẩn ở Log `10`:
 
@@ -258,7 +258,7 @@ Kiểm chứng: plugin xuất đủ 10 ảnh và lưu `.vpp`. Đối chiếu t�
 
 ### 4.18. 07/12/2026 UTC+7 — Sơ đồ thiết kế UC 2.16 dựng bằng Visual Paradigm (Hoàng Xuân Lực)
 
-Gồm tài liệu Thiết kế ca sử dụng và hai sửa đổi mã đặt lịch hẹn; cấu hình, phụ thuộc, cổng và migration giữ nguyên. Gồm đủ 10 hình 2.16.1a đến 2.16.5b (a: tuần tự, b: VOPC) của UC Đặt lịch hẹn. Hình do plugin [Ucd216Plugin.java](../doc/ucd-2.16/vp-plugin/src/Ucd216Plugin.java) dựng trong Visual Paradigm CE 18.1, lưu tại [UC2.16-Dat-lich-hen.vpp](../doc/ucd-2.16/UC2.16-Dat-lich-hen.vpp), ảnh xuất ở `doc/ucd-2.16/png/`. Plugin chỉ dùng khi vẽ (thư mục plugin `nckh.ucd216`).
+Gồm tài liệu Thiết kế ca sử dụng và hai sửa đổi mã đặt lịch hẹn; cấu hình, phụ thuộc, cổng và migration giữ nguyên. Gồm đủ 10 hình 2.16.1a đến 2.16.5b (a: tuần tự, b: VOPC) của UC Đặt lịch hẹn. Hình do plugin [Ucd216Plugin.java](../docs/ucd-2.16/vp-plugin/src/Ucd216Plugin.java) dựng trong Visual Paradigm CE 18.1, lưu tại [UC2.16-Dat-lich-hen.vpp](../docs/ucd-2.16/UC2.16-Dat-lich-hen.vpp), ảnh xuất ở `docs/ucd-2.16/png/`. Plugin chỉ dùng khi vẽ (thư mục plugin `nckh.ucd216`).
 
 So với hình mẫu ở Log `10d` và bảng chữ ký chuẩn ở Log `10` (chỉnh theo hành vi của mã):
 
@@ -285,7 +285,7 @@ Kiểm chứng: plugin xuất đủ 10 ảnh, lưu `.vpp`; đã xem cả 10 ản
 
 ### 4.19. 07/12/2026 UTC+7 — Sơ đồ thiết kế UC 2.18 dựng bằng Visual Paradigm (Hoàng Xuân Lực)
 
-Gồm tài liệu Thiết kế ca sử dụng và hai sửa đổi mã xử lý lịch hẹn; cấu hình, phụ thuộc, cổng và migration giữ nguyên. Gồm đủ 10 hình 2.18.1a đến 2.18.5b (a: tuần tự, b: VOPC) của UC Quản lý lịch hẹn. Hình do plugin [Ucd218Plugin.java](../doc/ucd-2.18/vp-plugin/src/Ucd218Plugin.java) dựng trong Visual Paradigm CE 18.1, lưu tại [UC2.18-Quan-ly-lich-hen.vpp](../doc/ucd-2.18/UC2.18-Quan-ly-lich-hen.vpp), ảnh xuất ở `doc/ucd-2.18/png/`. Plugin chỉ dùng khi vẽ (thư mục plugin `nckh.ucd218`).
+Gồm tài liệu Thiết kế ca sử dụng và hai sửa đổi mã xử lý lịch hẹn; cấu hình, phụ thuộc, cổng và migration giữ nguyên. Gồm đủ 10 hình 2.18.1a đến 2.18.5b (a: tuần tự, b: VOPC) của UC Quản lý lịch hẹn. Hình do plugin [Ucd218Plugin.java](../docs/ucd-2.18/vp-plugin/src/Ucd218Plugin.java) dựng trong Visual Paradigm CE 18.1, lưu tại [UC2.18-Quan-ly-lich-hen.vpp](../docs/ucd-2.18/UC2.18-Quan-ly-lich-hen.vpp), ảnh xuất ở `docs/ucd-2.18/png/`. Plugin chỉ dùng khi vẽ (thư mục plugin `nckh.ucd218`).
 
 So với hình mẫu ở Log `10d` (chỉnh theo hành vi của mã):
 
@@ -324,7 +324,7 @@ Thay đổi, chỉ ở cách trình bày (lớp, thao tác, thông điệp, quan
 - Biểu đồ tuần tự: tự xuống dòng nhãn và tên đường đời, thu khoảng cách giữa các đường đời và thông điệp, chọn cách ngắt dòng cho cỡ chữ lớn nhất khi đặt vừa một trang.
 - Biểu đồ lớp VOPC: xếp lớp theo lưới, ngắt dòng thành viên trong khung, đường nối vuông góc được định tuyến tự động để không đè lên nhau.
 
-Tệp chính: bốn plugin `doc/ucd-*/vp-plugin/src/Ucd*Plugin.java`, `doc/ucd-*/png/`, bốn tệp `.vpp`. Bản `_docs` của 2.9.5a, 2.16.5a, 2.18.5a được tạo lại theo ảnh mới; `Hinh_2_5_5a_docs.png` bị xóa vì ảnh gốc đã dưới 25 megapixel.
+Tệp chính: bốn plugin `docs/ucd-*/vp-plugin/src/Ucd*Plugin.java`, `docs/ucd-*/png/`, bốn tệp `.vpp`. Bản `_docs` của 2.9.5a, 2.16.5a, 2.18.5a được tạo lại theo ảnh mới; `Hinh_2_5_5a_docs.png` bị xóa vì ảnh gốc đã dưới 25 megapixel.
 
 Cỡ chữ khi đặt vừa trang 468x625pt:
 
@@ -352,7 +352,7 @@ Thay đổi, chỉ ở cách trình bày (đường đời, thông điệp và �
 - Đặt mép khung `alt` sao cho thẻ `alt` và điều kiện không cắt qua đường đời; khung ngoài mở rộng sang đường đời liền trước khi lồng nhau.
 - Khai báo các đường đời được khung bao phủ (`addCoveredLifeLine`) để VP vẽ nét đứt xuyên qua khung.
 
-Tệp chính: bốn plugin `doc/ucd-*/vp-plugin/src/Ucd*Plugin.java`, 20 ảnh `Hinh_*a.png` trong `doc/ucd-*/png/`, bốn tệp `.vpp`. Bản `_docs` của 2.9.5a, 2.16.5a, 2.18.5a được tạo lại; thêm `Hinh_2_5_5a_docs.png` vì ảnh gốc vượt 24 megapixel.
+Tệp chính: bốn plugin `docs/ucd-*/vp-plugin/src/Ucd*Plugin.java`, 20 ảnh `Hinh_*a.png` trong `docs/ucd-*/png/`, bốn tệp `.vpp`. Bản `_docs` của 2.9.5a, 2.16.5a, 2.18.5a được tạo lại; thêm `Hinh_2_5_5a_docs.png` vì ảnh gốc vượt 24 megapixel.
 
 Cỡ chữ khi đặt vừa trang 468x625pt (đổi lại chỗ trống cho nhãn nên nhỏ hơn mục 4.20; biểu đồ lớp không đổi):
 
@@ -377,7 +377,7 @@ Thay đổi ở cả 20 sơ đồ tuần tự của UC 2.5, 2.9, 2.16, 2.18 (n�
 - Đặt ô nhãn cách mũi tên 7px và tăng khoảng cách dọc giữa các thông điệp, khung, ghi chú tương ứng.
 - Nhãn phải xuống dòng thì cả cụm trong ngoặc bắt đầu ở dòng dưới; cặp ngoặc rỗng `()` vẫn đi liền tên.
 
-Tệp chính: bốn plugin `doc/ucd-*/vp-plugin/src/Ucd*Plugin.java`, 20 ảnh `Hinh_*a.png` và các bản `_docs`, bốn tệp `.vpp`.
+Tệp chính: bốn plugin `docs/ucd-*/vp-plugin/src/Ucd*Plugin.java`, 20 ảnh `Hinh_*a.png` và các bản `_docs`, bốn tệp `.vpp`.
 
 Cỡ chữ khi đặt vừa trang 468x625pt:
 
@@ -424,7 +424,7 @@ Thay đổi ở cả 20 sơ đồ tuần tự của UC 2.5, 2.9, 2.16, 2.18 (n�
 - Dòng ghi chú ngắn không còn bị ngắt vụn.
 - Hộp đường đời đủ rộng để dấu `:` không đứng riêng một dòng.
 
-Tệp chính: bốn plugin `doc/ucd-*/vp-plugin/src/Ucd*Plugin.java`, 20 ảnh `Hinh_*a.png` và các bản `_docs`, bốn tệp `.vpp`.
+Tệp chính: bốn plugin `docs/ucd-*/vp-plugin/src/Ucd*Plugin.java`, 20 ảnh `Hinh_*a.png` và các bản `_docs`, bốn tệp `.vpp`.
 
 Cỡ chữ khi đặt vừa trang 468x625pt:
 
@@ -447,7 +447,7 @@ Kiểm chứng: bốn plugin biên dịch, xuất ảnh và lưu `.vpp`; đã xe
 - **UC 2.5.** Thêm GET ngữ cảnh nộp báo cáo vào `ProgressReportApiController`. `ReportSubmissionForm.js` dùng loại báo cáo và mốc do máy chủ trả về. POST multipart giữ trường `id`, trả 201 khi tạo phiên bản mới và 200 khi phát lại kết quả cùng khóa. Kiểm tra thành viên, quy tắc thời hạn, ghi phiên bản và quét tệp tiếp tục do máy chủ thực thi.
 - **UC 2.15.** `AdminShiftApiController` trả 202 kèm mã và trạng thái xếp hàng của tác vụ. Giữ trường `id` trong JSON và thêm `task_id`, `shift_id`, `status`, `retry_count`. Worker lấy tác vụ đã commit và gửi lại cùng payload và khóa khi cần retry. Xem tiến trình bằng endpoint danh sách tác vụ.
 - **Ảnh hưởng vận hành.** Các client kiểm tra đúng mã HTTP cần cập nhật kỳ vọng 201 cho lần tạo đơn/báo cáo và 202 cho yêu cầu đóng ca. Giữ đường dẫn POST và trường định danh cho client đang dùng. Không cần migration hoặc cấu hình mới.
-- **Kiểm chứng.** Maven trong Docker chạy 14 bài, gồm 3 bài hợp đồng Controller, với 0 lỗi và 0 bài bỏ qua. `scripts/check-demo.py` đạt DS-01 đến DS-10, các ca mở rộng và phục hồi B3 trên stack QA độc lập dùng profile mô phỏng ClamAV của repo. Kiểm tra cú pháp JavaScript và Python đều đạt. [Baseline Log 19 và hình thiết kế 2.2](19-USE-CASE-DESIGN-RUP-2.2-CHANGELOG.md) · [Điểm vào API trong hướng dẫn phân công](../doc/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md#51-hiện-thực-hóa-và-làm-gọn-mã-theo-từng-uc)
+- **Kiểm chứng.** Maven trong Docker chạy 14 bài, gồm 3 bài hợp đồng Controller, với 0 lỗi và 0 bài bỏ qua. `scripts/check-demo.py` đạt DS-01 đến DS-10, các ca mở rộng và phục hồi B3 trên stack QA độc lập dùng profile mô phỏng ClamAV của repo. Kiểm tra cú pháp JavaScript và Python đều đạt. [Baseline Log 19 và hình thiết kế 2.2](19-USE-CASE-DESIGN-RUP-2.2-CHANGELOG.md) · [Điểm vào API trong hướng dẫn phân công](../docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md#51-hiện-thực-hóa-và-làm-gọn-mã-theo-từng-uc)
 
 ### 4.26. 11/12/2026 UTC+7 — Đối chiếu 15 ca sử dụng còn lại với bản 2.2
 
@@ -482,7 +482,7 @@ Các truy vấn lấy bản ghi phản hồi dùng khóa định danh và chạy
 - **UC 2.15 và 2.18.** FacultySyncWorker tính thời hạn lease hai phút từ lúc nhận từng tác vụ, với độ chính xác mili-giây. AppointmentCoordinator dùng scheduleAppointmentReminder và cancelAppointmentReminder qua IBackgroundJobSchedulerSystem.
 - **Vận hành.** Bản build dùng lược đồ, cấu hình, cổng và route Web API hiện có.
 - **Kiểm chứng.** Maven đạt 16 bài với 0 lỗi. AcademicProfileMapperTest kiểm tra dữ liệu hợp lệ và trường học vụ rỗng. scripts/check-demo.py đạt 19 kịch bản, gồm DS-01–DS-10 và phục hồi B3, trên MySQL, WireMock, Mailpit và cấu hình ClamAV mô phỏng. DS-02 đối chiếu thêm phản hồi nguồn 404, 503 và phản hồi 200 có dữ liệu không hợp lệ.
-- **Bàn giao.** [Bản phân công hệ thống con](../doc/PHAN-CHIA-CONG-VIEC-THIET-KE-HE-THONG-CON.md) · [Nhật ký Word và XML](20-SUBSYSTEM-DESIGN-RUP-2.0-CHANGELOG.md)
+- **Bàn giao.** [Bản phân công hệ thống con](../docs/PHAN-CHIA-CONG-VIEC-THIET-KE-HE-THONG-CON.md) · [Nhật ký Word và XML](20-SUBSYSTEM-DESIGN-RUP-2.0-CHANGELOG.md)
 
 ### 4.28. 12/12/2026 (UTC+7) — Kiểm tra mốc đóng nhận báo cáo sau khi quét tệp
 

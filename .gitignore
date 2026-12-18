@@ -1,1 +1,16 @@
+# Visual Paradigm backups
 *.vpp.bak_*
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.swp
+.idea/
+*.iml
+
+# Build outputs
+target/
+node_modules/
+__pycache__/

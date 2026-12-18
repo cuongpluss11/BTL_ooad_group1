@@ -1,7 +1,7 @@
 # Baseline Log 10c — Thiết kế Ca sử dụng theo từng bước tích hợp: UC 2.11 – UC 2.15
 
 > **Phạm vi:** Hiện thực hóa thiết kế theo từng bước tích hợp (*Subsystem Interfaces → Security → Persistence & Transaction → Distribution Web API → Integrated Final Design*) kèm **100% mã PlantUML** (Sequence Diagram + VOPC liền kề) cho 5 ca sử dụng: **UC 2.11 (Đánh giá đề tài)**, **UC 2.12 (Phúc khảo)**, **UC 2.13 (Lên lịch trình các đợt NCKH)**, **UC 2.14 (Phân công hội đồng)** và **UC 2.15 (Quản lý ca đăng ký)**.
-> **Quy ước chuẩn:** Theo [10-USE-CASE-DESIGN-TEMPLATE-AND-UNIFICATION.md](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/31edcb71-38e9-4eef-9b43-305fa4126bce/10-USE-CASE-DESIGN-TEMPLATE-AND-UNIFICATION.md).
+> **Quy ước chuẩn:** Theo [10-USE-CASE-DESIGN-TEMPLATE-AND-UNIFICATION.md](10-USE-CASE-DESIGN-TEMPLATE-AND-UNIFICATION.md).
 
 ---
 

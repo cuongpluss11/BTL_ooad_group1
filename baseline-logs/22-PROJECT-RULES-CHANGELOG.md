@@ -11,7 +11,6 @@
     - `SHA-256`: `133281dd6d37e13f74b0db061d00d0b765aeb23c5c503d2dfafab5bf4bfa8d1e`
   - Kho `cuongpluss11/BTL_ooad_group1`:
     - [`.agents/rules/verify-diagrams-against-xml.md`](../.agents/rules/verify-diagrams-against-xml.md)
-    - [`.agent/rule/verify-diagrams-against-xml.md`](../.agent/rule/verify-diagrams-against-xml.md)
   - Kho `cuongpluss11/assignment-03-nckh`:
     - `.agents/rules/verify-diagrams-against-xml.md`
 - **Ảnh hưởng kỹ thuật / vận hành:**
@@ -30,7 +29,6 @@
     - `SHA-256`: `1c9ac86f529006d270f364c332c345bd40c1e82ac06230ac4fce626f3a7b7454`
   - Kho `cuongpluss11/BTL_ooad_group1`:
     - [`.agents/rules/sequence-reply-and-vopc-rules.md`](../.agents/rules/sequence-reply-and-vopc-rules.md)
-    - [`.agent/rule/sequence-reply-and-vopc-rules.md`](../.agent/rule/sequence-reply-and-vopc-rules.md)
   - Kho `cuongpluss11/assignment-03-nckh`:
     - `.agents/rules/sequence-reply-and-vopc-rules.md`
 - **Ảnh hưởng kỹ thuật / vận hành:**
@@ -46,7 +44,6 @@
 - **Danh sách tệp chính:**
   - Kho `cuongpluss11/BTL_ooad_group1`:
     - [`.agents/rules/log-changes-to-github.md`](../.agents/rules/log-changes-to-github.md)
-    - [`.agent/rule/log-changes-to-github.md`](../.agent/rule/log-changes-to-github.md)
     - [`baseline-logs/22-PROJECT-RULES-CHANGELOG.md`](./22-PROJECT-RULES-CHANGELOG.md)
   - Kho `cuongpluss11/assignment-03-nckh`:
     - `.agents/rules/log-changes-to-github.md`
@@ -54,4 +51,17 @@
   - Đảm bảo lịch sử commit phản ánh đúng người thực hiện (`cuongpluss11` hoặc từng thành viên nhóm), tránh lẫn tác giả bot/web. Không làm thay đổi mã nguồn `nckh-demo`.
 - **Kết quả kiểm chứng thực tế:**
   - Đã kiểm tra `git config --global --list` và push trực tiếp bằng tác giả `cuongpluss11 <24020052@vnu.edu.vn>` trên cả hai kho.
+
+## 18/12/2026 08:52 (UTC+7) — Dọn dẹp cấu trúc kho GitHub: hợp nhất `.agent/rule` → `.agents/rules` và `doc` → `docs`
+
+- **Tóm tắt thay đổi:**
+  - **Hợp nhất thư mục quy tắc:** chuyển 04 tệp quy tắc chỉ có trong `.agent/rule/` (`always-reread-working-doc.md`, `gdocs-doc-formatting.md`, `humanizer.md`, `use-baseline-logs.md`) vào `.agents/rules/` (03 tệp còn lại trùng khớp 100% theo `diff -ru`), xóa hoàn toàn thư mục thừa `.agent/` → chỉ giữ duy nhất `.agents/rules/` gồm đủ 07 quy tắc.
+  - **Hợp nhất thư mục tài liệu:** gộp toàn bộ nội dung `doc/` vào `docs/` theo nguyên tắc giữ bản mới/đầy đủ nhất không mất dữ liệu (giữ `docs/BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md` 221 KB thay cho file chuyển hướng 142 B ở `doc/`; giữ các bản mới hơn từ `doc/` cho `PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md`, `java-spring-boot-va-rest-api-trong-bai-tap-lon.md`, `tai-lieu-bao-ve-thiet-ke-kien-truc.md` và `ucd-{2.5,2.9,2.16,2.18}/`; chuyển 03 tệp chỉ có ở `doc/` sang `docs/` và giữ nguyên `KICH-BAN-BAO-VE-KIEN-TRUC-15-PHUT.md`, `phan-tich-co-che-thiet-ke-on-bao-ve.md`, `hinh-kien-truc/`), xóa hoàn toàn thư mục thừa `doc/`.
+  - **Chuẩn hóa liên kết và tệp cấu hình gốc:** cập nhật toàn bộ đường dẫn `../doc/`, `` `doc/ ``, `.agent/rule/` và 04 liên kết cứng `file://` cũ trong `baseline-logs/10a`–`10d`; bổ sung mẫu bỏ qua tệp rác/build vào `.gitignore` và cập nhật bảng chỉ dẫn thư mục trong `README.md`.
+- **Ảnh hưởng kỹ thuật / vận hành:**
+  - Không thay đổi mã nguồn Java, cấu hình Docker, phụ thuộc hay migration của `nckh-demo` (chỉ sửa 01 liên kết `../doc` → `../docs` trong `nckh-demo/README.md`).
+- **Kết quả kiểm chứng thực tế:**
+  - Quét toàn bộ tệp `.md` trên kho: **`0` liên kết cục bộ bị gãy** (`BROKEN LINKS = 0`).
+  - Thư mục gốc chỉ còn 04 thư mục gọn rõ: `.agents/rules/`, `baseline-logs/`, `docs/`, `nckh-demo/`.
+
 

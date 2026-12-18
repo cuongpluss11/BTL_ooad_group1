@@ -29,7 +29,7 @@ Ngày 12/12/2026 (UTC+7). Phạm vi gồm 8 biểu đồ lớp và 8 biểu đ�
 ## Kiểm chứng độc lập ngày 17/12/2026 (UTC+7)
 
 - Kiểm chứng toàn diện bản mẫu Word 1.1 (`c0cf110a...`), `cd.xml`, `sm.xml` và 16 ảnh nhúng theo `slide_13_ClassDesign.pdf`, `Eg_13_ClassDesignSolutionRpt.pdf`, `13. Class design.docx.pdf`, `Một số rút kinh nghiệm khóa trước`, bộ `Thiết kế chi tiết` (UCD RUP v2.2, SSD v2.3, CSDL v1.1) và mã nguồn `nckh-demo` tại commit `5b08bce`.
-- Xuất báo cáo độc lập không sửa bản mẫu gốc: [Báo cáo kiểm chứng trên Drive](https://docs.google.com/document/d/1ApsgzNtq06-npBL1d7g_BqNBYeNqjJBR/edit) · [Bản sao cục bộ](../doc/Bao-cao-kiem-chung-Thiet-ke-lop-v1.1.docx).
+- Xuất báo cáo độc lập không sửa bản mẫu gốc: [Báo cáo kiểm chứng trên Drive](https://docs.google.com/document/d/1ApsgzNtq06-npBL1d7g_BqNBYeNqjJBR/edit) · [Bản sao cục bộ](../docs/Bao-cao-kiem-chung-Thiet-ke-lop-v1.1.docx).
 - Phát hiện chính cần xử lý ở bản v1.2:
   - `cd.xml`: 15/19 `Dependency` mang nhãn rác `alerts Admin\n<= 1 min` (vẽ thành `..`); 114 thao tác trùng thẻ `<visibility>` (3 xung đột `package`/`public` ở `AttachmentDB`); 13 tên vai trò đặt sai ở `Association.name`; 17 liên kết thiếu `navigable`; 11 Manager và 4 lớp Security ở Hình 3.6 rỗng thao tác; thiếu 11 Enum ở Hình 3.2/3.5 và `DeliveryStatusEnum.CANCELLED` ở Hình 3.4.
   - 14/16 hình nhúng có lỗi cắt cụt nhãn (`...`), xén lề trái (Hình 4.3), chập tuyến ngang (Hình 4.2, 4.4, 4.6, 4.7, 4.8) hoặc đường cắt xuyên hộp lớp.
@@ -39,7 +39,7 @@ Ngày 12/12/2026 (UTC+7). Phạm vi gồm 8 biểu đồ lớp và 8 biểu đ�
 
 ## Cập nhật báo cáo kiểm chứng theo quy tắc đối chiếu XML ngày 17/12/2026 19:24 (UTC+7)
 
-- Cập nhật tại chỗ [Báo cáo kiểm chứng trên Drive](https://docs.google.com/document/d/1ApsgzNtq06-npBL1d7g_BqNBYeNqjJBR/edit) và bản sao cục bộ [Bao-cao-kiem-chung-Thiet-ke-lop-v1.1.docx](../doc/Bao-cao-kiem-chung-Thiet-ke-lop-v1.1.docx) theo quy tắc mới [`verify-diagrams-against-xml.md`](../.agents/rules/verify-diagrams-against-xml.md) (Drive ID `1oWhNFb_LwUh0ckWrQHmc30pIbBZwjn7z`).
+- Cập nhật tại chỗ [Báo cáo kiểm chứng trên Drive](https://docs.google.com/document/d/1ApsgzNtq06-npBL1d7g_BqNBYeNqjJBR/edit) và bản sao cục bộ [Bao-cao-kiem-chung-Thiet-ke-lop-v1.1.docx](../docs/Bao-cao-kiem-chung-Thiet-ke-lop-v1.1.docx) theo quy tắc mới [`verify-diagrams-against-xml.md`](../.agents/rules/verify-diagrams-against-xml.md) (Drive ID `1oWhNFb_LwUh0ckWrQHmc30pIbBZwjn7z`).
 - **Tóm tắt thay đổi chính:**
   - Bổ sung dòng tham chiếu quy tắc `verify-diagrams-against-xml.md` vào Bảng 0.1 và nêu rõ phạm vi đối chiếu tại Mục 1 và Mục 3.3 (16 ảnh nhúng chỉ dùng để ánh xạ vị trí hình sang sơ đồ XML tương ứng, không ghi nhận lỗi hiển thị của ảnh mẫu tạm).
   - Loại bỏ toàn bộ nhận xét trực quan trên ảnh mẫu tạm (cắt cụt nhãn `...`, xén lề, chập tuyến, đường cắt xuyên hộp, watermark, lỗi hiển thị `14/16` hình) khỏi Mục 1, Bảng 1.1 (`G3`), Bảng 2.1 (Bước 4), Bảng 3.2 (`X-01`, `X-05`), Bảng 3.3, Bảng 5.3 (`Khớp (trừ lỗi hình)` → `Khớp`) và Bảng 6.1.

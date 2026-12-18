@@ -1,7 +1,7 @@
 # Baseline Log 10a — Thiết kế Ca sử dụng theo từng bước tích hợp: UC 2.1 – UC 2.5
 
 > **Phạm vi:** Hiện thực hóa thiết kế theo từng bước tích hợp (*Subsystem Interfaces → Security → Persistence & Transaction → Distribution Web API → Integrated Final Design*) kèm **100% mã PlantUML** (Sequence Diagram + VOPC liền kề) cho 5 ca sử dụng đầu tiên: **UC 2.1 (Đăng nhập)**, **UC 2.2 (Tra cứu đề tài)**, **UC 2.3 (Quản lý hồ sơ cá nhân)**, **UC 2.4 (Đăng ký đề tài)** và **UC 2.5 (Nộp báo cáo)**.
-> **Tuân thủ quy ước:** Tham chiếu [10-USE-CASE-DESIGN-TEMPLATE-AND-UNIFICATION.md](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/31edcb71-38e9-4eef-9b43-305fa4126bce/10-USE-CASE-DESIGN-TEMPLATE-AND-UNIFICATION.md) — bỏ hoàn toàn stereotype phân tích (`boundary/control/entity`), dùng `:` trước tên lớp trên Sequence, không vẽ mũi tên đi ra từ `<<Interface>>`, không đưa lớp `Database`, tên hàm `camelCase`.
+> **Tuân thủ quy ước:** Tham chiếu [10-USE-CASE-DESIGN-TEMPLATE-AND-UNIFICATION.md](10-USE-CASE-DESIGN-TEMPLATE-AND-UNIFICATION.md) — bỏ hoàn toàn stereotype phân tích (`boundary/control/entity`), dùng `:` trước tên lớp trên Sequence, không vẽ mũi tên đi ra từ `<<Interface>>`, không đưa lớp `Database`, tên hàm `camelCase`.
 
 ---
 
