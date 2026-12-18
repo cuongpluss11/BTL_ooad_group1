@@ -580,3 +580,14 @@ Mẫu ngắn cho mục tiếp theo
 - **Constructor tiêm phụ thuộc Spring:** Nếu một `@Component` có thêm constructor package-private phục vụ unit test (như `ClamAvScanClient`), bắt buộc gắn `@Autowired` trên constructor chính để Spring Boot không tìm constructor rỗng lúc khởi động.
 - **Đính kèm ẩn danh trên `system_error_reports`:** Cột `attachment_metadata.owner_account_id` có ràng buộc `NOT NULL` và khóa ngoại tới `accounts`, nên khách ẩn danh gửi báo cáo lỗi dạng JSON (không đính kèm tệp), còn người dùng đã đăng nhập có thể đính kèm tệp `ERROR_ATTACHMENT`.
 - **Tái sử dụng lớp cache Docker:** Giữ `pom.xml` ổn định khi chỉ sửa mã nguồn Java/JS để bước `RUN mvn -B dependency:go-offline` trong `Dockerfile` dùng cache (build lại chỉ mất ~15 giây).
+
+### 6.5. 18/12/2026 09:00 (UTC+7) — Bổ sung kịch bản kiểm thử tổng hợp (UI, 28 UC, NFR & Kiểm tải Kaggle + `k6`)
+
+- **Tệp mới:** [`docs/KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md`](../docs/KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md).
+- **Nội dung chính:**
+  - **18 kịch bản kiểm thử Giao diện (`UI-01`–`UI-18`):** bám sát `app.js`, 21 `*Form.js`, 06 `*View.js`, đa vai trò, VI/EN, thu gọn sidebar, responsive 4 khung hình, đa trình duyệt, xem trước CV/chat, SSE real-time và thu hồi phiên.
+  - **28 kịch bản kiểm thử Chức năng (`FT-01`–`FT-28`):** phủ đủ 100% 28 UC (`3.1`–`3.28`, gồm 19 UC lõi và 09 UC mở rộng `R-11`), gắn tài khoản mẫu, endpoint thực tế và mã kịch bản tự động `DS-01`–`DS-10`.
+  - **15 kịch bản kiểm thử Phi chức năng (`NFR-01`–`NFR-15`):** ánh xạ đủ chỉ tiêu `Supplementary Specification v2.0` (tranh chấp suất cuối, `@Version` 409, idempotency, RPO/RTO, khóa 30p/5 lần sai, RBAC 7×5, ClamAV fail-closed, `[MASKED]` audit + trigger, Startup Recovery B3, SSE `< 1s`, cấu hình động, Docker `≤ 30p`).
+  - **05 hồ sơ kiểm tải `k6` chạy trên Kaggle Notebook (`LT-01`–`LT-05`):** hướng dẫn Cloudflare Tunnel + 05 cell Kaggle chạy thẳng (`smoke`, `standard_150`, `peak_500`, `spike_500`, `upload_50mb` khớp `PUT /api/v1/profile` với multipart `data`/`file` và `topic_id`), tự xuất bảng SLA CSV và vẽ biểu đồ độ trễ P50/P95.
+- **Ảnh hưởng & kiểm chứng:** Không sửa đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`; đã đối chiếu trực tiếp toàn bộ endpoint, tên khóa JSON (`topic_id`) và tên part multipart (`data`, `file`) với các `*ApiController.java` hiện hành và kiểm tra `0` liên kết cục bộ bị gãy.
+
