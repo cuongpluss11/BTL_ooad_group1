@@ -211,8 +211,50 @@ Các sửa đổi trực tiếp trên hình ở đợt đối chiếu gồm tên
   - Hồ sơ phân công [`docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md`](../docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md): cập nhật `217` sơ đồ và mục `4.1` của Nguyễn Mạnh Cường.
 - **Kết quả kiểm chứng `2.4.xml`:** `11` sơ đồ, `1/1` khung `ref` hợp lệ, bảo toàn tuyệt đối **`34/34` thông điệp** (`15` Overview + `19` biểu đồ con, `miss_msg = 0`, `extra_msg = 0`), `dups = 0`, `broken = 0`, `bad_rep = 0`, `miss_cls = 0`, `miss_op = 0`, `miss_lnk = 0`, `earlier_ok = True`; không ảnh hưởng mã nguồn `nckh-demo`.
 
+## 12. Chỉnh bốn XML UC 2.5, 2.9, 2.16, 2.18 để xuất hình chèn Google Docs (19/12/2026 UTC+7, Hoàng Xuân Lực)
 
+Phạm vi: bốn tệp XML do Visual Paradigm xuất, tải từ Drive về máy. Mọi kiểm tra dựa trên nội dung XML, không dựa trên ảnh. Bản đã chỉnh nằm ở `docs/ucd-{2.5,2.9,2.16,2.18}/xml/`, ảnh xuất từ chính các XML đó nằm ở `docs/ucd-{2.5,2.9,2.16,2.18}/png-xml/`. Mã nguồn `nckh-demo` giữ nguyên. Bản trên Drive chưa được thay: các tệp Drive chỉ đọc đối với công cụ của tôi, cần người có quyền tải bản mới lên.
 
+### 12.1. Thay đổi nội dung (ghi vào XML)
 
+| UC | Hình | Sửa | Lý do |
+| --- | --- | --- | --- |
+| 2.5 | 1a đến 5a | Nối lại 9 tên phương thức bị ngắt dòng giữa chừng, ví dụ `submitProgress` xuống dòng `Report` thành `submitProgressReport`; chỉ còn ngắt dòng trước dấu `(` hoặc giữa các tham số | Tên định danh bị tách đôi trong tên thông điệp, trái cách ngắt dòng "giữ nguyên cả tham số" đã chốt ở các hình 2.3, 2.4, 2.8 |
+| 2.5 | 4a, 5a | Mũi tên trả về `SubmissionReceipt(id, created)` đổi thành `submissionReceipt {id, created}` | Quy tắc Reply: nhãn trả về chỉ mang dữ liệu, không có dạng gọi phương thức |
+| 2.5 | 5a | `1.1.2: submit(topicId, dto, multipartFile)` thành `submit(topicId, dto, multipartFile, idempotencyKey)` | `submit` trên VOPC 5b có 4 tham số (`topic`, `data`, `file`, `key`), và `idempotencyKey` được truyền tiếp xuống `findReportByIdempotencyKey` ở `1.1.2.1.4` |
+| 2.9 | 2a | `1.1: doFilterInternal(cookieToken)` thành `doFilterInternal(request, response, chain)` | Khớp chữ ký trên VOPC 2b và cách vẽ ở UC 2.16 |
+| 2.18 | 2a | `1.1: doFilterInternal(cookieToken, csrfToken)` thành `doFilterInternal(request, response, chain)` | Như trên |
+| 2.16 | 1a đến 5a_2 | Nối lại 16 tên phương thức bị ngắt dòng giữa chừng, ví dụ `getLecturerSchedule` xuống dòng `Note` | Như UC 2.5 |
 
+### 12.2. Thay đổi bố cục (không đổi ngữ nghĩa)
 
+- `Hinh_2_9_5a`, `Hinh_2_16_5a`, `Hinh_2_18_5a` (tổng quan có `ref`): kéo gọn khoảng cách đường đời bằng cách nhân khoảng cách với 0,6, nhưng không nhỏ hơn bề rộng khung tên. Khung `alt`, `opt`, `ref` và tọa độ thông điệp dịch theo cùng một phép ánh xạ.
+- `Hinh_2_5_5b`, `Hinh_2_9_5b`, `Hinh_2_16_5b`, `Hinh_2_18_5b` (VOPC hợp nhất): xếp lại theo tầng (Form, SecurityFilterChain và SessionTokenStore, Controller, Manager/Coordinator, DB và giao diện hệ thống con, thực thể), nét nối đi thẳng giữa hai lớp. Tập lớp, thao tác và quan hệ giữ nguyên. Cách này bỏ nét vòng qua `SessionTokenStore` và nhãn `dispatches` lệch chỗ ở bản cũ.
+- UC 2.5 và 2.16 (`Hinh_2_5_1a` đến `5a`, `Hinh_2_16_1a` đến `5a_2`): mở rộng khung tên đường đời, giữ nguyên tâm đường đời, để tên lớp dài ít bị ngắt dòng.
+
+### 12.3. Kết quả kiểm chứng trên XML
+
+| UC | Sơ đồ | Thông điệp trước và sau | Khung `ref` | Quy tắc Reply, tên phương thức, quan hệ gọi trên VOPC |
+| --- | :---: | :---: | :---: | --- |
+| 2.5 | 10 | 109 và 109 | 0 | không còn lỗi |
+| 2.9 | 13 | 108 và 108 | 3 | không còn lỗi |
+| 2.16 | 12 | 137 và 137 | 2 | không còn lỗi |
+| 2.18 | 13 | 105 và 105 | 3 | không còn lỗi |
+
+- Đối chiếu thông điệp bỏ qua khoảng trắng: chỉ các nhãn ở 12.1 khác. Số sơ đồ, số `ref` và tập ID không đổi.
+- Kiểm tra tự viết: mọi đường đời không phải Actor có lớp trên VOPC cùng bước (bước 5: VOPC hợp nhất); mọi thao tác được gọi có trên lớp đích đúng số tham số; mọi chiều gọi giữa hai lớp có quan hệ trên VOPC; mũi tên trả về không mang tên phương thức (trừ nhãn `HTTP …`, đúng với hình 2.4). Lời gọi phản thân của Form ở nhiều hình không có số thứ tự, giống hình 2.4.5a; giữ nguyên.
+- Nhập XML bằng `ImportXML` của Visual Paradigm CE 18.1 và xuất ảnh bằng `ExportDiagramImage`: 10, 13, 12 và 13 ảnh PNG, đủ số sơ đồ.
+
+### 12.4. SHA-256
+
+| Tệp | Bản gốc trên Drive | Bản đã chỉnh trong repo |
+| --- | --- | --- |
+| `2.5.xml` (Drive ID `1hvNQjTOrdQQ67Xo9sgc2h0e9OK3WER5X`) | `3a2b8e8e915f754f1bf9786c01ffcd241ff78781ab0c2c10ddb0e499b679ef29` | `ab32d54a8ffac540618c31d88116664a2c9ac2d9222b8d17a52d32fa55b9d32b` |
+| `2.9.xml` (Drive ID `1FF6krZmqFYtpr3rj_MTWMmh37K1pWIO0`) | `1e7ecdc8ce23dcca391b27dace8637815c7bb8f48cc954feee294b9dc605e5c2` | `d0978fa0301bdd701491678fe6b9e1cf53ee72680aaea57ed7a15ed43ed974ca` |
+| `2.16.xml` (Drive ID `1hxDd1ZdW2ldHA2DCkispXomCab9PYE-p`) | `760790bbd9e49ef56d6ad1d535c2fc5a1bceee7d4271655770e275c0ed72c2f1` | `735222edd5f6158c69638e696c41b5e7b9976a5e369601c7e9b0629baac8f841` |
+| `2.18.xml` (Drive ID `1335TJUz-CphCXmnc1iSXlOR5EPUx5a1Y`) | `08028af2ad9d8f55288e24f102e9edc51f840a5c82a5ad69553f76d76554904c` | `dc1c44b27c567922464e5736ccb8abe6ebf673b49b42c23b231d39574934c472` |
+
+### 12.5. Ảnh hưởng tới phần khác
+
+- `SecurityFilterChain.doFilterInternal(request, response, chain)` dùng chung nhiều UC. Ở UC 2.9 và 2.18 nhãn thông điệp đã đổi theo chữ ký này; UC khác có lời gọi `doFilterInternal` với danh sách tham số khác cần rà lại.
+- Tên thao tác trên VOPC hợp nhất của bốn UC này khác bảng bàn giao [`BAN-GIAO-LOP-PHUONG-THUC-UC-2.5-2.9-2.16-2.18.md`](../docs/BAN-GIAO-LOP-PHUONG-THUC-UC-2.5-2.9-2.16-2.18.md) (dựng từ bản plugin cũ), ví dụ controller UC 2.9 dùng `tracking`, `download`, `evaluate`, `remind`, UC 2.5 dùng `submit`. Phần 3 (Hình 3.1, 3.2, Bảng 3.1 đến 3.3) cần lấy từ XML mới.
