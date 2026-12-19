@@ -313,3 +313,11 @@ Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi
 | `2.9.xml` | `064904f1dc45e0bd968e8e5b31e3a80735e64cfec78b017f72929fc3f08db945` |
 | `2.16.xml` | `3cca15a9fc97f39b5d60fbee3e79cceeb2b80cd98ab24a8e276b14f6686a52b6` |
 | `2.18.xml` | `9578722d978a0b7d2b0feeb654c5d4bfa68a7b4d51b01cba6f380668a645c34a` |
+
+## 12.11. Bổ sung lớp còn thiếu vào Hình 3.1 (20/12/2026 UTC+7)
+
+- **Lý do:** bình luận trên Mục 3.1 của tài liệu Thiết kế ca sử dụng (thiếu `StaffProfile`, `ApiExceptionHandler`, `SecurityIntrusionRecorder`, chưa có lớp Form); trưởng nhóm đồng ý sửa.
+- **Thay đổi:** thêm 19 lớp `*Form` vào gói `Presentation`, `ApiExceptionHandler` vào `Application::Web API`, `SecurityIntrusionRecorder` vào `Middleware::Security Framework`, `StaffProfile` vào `Business Services::Domain`. Số lớp/giao diện 53 → 75. Mục này thay quyết định gom lớp Form ở Mục 9. 9 liên kết và các thao tác giao diện giữ nguyên; thao tác vẫn nằm trong mô hình, chỉ ẩn trên hình.
+- **Tệp:** `docs/mo-hinh-3.1/3.1.xml`, `docs/mo-hinh-3.1/Hinh_3_1.png`; thay Hình 3.1 trên Google Docs. SHA-256 XML: `37936ec6ccda31b615bd8a92641027a3f7b9aed43964333f17e23cad67b779c6`. Tệp `3.1.xml` trên Drive chưa được thay.
+- **Ảnh hưởng:** không đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`. `SecurityIntrusionRecorder` dùng `IAuditLogSystem`, nhưng `3.2.xml` chưa có phụ thuộc từ `Security Framework` sang `ExternalSystemInterfaces`.
+- **Kiểm chứng trên XML:** không mất lớp cũ, mọi lớp đều có hình, không có tham chiếu hỏng; xuất ảnh bằng Visual Paradigm CE 18.1 và xem lại, không có nhãn đè hộp.
