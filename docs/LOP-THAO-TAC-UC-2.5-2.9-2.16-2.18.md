@@ -77,7 +77,7 @@ Trích từ các sơ đồ lớp trong `docs/ucd-<uc>/xml/` (dấu — là lớp
 
 So theo phần mô hình của `3.1.xml` (bản sửa ngày 18/12, 53 lớp và giao diện). Trình kết nối Drive cắt cụt phần toạ độ hình nên chưa kiểm được lớp nào thực sự được đặt lên hình.
 
-- Năm giao diện hệ thống con mà bốn UC dùng (`IAuditLogSystem`, `IBackgroundJobSchedulerSystem`, `IFileSecurityAndStorageSystem`, `INotificationSystem` và các lớp lưu vết kèm theo) không thiếu thao tác nào.
+- Bốn giao diện hệ thống con mà bốn UC dùng (`IAuditLogSystem`, `IBackgroundJobSchedulerSystem`, `IFileSecurityAndStorageSystem`, `INotificationSystem`) không thiếu thao tác nào.
 - Lớp thường trên 3.1 không ghi thao tác. Mục 3.1 viết thao tác nằm ở VOPC từng ca, nên đây có vẻ là chủ ý và không cần sửa.
 - Bảy lớp có ở bốn UC nhưng không có trong mô hình 3.1:
 
