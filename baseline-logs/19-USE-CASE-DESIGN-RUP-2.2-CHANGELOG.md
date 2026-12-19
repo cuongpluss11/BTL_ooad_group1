@@ -258,3 +258,10 @@ Phạm vi: bốn tệp XML do Visual Paradigm xuất, tải từ Drive về máy
 
 - `SecurityFilterChain.doFilterInternal(request, response, chain)` dùng chung nhiều UC. Ở UC 2.9 và 2.18 nhãn thông điệp đã đổi theo chữ ký này; UC khác có lời gọi `doFilterInternal` với danh sách tham số khác cần rà lại.
 - Tên thao tác trên VOPC hợp nhất của bốn UC này khác bảng bàn giao [`BAN-GIAO-LOP-PHUONG-THUC-UC-2.5-2.9-2.16-2.18.md`](../docs/BAN-GIAO-LOP-PHUONG-THUC-UC-2.5-2.9-2.16-2.18.md) (dựng từ bản plugin cũ), ví dụ controller UC 2.9 dùng `tracking`, `download`, `evaluate`, `remind`, UC 2.5 dùng `submit`. Phần 3 (Hình 3.1, 3.2, Bảng 3.1 đến 3.3) cần lấy từ XML mới.
+
+### 12.6. Chèn bốn mục vào Google Docs (19/12/2026 UTC+7, Hoàng Xuân Lực)
+
+- Chèn mục 2.5 (sau 2.4, trước 2.8) và các mục 2.9, 2.16, 2.18 (trước "3. Hợp nhất mô hình thiết kế") theo khuôn mục 2.4: tiêu đề, tác nhân chính, mục tiêu, Bảng 2.X (ánh xạ phần tử), bảng cơ chế áp dụng, năm mục con X.1 đến X.5, luồng chính, luồng thay thế và ngoại lệ.
+- Ảnh lấy từ `docs/ucd-<uc>/png-xml/` (đã xuất từ XML ở 12.3): 10, 13, 12 và 13 ảnh, rộng 468 pt như hình 2.4. Hình tích hợp đầy đủ của 2.9, 2.16 và 2.18 kèm các hình chi tiết `5a.n` tách theo khung `ref`.
+- Cột "Phần tử phân tích" lấy từ Log 04. Dòng "Chưa có ở mức phân tích" là phần tử thiết kế mới (bảo mật, lưu trữ tệp, lập lịch nền). Cột "Vai trò" của bảng cơ chế do người chèn tự đối chiếu, cần nhóm kiểm lại với tài liệu cơ chế thiết kế.
+- Chỉ thêm nội dung vào Docs, không đổi XML nên SHA-256 ở 12.4 giữ nguyên. Bản XML đã chỉnh cần tải lên Drive thay bản gốc.
