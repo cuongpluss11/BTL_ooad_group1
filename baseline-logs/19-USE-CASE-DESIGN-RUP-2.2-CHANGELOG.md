@@ -165,6 +165,38 @@ Các sửa đổi trực tiếp trên hình ở đợt đối chiếu gồm tên
   4. **Bố cục 4 tầng dọc cân đối (`1560 × 1160 px`):** Xếp dạng lưới gọn cho Controllers (2×6), Managers (2×6), Interfaces (2×3) và Domain Entities (4×4), dễ đọc khi xuất ảnh chèn vào bản Word khổ A4.
 - **Ảnh hưởng và kiểm chứng:** Không thay đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`. Kết quả kiểm chứng tự động trên `3.1.xml`: `201` ID định nghĩa (`0` trùng lặp), `0` broken ref, khớp **19/19** thao tác giao diện với SSD v2.4, `7` gói, `53` lớp/giao diện, `9` liên kết, **`0` giao cắt đường nối** và **`0` chồng lấn hình học**. Nhóm cần nhập lại `3.1.xml` vào Visual Paradigm và xuất lại ảnh thủ công để thay thế Hình 3.1 trong bản Word. SHA-256 xác minh sau tải ngược từ Drive: `007089281e2bb854ebbc5b0f42dae58ee50703f81ef52f8e2017f6fc08f4b72c`.
 
+## 10. Tách bước tích hợp đầy đủ bằng khung `ref` và hợp nhất VOPC duy nhất — Bản 2.3 (19/12/2026 08:38 UTC+7)
+
+- **Lý do và phạm vi:** Ở bản 2.2, bước tích hợp đầy đủ của các ca sử dụng đa chức năng nhồi nhiều nhánh nghiệp vụ vào một biểu đồ tuần tự duy nhất (cao tới `2.376–3.954 px`, `39–74` thông điệp, `3–7` `CombinedFragment`), gây rối và khó đọc trên khổ trang in. Bản **2.3** áp dụng chuẩn UML 2.5 trên **11 ca đa chức năng** (`2.2`, `2.3`, `2.8`, `2.9`, `2.10`, `2.11`, `2.12`, `2.15`, `2.16`, `2.18`, `2.19`):
+  1. **Tách biểu đồ tuần tự bằng khung `ref` (`InteractionOccurrence` / Interaction Use):** Biểu đồ `Hinh_2_X_ka` trở thành biểu đồ tuần tự tổng quan (Overview) chỉ giữ khung điều phối chính (`alt`/`opt`, lời gọi mở đầu/kết thúc nếu có) cùng các khung chữ nhật `ref` trỏ trực tiếp tới **28 biểu đồ tuần tự con** (`Hinh_2_X_ka_1`..`Hinh_2_X_ka_m`) vẽ riêng cho từng kịch bản/chức năng con.
+  2. **Hợp nhất một VOPC duy nhất (`Hinh_2_X_kb`):** Giữ duy nhất một biểu đồ VOPC hợp nhất ở bước tích hợp đầy đủ cho mỗi UC, chứa 100% lớp tham gia, phương thức (gồm cả lời gọi phản thân trên lớp biên) và chiều liên kết của biểu đồ tổng quan cộng toàn bộ các biểu đồ tuần tự con.
+  3. **Giữ nguyên 08 ca đơn kịch bản:** `2.1`, `2.4`, `2.5`, `2.6`, `2.7`, `2.13`, `2.14`, `2.17` giữ nguyên 01 biểu đồ tuần tự `Hinh_2_X_ka` và 01 VOPC `Hinh_2_X_kb`.
+- **Tổng số sơ đồ toàn dự án:** Tăng từ `188` lên **`216` sơ đồ** (`186 + 28 = 214` sơ đồ trong 19 UC + `2` sơ đồ Phần 3), phân bổ lại cho 05 thành viên: Nguyễn Mạnh Cường `36` (`+4`), Nguyễn Tuấn Lâm `41` (`+3`), Hoàng Xuân Lực `48` (`+8`), Vũ Việt Dũng `45` (`+7`), Tạ Duy Anh `46` (`+6`).
+- **Tệp tài liệu đã cập nhật cùng đợt:**
+  - **Bản mẫu Word RUP 2.3:** `Thiết kế ca sử dụng (Bản mẫu RUP - 19 UC).docx` (Drive ID: `1uJPJ43jUUlScFhgXwlkoBKHbDirBMTQS`, SHA-256 xác minh sau tải ngược: `4d9e239e4f05c2d15b34ec6055be5e3508c39b6179b0ea8c5a03518b6cf54c50`) — bổ sung dòng lịch sử sửa đổi `2.3`, quy ước tách khung `ref` & hợp nhất VOPC tại Mục 1.3, 11 đoạn hướng dẫn chi tiết theo từng thành viên tại bước tích hợp đầy đủ, đổi tiêu đề `Hình 2.X.ka` (Tổng quan khung `ref`) & `Hình 2.X.kb` (Unified VOPC), và chèn đủ `28` vị trí chỗ giữ chỗ + chú thích `Hình 2.X.ka.1..m`.
+  - **Hồ sơ phân công nhóm:** [`docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md`](../docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md) — cập nhật tổng số `216` sơ đồ, bảng phân công 05 thành viên, quy tắc khung `ref` + Reply/Self-Call + Unified VOPC ở Mục 3.3–3.5, danh sách mã hình con chi tiết của từng thành viên ở Mục 4.1–4.5 và Checklist nghiệm thu Mục 6.
+- **Ảnh hưởng và kiểm chứng bảo toàn chức năng:** Không sửa đổi mã nguồn, cấu hình, migration hay phụ thuộc của `nckh-demo`; các bước tích hợp trước (`1..(k-1)`) của toàn bộ 19 UC được giữ nguyên 100%. Kiểm chứng tự động trên cả 11 tệp XML đã tách:
+  - **Bảo toàn 100% chức năng thiết kế:** Tập đa phần tử `(nguồn, đích, loại hành động, số thứ tự, tên thông điệp)` hợp nhất của `Overview + tất cả biểu đồ con` khớp tuyệt đối **628/628 thông điệp** so với biểu đồ nguyên khối ban đầu (`miss_msg = 0`, `extra_msg = 0` trên cả 11 UC).
+  - **Toàn vẹn XML Visual Paradigm:** `0` ID định nghĩa trùng lặp (`dups = 0`), `0` tham chiếu lỗi (`broken = 0`), `28/28` khung `ref` (`InteractionOccurrence`) trỏ đúng tên biểu đồ con tồn tại trong cùng tệp XML, `earlier_ok = True`.
+  - **Tương thích 100% Sequence (Overview + mọi biểu đồ con) ↔ Unified VOPC và quy tắc Reply/Self-Call:** `bad_rep = 0`, `miss_cls = 0`, `miss_op = 0`, `miss_lnk = 0` trên cả 11 UC.
+
+### Bảng 11 tệp XML đã tách khung `ref` và xác minh SHA-256 trên Drive (19/12/2026 08:38 UTC+7)
+
+| Tệp XML | Phụ trách | Tổng quan (`ref`) & Biểu đồ con thêm mới | Thông điệp bảo toàn | Drive ID | SHA-256 (xác minh tải ngược) |
+| --- | --- | --- | :---: | --- | --- |
+| `2.2.xml` | Nguyễn Tuấn Lâm | `Hinh_2_2_4a` (`3 ref`) + `4a_1` (tìm kiếm), `4a_2` (chi tiết), `4a_3` (tải tệp) | `62/62` | `1psL0f0qGOLvbaltP-_F2eyM_PaillMLN` | `91b9950447bd8f762fac827b698dff4ba81aae36d0d9f372dba08a212be8a20a` |
+| `2.3.xml` | Nguyễn Mạnh Cường | `Hinh_2_3_5a` (`2 ref`) + `5a_1` (mở & đồng bộ), `5a_2` (cập nhật & CV) | `39/39` | `1cNoO7Z2KiyDhYA6aSgrvZV8mw6Txzqy5` | `2952ff8d064bf99e92f56d64ea40b2fc005d4bfaff1c7fa8f50db860132835b8` |
+| `2.8.xml` | Nguyễn Mạnh Cường | `Hinh_2_8_5a` (`2 ref`) + `5a_1` (Approve), `5a_2` (Reject) | `66/66` | `15jJ7oHk5uWZjzdd0HVm0OXeJp7sEVpAE` | `304959bab4ad84b3f6377cdd38b35b88b9b25abdfed7e680d2d4792a7dc63bfb` |
+| `2.9.xml` | Hoàng Xuân Lực | `Hinh_2_9_5a` (`3 ref`) + `5a_1` (tải tệp), `5a_2` (chấm điểm), `5a_3` (nhắc hạn) | `49/49` | `1FF6krZmqFYtpr3rj_MTWMmh37K1pWIO0` | `1e7ecdc8ce23dcca391b27dace8637815c7bb8f48cc954feee294b9dc605e5c2` |
+| `2.10.xml` | Tạ Duy Anh | `Hinh_2_10_5a` (`2 ref`) + `5a_1` (Approve), `5a_2` (Reject) | `47/47` | `1fjbfn36dbmevAeqgjKwbcfbhwNUfX8mr` | `a41ce4580e65b873c6ad6651e31f8336faab191073a6478125c1faa2dc66aafb` |
+| `2.11.xml` | Tạ Duy Anh | `Hinh_2_11_5a` (`2 ref`) + `5a_1` (tải báo cáo), `5a_2` (chấm nghiệm thu) | `54/54` | `1fb4HY0QbOt-V6LE461qcr7vvTSe_yaJJ` | `6d503f00ae02162d0e60cb8b20d5d1f9748701902149ced1eb318234d2f61ce9` |
+| `2.12.xml` | Tạ Duy Anh | `Hinh_2_12_5a` (`2 ref`) + `5a_1` (tải minh chứng), `5a_2` (giải quyết phúc khảo) | `54/54` | `1MumMlO-clZOvP0roXc7nztADBlylMHYu` | `92166e83a0f82e8075a5fc5f38513e6ef3d58ab06a7e677c93dcf9e62706d307` |
+| `2.15.xml` | Vũ Việt Dũng | `Hinh_2_15_6a` (`4 ref`) + `6a_1` (tạo ca), `6a_2` (hủy ca), `6a_3` (đóng & đồng bộ), `6a_4` (thử lại đồng bộ) | `74/74` | `1iD5AzAFC_eKyTxQHmeVbF052nM8KlrZM` | `a71b00ff4c664dda3655d08e09acca8dd865fd413fc5619dee61c5bccdbefca6` |
+| `2.16.xml` | Hoàng Xuân Lực | `Hinh_2_16_5a` (`2 ref`) + `5a_1` (xem lịch biểu), `5a_2` (đặt lịch) | `55/55` | `1hxDd1ZdW2ldHA2DCkispXomCab9PYE-p` | `760790bbd9e49ef56d6ad1d535c2fc5a1bceee7d4271655770e275c0ed72c2f1` |
+| `2.18.xml` | Hoàng Xuân Lực | `Hinh_2_18_5a` (`3 ref`) + `5a_1` (Confirm), `5a_2` (Reject), `5a_3` (Cancel) | `62/62` | `1335TJUz-CphCXmnc1iSXlOR5EPUx5a1Y` | `08028af2ad9d8f55288e24f102e9edc51f840a5c82a5ad69553f76d76554904c` |
+| `2.19.xml` | Vũ Việt Dũng | `Hinh_2_19_5a` (`3 ref`) + `5a_1` (đổi vai trò), `5a_2` (khóa TK), `5a_3` (mở khóa TK) | `66/66` | `1RFrScmMD8wnLmnuTb4_4epRQENZoyGAf` | `6d713aa0bd04e93586a09559c950ecd05ff6347f85f72024e34c932266e0a984` |
+
+
 
 
 
