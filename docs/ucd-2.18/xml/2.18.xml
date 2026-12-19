@@ -6897,9 +6897,9 @@
 						</Model>
 					</ChildModels>
 				</Model>
-				<Model composite="false" considerDefaultProperties="false" displayModelType="Interaction Use" id="R218IOM000001D4" modelType="InteractionOccurrence" name="Hinh_2_18_5a_1: Xác nhận lịch hẹn (Confirm)">
+				<Model composite="false" considerDefaultProperties="false" displayModelType="Interaction Use" id="R218IOM000001D4" modelType="InteractionOccurrence" name="Hinh_2_18_5a_1: Confirm appointment (Confirm)">
 					<ModelProperties>
-						<StringProperty displayName="Name" name="name" value="Hinh_2_18_5a_1: Xác nhận lịch hẹn (Confirm)" />
+						<StringProperty displayName="Name" name="name" value="Hinh_2_18_5a_1: Confirm appointment (Confirm)" />
 						<StringProperty displayName="Model Type" name="modelType" value="InteractionOccurrence" />
 						<ModelsProperty displayName="Comments" name="comments" />
 						<HTMLProperty displayName="Description" name="documentation" plainTextValue="Tham chiếu biểu đồ tuần tự chi tiết Hinh_2_18_5a_1: Xác nhận lịch hẹn và lập lịch nhắc 30 phút" />
@@ -6934,13 +6934,13 @@
 							<ModelRef id="LIFE00000000009E" />
 						</ModelRefsProperty>
 						<DiagramElementRefProperty displayName="Master View" name="masterView">
-							<DiagramElementRef displayShapeType="Interaction Use" id="R218IOS000001D3" model="R218IOM000001D4" name="Hinh_2_18_5a_1: Xác nhận lịch hẹn (Confirm)" shapeType="InteractionOccurrence" />
+							<DiagramElementRef displayShapeType="Interaction Use" id="R218IOS000001D3" model="R218IOM000001D4" name="Hinh_2_18_5a_1: Confirm appointment (Confirm)" shapeType="InteractionOccurrence" />
 						</DiagramElementRefProperty>
 					</ModelProperties>
 				</Model>
-				<Model composite="false" considerDefaultProperties="false" displayModelType="Interaction Use" id="R218IOM000001D6" modelType="InteractionOccurrence" name="Hinh_2_18_5a_2: Từ chối lịch hẹn (Reject)">
+				<Model composite="false" considerDefaultProperties="false" displayModelType="Interaction Use" id="R218IOM000001D6" modelType="InteractionOccurrence" name="Hinh_2_18_5a_2: Reject appointment (Reject)">
 					<ModelProperties>
-						<StringProperty displayName="Name" name="name" value="Hinh_2_18_5a_2: Từ chối lịch hẹn (Reject)" />
+						<StringProperty displayName="Name" name="name" value="Hinh_2_18_5a_2: Reject appointment (Reject)" />
 						<StringProperty displayName="Model Type" name="modelType" value="InteractionOccurrence" />
 						<ModelsProperty displayName="Comments" name="comments" />
 						<HTMLProperty displayName="Description" name="documentation" plainTextValue="Tham chiếu biểu đồ tuần tự chi tiết Hinh_2_18_5a_2: Từ chối lịch hẹn chờ duyệt có lý do" />
@@ -6974,13 +6974,13 @@
 							<ModelRef id="LIFE00000000009E" />
 						</ModelRefsProperty>
 						<DiagramElementRefProperty displayName="Master View" name="masterView">
-							<DiagramElementRef displayShapeType="Interaction Use" id="R218IOS000001D5" model="R218IOM000001D6" name="Hinh_2_18_5a_2: Từ chối lịch hẹn (Reject)" shapeType="InteractionOccurrence" />
+							<DiagramElementRef displayShapeType="Interaction Use" id="R218IOS000001D5" model="R218IOM000001D6" name="Hinh_2_18_5a_2: Reject appointment (Reject)" shapeType="InteractionOccurrence" />
 						</DiagramElementRefProperty>
 					</ModelProperties>
 				</Model>
-				<Model composite="false" considerDefaultProperties="false" displayModelType="Interaction Use" id="R218IOM000001D8" modelType="InteractionOccurrence" name="Hinh_2_18_5a_3: Hủy lịch hẹn đã xác nhận (Cancel)">
+				<Model composite="false" considerDefaultProperties="false" displayModelType="Interaction Use" id="R218IOM000001D8" modelType="InteractionOccurrence" name="Hinh_2_18_5a_3: Cancel confirmed appointment (Cancel)">
 					<ModelProperties>
-						<StringProperty displayName="Name" name="name" value="Hinh_2_18_5a_3: Hủy lịch hẹn đã xác nhận (Cancel)" />
+						<StringProperty displayName="Name" name="name" value="Hinh_2_18_5a_3: Cancel confirmed appointment (Cancel)" />
 						<StringProperty displayName="Model Type" name="modelType" value="InteractionOccurrence" />
 						<ModelsProperty displayName="Comments" name="comments" />
 						<HTMLProperty displayName="Description" name="documentation" plainTextValue="Tham chiếu biểu đồ tuần tự chi tiết Hinh_2_18_5a_3: Hủy lịch hẹn đã xác nhận và hủy nhắc lịch" />
@@ -7015,7 +7015,7 @@
 							<ModelRef id="LIFE00000000009E" />
 						</ModelRefsProperty>
 						<DiagramElementRefProperty displayName="Master View" name="masterView">
-							<DiagramElementRef displayShapeType="Interaction Use" id="R218IOS000001D7" model="R218IOM000001D8" name="Hinh_2_18_5a_3: Hủy lịch hẹn đã xác nhận (Cancel)" shapeType="InteractionOccurrence" />
+							<DiagramElementRef displayShapeType="Interaction Use" id="R218IOS000001D7" model="R218IOM000001D8" name="Hinh_2_18_5a_3: Cancel confirmed appointment (Cancel)" shapeType="InteractionOccurrence" />
 						</DiagramElementRefProperty>
 					</ModelProperties>
 				</Model>
@@ -38808,7 +38808,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="128" x="685" y="1129" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="124" x="685" y="1129" />
 					<Points>
 						<Point x="655" y="1128" />
 						<Point x="679" y="1128" />
@@ -38931,7 +38931,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="138" x="685" y="237" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="172" x="685" y="237" />
 					<Points>
 						<Point x="655" y="236" /><Point x="679" y="236" /><Point x="679" y="254" /><Point x="655" y="254" /></Points>
 				</Connector>
@@ -40385,7 +40385,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="128" x="337" y="325" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="124" x="337" y="325" />
 					<Points>
 						<Point x="307" y="324" />
 						<Point x="331" y="324" />
@@ -42064,7 +42064,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="128" x="337" y="773" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="124" x="337" y="773" />
 					<Points>
 						<Point x="307" y="772" />
 						<Point x="331" y="772" />
@@ -42248,7 +42248,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="138" x="337" y="293" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="172" x="337" y="293" />
 					<Points>
 						<Point x="307" y="292" /><Point x="331" y="292" /><Point x="331" y="310" /><Point x="307" y="310" /></Points>
 				</Connector>
@@ -43635,7 +43635,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="184" x="337" y="557" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="172" x="337" y="557" />
 					<Points>
 						<Point x="307" y="556" />
 						<Point x="331" y="556" />
@@ -43819,7 +43819,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="138" x="337" y="293" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="172" x="337" y="293" />
 					<Points>
 						<Point x="307" y="292" /><Point x="331" y="292" /><Point x="331" y="310" /><Point x="307" y="310" /></Points>
 				</Connector>
@@ -45037,7 +45037,7 @@
 					</Line>
 					<FillColor color="Cr:255,255,255,0" style="1" transparency="100" type="1" />
 				</Shape>
-				<Shape height="74" id="R218IOS000001D3" model="R218IOM000001D4" name="Hinh_2_18_5a_1: Xác nhận lịch hẹn (Confirm)" shapeType="InteractionOccurrence" width="2068" x="536" y="724" zorder="20">
+				<Shape height="74" id="R218IOS000001D3" model="R218IOM000001D4" name="Hinh_2_18_5a_1: Confirm appointment (Confirm)" shapeType="InteractionOccurrence" width="2068" x="536" y="724" zorder="20">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="20" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -45069,10 +45069,10 @@
 					<Line cap="0" color="Cr:30,64,130,255" transparency="0" weight="1.2">
 						<Stroke />
 					</Line>
-					<Caption height="20" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="296" x="1422" y="751" />
+					<Caption height="20" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="311" x="1414" y="751" />
 					<FillColor color="Cr:255,255,255,0" style="1" transparency="100" type="1" />
 				</Shape>
-				<Shape height="74" id="R218IOS000001D5" model="R218IOM000001D6" name="Hinh_2_18_5a_2: Từ chối lịch hẹn (Reject)" shapeType="InteractionOccurrence" width="2068" x="536" y="840" zorder="20">
+				<Shape height="74" id="R218IOS000001D5" model="R218IOM000001D6" name="Hinh_2_18_5a_2: Reject appointment (Reject)" shapeType="InteractionOccurrence" width="2068" x="536" y="840" zorder="20">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="20" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -45104,10 +45104,10 @@
 					<Line cap="0" color="Cr:30,64,130,255" transparency="0" weight="1.2">
 						<Stroke />
 					</Line>
-					<Caption height="20" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="280" x="1430" y="867" />
+					<Caption height="20" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="297" x="1421" y="867" />
 					<FillColor color="Cr:255,255,255,0" style="1" transparency="100" type="1" />
 				</Shape>
-				<Shape height="74" id="R218IOS000001D7" model="R218IOM000001D8" name="Hinh_2_18_5a_3: Hủy lịch hẹn đã xác nhận (Cancel)" shapeType="InteractionOccurrence" width="2068" x="536" y="956" zorder="20">
+				<Shape height="74" id="R218IOS000001D7" model="R218IOM000001D8" name="Hinh_2_18_5a_3: Cancel confirmed appointment (Cancel)" shapeType="InteractionOccurrence" width="2068" x="536" y="956" zorder="20">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="20" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -45139,7 +45139,7 @@
 					<Line cap="0" color="Cr:30,64,130,255" transparency="0" weight="1.2">
 						<Stroke />
 					</Line>
-					<Caption height="20" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="331" x="1404" y="983" />
+					<Caption height="20" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="359" x="1390" y="983" />
 					<FillColor color="Cr:255,255,255,0" style="1" transparency="100" type="1" />
 				</Shape>
 			<Shape height="324" id="ACTSGEN000000000716" model="ACTMGEN000000000715" name="" shapeType="Activation" width="8" x="933" y="148" zorder="43">
@@ -45417,14 +45417,14 @@
 					<Caption height="15" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="false" width="8" x="403" y="96" />
 					<FillColor color="Cr:255,255,190,255" style="1" transparency="0" type="1" />
 				</Shape>
-				<Shape height="24" id="TBSHGEN000000000789" shapeType="TextBox" width="348" x="1396" y="749" zorder="30">
+				<Shape height="24" id="TBSHGEN000000000789" shapeType="TextBox" width="365" x="1387" y="749" zorder="30">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="30" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement" />
 						<ModelRefProperty displayName="Style" name="style" />
-						<IntegerProperty displayName="X" name="x" value="1396" />
+						<IntegerProperty displayName="X" name="x" value="1387" />
 						<IntegerProperty displayName="Y" name="y" value="749" />
-						<IntegerProperty displayName="Width" name="width" value="348" />
+						<IntegerProperty displayName="Width" name="width" value="365" />
 						<IntegerProperty displayName="Height" name="height" value="24" />
 						<ColorProperty displayName="Background" name="background" value="Cr:255,255,255,255" />
 						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,0" />
@@ -45459,26 +45459,26 @@
 						<BooleanProperty displayName="Request Default Size" name="requestDefaultSize" value="false" />
 						<BooleanProperty displayName="Request Fit Size" name="requestFitSize" value="false" />
 						<BooleanProperty displayName="Request Fit Size From Center" name="requestFitSizeFromCenter" value="false" />
-						<StringProperty displayName="Plain Text" name="plainText" value="Hinh_2_18_5a_1: Xác nhận lịch hẹn (Confirm)" />
+						<StringProperty displayName="Plain Text" name="plainText" value="Hinh_2_18_5a_1: Confirm appointment (Confirm)" />
 						<IntegerProperty displayName="Angle" name="angle" value="0" />
 						<BooleanProperty displayName="Show Glossary" name="showGlossary" value="true" />
-						<StringProperty displayName="Html Text" name="htmlText" value="&lt;head&gt;&lt;style type=&quot;text/css&quot;&gt;&lt;!-- body { color: #000000; font-family: Dialog; font-size: 12px; margin: 0 } p { margin: 0 } --&gt;&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Hinh_2_18_5a_1: X&amp;#225;c nh&amp;#7853;n l&amp;#7883;ch h&amp;#7865;n (Confirm)&lt;/b&gt;&lt;/p&gt;&lt;/body&gt;" />
+						<StringProperty displayName="Html Text" name="htmlText" value="&lt;head&gt;&lt;style type=&quot;text/css&quot;&gt;&lt;!-- body { color: #000000; font-family: Dialog; font-size: 12px; margin: 0 } p { margin: 0 } --&gt;&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Hinh_2_18_5a_1: Confirm appointment (Confirm)&lt;/b&gt;&lt;/p&gt;&lt;/body&gt;" />
 					</DiagramElementProperties>
 					<ElementFont color="Cr:0,0,0,255" name="Dialog" size="11" style="0" />
 					<Line cap="0" color="Cr:0,0,0,0" transparency="100" weight="0.0">
 						<Stroke />
 					</Line>
-					<Caption height="24" internalHeight="-2147483648" internalWidth="-2147483648" side="Invisible" visible="false" width="348" x="1396" y="749" />
+					<Caption height="24" internalHeight="-2147483648" internalWidth="-2147483648" side="Invisible" visible="false" width="365" x="1387" y="749" />
 					<FillColor color="Cr:255,255,255,0" style="1" transparency="100" type="1" />
 				</Shape>
-				<Shape height="24" id="TBSHGEN000000000790" shapeType="TextBox" width="328" x="1406" y="865" zorder="30">
+				<Shape height="24" id="TBSHGEN000000000790" shapeType="TextBox" width="349" x="1395" y="865" zorder="30">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="30" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement" />
 						<ModelRefProperty displayName="Style" name="style" />
-						<IntegerProperty displayName="X" name="x" value="1406" />
+						<IntegerProperty displayName="X" name="x" value="1395" />
 						<IntegerProperty displayName="Y" name="y" value="865" />
-						<IntegerProperty displayName="Width" name="width" value="328" />
+						<IntegerProperty displayName="Width" name="width" value="349" />
 						<IntegerProperty displayName="Height" name="height" value="24" />
 						<ColorProperty displayName="Background" name="background" value="Cr:255,255,255,255" />
 						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,0" />
@@ -45513,26 +45513,26 @@
 						<BooleanProperty displayName="Request Default Size" name="requestDefaultSize" value="false" />
 						<BooleanProperty displayName="Request Fit Size" name="requestFitSize" value="false" />
 						<BooleanProperty displayName="Request Fit Size From Center" name="requestFitSizeFromCenter" value="false" />
-						<StringProperty displayName="Plain Text" name="plainText" value="Hinh_2_18_5a_2: Từ chối lịch hẹn (Reject)" />
+						<StringProperty displayName="Plain Text" name="plainText" value="Hinh_2_18_5a_2: Reject appointment (Reject)" />
 						<IntegerProperty displayName="Angle" name="angle" value="0" />
 						<BooleanProperty displayName="Show Glossary" name="showGlossary" value="true" />
-						<StringProperty displayName="Html Text" name="htmlText" value="&lt;head&gt;&lt;style type=&quot;text/css&quot;&gt;&lt;!-- body { color: #000000; font-family: Dialog; font-size: 12px; margin: 0 } p { margin: 0 } --&gt;&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Hinh_2_18_5a_2: T&amp;#7915; ch&amp;#7889;i l&amp;#7883;ch h&amp;#7865;n (Reject)&lt;/b&gt;&lt;/p&gt;&lt;/body&gt;" />
+						<StringProperty displayName="Html Text" name="htmlText" value="&lt;head&gt;&lt;style type=&quot;text/css&quot;&gt;&lt;!-- body { color: #000000; font-family: Dialog; font-size: 12px; margin: 0 } p { margin: 0 } --&gt;&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Hinh_2_18_5a_2: Reject appointment (Reject)&lt;/b&gt;&lt;/p&gt;&lt;/body&gt;" />
 					</DiagramElementProperties>
 					<ElementFont color="Cr:0,0,0,255" name="Dialog" size="11" style="0" />
 					<Line cap="0" color="Cr:0,0,0,0" transparency="100" weight="0.0">
 						<Stroke />
 					</Line>
-					<Caption height="24" internalHeight="-2147483648" internalWidth="-2147483648" side="Invisible" visible="false" width="328" x="1406" y="865" />
+					<Caption height="24" internalHeight="-2147483648" internalWidth="-2147483648" side="Invisible" visible="false" width="349" x="1395" y="865" />
 					<FillColor color="Cr:255,255,255,0" style="1" transparency="100" type="1" />
 				</Shape>
-				<Shape height="24" id="TBSHGEN000000000791" shapeType="TextBox" width="389" x="1375" y="981" zorder="30">
+				<Shape height="24" id="TBSHGEN000000000791" shapeType="TextBox" width="423" x="1358" y="981" zorder="30">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="30" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement" />
 						<ModelRefProperty displayName="Style" name="style" />
-						<IntegerProperty displayName="X" name="x" value="1375" />
+						<IntegerProperty displayName="X" name="x" value="1358" />
 						<IntegerProperty displayName="Y" name="y" value="981" />
-						<IntegerProperty displayName="Width" name="width" value="389" />
+						<IntegerProperty displayName="Width" name="width" value="423" />
 						<IntegerProperty displayName="Height" name="height" value="24" />
 						<ColorProperty displayName="Background" name="background" value="Cr:255,255,255,255" />
 						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,0" />
@@ -45567,16 +45567,16 @@
 						<BooleanProperty displayName="Request Default Size" name="requestDefaultSize" value="false" />
 						<BooleanProperty displayName="Request Fit Size" name="requestFitSize" value="false" />
 						<BooleanProperty displayName="Request Fit Size From Center" name="requestFitSizeFromCenter" value="false" />
-						<StringProperty displayName="Plain Text" name="plainText" value="Hinh_2_18_5a_3: Hủy lịch hẹn đã xác nhận (Cancel)" />
+						<StringProperty displayName="Plain Text" name="plainText" value="Hinh_2_18_5a_3: Cancel confirmed appointment (Cancel)" />
 						<IntegerProperty displayName="Angle" name="angle" value="0" />
 						<BooleanProperty displayName="Show Glossary" name="showGlossary" value="true" />
-						<StringProperty displayName="Html Text" name="htmlText" value="&lt;head&gt;&lt;style type=&quot;text/css&quot;&gt;&lt;!-- body { color: #000000; font-family: Dialog; font-size: 12px; margin: 0 } p { margin: 0 } --&gt;&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Hinh_2_18_5a_3: H&amp;#7911;y l&amp;#7883;ch h&amp;#7865;n &amp;#273;&amp;#227; x&amp;#225;c nh&amp;#7853;n (Cancel)&lt;/b&gt;&lt;/p&gt;&lt;/body&gt;" />
+						<StringProperty displayName="Html Text" name="htmlText" value="&lt;head&gt;&lt;style type=&quot;text/css&quot;&gt;&lt;!-- body { color: #000000; font-family: Dialog; font-size: 12px; margin: 0 } p { margin: 0 } --&gt;&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Hinh_2_18_5a_3: Cancel confirmed appointment (Cancel)&lt;/b&gt;&lt;/p&gt;&lt;/body&gt;" />
 					</DiagramElementProperties>
 					<ElementFont color="Cr:0,0,0,255" name="Dialog" size="11" style="0" />
 					<Line cap="0" color="Cr:0,0,0,0" transparency="100" weight="0.0">
 						<Stroke />
 					</Line>
-					<Caption height="24" internalHeight="-2147483648" internalWidth="-2147483648" side="Invisible" visible="false" width="389" x="1375" y="981" />
+					<Caption height="24" internalHeight="-2147483648" internalWidth="-2147483648" side="Invisible" visible="false" width="423" x="1358" y="981" />
 					<FillColor color="Cr:255,255,255,0" style="1" transparency="100" type="1" />
 				</Shape>
 				</Shapes>
@@ -45671,7 +45671,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="128" x="668" y="1081" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="124" x="668" y="1081" />
 					<Points>
 						<Point x="638" y="1080" />
 						<Point x="662" y="1080" />
@@ -46038,7 +46038,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="138" x="668" y="509" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="172" x="668" y="509" />
 					<Points>
 						<Point x="638" y="508" /><Point x="662" y="508" /><Point x="662" y="526" /><Point x="638" y="526" /></Points>
 				</Connector>

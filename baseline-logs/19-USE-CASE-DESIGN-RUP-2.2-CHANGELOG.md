@@ -299,3 +299,17 @@ Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi
 - Thay 48 hình của mục 2.5, 2.9, 2.16, 2.18 bằng bản xuất ở 12.8 (commit `76c7302`), kích thước theo quy tắc ở 12.8.
 - Bổ sung luồng xem danh sách vào chữ: Luồng chính mục 2.9.5 và 2.18.5, đoạn mô tả 2.9.4 và 2.18.4.
 - Kiểm chứng: đọc lại Docs thấy đủ 48 hình đúng tên tệp và bốn câu đã đổi; chưa xem trực quan trang đã dàn.
+
+### 12.10. Chuyển chữ trong hình sang tiếng Anh, sửa nhãn lời gọi phản thân (19/12/2026 UTC+7, Hoàng Xuân Lực)
+
+- Ghi chú, điều kiện khung `alt`/`opt` và tên khung `ref` trong bốn XML chuyển từ tiếng Việt sang tiếng Anh. Một số ghi chú rút gọn để không đè nhãn. Phần documentation không hiện trên hình giữ nguyên tiếng Việt.
+- Nhãn dài của lời gọi phản thân được đặt đủ bề rộng để không đè lên mũi tên vòng.
+- 23 hình xuất lại và thay trên Google Docs. Chữ trong Docs không đổi.
+- Kiểm chứng: quét XML không còn chữ Việt ở ghi chú, điều kiện, tên khung; kiểm tra lại VOPC và tuần tự đạt; xem mẫu các hình xuất ra.
+
+| Tệp | SHA-256 |
+| --- | --- |
+| `2.5.xml` | `a374e2101a842bd95645787e3f5febd4ae2d78655a14372fbe1c055ada0fe7a5` |
+| `2.9.xml` | `064904f1dc45e0bd968e8e5b31e3a80735e64cfec78b017f72929fc3f08db945` |
+| `2.16.xml` | `3cca15a9fc97f39b5d60fbee3e79cceeb2b80cd98ab24a8e276b14f6686a52b6` |
+| `2.18.xml` | `9578722d978a0b7d2b0feeb654c5d4bfa68a7b4d51b01cba6f380668a645c34a` |

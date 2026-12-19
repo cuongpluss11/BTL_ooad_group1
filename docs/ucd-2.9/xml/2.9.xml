@@ -8025,9 +8025,9 @@
 						</Model>
 					</ChildModels>
 				</Model>
-				<Model composite="false" considerDefaultProperties="false" displayModelType="Interaction Use" id="R29IOM00000168" modelType="InteractionOccurrence" name="Hinh_2_9_5a_1: Tải tệp báo cáo (downloadReportFile)">
+				<Model composite="false" considerDefaultProperties="false" displayModelType="Interaction Use" id="R29IOM00000168" modelType="InteractionOccurrence" name="Hinh_2_9_5a_1: Download report file (downloadReportFile)">
 					<ModelProperties>
-						<StringProperty displayName="Name" name="name" value="Hinh_2_9_5a_1: Tải tệp báo cáo (downloadReportFile)" />
+						<StringProperty displayName="Name" name="name" value="Hinh_2_9_5a_1: Download report file (downloadReportFile)" />
 						<StringProperty displayName="Model Type" name="modelType" value="InteractionOccurrence" />
 						<ModelsProperty displayName="Comments" name="comments" />
 						<HTMLProperty displayName="Description" name="documentation" plainTextValue="Tham chiếu biểu đồ tuần tự chi tiết Hinh_2_9_5a_1: Tải tệp báo cáo đã nộp" />
@@ -8062,7 +8062,7 @@
 							<ModelRef id="LIFE0000000000Ay" />
 						</ModelRefsProperty>
 						<DiagramElementRefProperty displayName="Master View" name="masterView">
-							<DiagramElementRef displayShapeType="Interaction Use" id="R29IOS00000167" model="R29IOM00000168" name="Hinh_2_9_5a_1: Tải tệp báo cáo (downloadReportFile)" shapeType="InteractionOccurrence" />
+							<DiagramElementRef displayShapeType="Interaction Use" id="R29IOS00000167" model="R29IOM00000168" name="Hinh_2_9_5a_1: Download report file (downloadReportFile)" shapeType="InteractionOccurrence" />
 						</DiagramElementRefProperty>
 					</ModelProperties>
 				</Model>
@@ -8115,9 +8115,9 @@
 						</Model>
 					</ChildModels>
 				</Model>
-				<Model composite="false" considerDefaultProperties="false" displayModelType="Interaction Use" id="R29IOM00000172" modelType="InteractionOccurrence" name="Hinh_2_9_5a_2: Chấm điểm quá trình (submitProcessScore)">
+				<Model composite="false" considerDefaultProperties="false" displayModelType="Interaction Use" id="R29IOM00000172" modelType="InteractionOccurrence" name="Hinh_2_9_5a_2: Evaluate process score (submitProcessScore)">
 					<ModelProperties>
-						<StringProperty displayName="Name" name="name" value="Hinh_2_9_5a_2: Chấm điểm quá trình (submitProcessScore)" />
+						<StringProperty displayName="Name" name="name" value="Hinh_2_9_5a_2: Evaluate process score (submitProcessScore)" />
 						<StringProperty displayName="Model Type" name="modelType" value="InteractionOccurrence" />
 						<ModelsProperty displayName="Comments" name="comments" />
 						<HTMLProperty displayName="Description" name="documentation" plainTextValue="Tham chiếu biểu đồ tuần tự chi tiết Hinh_2_9_5a_2: Chấm điểm quá trình và nhận xét báo cáo" />
@@ -8153,13 +8153,13 @@
 							<ModelRef id="LIFE0000000000B2" />
 						</ModelRefsProperty>
 						<DiagramElementRefProperty displayName="Master View" name="masterView">
-							<DiagramElementRef displayShapeType="Interaction Use" id="R29IOS00000171" model="R29IOM00000172" name="Hinh_2_9_5a_2: Chấm điểm quá trình (submitProcessScore)" shapeType="InteractionOccurrence" />
+							<DiagramElementRef displayShapeType="Interaction Use" id="R29IOS00000171" model="R29IOM00000172" name="Hinh_2_9_5a_2: Evaluate process score (submitProcessScore)" shapeType="InteractionOccurrence" />
 						</DiagramElementRefProperty>
 					</ModelProperties>
 				</Model>
-				<Model composite="false" considerDefaultProperties="false" displayModelType="Interaction Use" id="R29IOM00000174" modelType="InteractionOccurrence" name="Hinh_2_9_5a_3: Gửi nhắc nộp quá hạn (sendOverdueReminder)">
+				<Model composite="false" considerDefaultProperties="false" displayModelType="Interaction Use" id="R29IOM00000174" modelType="InteractionOccurrence" name="Hinh_2_9_5a_3: Send overdue reminder (sendOverdueReminder)">
 					<ModelProperties>
-						<StringProperty displayName="Name" name="name" value="Hinh_2_9_5a_3: Gửi nhắc nộp quá hạn (sendOverdueReminder)" />
+						<StringProperty displayName="Name" name="name" value="Hinh_2_9_5a_3: Send overdue reminder (sendOverdueReminder)" />
 						<StringProperty displayName="Model Type" name="modelType" value="InteractionOccurrence" />
 						<ModelsProperty displayName="Comments" name="comments" />
 						<HTMLProperty displayName="Description" name="documentation" plainTextValue="Tham chiếu biểu đồ tuần tự chi tiết Hinh_2_9_5a_3: Gửi nhắc nhở nộp báo cáo quá hạn" />
@@ -8194,7 +8194,7 @@
 							<ModelRef id="LIFE0000000000B0" />
 						</ModelRefsProperty>
 						<DiagramElementRefProperty displayName="Master View" name="masterView">
-							<DiagramElementRef displayShapeType="Interaction Use" id="R29IOS00000173" model="R29IOM00000174" name="Hinh_2_9_5a_3: Gửi nhắc nộp quá hạn (sendOverdueReminder)" shapeType="InteractionOccurrence" />
+							<DiagramElementRef displayShapeType="Interaction Use" id="R29IOS00000173" model="R29IOM00000174" name="Hinh_2_9_5a_3: Send overdue reminder (sendOverdueReminder)" shapeType="InteractionOccurrence" />
 						</DiagramElementRefProperty>
 					</ModelProperties>
 				</Model>
@@ -42133,7 +42133,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="120" x="595" y="523" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="79" x="595" y="523" />
 					<Points>
 						<Point x="565" y="522" />
 						<Point x="589" y="522" />
@@ -42166,7 +42166,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="163" x="595" y="949" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="162" x="595" y="949" />
 					<Points>
 						<Point x="565" y="948" />
 						<Point x="589" y="948" />
@@ -42199,7 +42199,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="142" x="595" y="1217" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="145" x="595" y="1217" />
 					<Points>
 						<Point x="565" y="1216" />
 						<Point x="589" y="1216" />
@@ -42322,7 +42322,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="107" x="595" y="237" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="135" x="595" y="237" />
 					<Points>
 						<Point x="565" y="236" /><Point x="589" y="236" /><Point x="589" y="254" /><Point x="565" y="254" /></Points>
 				</Connector>
@@ -44540,7 +44540,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="333" x="1127" y="277" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="397" x="1127" y="277" />
 					<Points>
 						<Point x="1097" y="276" />
 						<Point x="1121" y="276" />
@@ -44907,7 +44907,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="163" x="340" y="863" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="164" x="340" y="863" />
 					<Points>
 						<Point x="310" y="862" />
 						<Point x="334" y="862" />
@@ -46792,7 +46792,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="184" x="396" y="773" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="173" x="396" y="773" />
 					<Points>
 						<Point x="366" y="772" />
 						<Point x="390" y="772" />
@@ -46976,7 +46976,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="107" x="396" y="293" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="135" x="396" y="293" />
 					<Points>
 						<Point x="366" y="292" /><Point x="390" y="292" /><Point x="390" y="310" /><Point x="366" y="310" /></Points>
 				</Connector>
@@ -48547,7 +48547,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="107" x="396" y="293" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="135" x="396" y="293" />
 					<Points>
 						<Point x="366" y="292" /><Point x="390" y="292" /><Point x="390" y="310" /><Point x="366" y="310" /></Points>
 				</Connector>
@@ -49734,7 +49734,7 @@
 					</Line>
 					<FillColor color="Cr:255,255,255,0" style="1" transparency="100" type="1" />
 				</Shape>
-				<Shape height="74" id="R29IOS00000167" model="R29IOM00000168" name="Hinh_2_9_5a_1: Tải tệp báo cáo (downloadReportFile)" shapeType="InteractionOccurrence" width="2041" x="20" y="686" zorder="20">
+				<Shape height="74" id="R29IOS00000167" model="R29IOM00000168" name="Hinh_2_9_5a_1: Download report file (downloadReportFile)" shapeType="InteractionOccurrence" width="2041" x="20" y="686" zorder="20">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="20" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -49766,7 +49766,7 @@
 					<Line cap="0" color="Cr:30,64,130,255" transparency="0" weight="1.2">
 						<Stroke />
 					</Line>
-					<Caption height="20" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="343" x="869" y="713" />
+					<Caption height="20" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="370" x="855" y="713" />
 					<FillColor color="Cr:255,255,255,0" style="1" transparency="100" type="1" />
 				</Shape>
 				<Shape height="250" id="R29CFS0000016A" model="R29CFM00000169" name="" shapeType="CombinedFragment" width="2445" x="8" y="796" zorder="5">
@@ -49884,7 +49884,7 @@
 					</Line>
 					<FillColor color="Cr:255,255,255,0" style="1" transparency="100" type="1" />
 				</Shape>
-				<Shape height="74" id="R29IOS00000171" model="R29IOM00000172" name="Hinh_2_9_5a_2: Chấm điểm quá trình (submitProcessScore)" shapeType="InteractionOccurrence" width="2421" x="20" y="842" zorder="20">
+				<Shape height="74" id="R29IOS00000171" model="R29IOM00000172" name="Hinh_2_9_5a_2: Evaluate process score (submitProcessScore)" shapeType="InteractionOccurrence" width="2421" x="20" y="842" zorder="20">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="20" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -49916,10 +49916,10 @@
 					<Line cap="0" color="Cr:30,64,130,255" transparency="0" weight="1.2">
 						<Stroke />
 					</Line>
-					<Caption height="20" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="378" x="1041" y="869" />
+					<Caption height="20" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="392" x="1034" y="869" />
 					<FillColor color="Cr:255,255,255,0" style="1" transparency="100" type="1" />
 				</Shape>
-				<Shape height="74" id="R29IOS00000173" model="R29IOM00000174" name="Hinh_2_9_5a_3: Gửi nhắc nộp quá hạn (sendOverdueReminder)" shapeType="InteractionOccurrence" width="2240" x="20" y="958" zorder="20">
+				<Shape height="74" id="R29IOS00000173" model="R29IOM00000174" name="Hinh_2_9_5a_3: Send overdue reminder (sendOverdueReminder)" shapeType="InteractionOccurrence" width="2240" x="20" y="958" zorder="20">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="20" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -49951,7 +49951,7 @@
 					<Line cap="0" color="Cr:30,64,130,255" transparency="0" weight="1.2">
 						<Stroke />
 					</Line>
-					<Caption height="20" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="388" x="946" y="985" />
+					<Caption height="20" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="398" x="941" y="985" />
 					<FillColor color="Cr:255,255,255,0" style="1" transparency="100" type="1" />
 				</Shape>
 			<Shape height="324" id="ACTSGEN000000000366" model="ACTMGEN000000000365" name="" shapeType="Activation" width="8" x="711" y="164" zorder="32">
@@ -50229,14 +50229,14 @@
 					<Caption height="15" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="false" width="8" x="394" y="142" />
 					<FillColor color="Cr:255,255,190,255" style="1" transparency="0" type="1" />
 				</Shape>
-				<Shape height="24" id="TBSHGEN000000000443" shapeType="TextBox" width="403" x="839" y="711" zorder="30">
+				<Shape height="24" id="TBSHGEN000000000443" shapeType="TextBox" width="436" x="822" y="711" zorder="30">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="30" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement" />
 						<ModelRefProperty displayName="Style" name="style" />
-						<IntegerProperty displayName="X" name="x" value="839" />
+						<IntegerProperty displayName="X" name="x" value="822" />
 						<IntegerProperty displayName="Y" name="y" value="711" />
-						<IntegerProperty displayName="Width" name="width" value="403" />
+						<IntegerProperty displayName="Width" name="width" value="436" />
 						<IntegerProperty displayName="Height" name="height" value="24" />
 						<ColorProperty displayName="Background" name="background" value="Cr:255,255,255,255" />
 						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,0" />
@@ -50271,26 +50271,26 @@
 						<BooleanProperty displayName="Request Default Size" name="requestDefaultSize" value="false" />
 						<BooleanProperty displayName="Request Fit Size" name="requestFitSize" value="false" />
 						<BooleanProperty displayName="Request Fit Size From Center" name="requestFitSizeFromCenter" value="false" />
-						<StringProperty displayName="Plain Text" name="plainText" value="Hinh_2_9_5a_1: Tải tệp báo cáo (downloadReportFile)" />
+						<StringProperty displayName="Plain Text" name="plainText" value="Hinh_2_9_5a_1: Download report file (downloadReportFile)" />
 						<IntegerProperty displayName="Angle" name="angle" value="0" />
 						<BooleanProperty displayName="Show Glossary" name="showGlossary" value="true" />
-						<StringProperty displayName="Html Text" name="htmlText" value="&lt;head&gt;&lt;style type=&quot;text/css&quot;&gt;&lt;!-- body { color: #000000; font-family: Dialog; font-size: 12px; margin: 0 } p { margin: 0 } --&gt;&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Hinh_2_9_5a_1: T&amp;#7843;i t&amp;#7879;p b&amp;#225;o c&amp;#225;o (downloadReportFile)&lt;/b&gt;&lt;/p&gt;&lt;/body&gt;" />
+						<StringProperty displayName="Html Text" name="htmlText" value="&lt;head&gt;&lt;style type=&quot;text/css&quot;&gt;&lt;!-- body { color: #000000; font-family: Dialog; font-size: 12px; margin: 0 } p { margin: 0 } --&gt;&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Hinh_2_9_5a_1: Download report file (downloadReportFile)&lt;/b&gt;&lt;/p&gt;&lt;/body&gt;" />
 					</DiagramElementProperties>
 					<ElementFont color="Cr:0,0,0,255" name="Dialog" size="11" style="0" />
 					<Line cap="0" color="Cr:0,0,0,0" transparency="100" weight="0.0">
 						<Stroke />
 					</Line>
-					<Caption height="24" internalHeight="-2147483648" internalWidth="-2147483648" side="Invisible" visible="false" width="403" x="839" y="711" />
+					<Caption height="24" internalHeight="-2147483648" internalWidth="-2147483648" side="Invisible" visible="false" width="436" x="822" y="711" />
 					<FillColor color="Cr:255,255,255,0" style="1" transparency="100" type="1" />
 				</Shape>
-				<Shape height="24" id="TBSHGEN000000000444" shapeType="TextBox" width="446" x="1007" y="867" zorder="30">
+				<Shape height="24" id="TBSHGEN000000000444" shapeType="TextBox" width="463" x="999" y="867" zorder="30">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="30" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement" />
 						<ModelRefProperty displayName="Style" name="style" />
-						<IntegerProperty displayName="X" name="x" value="1007" />
+						<IntegerProperty displayName="X" name="x" value="999" />
 						<IntegerProperty displayName="Y" name="y" value="867" />
-						<IntegerProperty displayName="Width" name="width" value="446" />
+						<IntegerProperty displayName="Width" name="width" value="463" />
 						<IntegerProperty displayName="Height" name="height" value="24" />
 						<ColorProperty displayName="Background" name="background" value="Cr:255,255,255,255" />
 						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,0" />
@@ -50325,26 +50325,26 @@
 						<BooleanProperty displayName="Request Default Size" name="requestDefaultSize" value="false" />
 						<BooleanProperty displayName="Request Fit Size" name="requestFitSize" value="false" />
 						<BooleanProperty displayName="Request Fit Size From Center" name="requestFitSizeFromCenter" value="false" />
-						<StringProperty displayName="Plain Text" name="plainText" value="Hinh_2_9_5a_2: Chấm điểm quá trình (submitProcessScore)" />
+						<StringProperty displayName="Plain Text" name="plainText" value="Hinh_2_9_5a_2: Evaluate process score (submitProcessScore)" />
 						<IntegerProperty displayName="Angle" name="angle" value="0" />
 						<BooleanProperty displayName="Show Glossary" name="showGlossary" value="true" />
-						<StringProperty displayName="Html Text" name="htmlText" value="&lt;head&gt;&lt;style type=&quot;text/css&quot;&gt;&lt;!-- body { color: #000000; font-family: Dialog; font-size: 12px; margin: 0 } p { margin: 0 } --&gt;&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Hinh_2_9_5a_2: Ch&amp;#7845;m &amp;#273;i&amp;#7875;m qu&amp;#225; tr&amp;#236;nh (submitProcessScore)&lt;/b&gt;&lt;/p&gt;&lt;/body&gt;" />
+						<StringProperty displayName="Html Text" name="htmlText" value="&lt;head&gt;&lt;style type=&quot;text/css&quot;&gt;&lt;!-- body { color: #000000; font-family: Dialog; font-size: 12px; margin: 0 } p { margin: 0 } --&gt;&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Hinh_2_9_5a_2: Evaluate process score (submitProcessScore)&lt;/b&gt;&lt;/p&gt;&lt;/body&gt;" />
 					</DiagramElementProperties>
 					<ElementFont color="Cr:0,0,0,255" name="Dialog" size="11" style="0" />
 					<Line cap="0" color="Cr:0,0,0,0" transparency="100" weight="0.0">
 						<Stroke />
 					</Line>
-					<Caption height="24" internalHeight="-2147483648" internalWidth="-2147483648" side="Invisible" visible="false" width="446" x="1007" y="867" />
+					<Caption height="24" internalHeight="-2147483648" internalWidth="-2147483648" side="Invisible" visible="false" width="463" x="999" y="867" />
 					<FillColor color="Cr:255,255,255,0" style="1" transparency="100" type="1" />
 				</Shape>
-				<Shape height="24" id="TBSHGEN000000000445" shapeType="TextBox" width="458" x="911" y="983" zorder="30">
+				<Shape height="24" id="TBSHGEN000000000445" shapeType="TextBox" width="470" x="905" y="983" zorder="30">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="30" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement" />
 						<ModelRefProperty displayName="Style" name="style" />
-						<IntegerProperty displayName="X" name="x" value="911" />
+						<IntegerProperty displayName="X" name="x" value="905" />
 						<IntegerProperty displayName="Y" name="y" value="983" />
-						<IntegerProperty displayName="Width" name="width" value="458" />
+						<IntegerProperty displayName="Width" name="width" value="470" />
 						<IntegerProperty displayName="Height" name="height" value="24" />
 						<ColorProperty displayName="Background" name="background" value="Cr:255,255,255,255" />
 						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,0" />
@@ -50379,16 +50379,16 @@
 						<BooleanProperty displayName="Request Default Size" name="requestDefaultSize" value="false" />
 						<BooleanProperty displayName="Request Fit Size" name="requestFitSize" value="false" />
 						<BooleanProperty displayName="Request Fit Size From Center" name="requestFitSizeFromCenter" value="false" />
-						<StringProperty displayName="Plain Text" name="plainText" value="Hinh_2_9_5a_3: Gửi nhắc nộp quá hạn (sendOverdueReminder)" />
+						<StringProperty displayName="Plain Text" name="plainText" value="Hinh_2_9_5a_3: Send overdue reminder (sendOverdueReminder)" />
 						<IntegerProperty displayName="Angle" name="angle" value="0" />
 						<BooleanProperty displayName="Show Glossary" name="showGlossary" value="true" />
-						<StringProperty displayName="Html Text" name="htmlText" value="&lt;head&gt;&lt;style type=&quot;text/css&quot;&gt;&lt;!-- body { color: #000000; font-family: Dialog; font-size: 12px; margin: 0 } p { margin: 0 } --&gt;&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Hinh_2_9_5a_3: G&amp;#7917;i nh&amp;#7855;c n&amp;#7897;p qu&amp;#225; h&amp;#7841;n (sendOverdueReminder)&lt;/b&gt;&lt;/p&gt;&lt;/body&gt;" />
+						<StringProperty displayName="Html Text" name="htmlText" value="&lt;head&gt;&lt;style type=&quot;text/css&quot;&gt;&lt;!-- body { color: #000000; font-family: Dialog; font-size: 12px; margin: 0 } p { margin: 0 } --&gt;&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;&lt;b&gt;Hinh_2_9_5a_3: Send overdue reminder (sendOverdueReminder)&lt;/b&gt;&lt;/p&gt;&lt;/body&gt;" />
 					</DiagramElementProperties>
 					<ElementFont color="Cr:0,0,0,255" name="Dialog" size="11" style="0" />
 					<Line cap="0" color="Cr:0,0,0,0" transparency="100" weight="0.0">
 						<Stroke />
 					</Line>
-					<Caption height="24" internalHeight="-2147483648" internalWidth="-2147483648" side="Invisible" visible="false" width="458" x="911" y="983" />
+					<Caption height="24" internalHeight="-2147483648" internalWidth="-2147483648" side="Invisible" visible="false" width="470" x="905" y="983" />
 					<FillColor color="Cr:255,255,255,0" style="1" transparency="100" type="1" />
 				</Shape>
 				</Shapes>
@@ -50452,7 +50452,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="128" x="496" y="1083" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="124" x="496" y="1083" />
 					<Points>
 						<Point x="466" y="1082" />
 						<Point x="490" y="1082" />
@@ -50819,7 +50819,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="107" x="496" y="525" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="135" x="496" y="525" />
 					<Points>
 						<Point x="466" y="524" /><Point x="490" y="524" /><Point x="490" y="542" /><Point x="466" y="542" /></Points>
 				</Connector>
@@ -52680,7 +52680,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="135" x="589" y="767" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="134" x="589" y="767" />
 					<Points>
 						<Point x="559" y="766" />
 						<Point x="583" y="766" />
