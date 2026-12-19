@@ -293,3 +293,9 @@ Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi
 | `2.18.xml` | `dc1c44b27c567922464e5736ccb8abe6ebf673b49b42c23b231d39574934c472` | `f0081da236116ecc8390ddd2848c262b412cf36cdacbb343113b419416c912d2` |
 
 Ảnh hưởng tới phần khác: danh sách thao tác ở `docs/LOP-THAO-TAC-UC-2.5-2.9-2.16-2.18.md` đã cập nhật (Phần 3 lấy theo bản này). Bốn XML trên Drive cần tải lại.
+
+### 12.9. Thay hình trên Google Docs (19/12/2026 UTC+7, Hoàng Xuân Lực)
+
+- Thay 48 hình của mục 2.5, 2.9, 2.16, 2.18 bằng bản xuất ở 12.8 (commit `76c7302`), kích thước theo quy tắc ở 12.8.
+- Bổ sung luồng xem danh sách vào chữ: Luồng chính mục 2.9.5 và 2.18.5, đoạn mô tả 2.9.4 và 2.18.4.
+- Kiểm chứng: đọc lại Docs thấy đủ 48 hình đúng tên tệp và bốn câu đã đổi; chưa xem trực quan trang đã dàn.
