@@ -272,3 +272,30 @@ Phạm vi: bốn tệp XML do Visual Paradigm xuất, tải từ Drive về máy
 - Bảng cơ chế của bốn mục: đổi tên cơ chế theo tài liệu cơ chế thiết kế (mục 2.1, 2.4), sửa cột "Vai trò trong ca sử dụng"; thêm dòng "Tiến trình chạy ngầm" cho UC 2.18. Dòng này thay ghi chú "cần nhóm kiểm lại" ở 12.6.
 - Thêm `docs/LOP-THAO-TAC-UC-2.5-2.9-2.16-2.18.md` (kèm đối chiếu Hình 3.1) và `docs/VIEC-CAN-BAO-NHOM-UC-2.5-2.9-2.16-2.18.md`. Không sửa phần của người khác.
 - Không đổi XML hay hình nên SHA-256 ở 12.4 giữ nguyên. Kiểm chứng: đọc lại Docs sau khi sửa; kích thước bốn XML trên Drive khớp bản trong repo (không so SHA-256).
+
+### 12.8. Đồng bộ trình bày, sửa nhãn đè đường và khớp VOPC với tuần tự (19/12/2026 UTC+7, Hoàng Xuân Lực)
+
+Thay đổi nội dung (ghi vào XML):
+
+- UC 2.9 và 2.18: thêm luồng xem danh sách vào các hình 1a, 3a, 4a, 5a (`viewReportList`, `viewPendingAppointments`), vì VOPC có thao tác đọc danh sách mà tuần tự chưa gọi. UC 2.5 hình 5a thêm luồng tải ngữ cảnh trước khi nộp. Số thứ tự thông điệp phía sau tăng theo, kể cả hình chi tiết `5a.n`.
+- VOPC từng bước chỉ còn thao tác được gọi trong tuần tự cùng cặp (`a`/`b`). Thao tác `viewReportList` ở VOPC 2.9_3b có đủ tham số `topicId`.
+- Mỗi VOPC dùng bản lớp riêng để việc bỏ thao tác ở bước này không làm mất thao tác ở bước khác.
+
+Thay đổi bố cục (không đổi ngữ nghĩa): VOPC xếp lại theo tầng Form, bảo mật, API, điều phối, lưu trữ, thực thể; Form tô vàng như hình mẫu; tên gói hiện đủ đường dẫn; cỡ chữ lớp và lifeline 14, nhãn thông điệp 11. Tuần tự: giãn lifeline theo độ dài nhãn, nhãn nằm trên mũi tên, viền khung không cắt ngang nhãn, khung `ref` có tên, ghi chú hiện đủ chữ. Nguyên nhân chữ to trên Docs là ảnh hẹp bị phóng ra 468 pt; khi chèn lại dùng rộng = min(468, px x 0,5) pt, cao tối đa 600 pt.
+
+Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi lời gọi có liên kết đúng chiều, mũi tên trả về không ghi tên hàm, thao tác trên VOPC đều được gọi (hàm của ApiController được gọi qua nhãn HTTP). Cả bốn XML nhập và xuất được bằng Visual Paradigm CE 18.1.
+
+| Tệp | SHA-256 trước | SHA-256 sau |
+| --- | --- | --- |
+| `2.5.xml` | `ab32d54a8ffac540618c31d88116664a2c9ac2d9222b8d17a52d32fa55b9d32b` | `6991d878717a2e275f7a76d158e2e0963f68583e97aa1793ec4d3a54e8c45d53` |
+| `2.9.xml` | `d0978fa0301bdd701491678fe6b9e1cf53ee72680aaea57ed7a15ed43ed974ca` | `9848a9cf0aa3bdaa8ed5e8959513a261a88dd18fc5886700a49f65db6e9731bb` |
+| `2.16.xml` | `735222edd5f6158c69638e696c41b5e7b9976a5e369601c7e9b0629baac8f841` | `78a80947a3e554a6a63a98366433655368613edeb1e894b0b9ae7fad61cd28af` |
+| `2.18.xml` | `dc1c44b27c567922464e5736ccb8abe6ebf673b49b42c23b231d39574934c472` | `f0081da236116ecc8390ddd2848c262b412cf36cdacbb343113b419416c912d2` |
+
+Ảnh hưởng tới phần khác: danh sách thao tác ở `docs/LOP-THAO-TAC-UC-2.5-2.9-2.16-2.18.md` đã cập nhật (Phần 3 lấy theo bản này). Bốn XML trên Drive cần tải lại.
+
+### 12.9. Thay hình trên Google Docs (19/12/2026 UTC+7, Hoàng Xuân Lực)
+
+- Thay 48 hình của mục 2.5, 2.9, 2.16, 2.18 bằng bản xuất ở 12.8 (commit `76c7302`), kích thước theo quy tắc ở 12.8.
+- Bổ sung luồng xem danh sách vào chữ: Luồng chính mục 2.9.5 và 2.18.5, đoạn mô tả 2.9.4 và 2.18.4.
+- Kiểm chứng: đọc lại Docs thấy đủ 48 hình đúng tên tệp và bốn câu đã đổi; chưa xem trực quan trang đã dàn.

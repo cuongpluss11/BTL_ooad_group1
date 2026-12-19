@@ -13,11 +13,11 @@ Trích từ các sơ đồ lớp trong `docs/ucd-<uc>/xml/` (dấu — là lớp
 | `INotificationSystem` | `sendUserNotification(recipient, notification)` |
 | `ProgressReport` | `createWithDeadlineTag(dto, file, serverNow)` |
 | `ProgressReportApiController` | `getSubmissionContext(topic)`<br>`submit(topic, data, file, key)` |
-| `ReportSubmissionForm` | `getReportForm(topicId)`<br>`submitReport(topicId, reportType, summary, file)`<br>`displayReportForm()`<br>`displaySubmissionSuccess()`<br>`displaySubmissionOutcome()` |
-| `ReportTrackingManager` | `getSubmissionContext(studentId, topicId)`<br>`submitProgressReport(studentId, topicId, dto, file)`<br>`verifyStudentMembershipInTopic(studentId, topicId)`<br>`verifySubmissionWindow(topic, period)`<br>`validateReportTypeAndMilestone(dto, previousReports)` |
+| `ReportSubmissionForm` | `submitReport(topicId, reportType, summary, file)`<br>`displaySubmissionSuccess()`<br>`displaySubmissionOutcome()`<br>`getReportForm(topicId)`<br>`displayReportForm()` |
+| `ReportTrackingManager` | `submitProgressReport(studentId, topicId, dto, file)`<br>`verifyStudentMembershipInTopic(studentId, topicId)`<br>`verifySubmissionWindow(topic, period)`<br>`getSubmissionContext(studentId, topicId)`<br>`validateReportTypeAndMilestone(dto, previousReports)` |
 | `ResearchPeriod` | — |
 | `ResearchTopic` | — |
-| `ResearchTopicDB` | `findTopicByIdForUpdate(topicId)`<br>`findReportByIdempotencyKey(studentId, key)`<br>`saveIdempotencyRecord(studentId, key, topicId, reportId)`<br>`findPeriodById(periodId)`<br>`existsMembershipInTopic(studentId, topicId)`<br>`findReportsByTopic(topicId)`<br>`saveProgressReport(report)` |
+| `ResearchTopicDB` | `findTopicByIdForUpdate(topicId)`<br>`findReportByIdempotencyKey(studentId, key)`<br>`saveIdempotencyRecord(studentId, key, topicId, reportId)`<br>`findPeriodById(periodId)`<br>`saveProgressReport(report)`<br>`existsMembershipInTopic(studentId, topicId)`<br>`findReportsByTopic(topicId)` |
 | `SecurityFilterChain` | `doFilterInternal(request, response, chain)` |
 | `SecurityIntrusionRecorder` | `record(request, action, reason)` |
 | `SessionTokenStore` | `validate(token)` |
@@ -30,8 +30,8 @@ Trích từ các sơ đồ lớp trong `docs/ucd-<uc>/xml/` (dấu — là lớp
 | `IFileSecurityAndStorageSystem` | `retrieveAttachment(fileId)` |
 | `INotificationSystem` | `broadcastNotification(recipients, notification)` |
 | `ProgressReport` | `recordProcessEvaluation(score, comment)` |
-| `ProgressReportApiController` | `tracking()`<br>`download(id, file)`<br>`evaluate(id, input)`<br>`remind(topic)` |
-| `ReportTrackingForm` | `downloadReportFile(reportId, fileId)`<br>`submitProcessScore(reportId, score, comment)`<br>`sendOverdueReminder(topicId)`<br>`saveFile()`<br>`showEvaluationSaved()`<br>`showReminderSent()`<br>`downloadOrShowError()`<br>`displaySavedEvaluation()`<br>`updateReportRow()`<br>`saveOrShowError()`<br>`displayOutcome()` |
+| `ProgressReportApiController` | `tracking()`<br>`evaluate(id, input)`<br>`download(id, file)`<br>`remind(topic)` |
+| `ReportTrackingForm` | `downloadReportFile(reportId, fileId)`<br>`submitProcessScore(reportId, score, comment)`<br>`sendOverdueReminder(topicId)`<br>`saveFile()`<br>`showEvaluationSaved()`<br>`showReminderSent()`<br>`viewReportList(topicId)`<br>`displayReportList()`<br>`downloadOrShowError()`<br>`displaySavedEvaluation()`<br>`updateReportRow()`<br>`saveOrShowError()`<br>`displayOutcome()` |
 | `ReportTrackingManager` | `getReportsBySupervisor(lecturerId, topicId)`<br>`downloadReportFile(actorId, reportId, fileId)`<br>`evaluateProgressReport(lecturerId, reportId, score, comment)`<br>`sendOverdueReminder(lecturerId, topicId)`<br>`verifyLecturerSupervisesReport(lecturerId, reportId)` |
 | `ResearchTopic` | — |
 | `ResearchTopicDB` | `findReportById(reportId)`<br>`findReportsByTopic(topicId)`<br>`saveProgressReport(report)`<br>`findTopicById(topicId)` |
@@ -66,7 +66,7 @@ Trích từ các sơ đồ lớp trong `docs/ucd-<uc>/xml/` (dấu — là lớp
 | `Appointment` | `markConfirmed()`<br>`markRejectedOrCancelled(reason)` |
 | `AppointmentApiController` | `supervision()`<br>`decide(id, action, reason)` |
 | `AppointmentCoordinator` | `getPendingAppointments(lecturerId)`<br>`confirmAppointment(lecturerId, appointmentId)`<br>`rejectAppointment(lecturerId, appointmentId, reason)`<br>`cancelAppointment(actorId, appointmentId, reason)` |
-| `AppointmentManagementForm` | `confirmAppointment(appointmentId)`<br>`rejectAppointment(appointmentId, reason)`<br>`cancelAppointment(appointmentId, reason)`<br>`rejectOrCancelAppointment(appointmentId, reason)`<br>`displayOutcome()`<br>`refreshAppointmentList()`<br>`decideAppointment(appointmentId, action, reason)` |
+| `AppointmentManagementForm` | `confirmAppointment(appointmentId)`<br>`rejectOrCancelAppointment(appointmentId, reason)`<br>`displayOutcome()`<br>`viewPendingAppointments()`<br>`displayAppointmentList()`<br>`refreshAppointmentList()`<br>`decideAppointment(appointmentId, action, reason)` |
 | `IBackgroundJobSchedulerSystem` | `scheduleAppointmentReminder(appointment)`<br>`cancelAppointmentReminder(appointment)` |
 | `INotificationSystem` | `sendUserNotification(recipient, notification)` |
 | `InteractionDB` | `findAppointmentById(appointmentId)`<br>`findAppointmentsByLecturerAndStatus(lecturerId, status)`<br>`saveAppointment(appointment)`<br>`findAppointmentByIdForUpdate(appointmentId)`<br>`existsConfirmedOverlap(lecturerId, scheduledAt)` |
