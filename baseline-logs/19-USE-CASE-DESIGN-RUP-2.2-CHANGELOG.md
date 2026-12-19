@@ -196,6 +196,22 @@ Các sửa đổi trực tiếp trên hình ở đợt đối chiếu gồm tên
 | `2.18.xml` | Hoàng Xuân Lực | `Hinh_2_18_5a` (`3 ref`) + `5a_1` (Confirm), `5a_2` (Reject), `5a_3` (Cancel) | `62/62` | `1335TJUz-CphCXmnc1iSXlOR5EPUx5a1Y` | `08028af2ad9d8f55288e24f102e9edc51f840a5c82a5ad69553f76d76554904c` |
 | `2.19.xml` | Vũ Việt Dũng | `Hinh_2_19_5a` (`3 ref`) + `5a_1` (đổi vai trò), `5a_2` (khóa TK), `5a_3` (mở khóa TK) | `66/66` | `1RFrScmMD8wnLmnuTb4_4epRQENZoyGAf` | `6d713aa0bd04e93586a09559c950ecd05ff6347f85f72024e34c932266e0a984` |
 
+## 11. Tách bổ sung UC 2.4 (`2.4.xml`) theo phương án 1A và thu gọn bề ngang phục vụ bảo vệ (19/12/2026 08:52 UTC+7)
+
+- **Lý do:** `UC 2.4` (*Đăng ký đề tài*) là ca sử dụng trọng tâm bảo vệ trước giảng viên; bản nguyên khối `Hinh_2_4_5a` trước đó rộng `3.398 × 1.700 px` (10 lifeline, khoảng trống giãn tới `796 px` và `485 px`, lồng 2 tầng `alt`), khiến ảnh xuất tay chèn vào Word/Slide bị rất nhỏ và vỡ chữ.
+- **Thay đổi trên `2.4.xml` (Drive ID `1qtaP1NIR7_PsORcHAFFDln_MSNVedW2J`):**
+  1. **Tách `Hinh_2_4_5a` theo phương án 1A:**
+     - **`Hinh_2_4_5a` (Overview, `1.872 × 880 px`, 7 lifeline, 15 thông điệp):** Giữ trọn luồng vào từ `Student` đến `:ResearchTopicDB` cùng cơ chế xác thực phiên và chống gửi lặp `Idempotency-Key` (`200 replay` / `409 mismatch`), đặt 01 khung `ref` (`InteractionOccurrence`) trỏ tới **`Hinh_2_4_5a_1`** trong nhánh `[New registration]`, kết thúc bằng `displayRegistrationOutcome()` → `registrationOutcomeView`.
+     - **`Hinh_2_4_5a_1` (Biểu đồ con, `1.824 × 1.060 px`, 7 lifeline, 19 thông điệp):** Bao trọn nhánh giao dịch đăng ký mới (khóa bi quan `lockedShift`/`lockedTopic`, kiểm tra `alreadyApproved`, chụp `profileSnapshot` từ `UserDB`, một khung `alt` đơn cấp cho `201 Created` + `INotificationSystem` + `IAuditLogSystem` / `409 Conflict` / `422 Unprocessable Entity`).
+     - **`Hinh_2_4_5b` (Unified VOPC):** Giữ nguyên duy nhất một VOPC hợp nhất.
+  2. **Thu gọn bề ngang & ngắt dòng nhãn:** Kéo gọn khoảng cách giữa các lifeline (loại khoảng trống `796 px` / `485 px`) và ngắt dòng 2 hàng cho 08 nhãn thông điệp dài, giảm bề ngang từ `3.398 px` xuống `~1.824–1.872 px`.
+- **Cập nhật đồng bộ tài liệu (tổng `216 → 217` sơ đồ; 12 UC tách `ref` với 29 biểu đồ con; Nguyễn Mạnh Cường `37` sơ đồ):**
+  - `2.4.xml` (Drive ID `1qtaP1NIR7_PsORcHAFFDln_MSNVedW2J`): SHA-256 xác minh tải ngược `14a01d2f29a37d1e71fa4a0237680389115ea8a7f343914857d51c982a0a3b1c`.
+  - Bản mẫu Word RUP 2.3 (`Thiết kế ca sử dụng (Bản mẫu RUP - 19 UC).docx`, Drive ID `1uJPJ43jUUlScFhgXwlkoBKHbDirBMTQS`): bổ sung hướng dẫn & chỗ giữ chỗ `Hình 2.4.5a.1`, cập nhật Mục 1.3 (12 UC / 29 biểu đồ con, lưu ý xuất PNG 200%–300% hoặc SVG); SHA-256 xác minh tải ngược `546e1d6e9a308e7c36593b0954a3d363170da2113bc5dc0f5300202bec46384c`.
+  - Hồ sơ phân công [`docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md`](../docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md): cập nhật `217` sơ đồ và mục `4.1` của Nguyễn Mạnh Cường.
+- **Kết quả kiểm chứng `2.4.xml`:** `11` sơ đồ, `1/1` khung `ref` hợp lệ, bảo toàn tuyệt đối **`34/34` thông điệp** (`15` Overview + `19` biểu đồ con, `miss_msg = 0`, `extra_msg = 0`), `dups = 0`, `broken = 0`, `bad_rep = 0`, `miss_cls = 0`, `miss_op = 0`, `miss_lnk = 0`, `earlier_ok = True`; không ảnh hưởng mã nguồn `nckh-demo`.
+
+
 
 
 
