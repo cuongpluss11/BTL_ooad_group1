@@ -265,3 +265,10 @@ Phạm vi: bốn tệp XML do Visual Paradigm xuất, tải từ Drive về máy
 - Ảnh lấy từ `docs/ucd-<uc>/png-xml/` (đã xuất từ XML ở 12.3): 10, 13, 12 và 13 ảnh, rộng 468 pt như hình 2.4. Hình tích hợp đầy đủ của 2.9, 2.16 và 2.18 kèm các hình chi tiết `5a.n` tách theo khung `ref`.
 - Cột "Phần tử phân tích" lấy từ Log 04. Dòng "Chưa có ở mức phân tích" là phần tử thiết kế mới (bảo mật, lưu trữ tệp, lập lịch nền). Cột "Vai trò" của bảng cơ chế do người chèn tự đối chiếu, cần nhóm kiểm lại với tài liệu cơ chế thiết kế.
 - Chỉ thêm nội dung vào Docs, không đổi XML nên SHA-256 ở 12.4 giữ nguyên. Bản XML đã chỉnh cần tải lên Drive thay bản gốc.
+
+### 12.7. Sửa bảng trên Google Docs và trích danh sách lớp (19/12/2026 UTC+7, Hoàng Xuân Lực)
+
+- Lịch sử sửa đổi: điền bốn dòng cho UC 2.5, 2.9, 2.16, 2.18 (phiên bản 1.5), xóa hai dòng trống.
+- Bảng cơ chế của bốn mục: đổi tên cơ chế theo tài liệu cơ chế thiết kế (mục 2.1, 2.4), sửa cột "Vai trò trong ca sử dụng"; thêm dòng "Tiến trình chạy ngầm" cho UC 2.18. Dòng này thay ghi chú "cần nhóm kiểm lại" ở 12.6.
+- Thêm `docs/LOP-THAO-TAC-UC-2.5-2.9-2.16-2.18.md` (kèm đối chiếu Hình 3.1) và `docs/VIEC-CAN-BAO-NHOM-UC-2.5-2.9-2.16-2.18.md`. Không sửa phần của người khác.
+- Không đổi XML hay hình nên SHA-256 ở 12.4 giữ nguyên. Kiểm chứng: đọc lại Docs sau khi sửa; kích thước bốn XML trên Drive khớp bản trong repo (không so SHA-256).
