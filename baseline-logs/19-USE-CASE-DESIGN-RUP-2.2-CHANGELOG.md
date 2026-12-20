@@ -299,3 +299,22 @@ Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi
 - Thay 48 hình của mục 2.5, 2.9, 2.16, 2.18 bằng bản xuất ở 12.8 (commit `76c7302`), kích thước theo quy tắc ở 12.8.
 - Bổ sung luồng xem danh sách vào chữ: Luồng chính mục 2.9.5 và 2.18.5, đoạn mô tả 2.9.4 và 2.18.4.
 - Kiểm chứng: đọc lại Docs thấy đủ 48 hình đúng tên tệp và bốn câu đã đổi; chưa xem trực quan trang đã dàn.
+
+## 13. Bổ sung tệp Visual Paradigm, ảnh sơ đồ và XML UC 2.1, 2.2, 2.7, 2.17 (20/12/2026 22:50 UTC+7, Nguyễn Tuấn Lâm)
+
+- **Phạm vi thay đổi:** Đưa bộ sản phẩm thiết kế ca sử dụng vào thư mục `docs/tuanlam/` và đẩy lên nhánh `lam` (tổng cộng 48 tệp hợp lệ; các tệp sao lưu tự động `*.vpp.bak_*` được `.gitignore` loại trừ):
+  - **5 tệp dự án Visual Paradigm:** `docs/tuanlam/2_1.vpp`, `docs/tuanlam/2_2.vpp`, `docs/tuanlam/2_7.vpp`, `docs/tuanlam/2_17.vpp`, `docs/tuanlam/20-12.vpp`.
+  - **41 ảnh sơ đồ `.jpg`:** UC 2.1 (`Hinh_2_1_1a.jpg`–`Hinh_2_1_5b.jpg`, 10 ảnh), UC 2.2 (`Hinh_2_2_1a.jpg`–`Hinh_2_2_4b.jpg` gồm `4a_1`–`4a_3`, 11 ảnh), UC 2.7 (`Hinh_2_7_1a.jpg`–`Hinh_2_7_5b.jpg`, 10 ảnh), UC 2.17 (`Hinh_2_17_1a.jpg`–`Hinh_2_17_5b.jpg`, 10 ảnh).
+  - **2 tệp xuất/đóng gói bổ trợ:** `docs/tuanlam/project.xml`, `docs/tuanlam/data.zip`.
+- **Ảnh hưởng kỹ thuật/vận hành:** Chỉ bổ sung tài liệu thiết kế và hình sơ đồ trong `docs/tuanlam/`; không thay đổi mã nguồn, cấu hình, thư viện hay migration của `nckh-demo`.
+- **Kiểm chứng:** Kiểm tra `git status` xác nhận đủ 48 tệp hợp lệ trong `docs/tuanlam/` (0 tệp `*.vpp.bak_*`), đối chiếu `SHA-256` các tệp nguồn chính bên dưới, commit đúng tác giả `Nguyễn Tuấn Lâm <24020196@vnu.edu.vn>` và xác nhận nhánh `origin/lam` khớp commit local.
+
+| Tệp | SHA-256 |
+| --- | --- |
+| `docs/tuanlam/2_1.vpp` | `e624c29a4b5d8ff3875c5591558be0b98156582c68f3543e669f448d50207e0b` |
+| `docs/tuanlam/2_2.vpp` | `1ca147b083f950ee8390ca94d611b4f24a14f1e09890b3d75334cd3f1948ef3c` |
+| `docs/tuanlam/2_7.vpp` | `b0c023eda2965587d0a0d835ec49ec6123a6f0076051fd08e79c83d8b71ae705` |
+| `docs/tuanlam/2_17.vpp` | `e3efa9103f4095294511a2cc27a4306228c5a2b6ac537dc7cd0fdbfb380f2b9b` |
+| `docs/tuanlam/20-12.vpp` | `262d8bcfddbb52537724476c20be2b0da5c80d41cdb846ae488f26c476288b1d` |
+| `docs/tuanlam/project.xml` | `e6816f462a59d6407f4125e7373c3cd94e5e336bd2254bc83418f1428e998ccb` |
+| `docs/tuanlam/data.zip` | `64680d6c8c20e39c83831dd047451eaf2411829c282a802ff7f861e7b0a4fbfb` |
