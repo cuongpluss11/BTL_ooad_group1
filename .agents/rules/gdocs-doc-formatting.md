@@ -21,7 +21,8 @@ description: Quy cách trình bày chuẩn (phông chữ Arial 13pt, căn hai b�
 - **Văn bản thường (`NORMAL_TEXT`):**
   - Phông chữ: **Arial** (`weight: 400`).
   - Cỡ chữ: **13 pt**.
-- **Mã nguồn / Tên lớp / Chữ ký kỹ thuật (inline khi cần nhấn rõ):** **Arial** 13 pt (hoặc **Roboto Mono** trong tài liệu đặc tả mã), không đổi kích thước lệch quá lớn so với dòng xung quanh.
+- **Tên lớp và tên phương thức trong văn bản thường (bắt buộc ở các tài liệu chính thức):**
+  - Mọi **tên lớp** (Class, Interface, Enum, DTO, Form, Controller, Manager, `*DB`, Subsystem) và **tên phương thức / thao tác** (`methodName(...)`) xuất hiện trong văn bản thường (`NORMAL_TEXT`) phải được **in nghiêng (`italic`)**, giữ nguyên phông **Arial 13 pt** (không đổi phông hoặc cỡ chữ lệch với dòng xung quanh).
 - **Hệ thống Heading (`namedStyles` — dùng đúng Heading chuẩn để Google Docs tự sinh Mục lục & Outline):**
   - `TITLE`: Arial **26 pt**, `spaceBelow: 3 pt`.
   - `SUBTITLE`: Arial **15 pt**, màu `#666666`, `spaceBelow: 16 pt`.

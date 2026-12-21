@@ -115,7 +115,9 @@ Ngày 12/12/2026 (UTC+7). Phạm vi gồm 8 biểu đồ lớp và 8 biểu đ�
 
 | Tệp | Drive ID | SHA-256 (tệp `.docx` nguồn nạp lên Google Docs) |
 | --- | --- | --- |
-| `Thiết kế lớp ` (Bản chính thức v1.0 — Google Docs) | `12sXVWUuLEkAnjZTqqe4IuHxoJyHTul0RLDwQ_SVU4oo` | `6fbbcdef08438ff7f2709ba5c95debfb1af794f47c0166a44e889c454182428e` |
+| `Thiết kế lớp ` (Bản chính thức v1.0 — Google Docs, cập nhật 16:30 UTC+7) | `12sXVWUuLEkAnjZTqqe4IuHxoJyHTul0RLDwQ_SVU4oo` | `adbf01102d35114fda18db1efc7047e6eadfb8748252a9ee8142f7939d5785c3` |
+
+- **Bổ sung tinh chỉnh 21/12/2026 16:30 (UTC+7):** Rút gọn cột cuối **Bảng 2.1** thành đúng **`Gói sở hữu`** và áp dụng quy tắc **in nghiêng toàn bộ tên lớp, giao diện, kiểu liệt kê và phương thức (`115` định danh duy nhất)** trong mọi đoạn văn bản thường (`NORMAL_TEXT`) của tài liệu (`34` trang Letter sau xuất ngược PDF từ Google Docs).
 
 
 
