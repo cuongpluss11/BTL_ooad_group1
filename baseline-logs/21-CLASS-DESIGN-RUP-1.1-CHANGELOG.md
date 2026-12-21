@@ -79,5 +79,31 @@ Ngày 12/12/2026 (UTC+7). Phạm vi gồm 8 biểu đồ lớp và 8 biểu đ�
 | `cd.xml` (v1.2) | `1e4RLVDoHggoP0WWnrcNZS-zm7GtPN7us` | `0b5ade19ba8c3d35ecc5601c4e6d171240128a3d5e5e8b98a58d61a49b2cf66d` |
 | `sm.xml` (v1.2) | `1dgvRdwpAlK8lnCqs0SuTHzaE4atlhUAo` | `87a8ba5459c9cf6ad6257e26d33d3519616144d1c1603a242c3bdf805f717c4e` |
 
+## Nâng cấp Thiết kế lớp v1.3 thuần RUP (Word, `cd.xml`, `sm.xml`) ngày 21/12/2026 13:18 (UTC+7)
+
+- Rà soát toàn diện bản mẫu v1.2, `cd.xml` và `sm.xml` với bộ tài liệu IBM Lecture 13 (`slide_13_ClassDesign.pdf`, `Eg_13_ClassDesignSolutionRpt.pdf`, `13. Class design.docx.pdf`, `Một số rút kinh nghiệm khóa trước`), các tài liệu liên quan mới nhất (UCD RUP 2.2, SSD v2.4, CSDL v1.2), mã nguồn `nckh-demo` và đối chiếu tham khảo báo cáo `Class Design.pdf` (Nhóm 5). Cập nhật tại chỗ lên **v1.3** trên Google Drive.
+- **Thay đổi trên `cd.xml` (8 biểu đồ lớp, 1.343 ID định nghĩa, 32 Dependency, 70 Connector):**
+  - Gắn stereotype `<<Interface>>` (`STER000000000001`) cho `EntityManager` (`CCLS0000000000Eh`, nâng chiều cao shape `CSHP0000000000Ei` từ `67` lên `84px` đồng bộ với `JpaRepository`) trên `cd_07_persistence_layer`.
+  - Bổ sung 02 cạnh phụ thuộc `SELECT FOR UPDATE` từ `UserDB` (`CDEPV13000000001`) và `InteractionDB` (`CDEPV13000000002`) sang `EntityManager` cho khớp với các thao tác khóa bi quan `findByIdForUpdate` và `findAppointmentByIdForUpdate` trên `cd_07`.
+  - Giữ nguyên hợp đồng `cd_06_application_layer` đồng bộ UCD RUP v2.2 hiện hành.
+- **Thay đổi trên `sm.xml` (8 máy trạng thái, 324 ID định nghĩa, 77 chuyển tiếp):**
+  - Bổ sung cạnh tự chuyển `TRNSV13000000001` (`NOT_SUBMITTED -> NOT_SUBMITTED : onReportDeadlineReached() [serverNow >= reportDeadline] / markNotSubmitted()`) trên `sm_05_progress_report` để khớp tuyệt đối với `ProgressReport.markNotSubmitted()` trong `cd.xml` và mô tả Mục 4.5.
+- **Thay đổi trên Word v1.3 (`Thiết kế lớp (Bản mẫu hoàn chỉnh - Class Design).docx`):**
+  - Nâng trang bìa và Bảng 0.1 lên `v1.3 (21/12/2026)`.
+  - Sửa lỗi thuộc tính ảo ở **Bảng 3.3**: loại bỏ trường `absoluteExpiresAt` không tồn tại khỏi `UserSession.isExpired(now, idleMin) : boolean`, thay bằng điều kiện đúng `status != ACTIVE || revokedAt != null || lastAccessedAt == null || now > lastAccessedAt + idleMin` khớp `cd.xml`, bảng `user_sessions` (`V1__init_nckh_schema.sql`) và `UserSession.java`.
+  - Cập nhật toàn bộ viện dẫn sang **Thiết kế hệ thống con 2.4** và **Thiết kế cơ sở dữ liệu 1.2** (Mục 1.1, 1.4 `[6]`, 3.4, 3.6, 4.7, 4.8, Bảng 7.1).
+  - Bổ sung 03 cải tiến cô đọng theo IBM Lecture 13: giải trình ranh giới với tài liệu UCD và tóm tắt vai trò lớp biên `*Form`/DTO biên (Mục 1.3 và Mục 3.6); làm rõ phân loại *Visibility* (`Attribute/Field` vs `Parameter/Local/Global`, Slide 48–51) và tập hợp tham số hóa (`Set<T>`, `List<T>`, `Page<T>`, Slide 69–71) cùng dòng tầng Persistence trên **Bảng 5.1**; giải trình quyết định ủy quyền qua giao diện `<<Interface>> JpaRepository<T, ID>` / `EntityManager` thay vì tạo lớp cha trừu tượng `DB` kế thừa bằng `Generalization` (Mục 3.6 và Mục 5.1, Slide 85–89).
+  - **Gỡ hoàn toàn Mục 7.1 (`Bảng 7.2`)**, mục lục `7.1` và các câu đối chiếu `nckh-demo` / `commit b366c5b` / `Flyway` khỏi tài liệu để đồng nhất chuẩn thuần thiết kế RUP với Thiết kế hệ thống con v2.4 (ánh xạ trạng thái tác vụ nền mức thiết kế/CSDL được giữ trực tiếp trong Mục 4.8).
+- **Ảnh hưởng và kiểm chứng:** Không sửa đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`. Kiểm chứng tự động đạt `0` lỗi: `cd.xml` (`1.343` ID định nghĩa, `0` trùng ID, `0` broken ref, `0` trùng `visibility`), `sm.xml` (`324` ID định nghĩa, `0` trùng ID, `0` broken ref, `77` chuyển tiếp, `9/9` nút khởi tạo có đúng `1` cạnh ra), Word v1.3 (`12` bảng, `18` tệp media, `0` lỗi namespace `ns0:`, `0` token `demo`/`nckh-demo`/`b366c5b`/`Flyway`), khớp `3/3` SHA-256 sau tải ngược từ Google Drive. Lưu ý xuất lại thủ công các ảnh sơ đồ bản cuối từ Visual Paradigm (`cd.xml` và `sm.xml` v1.3) theo `verify-diagrams-against-xml.md`.
+
+### Phiên bản v1.3 đã xác minh trên Drive (21/12/2026 13:18 UTC+7)
+
+| Tệp | Drive ID | SHA-256 |
+| --- | --- | --- |
+| `Thiết kế lớp (Bản mẫu hoàn chỉnh - Class Design).docx` (v1.3) | `1nMF9c9P6HuRT_wlqMry4BsGTxAyikTak` | `2f682dd8b31466f766ba39f173519c446282284e41d928dff050d3090c299b62` |
+| `cd.xml` (v1.3) | `1e4RLVDoHggoP0WWnrcNZS-zm7GtPN7us` | `a093ea4a62745d3c2fa9d7c6d7ed18e9245e27746c2d9c129e9036f35ce7b91c` |
+| `sm.xml` (v1.3) | `1dgvRdwpAlK8lnCqs0SuTHzaE4atlhUAo` | `6fb8aa53603dbb9d543aca7df74112f7462cfdfba0f32af303c2ce40cbbf2d58` |
+
+
 
 
