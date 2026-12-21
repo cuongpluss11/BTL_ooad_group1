@@ -1744,3 +1744,45 @@ dialog:has(.chat-preview-frame, .chat-document-preview) {
   text-decoration: underline;
   margin-inline-start: 0.35rem;
 }
+.entry-unread {
+  background: #f2f8ff;
+  border-left: 3px solid var(--blue);
+  padding-inline: 12px;
+  border-radius: 6px;
+}
+.workspace-members .member-row {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.workspace-members .member-info {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+.workspace-members .member-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.report-chart-wrap {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.report-chart {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  display: block;
+}
+.report-chart .chart-label {
+  font-size: 13px;
+  fill: var(--ink);
+  font-weight: 600;
+}
+.report-chart .chart-value {
+  font-size: 13px;
+  fill: var(--muted);
+  font-weight: 700;
+}

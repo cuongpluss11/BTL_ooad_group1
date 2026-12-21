@@ -117,6 +117,11 @@ public class SystemErrorReportManager {
                 HttpStatus.CONFLICT,
                 "Chỉ tiếp nhận được báo cáo lỗi ở trạng thái mới.");
         admin.updateErrorReportStatus(reportId, adminId, ErrorReportStatusEnum.IN_PROGRESS.name(), null, null, null);
+        notifyReporter(
+                adminId,
+                row,
+                "Báo cáo lỗi đang được xử lý",
+                "Quản trị viên đã tiếp nhận báo cáo lỗi: " + str(row, "title"));
         audit.recordChange(
                 adminId,
                 "ERROR_REPORT_TAKEN",
@@ -142,11 +147,7 @@ public class SystemErrorReportManager {
                 textResolution,
                 null,
                 LocalDateTime.now(clock));
-        String reporterId = str(row, "reporter_account_id");
-        if (reporterId != null) {
-            notify.sendLinked(
-                    adminId, List.of(reporterId), "Báo cáo lỗi đã được xử lý", textResolution, "BOTH", "#reportError");
-        }
+        notifyReporter(adminId, row, "Báo cáo lỗi đã được xử lý", textResolution);
         audit.recordChange(
                 adminId,
                 "ERROR_REPORT_RESOLVED",
@@ -167,11 +168,7 @@ public class SystemErrorReportManager {
                 "Báo cáo lỗi đã kết thúc xử lý.");
         admin.updateErrorReportStatus(
                 reportId, adminId, ErrorReportStatusEnum.REJECTED.name(), null, textReason, LocalDateTime.now(clock));
-        String reporterId = str(row, "reporter_account_id");
-        if (reporterId != null) {
-            notify.sendLinked(
-                    adminId, List.of(reporterId), "Báo cáo lỗi bị từ chối", textReason, "BOTH", "#reportError");
-        }
+        notifyReporter(adminId, row, "Báo cáo lỗi bị từ chối", textReason);
         audit.recordChange(
                 adminId,
                 "ERROR_REPORT_REJECTED",
@@ -179,6 +176,15 @@ public class SystemErrorReportManager {
                 reportId,
                 Map.of("status", row.get("status")),
                 Map.of("status", ErrorReportStatusEnum.REJECTED.name()));
+    }
+
+    private void notifyReporter(String adminId, Map<String, Object> row, String subject, String content) {
+        String reporterId = str(row, "reporter_account_id");
+        if (reporterId != null) {
+            notify.sendLinked(adminId, List.of(reporterId), subject, content, "BOTH", "#reportError");
+        } else {
+            notify.sendDirectEmail(str(row, "sender_email"), subject, content);
+        }
     }
 
     public IFileSecurityAndStorageSystem.Download attachment(String reportId, String fileId) {

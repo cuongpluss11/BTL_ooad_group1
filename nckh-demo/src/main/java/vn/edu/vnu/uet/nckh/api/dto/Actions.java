@@ -15,7 +15,7 @@ public final class Actions {
 
     public record ScheduleNote(String note, List<ScheduleSlot> slots) {}
 
-    public record Announcement(String title, String content, String channel) {}
+    public record Announcement(String title, String content, String channel, List<RoleCodeEnum> targetRoles) {}
 
     public record Identifier(String id) {}
 }

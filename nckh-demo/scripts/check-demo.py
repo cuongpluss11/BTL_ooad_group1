@@ -659,15 +659,30 @@ def run(args):
     assert any(row["action_name"] == "SYSTEM_CONFIG_UPDATED" for row in admin.call("GET", "/admin/audit?action=SYSTEM_CONFIG_UPDATED"))
     print("PASS NFR 6: dynamic system_configs listing, validation, update and audit", flush=True)
 
-    # Optional 6.3: UC 3.23 (Dean period summary and SUMMARIZED transition)
+    # Optional 6.3: UC 3.23 (Dean period summary, CSV/JSON report export, and SUMMARIZED transition)
     summary = dean.call("GET", "/periods/period-results/summary")
     assert summary["can_summarize"] and summary["open_appeals"] == 0 and summary["evaluated_topics"] >= 1, summary
+    report_csv = dean.call("GET", "/periods/period-results/report?format=csv&metrics=topics&metrics=scores")
+    assert isinstance(report_csv, bytes) and b"NCKH-" in report_csv, report_csv[:200]
+    assert any(row["action_name"] == "PERIOD_REPORT_EXPORTED" and row["target_entity_id"] == "period-results"
+               for row in admin.call("GET", "/admin/audit?action=PERIOD_REPORT_EXPORTED"))
     finalized = dean.call("POST", "/periods/period-results/summarize")
     assert finalized["period"]["status"] == "SUMMARIZED" and not finalized["can_summarize"]
     dean.call("POST", "/periods/period-results/summarize", expected=409)
     assert any(row["action_name"] == "PERIOD_SUMMARIZED" and row["target_entity_id"] == "period-results"
                for row in admin.call("GET", "/admin/audit?action=PERIOD_SUMMARIZED"))
-    print("PASS UC 3.23: Dean period summary aggregation and transition to SUMMARIZED", flush=True)
+    print("PASS UC 3.23: Dean period summary, report export, and transition to SUMMARIZED", flush=True)
+
+    # UC 3.9 & UC 3.26: Student evaluation results + Admin RBAC block + targeted role notification
+    student_results = sv.call("GET", "/evaluations/results")
+    assert isinstance(student_results, list)
+    admin.call("GET", "/evaluations/topics/topic-appeal/result", expected=403)
+    targeted_notice = admin.call("POST", "/notifications", {
+        "title": "Targeted student notice", "content": "For students only", "channel": "WEB", "targetRoles": ["STUDENT"]
+    })["id"]
+    assert any(row["notification_id"] == targeted_notice for row in sv.call("GET", "/notifications"))
+    assert all(row["notification_id"] != targeted_notice for row in gv.call("GET", "/notifications"))
+    print("PASS UC 3.9 & 3.26: evaluation results RBAC gating and targeted role notifications", flush=True)
 
     # Startup Recovery B3: due IN_PROGRESS job recovers to COMPLETED on backend restart
     recovery_job = str(uuid4())

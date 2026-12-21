@@ -39,6 +39,7 @@ const links = [
       ["profile", "user", "Hồ sơ cá nhân", "STUDENT"],
       ["registrations", "file", "Đăng ký của tôi", "STUDENT"],
       ["reports", "book", "Đề tài của tôi", "STUDENT"],
+      ["results", "check", "Kết quả đánh giá", "STUDENT"],
       ["booking", "clock", "Đặt lịch hẹn", "STUDENT"],
       ["appeals", "review", "Khiếu nại điểm", "STUDENT"]
     ]
@@ -97,6 +98,7 @@ const liveDataLoaders = {
   registrations: () => get("/registrations"),
   applicants: () => get("/registrations/applicants"),
   reports: () => get("/reports/groups"),
+  results: () => get("/evaluations/results"),
   workspace: ({ arg }) => get("/workspaces/" + url(arg)),
   supervision: () => Promise.all([get("/topics/supervision"), get("/periods")]),
   tracking: () => get("/reports/tracking"),

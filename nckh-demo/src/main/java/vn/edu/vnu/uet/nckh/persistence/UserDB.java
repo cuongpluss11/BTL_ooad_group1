@@ -80,6 +80,17 @@ public class UserDB extends SqlStore {
                 role);
     }
 
+    public List<String> activeWithRoles(List<String> roleCodes) {
+        if (roleCodes == null || roleCodes.isEmpty()) return List.of();
+        String placeholders = String.join(",", java.util.Collections.nCopies(roleCodes.size(), "?"));
+        return strings(
+                """
+            SELECT DISTINCT a.account_id FROM accounts a JOIN account_roles ar USING(account_id)
+            JOIN roles r USING(role_id) WHERE a.status='ACTIVE' AND r.role_code IN (%s)
+            """.formatted(placeholders),
+                roleCodes.toArray());
+    }
+
     public List<String> activeAccountIds() {
         return strings("SELECT account_id FROM accounts WHERE status='ACTIVE'");
     }

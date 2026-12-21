@@ -86,9 +86,19 @@ export function renderRegistrationShiftManagement({ data: [rows, periods, tasks]
     return inline(
       action(t("Đề tài / chỉ tiêu"), async () => {
         const eligible = await get("/admin/periods/" + url(row.period_id) + "/eligible-topics");
+        const optionsWithQuota = eligible.map((topic) => [
+          topic.topic_id,
+          (topic.topic_code ? topic.topic_code + " · " : "") +
+            topic.title +
+            " (" +
+            topic.current_approved_students +
+            "/" +
+            topic.max_quota +
+            " SV)"
+        ]);
         modal(t("Đưa đề tài vào ca hoặc sửa chỉ tiêu"), () =>
           form(
-            select(t("Đề tài"), "topicId", topicOptions(eligible), { placeholder: t("Chọn đề tài") }) +
+            select(t("Đề tài"), "topicId", optionsWithQuota, { placeholder: t("Chọn đề tài") }) +
               numberField(t("Chỉ tiêu mới (tùy chọn)"), "maxQuota", "", 1, 5, false),
             t("Cập nhật"),
             async (element) => {

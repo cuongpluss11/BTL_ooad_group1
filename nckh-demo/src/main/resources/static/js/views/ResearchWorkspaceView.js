@@ -1,10 +1,28 @@
 import { t } from "../i18n.js";
-import { h, url, date, badge, page, panel, info, inline, btnLink, icon, description } from "../ui.js";
+import { fileLink, post, parseJson } from "../api.js";
+import {
+  h,
+  url,
+  date,
+  badge,
+  page,
+  panel,
+  info,
+  inline,
+  btnLink,
+  action,
+  modal,
+  reasonAction,
+  downloadLink,
+  icon,
+  description
+} from "../ui.js";
 import { renderReportSubmissionAction } from "../forms/ReportSubmissionForm.js";
 import { renderReportAssignments } from "../forms/ReportAssignmentForm.js";
 import { renderWorkspaceMaterials, renderWorkspaceAnnouncements } from "../forms/TopicSupervisionForm.js";
 import { renderReportTable } from "../components/ReportTable.js";
 import { renderResearchChat } from "./ResearchChatView.js";
+import { renderWorkspaceResults } from "./EvaluationResultView.js";
 
 export function renderMyResearch({ data: groups }) {
   if (groups.length)
@@ -43,12 +61,23 @@ export function renderMyResearch({ data: groups }) {
 export function renderResearchWorkspace({ arg, secondary, data }) {
   const topicId = url(arg);
   const endpoint = "/workspaces/" + topicId;
-  const { topic, supervisor, submissionsOpen, members, materials, announcements, reports: entries } = data;
+  const {
+    topic,
+    supervisor,
+    submissionsOpen,
+    members,
+    memberProfiles = [],
+    canUnassignMembers = false,
+    materials,
+    announcements,
+    reports: entries
+  } = data;
   const tabs = [
     ["overview", "home", t("Trang chủ")],
     ["announcements", "bell", t("Thông báo")],
     ["materials", "book", t("Tài liệu")],
     ["reports", "file", t("Báo cáo")],
+    ["results", "check", t("Kết quả")],
     ["chat", "mail", t("Trao đổi đề tài")],
     ["members", "group", t("Thành viên")]
   ];
@@ -105,6 +134,7 @@ export function renderResearchWorkspace({ arg, secondary, data }) {
   if (active === "materials") return layout(renderWorkspaceMaterials({ endpoint, topic, supervisor, materials }));
   if (active === "announcements")
     return layout(renderWorkspaceAnnouncements({ endpoint, supervisor, members, announcements }));
+  if (active === "results") return renderWorkspaceResults(arg).then(layout);
   if (active === "chat") return renderResearchChat(endpoint + "/messages").then(layout);
   if (active === "reports") {
     const submit = submissionsOpen ? renderReportSubmissionAction(arg) : "";
@@ -125,16 +155,98 @@ export function renderResearchWorkspace({ arg, secondary, data }) {
     );
   }
   if (active === "members") {
-    const person = (name, role) =>
-      "<li>" + icon("user") + "<div><strong>" + h(name) + "</strong><small>" + role + "</small></div></li>";
+    const listText = (value) => (Array.isArray(value) ? value : parseJson(value, [])).join(", ") || "—";
+    const profileModal = (member) => {
+      const cv =
+        member.registration_id && member.cv_file_id
+          ? "/registrations/" + url(member.registration_id) + "/files/" + url(member.cv_file_id)
+          : "";
+      return action(
+        t("Xem hồ sơ"),
+        () =>
+          modal(
+            t("Hồ sơ sinh viên") + " · " + member.full_name,
+            () =>
+              info([
+                [t("Sinh viên"), h(member.full_name)],
+                [t("Mã sinh viên"), h(member.student_code ?? "—")],
+                [t("Lớp"), h(member.class_name ?? "—")],
+                [t("Khóa"), h(member.academic_year ?? "—")],
+                ["GPA", h(member.gpa ?? "—")],
+                ["CPA", h(member.cpa ?? "—")],
+                ["Email", h(member.email || "—")],
+                [t("Số điện thoại"), h(member.phone_number || "—")],
+                [t("Kỹ năng"), h(listText(member.skills_json))],
+                [t("Hướng nghiên cứu quan tâm"), h(listText(member.research_interests_json))],
+                [t("Kinh nghiệm"), '<span class="workspace-text">' + h(member.experiences || "—") + "</span>"],
+                ["CV", cv ? downloadLink(t("Tải CV đã nộp"), cv) : h(t("Chưa tải lên"))]
+              ]) +
+              (cv
+                ? '<details class="entry"><summary>' +
+                  h(t("Xem trước CV")) +
+                  '</summary><iframe loading="lazy" class="cv-preview" src="' +
+                  h(fileLink(cv + "/preview")) +
+                  '" title="' +
+                  h(t("Xem trước CV")) +
+                  '"></iframe></details>'
+                : "")
+          ),
+        "secondary small"
+      );
+    };
+    const memberItems = memberProfiles.length
+      ? memberProfiles
+          .map((member) => {
+            const sub = [member.student_code, member.class_name, member.email].filter(Boolean).join(" · ");
+            const buttons = supervisor
+              ? inline(
+                  profileModal(member),
+                  canUnassignMembers && member.registration_id
+                    ? action(
+                        t("Hủy phân công"),
+                        () =>
+                          reasonAction(t("Hủy phân công sinh viên"), (reason) =>
+                            post("/registrations/" + url(member.registration_id) + "/unassign", reason)
+                          ),
+                        "danger small"
+                      )
+                    : ""
+                )
+              : "";
+            return (
+              '<li class="member-row">' +
+              '<div class="member-info">' +
+              icon("user") +
+              "<div><strong>" +
+              h(member.full_name) +
+              "</strong><small>" +
+              h(sub || t("Sinh viên")) +
+              "</small></div></div>" +
+              (buttons ? '<div class="member-actions">' + buttons + "</div>" : "") +
+              "</li>"
+            );
+          })
+          .join("")
+      : members
+          .map(
+            (member) =>
+              "<li>" + icon("user") + "<div><strong>" + h(member) + "</strong><small>" + t("Sinh viên") + "</small></div></li>"
+          )
+          .join("");
     return layout(
       '<div class="section-bar"><h2>' +
         h(t("Thành viên đề tài")) +
         "</h2></div>" +
         panel(
           '<ul class="workspace-members">' +
-            person(topic.supervisor_name, t("Giảng viên hướng dẫn")) +
-            members.map((member) => person(member, t("Sinh viên"))).join("") +
+            '<li class="member-row"><div class="member-info">' +
+            icon("user") +
+            "<div><strong>" +
+            h(topic.supervisor_name) +
+            "</strong><small>" +
+            h(t("Giảng viên hướng dẫn")) +
+            "</small></div></div></li>" +
+            memberItems +
             "</ul>" +
             (members.length ? "" : description(t("Chưa có sinh viên được duyệt.")))
         )
@@ -162,14 +274,23 @@ export function renderResearchWorkspace({ arg, secondary, data }) {
           "</h2>" +
           info([
             [t("Lĩnh vực"), h(topic.research_area)],
-            [t("Hạn báo cáo"), date(topic.report_deadline)]
+            [t("Hạn báo cáo"), date(topic.report_deadline)],
+            ...(topic.result_publish_date ? [[t("Công bố điểm"), date(topic.result_publish_date)]] : [])
           ]) +
-          '<a class="text-link workspace-report-link" href="' +
-          path +
-          '/reports">' +
-          h(t("Xem báo cáo")) +
-          icon("arrow") +
-          "</a>"
+          inline(
+            '<a class="text-link workspace-report-link" href="' +
+              path +
+              '/reports">' +
+              h(t("Xem báo cáo")) +
+              icon("arrow") +
+              "</a>",
+            '<a class="text-link workspace-report-link" href="' +
+              path +
+              '/results">' +
+              h(t("Xem kết quả")) +
+              icon("arrow") +
+              "</a>"
+          )
       ) +
       "</div>"
   );

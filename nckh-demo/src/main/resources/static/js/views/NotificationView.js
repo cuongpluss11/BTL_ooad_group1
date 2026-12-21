@@ -67,6 +67,14 @@ export function notificationTarget(row) {
 export function renderNotificationInbox({ arg, data: rows }) {
   state.unread = rows.filter((row) => !row.read_at).length;
   const selected = rows.find((row) => row.notification_id === arg);
+  if (selected && !selected.read_at) {
+    post("/notifications/" + url(selected.notification_id) + "/read")
+      .then(() => {
+        selected.read_at = new Date().toISOString();
+        state.unread = Math.max(0, state.unread - 1);
+      })
+      .catch(() => {});
+  }
   const displayed = selected ? [selected] : rows;
   return (
     page(
@@ -83,16 +91,28 @@ export function renderNotificationInbox({ arg, data: rows }) {
               const target = notificationTarget(row);
               const self = target === "#notifications" || target.startsWith("#notifications/");
               const href = self ? "#notifications/" + url(row.notification_id) : target;
+              const openLabel = t(
+                row.research_chat_message_id ? "Mở hội thoại" : self ? "Xem nội dung" : "Mở mục liên quan"
+              );
               const open =
                 self && selected
                   ? ""
-                  : btnLink(
-                      t(row.research_chat_message_id ? "Mở hội thoại" : self ? "Xem nội dung" : "Mở mục liên quan"),
-                      href
-                    ) + " ";
+                  : row.read_at
+                    ? btnLink(openLabel, href) + " "
+                    : action(openLabel, async () => {
+                        await post("/notifications/" + url(row.notification_id) + "/read");
+                        location.hash = href;
+                      }) + " ";
+              const statusPill = row.read_at
+                ? '<span class="pill neutral">' + h(t("Đã đọc")) + "</span>"
+                : '<span class="pill positive">' + h(t("Chưa đọc")) + "</span>";
               return (
-                '<article class="entry"><div class="section-bar"><h3>' +
+                '<article class="entry' +
+                (row.read_at ? "" : " entry-unread") +
+                '"><div class="section-bar"><h3>' +
                 h(t(row.title)) +
+                " " +
+                statusPill +
                 '</h3><small class="subtle">' +
                 date(row.sent_at) +
                 "</small></div><p>" +
@@ -110,12 +130,19 @@ export function renderNotificationInbox({ arg, data: rows }) {
             })
             .join("")
         )
-      : empty(t("Chưa có thông báo.")))
+      : empty(t("Bạn chưa có thông báo mới nào.")))
   );
 }
 
 export async function renderAnnouncements() {
   const rows = await get("/notifications/sent");
+  const roleGroups = [
+    ["STUDENT", t("Sinh viên")],
+    ["LECTURER", t("Giảng viên")],
+    ["COUNCIL_MEMBER", t("Thành viên hội đồng")],
+    ["DEAN", t("Trưởng khoa")],
+    ["ADMIN", t("Quản trị viên")]
+  ];
   const create = action(
     t("Gửi thông báo"),
     () =>
@@ -123,14 +150,25 @@ export async function renderAnnouncements() {
         form(
           field(t("Tiêu đề"), "title", { max: 200 }) +
             textarea(t("Nội dung"), "content") +
+            select(t("Nhóm người nhận (bỏ trống để gửi toàn hệ thống)"), "targetRoles", roleGroups, {
+              multiple: true,
+              required: false
+            }) +
             select(t("Kênh gửi"), "channel", [
               ["BOTH", t("Web và email")],
               ["WEB", t("Chỉ web")],
               ["EMAIL", t("Chỉ email")]
             ]),
-          t("Gửi đến tài khoản đang hoạt động"),
+          t("Gửi thông báo"),
           async (element) => {
-            await post("/notifications", inputValues(element));
+            const values = new FormData(element);
+            const targetRoles = values.getAll("targetRoles").filter(Boolean);
+            await post("/notifications", {
+              title: values.get("title"),
+              content: values.get("content"),
+              channel: values.get("channel"),
+              targetRoles: targetRoles.length ? targetRoles : null
+            });
             await done(t("Đã đưa thông báo vào hàng đợi."));
           }
         )
@@ -138,7 +176,7 @@ export async function renderAnnouncements() {
     ""
   );
   return (
-    page(t("Thông báo chung"), t("Soạn, gửi và thu hồi thông báo trên cổng nghiên cứu."), create) +
+    page(t("Thông báo chung"), t("Soạn, gửi theo nhóm người dùng và thu hồi thông báo trên cổng nghiên cứu."), create) +
     table(
       [t("Tiêu đề"), t("Thời gian"), t("Trạng thái"), t("Thao tác")],
       rows.map((row) => [

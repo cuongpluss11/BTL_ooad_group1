@@ -48,7 +48,8 @@ class NotificationApiController {
     @PostMapping
     @PreAuthorize("hasRole('ADMIN')")
     Identifier send(@AuthenticationPrincipal PrincipalAccount actor, @RequestBody Announcement input) {
-        return new Identifier(notifications.send(actor.id(), input.title(), input.content(), input.channel()));
+        return new Identifier(
+                notifications.send(actor.id(), input.title(), input.content(), input.channel(), input.targetRoles()));
     }
 
     @PostMapping("/{id}/revoke")

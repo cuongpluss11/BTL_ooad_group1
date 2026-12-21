@@ -199,11 +199,26 @@ public class EvaluationDB extends SqlStore {
 
     private static final String APPEAL_DETAILS = """
             SELECT g.appeal_id,g.topic_id,g.status,g.appeal_reason,g.created_at,g.resolved_at,g.old_score,g.new_appeal_score,
-            g.council_resolution_comment,t.title FROM grade_appeals g JOIN research_topics t USING(topic_id)
+            g.council_resolution_comment,g.evidence_file_id,t.title,t.topic_code FROM grade_appeals g JOIN research_topics t USING(topic_id)
             """;
 
     public List<Map<String, Object>> findAppealsByStudent(String studentId) {
         return list(APPEAL_DETAILS + " WHERE g.student_id=? ORDER BY g.created_at DESC", studentId);
+    }
+
+    public List<Map<String, Object>> findAppealsByTopic(String topicId) {
+        return list(APPEAL_DETAILS + " WHERE g.topic_id=? ORDER BY g.created_at DESC", topicId);
+    }
+
+    public List<Map<String, Object>> findTopicEvaluationRecords(String topicId) {
+        return list(
+                """
+            SELECT e.evaluation_id,e.evaluation_round,e.score,e.comment,e.evaluated_at,a.full_name AS evaluator_name
+            FROM evaluation_records e JOIN accounts a ON a.account_id=e.evaluator_id
+            WHERE e.topic_id=? AND e.is_finalized
+            ORDER BY e.evaluation_round,e.evaluated_at,e.evaluation_id
+            """,
+                topicId);
     }
 
     public Map<String, Object> findAppealDetail(String appealId) {

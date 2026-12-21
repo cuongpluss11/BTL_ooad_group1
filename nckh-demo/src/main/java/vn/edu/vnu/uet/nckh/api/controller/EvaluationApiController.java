@@ -81,4 +81,34 @@ class EvaluationApiController {
         var result = evaluations.evaluate(actor.id(), topic, input);
         return new ReceiptDTO(result.evaluationId(), result.completed(), EvaluationRecordDTO.from(result.detail()));
     }
+
+    @GetMapping("/results")
+    @PreAuthorize("hasRole('STUDENT')")
+    List<vn.edu.vnu.uet.nckh.api.dto.TopicResultDTO> studentResults(@AuthenticationPrincipal PrincipalAccount actor) {
+        return evaluations.studentResults(actor).stream()
+                .map(result -> vn.edu.vnu.uet.nckh.api.dto.TopicResultDTO.from(
+                        result.topic(),
+                        result.published(),
+                        result.message(),
+                        result.finalDefenseScore(),
+                        result.processReports(),
+                        result.defenseEvaluations(),
+                        result.appeals()))
+                .toList();
+    }
+
+    @GetMapping("/topics/{topic}/result")
+    @PreAuthorize("hasAnyRole('STUDENT','LECTURER','COUNCIL_MEMBER','DEAN')")
+    vn.edu.vnu.uet.nckh.api.dto.TopicResultDTO topicResult(
+            @AuthenticationPrincipal PrincipalAccount actor, @PathVariable String topic) {
+        var result = evaluations.topicResult(actor, topic);
+        return vn.edu.vnu.uet.nckh.api.dto.TopicResultDTO.from(
+                result.topic(),
+                result.published(),
+                result.message(),
+                result.finalDefenseScore(),
+                result.processReports(),
+                result.defenseEvaluations(),
+                result.appeals());
+    }
 }

@@ -19,10 +19,12 @@ import vn.edu.vnu.uet.nckh.subsystem.interfaces.INotificationSystem;
 class NotificationSystem implements INotificationSystem {
     private final InteractionDB db;
     private final SsePublisherRegistry registry;
+    private final EmailNotificationChannel email;
 
-    NotificationSystem(InteractionDB db, SsePublisherRegistry registry) {
+    NotificationSystem(InteractionDB db, SsePublisherRegistry registry, EmailNotificationChannel email) {
         this.db = db;
         this.registry = registry;
+        this.email = email;
     }
 
     @Override
@@ -137,5 +139,28 @@ class NotificationSystem implements INotificationSystem {
     @Override
     public void closeSession(String sessionHash) {
         registry.close(null, sessionHash);
+    }
+
+    @Override
+    public void sendDirectEmail(String toEmail, String subject, String content) {
+        if (toEmail == null || toEmail.isBlank()) return;
+        Runnable sendTask = () -> {
+            try {
+                email.sendEmail(toEmail.strip(), subject, content);
+            } catch (RuntimeException ex) {
+                org.slf4j.LoggerFactory.getLogger(NotificationSystem.class)
+                        .warn("Không thể gửi email phản hồi tới {}", toEmail, ex);
+            }
+        };
+        if (TransactionSynchronizationManager.isSynchronizationActive()) {
+            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                @Override
+                public void afterCommit() {
+                    sendTask.run();
+                }
+            });
+        } else {
+            sendTask.run();
+        }
     }
 }

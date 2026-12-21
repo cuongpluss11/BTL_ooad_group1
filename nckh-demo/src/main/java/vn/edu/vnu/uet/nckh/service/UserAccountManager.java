@@ -73,6 +73,13 @@ public class UserAccountManager {
         if (lock) protectLastAdmin(account, target);
         users.updateAccountStatus(account, (lock ? AccountStatusEnum.LOCKED : AccountStatusEnum.ACTIVE).name());
         if (lock) invalidate(account);
+        notify.sendLinked(
+                actor,
+                List.of(account),
+                lock ? "Tài khoản đã bị khóa" : "Tài khoản đã được mở khóa",
+                reason,
+                "BOTH",
+                "#notifications");
         audit.record(actor, lock ? "ACCOUNT_LOCKED" : "ACCOUNT_UNLOCKED", "Account", account, Map.of("reason", reason));
         return users.findAccountSummary(account);
     }
