@@ -318,3 +318,18 @@ Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi
 | `docs/tuanlam/20-12.vpp` | `262d8bcfddbb52537724476c20be2b0da5c80d41cdb846ae488f26c476288b1d` |
 | `docs/tuanlam/project.xml` | `e6816f462a59d6407f4125e7373c3cd94e5e336bd2254bc83418f1428e998ccb` |
 | `docs/tuanlam/data.zip` | `64680d6c8c20e39c83831dd047451eaf2411829c282a802ff7f861e7b0a4fbfb` |
+
+## 14. Thiết kế ca sử dụng UC 2.13, 2.14, 2.15, 2.19 – chữ trên Google Docs và 45 hình (21/12/2026 UTC+7, Vũ Việt Dũng)
+
+- **Google Docs "Thiết kế ca sử dụng"** (`17ODy79qojWRnjP3bBUn1PxpvN8N0qIOhVNzEf0ZT_UU`): thêm mục 2.13 Lên lịch trình các đợt NCKH, 2.14 Phân công hội đồng, 2.15 Quản lý ca đăng ký (đặt trước 2.16) và 2.19 Quản lý người dùng (đặt trước mục 3). Mỗi mục có tác nhân chính, bảng ánh xạ phân tích → thiết kế, bảng cơ chế, các bước con, luồng chính và ngoại lệ; định dạng theo mục 2.16. Toàn bộ phần mới bôi vàng để review. Vị trí hình đang là dòng đánh dấu `[Chèn ảnh Hinh_2_xx_yy.png]` (45 dòng), cần thay bằng ảnh trong thư mục dưới đây.
+- **Hình:** 45 PNG sinh từ XML Visual Paradigm (không đổi phần tử, chỉ dựng lại hình theo mẫu mục 2.4), lưu tại `docs/ucd-2.13/png` (8), `docs/ucd-2.14/png` (8), `docs/ucd-2.15/png` (16), `docs/ucd-2.19/png` (13); XML nguồn đặt trong `xml/` của từng thư mục.
+- **Ảnh hưởng:** chỉ tài liệu và hình; không đổi mã nguồn `nckh-demo`.
+- **Kiểm chứng:** đọc lại Docs thấy đủ 4 mục, 8 bảng, 45 dòng đánh dấu hình, phần mới đều bôi vàng; đường dẫn API và mã HTTP trong chữ đối chiếu với `nckh-demo`.
+- **Xung đột đã biết:** XML 2.19.5a_1 và 2.19.5a_2 ghi lỗi "quản trị viên cuối" trả 422, còn `UserAccountManager.protectLastAdmin` trả 409. Chữ ghi 409, hình giữ theo XML; cần thống nhất lại.
+
+| Tệp | SHA-256 |
+| --- | --- |
+| `docs/ucd-2.13/xml/2.13.xml` | `b4e2f445a0d99919546e4a040fddf8250782e12d8d692daab53804fd0e2aab85` |
+| `docs/ucd-2.14/xml/2.14.xml` | `de275720c34d58aa2e9f3893571aaa22362a347760cab0351a957dc3824a2c9e` |
+| `docs/ucd-2.15/xml/2.15.xml` | `a71b00ff4c664dda3655d08e09acca8dd865fd413fc5619dee61c5bccdbefca6` |
+| `docs/ucd-2.19/xml/2.19.xml` | `6d713aa0bd04e93586a09559c950ecd05ff6347f85f72024e34c932266e0a984` |
