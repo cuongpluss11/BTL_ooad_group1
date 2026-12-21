@@ -89,24 +89,26 @@ docker compose up -d --build
 
 ---
 
-## Tài khoản demo và ca sử dụng
+## Tài khoản demo và phân loại phạm vi 28 Ca sử dụng
 
 Bấm **Đăng nhập → Tài khoản trình diễn** để điền nhanh tài khoản. Mật khẩu chung cho toàn bộ tài khoản mẫu là `Demo@123456`.
 
-| Vai trò | Tài khoản | Luồng trên web |
-| :--- | :--- | :--- |
-| Mọi người dùng | Tất cả / Khách | Đăng nhập, tra cứu đề tài đã duyệt (`UC 2.1`–`2.2`) và gửi báo cáo lỗi (`UC 3.4`) |
-| Sinh viên | `24020052`, `24020196`, `24020214`, `24020097`, `24020025` | Hồ sơ, đồng bộ học vụ, xem trước CV, đăng ký, nộp báo cáo, khiếu nại (`UC 2.3`–`2.6`), đặt lịch hẹn (`UC 2.16`) và trao đổi trong đề tài đã tham gia |
-| Giảng viên | `gv01`, `gv02` | Đề xuất, duyệt hồ sơ sinh viên, theo dõi báo cáo (`UC 2.7`–`2.9`), quản lý đề tài & lịch hẹn (`UC 2.17`–`2.18`) |
-| Thành viên Hội đồng | `hd01`, `hd02`, `hd03` | Duyệt đề tài, chấm nghiệm thu và chấm phúc khảo (`UC 2.10`–`2.12`) |
-| Trưởng khoa | `dean01` | Công bố lịch, phân công hội đồng (`UC 2.13`–`2.14`) và tổng hợp kết thúc đợt `SUMMARIZED` (`UC 3.23`) |
-| Quản trị viên | `admin01`, `admin02` | Ca đăng ký & đồng bộ Khoa (`UC 2.15`), tài khoản/RBAC/audit (`UC 2.19`), thông báo (`UC 3.3`/`3.16`), cấu hình động (`NFR 6`), xử lý báo cáo lỗi (`UC 3.27`) |
+Trong báo cáo demo, toàn bộ **28 Ca sử dụng** (`UC 3.1`–`3.28` theo `Use Case Model v2.0`) được phân tách rõ thành **02 nhóm phạm vi chính** (cùng nhóm mở rộng UX demo riêng biệt):
+
+| Vai trò | Tài khoản mẫu | **Nhóm 1: 19 UC chính** *(đã phân tích `2.1`–`2.19` & thiết kế chi tiết As3)* | **Nhóm 2: 09 UC phụ còn lại** *(thuộc mô hình 28 UC `R-11`, cài đặt bổ sung trên Demo)* |
+| :--- | :--- | :--- | :--- |
+| **Mọi người dùng / Khách** | Tất cả / Khách | `2.1` (`3.1` Đăng nhập), `2.2` (`3.2` Tra cứu & lọc đề tài) | `3.3` Xem thông báo *(SSE thời gian thực)*, `3.4` Báo cáo lỗi hệ thống *(hỗ trợ chưa đăng nhập)* |
+| **Sinh viên** | `24020052`, `24020196`, `24020214`, `24020097`, `24020025` | `2.3` (`3.5` Hồ sơ & đồng bộ học vụ), `2.4` (`3.6` Đăng ký đề tài), `2.5` (`3.7` Nộp báo cáo), `2.16` (`3.8` Đặt lịch hẹn), `2.6` (`3.10` Khiếu nại điểm) | `3.9` Xem kết quả đánh giá *(điểm quá trình, điểm nghiệm thu sau công bố, phúc khảo)* |
+| **Giảng viên** | `gv01`, `gv02` | `2.7` (`3.11` Đề xuất đề tài), `2.8` (`3.12` Phê duyệt SV), `2.17` (`3.13` Quản lý đề tài HD), `2.9` (`3.15` Theo dõi báo cáo), `2.18` (`3.17` Quản lý lịch hẹn) | `3.14` Quản lý DS SV tham gia *(xem hồ sơ & hủy phân công)*, `3.16` Gửi thông báo nhóm SV |
+| **Thành viên Hội đồng** | `hd01`, `hd02`, `hd03` | `2.10` (`3.18` Phê duyệt đề tài), `2.11` (`3.19` Đánh giá đề tài), `2.12` (`3.20` Phúc khảo) | — |
+| **Trưởng khoa** | `dean01` | `2.13` (`3.21` Lên lịch trình đợt), `2.14` (`3.22` Phân công hội đồng) | `3.23` Tạo báo cáo đợt NCKH *(biểu đồ, xuất CSV/JSON, chốt `SUMMARIZED`)* |
+| **Quản trị viên** | `admin01`, `admin02` | `2.19` (`3.24` Quản lý người dùng & Khóa/Mở TK), `2.15` (`3.28` Quản lý ca đăng ký & Đồng bộ Khoa) | `3.25` Quản lý DS đề tài & chỉ tiêu ca, `3.26` Quản lý thông báo theo nhóm & thu hồi, `3.27` Phản hồi báo cáo lỗi *(+ `NFR 6` cấu hình động)* |
 
 `dean01` kiêm nhiệm vai trò giảng viên và hội đồng; `gv01`, `gv02` kiêm nhiệm hội đồng. Có thể dùng 2 cửa sổ trình duyệt độc lập để kiểm tra SSE thời gian thực giữa các vai trò. Nút cạnh tiêu đề thu gọn thanh điều hướng, bộ chọn **Tiếng Việt / English** chuyển ngôn ngữ tức thời.
 
 Để thử chat ngay với dữ liệu mẫu, đăng nhập `24020052`, vào **Đề tài của tôi** và mở **Sửa mô hình tối ưu do LLM sinh bằng phản hồi từ bộ giải**. Dùng `gv01` ở cửa sổ riêng để mở cùng đề tài qua **Đề tài hướng dẫn**, rồi chọn tab **Trao đổi đề tài**. Mỗi tin có thể đính kèm một tệp tối đa 10 MB. Nút **Xem trước** mở ảnh PNG/JPEG, PDF, phần chữ của DOCX/PPTX hoặc danh sách mục trong ZIP. Người nhận có thông báo trong hộp thư và toast khi đang mở ứng dụng. Tệp CV PDF, PNG hoặc JPEG đã tải lên có thể xem trực tiếp trong **Hồ sơ cá nhân**.
 
-Trang khách, xem trước CV, chat và dữ liệu mới được ghi trong phạm vi **mở rộng demo ngoài Assignment 03**. Giao diện tiếng Việt dùng tên **Nghiên cứu khoa học**, còn giao diện English dùng **Student Research Portal**. [Baseline Log 17](../baseline-logs/17-DEMO-IMPLEMENTATION-CHANGELOG.md)
+**Nhóm 3 — Mở rộng Demo/UX ngoài 28 UC (ngoài Assignment 03):** Trang khách, không gian đề tài & trao đổi nhóm (`V8`–`V9`), xem trước CV/tệp chat, khung giờ rảnh theo ngày (`V12`), tiêu chí ngoại lệ (`V13`), mục báo cáo giao riêng theo đề tài (`V15`), thu gọn sidebar và giao diện song ngữ VI/EN (**Nghiên cứu khoa học** / **Student Research Portal**). Xem phân loại chi tiết tại [Baseline Log 17](../baseline-logs/17-DEMO-IMPLEMENTATION-CHANGELOG.md).
 
 ---
 
@@ -124,14 +126,14 @@ Trang khách, xem trước CV, chat và dữ liệu mới được ghi trong ph�
 
 ## Kiểm thử tự động (`mvn test`, `check-demo.py` & `k6`)
 
-### 1. Unit test và kiểm tra cú pháp JS
+### 1. Unit test (32 bài) và kiểm tra cú pháp JS (39 mô-đun)
 
 ```powershell
 mvn -B test
-Get-ChildItem src/main/resources/static/js/*.js | ForEach-Object { node --check $_.FullName }
+Get-ChildItem -Recurse src/main/resources/static/js -Filter *.js | ForEach-Object { node --check $_.FullName }
 ```
 
-### 2. Kiểm chứng E2E trên Docker QA (17 kịch bản)
+### 2. Kiểm chứng E2E trên Docker QA (19 kịch bản)
 
 Chạy trên **một project Compose độc lập** (`nckh-qa`, cổng `8180`) với CSDL mới để không ảnh hưởng stack demo:
 
