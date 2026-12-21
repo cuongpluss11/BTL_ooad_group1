@@ -119,6 +119,19 @@ Ngày 12/12/2026 (UTC+7). Phạm vi gồm 8 biểu đồ lớp và 8 biểu đ�
 
 - **Bổ sung tinh chỉnh 21/12/2026 16:30 (UTC+7):** Rút gọn cột cuối **Bảng 2.1** thành đúng **`Gói sở hữu`** và áp dụng quy tắc **in nghiêng toàn bộ tên lớp, giao diện, kiểu liệt kê và phương thức (`115` định danh duy nhất)** trong mọi đoạn văn bản thường (`NORMAL_TEXT`) của tài liệu (`34` trang Letter sau xuất ngược PDF từ Google Docs).
 
+## Tinh gọn Bản chính thức v1.1 của Tài liệu Thiết kế lớp trên Google Docs (22/12/2026 00:57 UTC+7)
+
+- **Phạm vi xử lý:** Biên tập và tinh gọn toàn diện Bản chính thức [`Thiết kế lớp `](https://docs.google.com/document/d/12sXVWUuLEkAnjZTqqe4IuHxoJyHTul0RLDwQ_SVU4oo/edit) (Google Docs, Drive ID `12sXVWUuLEkAnjZTqqe4IuHxoJyHTul0RLDwQ_SVU4oo`) từ `v1.0` (`34` trang, `27` bảng/khung bảng) xuống `v1.1` (`23` trang Letter cô đọng, chỉ còn `02` bảng nội dung cốt lõi là `Bảng 0.1` và `Bảng 2.1` kèm bảng thành viên trang bìa) theo đúng trình tự các bước Thiết kế lớp (Khởi tạo lớp thiết kế → Định nghĩa thuộc tính, thao tác và phương thức → Định nghĩa trạng thái → Định nghĩa phụ thuộc, liên kết và tổng quát hóa → Xử lý xung đột ca sử dụng và yêu cầu phi chức năng ở mức lớp), không lặp lại bước Thiết kế ca sử dụng.
+- **Thay đổi chi tiết:**
+  1. **Loại bỏ toàn bộ bảng biểu dàn trải và lặp lại sơ đồ:** Gỡ bỏ `Bảng 1.1`, `Bảng 3.1`–`3.5` (chuyển đặc tả tiền điều kiện/hậu điều kiện sang văn xuôi trực diện ngay dưới từng biểu đồ lớp; loại bỏ 02 bảng từ điển lặp chữ ký vốn đã có trên `Hình 3.6` và `Hình 3.7`), `Bảng 5.1`, `Bảng 6.1`, `Bảng 6.2`, `Bảng 7.1` (Mục 7 tự chấm kiểm chuẩn) và `Bảng P.1` (Phụ lục lặp danh mục hình); thay 16 khung bảng 1×1 chờ hình bằng 16 dòng chờ căn giữa in nghiêng gọn gàng có đủ tên tệp `.xml` và tên sơ đồ nguồn.
+  2. **Loại bỏ hoàn toàn văn phong viện dẫn bài giảng và mã nội bộ:** Gỡ `100%` các câu viện dẫn `IBM`, `IBM Rational Unified Process`, `Lecture 13`, `Slide ...`, `Eg_13_ClassDesignSolutionRpt.pdf`, cùng toàn bộ mã nội bộ báo cáo (`R-01`–`R-13`, `NS-01`–`NS-08`, `Startup Recovery B3`, số phiên bản nháp `v2.2/2.3`, `2.5`, `1.2` trong văn xuôi) và dấu gạch ngang dài (`—`, `–`) theo `humanizer.md`.
+  3. **Bảo toàn 100% quy chuẩn `gdocs-doc-formatting.md` và đồng bộ 1-1 với XML:** Giữ nguyên trang bìa chuẩn Nhóm 1, hệ thống `Heading 1`–`Heading 2`, `NORMAL_TEXT` Arial 13 pt căn đều thụt đầu dòng `27 pt`, in nghiêng toàn bộ `169` tên lớp/phương thức duy nhất trong văn bản thường, `Bảng 0.1` và `Bảng 2.1` (cột cuối `Gói sở hữu`) viền đen với hàng tiêu đề nền `#a4c2f4` căn giữa; bảo toàn đầy đủ 16 vị trí hình đồng bộ 1-1 với `cd.xml` và `sm.xml`.
+- **Ảnh hưởng và kiểm chứng:** Không sửa đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`. Kiểm chứng tự động trước khi tải lên đạt `0` lỗi (`0` hit `IBM`/`Lecture`/`Slide`/`Rational`/`RUP`/`R-XX`/`NS-XX`/`B3`/`—`/`–`/mẫu câu AI; đúng `3` bảng trên toàn tài liệu; `169` định danh lớp/phương thức in nghiêng); xuất ngược PDF/DOCX từ Google Docs và rà soát trực quan các trang đại diện (`p-01`, `p-06`, `p-08`, `p-19`, `p-21`) xác nhận `23` trang Letter cân đối, sắc nét và đúng chuẩn trình bày.
+
+| Tệp | Drive ID | SHA-256 (tệp `.docx` nguồn nạp lên Google Docs) |
+| --- | --- | --- |
+| `Thiết kế lớp ` (Bản chính thức v1.1 — Google Docs, cập nhật 22/12/2026 00:57 UTC+7) | `12sXVWUuLEkAnjZTqqe4IuHxoJyHTul0RLDwQ_SVU4oo` | `ba216e600979337a6ca246164128e8e1c464ba4989880fdbe19b6f371eac2562` |
+
 
 
 
