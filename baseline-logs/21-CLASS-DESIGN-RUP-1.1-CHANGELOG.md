@@ -104,6 +104,20 @@ Ngày 12/12/2026 (UTC+7). Phạm vi gồm 8 biểu đồ lớp và 8 biểu đ�
 | `cd.xml` (v1.3) | `1e4RLVDoHggoP0WWnrcNZS-zm7GtPN7us` | `a093ea4a62745d3c2fa9d7c6d7ed18e9245e27746c2d9c129e9036f35ce7b91c` |
 | `sm.xml` (v1.3) | `1dgvRdwpAlK8lnCqs0SuTHzaE4atlhUAo` | `6fb8aa53603dbb9d543aca7df74112f7462cfdfba0f32af303c2ce40cbbf2d58` |
 
+## Khởi tạo Bản chính thức v1.0 của Tài liệu Thiết kế lớp trên Google Docs (21/12/2026 16:19 UTC+7)
+
+- **Phạm vi xử lý:** Hoàn thiện phiên bản đầu tiên (`v1.0`) của bản chính thức [`Thiết kế lớp `](https://docs.google.com/document/d/12sXVWUuLEkAnjZTqqe4IuHxoJyHTul0RLDwQ_SVU4oo/edit) (Google Docs, Drive ID `12sXVWUuLEkAnjZTqqe4IuHxoJyHTul0RLDwQ_SVU4oo`) giữ nguyên trang bìa chuẩn Nhóm 1, áp dụng đúng kiến trúc mở đầu của bộ tài liệu chính thức (`Bìa` → `Mục lục` → `Lịch sử sửa đổi` → `1. Giới thiệu` gồm `1.1`–`1.4`), bám sát quy trình IBM Rational Unified Process Lecture 13 và áp dụng đầy đủ bộ quy cách trình bày mới (`gdocs-doc-formatting.md` ngày 21/12/2026).
+- **Nội dung và đồng bộ 1-1 với XML (`cd.xml`, `sm.xml`):**
+  - Toàn bộ 16 vị trí hình (`Hình 3.1`–`3.7`, `Hình 4.1`–`4.8`, `Hình 5.1`) được đặt khung chờ rõ tên tệp `.xml` và tên sơ đồ trong Visual Paradigm để thành viên tự xuất hình chèn vào; mọi đoạn mô tả phía trên được đối chiếu trực tiếp 1-1 với `cd.xml` v1.3 và `sm.xml` v1.3 (khớp chính xác số lớp/Enum, thuộc tính, thao tác, bội số và 77 chuyển trạng thái).
+  - Bổ sung 02 bảng từ điển thao tác kỹ thuật trích trực tiếp từ `cd.xml`: **Bảng 3.4** (26 lớp tầng Application & Security trên `cd_06_application_layer`) và **Bảng 3.5** (06 lớp `*DB` trên `cd_07_persistence_layer`), đồng bộ viện dẫn sang Thiết kế hệ thống con **v2.5 (`39` sơ đồ)** và Thiết kế cơ sở dữ liệu **v1.2**.
+  - Toàn bộ 13 bảng dữ liệu áp dụng viền đen `#000000`, hàng tiêu đề nền **Light Cornflower Blue 2 (`#a4c2f4`)** in đậm căn giữa, hàng dữ liệu căn trái; văn bản thường dùng **Arial 13 pt**, căn đều hai bên và thụt đầu dòng `27 pt`; hệ thống `Heading 1`–`Heading 2` chuẩn Google Docs.
+- **Ảnh hưởng và kiểm chứng:** Không sửa đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`. Kiểm tra tự động trên gói nguồn trước khi tải lên đạt `0` lỗi (`8.732` chữ, `10` `Heading 1`, `22` `Heading 2`, `13` bảng nội dung, `16` khung chờ hình, `0` gạch ngang dài `—`, `0` token đối chiếu demo/cũ). Xuất ngược từ Google Docs (`--format docx` và `--format pdf`) xác nhận giữ nguyên định dạng Google Docs gốc (`36` trang Letter, bảo toàn logo bìa, `10` `H1`, `22` `H2`, màu nền tiêu đề `#a4c2f4`).
+
+| Tệp | Drive ID | SHA-256 (tệp `.docx` nguồn nạp lên Google Docs) |
+| --- | --- | --- |
+| `Thiết kế lớp ` (Bản chính thức v1.0 — Google Docs) | `12sXVWUuLEkAnjZTqqe4IuHxoJyHTul0RLDwQ_SVU4oo` | `c05d110db30928a17a5197e85e5a314a9deb13049fe0c64c17f957089f7e6ccf` |
+
+
 
 
 

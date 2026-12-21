@@ -64,4 +64,20 @@
   - Quét toàn bộ tệp `.md` trên kho: **`0` liên kết cục bộ bị gãy** (`BROKEN LINKS = 0`).
   - Thư mục gốc chỉ còn 04 thư mục gọn rõ: `.agents/rules/`, `baseline-logs/`, `docs/`, `nckh-demo/`.
 
+## 21/12/2026 16:15 (UTC+7) — Mở rộng quy chuẩn trình bày `gdocs-doc-formatting.md` áp dụng cho toàn bộ tài liệu dự án
+
+- **Tóm tắt thay đổi:**
+  - Chuyển `gdocs-doc-formatting.md` sang phạm vi áp dụng chung (`trigger: always_on`) cho **tất cả tài liệu Google Docs và Word** của Nhóm 1 (bỏ giới hạn gắn một Drive ID đơn lẻ).
+  - Chốt quy cách văn bản thường: phông **Arial 13 pt**, căn đều hai bên (`JUSTIFIED`), thụt đầu dòng (`27 pt`); hệ thống `Heading 1`–`Heading 4` chuẩn Google Docs và kiến trúc phần mở đầu thống nhất cho tài liệu chính thức (`Bìa` → `Mục lục` → `Lịch sử sửa đổi` → `1. Giới thiệu` `1.1`–`1.4`).
+  - Chốt quy chuẩn bảng biểu: viền đen (`#000000`), hàng tiêu đề tô nền **Light Cornflower Blue 2 (`#a4c2f4`)** in đậm căn giữa (`CENTER`), các hàng dữ liệu căn trái (`LEFT`).
+  - Bổ sung **Mục 5 — Quy tắc đồng bộ văn bản mô tả với hình ảnh phía dưới**: bắt buộc mọi đoạn diễn giải sơ đồ khớp 1-1 với hình đặt ngay bên dưới và tệp `.xml` nguồn (số hiệu hình, lớp/Enum, thuộc tính, thao tác, bội số, trạng thái và chuyển tiếp).
+- **Danh sách tệp chính:**
+  - Google Drive (`rules`, folder ID `1LZz7nkGMOBc9pKzjTHFKkD3W0_xF5Hvo`): `gdocs-doc-formatting.md`
+    - Drive ID: `1DOonDXhZ87AlbGPGIEpbx-IQOgZK4Ruz`
+    - `SHA-256`: `749f5dee78c4eedfeff8f74fbbf8737a5f28c03f5a5cb3bb05f75a9d597a28a5`
+  - Kho `cuongpluss11/BTL_ooad_group1`: [`.agents/rules/gdocs-doc-formatting.md`](../.agents/rules/gdocs-doc-formatting.md)
+  - Kho `cuongpluss11/assignment-03-nckh`: `.agents/rules/gdocs-doc-formatting.md`
+- **Ảnh hưởng và kiểm chứng:** Áp dụng ngay trên bản chính thức v1.0 của `Thiết kế lớp ` (`12sXVWUuLEkAnjZTqqe4IuHxoJyHTul0RLDwQ_SVU4oo`) và xác minh `SHA-256` trùng khớp trên Drive cùng cả hai kho GitHub. Không sửa mã nguồn `nckh-demo`.
+
+
 
