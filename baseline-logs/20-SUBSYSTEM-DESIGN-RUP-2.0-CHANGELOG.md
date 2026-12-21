@@ -147,3 +147,21 @@ Ghi nhận ngày **11/12/2026 (UTC+7)** cho 06 hệ thống con của Assignment
 | `2.5.xml` | `1yX7bM87LyiRKeeEdkY-GDveeTZc5el4T` | `2eec6618b25315c810d0af14dbb17f19d82dcc663e7c0a6d23607ae7672e590a` |
 | `2.6.xml` | `1RLDHSPGh33NAINn9LPilwgbdi4A3hGZJ` | `127a0c2a3ad6f0d7e691692c9bb786abe072f816218caaa4db584f82fa41eef8` |
 
+## 8. Đồng bộ SSD v2.5 và `2.3.xml` với `INotificationSystem::sendDirectEmail` (21/12/2026 15:43 UTC+7)
+
+- **Phạm vi xử lý:** Hiệu chỉnh trực tiếp `2.3.xml` (`1W0khkUF4byvZiylbq2xfpOUVcEkuZfW2`) và bản mẫu Word chính thức `Thiết kế hệ thống con v2.5 (6 hệ thống con - 39 sơ đồ).docx` (`1OO_DM6gmj1DHjZp98pbeb_OWEJDiAA_z`, nâng từ v2.4) để tương thích hoàn chỉnh với thao tác `INotificationSystem::sendDirectEmail` vừa bổ sung trong đợt hoàn thiện 28 UC (`cda77e7`, phục vụ phản hồi báo cáo lỗi ẩn danh `UC 3.27`). Giữ nguyên 06 tệp XML còn lại (`1.1.xml`, `2.1.xml`, `2.2.xml`, `2.4.xml`, `2.5.xml`, `2.6.xml`) vì đã khớp 100%.
+- **Thay đổi chi tiết trên `2.3.xml` (9 → 10 sơ đồ):**
+  1. **Hợp đồng giao diện & lớp nội bộ (`Hinh_2_3_9`, đổi tên từ `Hinh_2_3_8`):** Bổ sung `+sendDirectEmail(toEmail : String, subject : String, content : String) : void` trên `INotificationSystem` và `NotificationSystem`; bổ sung thao tác quá tải `~sendEmail(toEmail : String, subject : String, content : String) : void` trên `EmailNotificationChannel`; bổ sung quan hệ liên kết có hướng `NotificationSystem --> EmailNotificationChannel` (`ASSCV25000000001` / `CCONV25000000002`); sửa tham chiếu `CDEP00000000009B` còn sót về đúng `SecurityContext` (`CCLSV240000000101`) và định tuyến lại toàn bộ 19 đường nối trực giao 90° kèm lề `pad >= 50px`.
+  2. **Biểu đồ tuần tự mới `Hinh_2_3_6` (`INotificationSystem::sendDirectEmail`):** Bổ sung sơ đồ tuần tự gồm 04 đường đời (`NotificationClient (SystemErrorReportManager)`, `NotificationSystem`, `EmailNotificationChannel`, `MailServer (SMTP/TLS)`), 03 lời gọi phân cấp (`1`, `1.1`, `1.1.1`), 03 phản hồi chuẩn hóa (`250 OK`, `4xx / timeout`, `<<exception>> MailDeliveryException`), 02 khung kết hợp (`opt` cho điều kiện `toEmail` hợp lệ / chạy `afterCommit`, `alt` cho 2 nhánh SMTP) và 03 nhãn `TextBox` mã hóa thực thể HTML chuẩn VP 16.1.
+  3. **Đánh số lại nối tiếp trong `2.3.xml`:** Chuyển `Hinh_2_3_6` → `Hinh_2_3_7` (`NotificationWorker`), `Hinh_2_3_7` → `Hinh_2_3_8` (`OutboxRecoveryHandler`), `Hinh_2_3_8` → `Hinh_2_3_9` (Biểu đồ lớp `NotificationSystem`), `Hinh_2_3_9` → `Hinh_2_3_10` (Biểu đồ phụ thuộc `NotificationSystem`).
+- **Thay đổi trên bản Word `v2.5` (`1OO_DM6gmj1DHjZp98pbeb_OWEJDiAA_z`):** Nâng trang bìa, mục lục và bảng lịch sử sửa đổi lên v2.5 (`21/12/2026`); cập nhật Mục 1 (`20 thao tác`, `39 biểu đồ`, `NotificationSystem: 6 (+2)`), Mục 2.3 (bổ sung đặc tả và nhúng ảnh 2x `Hình 2.3.6`, cập nhật ảnh 2x `Hình 2.3.9`, đánh số lại `Hình 2.3.7`–`2.3.10`), Bảng 3.1 (26 dòng: 20 thao tác + 06 luồng nền), Bảng 3.2 (20/20 chữ ký, 26/26 biểu đồ tuần tự, `178` lời gọi phân cấp, `119` phản hồi chuẩn hóa, `69` nhãn điều kiện) và Phụ lục Danh mục 39 hình ảnh. Giữ nguyên phong cách thuần RUP (`0` token đối chiếu demo/Java).
+- **Ảnh hưởng và kiểm chứng:** Không sửa đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`. Kiểm chứng tự động đạt **`0` lỗi** trên `2.3.xml` (`772` định danh, `10` sơ đồ, `0` trùng ID, `0` broken ref, `0` trùng `visibility`, `0` chồng hộp, `0` cạnh phi trực giao, `0` lỗi bbox `pad < 50px`), đạt **`0` lỗi** trên gói `.docx` v2.5 (`40` tệp ảnh gồm logo + 39 hình, `156` bookmark duy nhất, `40` `docPr` duy nhất, `0` token cũ/cấm) và khớp **2/2 SHA-256** sau tải ngược từ Google Drive.
+
+### Bảng mã băm SHA-256 bản v2.5 đã xác minh trên Drive (21/12/2026 15:43 UTC+7)
+
+| Tệp | Drive ID | SHA-256 |
+| --- | --- | --- |
+| `Thiết kế hệ thống con v2.5 (6 hệ thống con - 39 sơ đồ).docx` | `1OO_DM6gmj1DHjZp98pbeb_OWEJDiAA_z` | `47cb09eb67fe40cae63c3c3f204d07660986675af9f429f134b2ae6a6e3e8447` |
+| `2.3.xml` | `1W0khkUF4byvZiylbq2xfpOUVcEkuZfW2` | `ae5df0854c835028169233885175bdc6af40936bc18ca578541f4e9bf52ff1da` |
+
+
