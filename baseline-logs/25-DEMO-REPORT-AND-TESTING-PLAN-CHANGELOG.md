@@ -99,3 +99,14 @@ Bổ sung ma trận 19 UC lõi và biên bản E2E vào [kế hoạch kiểm th�
 | --- | --- | --- |
 | `Báo cáo cài đặt thử nghiệm hệ thống ` (`.docx` xuất ngược kiểm chứng bản `v1.1`) | `1TZM7L-LdjEonzBKXBgqOdwP929rjgChhEjdHdlKEw_I` | `8aff7d77c8cbc02102e05a95cdaa1efae15fa27647a3d514d26785c55742837a` |
 | `Báo cáo cài đặt thử nghiệm hệ thống ` (`.pdf` xuất kiểm chứng trực quan bản `v1.1`) | `1TZM7L-LdjEonzBKXBgqOdwP929rjgChhEjdHdlKEw_I` | `d2c1901429cd21a1c7c2aef5a050bc90cf8069a37284fef9dabb97ed214172a1` |
+
+## 22/12/2026 22:41 (UTC+7) · Bổ sung Mục 5 kế hoạch kiểm thử phi chức năng chuyên sâu (Tiến trình nền, Tiêm lỗi & Phục hồi) và phân công 05 thành viên
+
+- Cập nhật [`nckh-demo/TESTING-PLAN.md`](../nckh-demo/TESTING-PLAN.md) (bổ sung **Mục 5**):
+  - **5.1. Chuẩn hóa 04 kỹ thuật kiểm thử thời gian và tiến trình nền:** `KT-A` (`Clock.fixed`), `KT-B` (mốc nghiệp vụ sát ngưỡng E2E như `startTime = now + 30p 5s`), `KT-C` (dịch mốc dữ liệu trên DB QA), `KT-D` (tiêm lỗi Docker/WireMock/tệp vật lý).
+  - **5.2. Danh mục 15 ca kiểm thử phi chức năng chuyên sâu** chia thành 03 nhóm:
+    - Tiến trình nền theo thời gian (`BG-01`–`BG-05`): nhắc lịch hẹn trước 30 phút & hủy trước giờ nhắc, chuyển giai đoạn đợt & gắn nhãn báo cáo quá hạn, tự động mở/đóng ca & đồng bộ Khoa `<= 5p`, hết hạn phiên 30 phút & heartbeat SSE không tự gia hạn, hết hạn khóa đăng nhập 30 phút & độ phủ `audit_logs` tiến trình nền.
+    - Tiêm lỗi dịch vụ ngoài & ranh giới an toàn (`FI-01`–`FI-05`): `FacultyAPI` (`503`+`Retry-After`, timeout `> 3,5s`, `422`), `UniversityAPI` (`503`/`404`/timeout/JSON lỗi), dừng `mailpit` kiểm tra độc lập kênh `WEB`/`EMAIL`, dừng `clamav` kiểm tra fail-closed `503` đủ 04 luồng tải tệp & dọn tệp rollback, tiêm lỗi `UPDATE`/`DELETE` trên `audit_logs` & giao dịch `REQUIRES_NEW` khi vượt quyền.
+    - Phục hồi sự cố tiến trình nền & toàn vẹn (`RCV-01`–`RCV-05`): `docker kill` `backend` (`RPO = 0`) & phục hồi B3 đa bảng, thu hồi lease `outbox_events` 10 phút & hủy gửi khi thu hồi thông báo đang kẹt, thu hồi lease `FacultySyncWorker` 2 phút & giữ nguyên `Idempotency-Key`, sao lưu/RTO + kiểm tra mất tệp/sai `SHA-256` (`AttachmentReconciliationService`) + dọn `.upload` quá hạn, đối soát toàn vẹn chéo hậu khôi phục & chạy bổ sung Cấp độ 5 `k6` (`300–500 VUs` + tệp `10/45 MB`).
+  - **5.3. Bảng phân công 05 thành viên Nhóm 1** (đúng `03` ca/người khớp mảng Hệ thống con từng thành viên: Cường `BG-02/FI-02/RCV-01`, Lực `BG-01/FI-03/RCV-02`, Dũng `BG-03/FI-01/RCV-03`, Lâm `BG-04/FI-04/RCV-04`, Duy Anh `BG-05/FI-05/RCV-05`) kèm quy chuẩn cô lập stack QA và thư mục bàn giao bằng chứng `nckh-demo/evidence/nfr-<ten>/`.
+- Không thay đổi mã nguồn Java, cấu hình Docker hay migration SQL của `nckh-demo`; kiểm tra định dạng sạch bằng `git diff --check`.
