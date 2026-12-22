@@ -8455,9 +8455,9 @@
 						</Model>
 					</ChildModels>
 				</Model>
-				<Model composite="false" considerDefaultProperties="false" displayModelType="Interaction Use" id="R215IOM0000022F" modelType="InteractionOccurrence" name="Hinh_2_15_6a_1: Tạo ca đăng ký (createShift)">
+				<Model composite="false" considerDefaultProperties="false" displayModelType="Interaction Use" id="R215IOM0000022F" modelType="InteractionOccurrence" name="Hinh_2_15_6a_1: Create registration shift (createShift)">
 					<ModelProperties>
-						<StringProperty displayName="Name" name="name" value="Hinh_2_15_6a_1: Tạo ca đăng ký (createShift)" />
+						<StringProperty displayName="Name" name="name" value="Hinh_2_15_6a_1: Create registration shift (createShift)" />
 						<StringProperty displayName="Model Type" name="modelType" value="InteractionOccurrence" />
 						<ModelsProperty displayName="Comments" name="comments" />
 						<HTMLProperty displayName="Description" name="documentation" plainTextValue="Tham chiếu biểu đồ tuần tự chi tiết Hinh_2_15_6a_1: Tạo ca đăng ký và lập lịch mở/đóng" />
@@ -8494,13 +8494,13 @@
 							<ModelRef id="LIFE0000000000BC" />
 						</ModelRefsProperty>
 						<DiagramElementRefProperty displayName="Master View" name="masterView">
-							<DiagramElementRef displayShapeType="Interaction Use" id="R215IOS0000022E" model="R215IOM0000022F" name="Hinh_2_15_6a_1: Tạo ca đăng ký (createShift)" shapeType="InteractionOccurrence" />
+							<DiagramElementRef displayShapeType="Interaction Use" id="R215IOS0000022E" model="R215IOM0000022F" name="Hinh_2_15_6a_1: Create registration shift (createShift)" shapeType="InteractionOccurrence" />
 						</DiagramElementRefProperty>
 					</ModelProperties>
 				</Model>
-				<Model composite="false" considerDefaultProperties="false" displayModelType="Interaction Use" id="R215IOM00000231" modelType="InteractionOccurrence" name="Hinh_2_15_6a_2: Hủy ca đăng ký (cancelShift)">
+				<Model composite="false" considerDefaultProperties="false" displayModelType="Interaction Use" id="R215IOM00000231" modelType="InteractionOccurrence" name="Hinh_2_15_6a_2: Cancel registration shift (cancelShift)">
 					<ModelProperties>
-						<StringProperty displayName="Name" name="name" value="Hinh_2_15_6a_2: Hủy ca đăng ký (cancelShift)" />
+						<StringProperty displayName="Name" name="name" value="Hinh_2_15_6a_2: Cancel registration shift (cancelShift)" />
 						<StringProperty displayName="Model Type" name="modelType" value="InteractionOccurrence" />
 						<ModelsProperty displayName="Comments" name="comments" />
 						<HTMLProperty displayName="Description" name="documentation" plainTextValue="Tham chiếu biểu đồ tuần tự chi tiết Hinh_2_15_6a_2: Hủy ca đăng ký có lý do bắt buộc" />
@@ -8537,13 +8537,13 @@
 							<ModelRef id="LIFE0000000000BC" />
 						</ModelRefsProperty>
 						<DiagramElementRefProperty displayName="Master View" name="masterView">
-							<DiagramElementRef displayShapeType="Interaction Use" id="R215IOS00000230" model="R215IOM00000231" name="Hinh_2_15_6a_2: Hủy ca đăng ký (cancelShift)" shapeType="InteractionOccurrence" />
+							<DiagramElementRef displayShapeType="Interaction Use" id="R215IOS00000230" model="R215IOM00000231" name="Hinh_2_15_6a_2: Cancel registration shift (cancelShift)" shapeType="InteractionOccurrence" />
 						</DiagramElementRefProperty>
 					</ModelProperties>
 				</Model>
-				<Model composite="false" considerDefaultProperties="false" displayModelType="Interaction Use" id="R215IOM00000233" modelType="InteractionOccurrence" name="Hinh_2_15_6a_3: Đóng ca &amp; đồng bộ Khoa (closeShiftAndExport)">
+				<Model composite="false" considerDefaultProperties="false" displayModelType="Interaction Use" id="R215IOM00000233" modelType="InteractionOccurrence" name="Hinh_2_15_6a_3: Close shift &amp; enqueue Faculty sync (closeShiftAndExport)">
 					<ModelProperties>
-						<StringProperty displayName="Name" name="name" value="Hinh_2_15_6a_3: Đóng ca &amp; đồng bộ Khoa (closeShiftAndExport)" />
+						<StringProperty displayName="Name" name="name" value="Hinh_2_15_6a_3: Close shift &amp; enqueue Faculty sync (closeShiftAndExport)" />
 						<StringProperty displayName="Model Type" name="modelType" value="InteractionOccurrence" />
 						<ModelsProperty displayName="Comments" name="comments" />
 						<HTMLProperty displayName="Description" name="documentation" plainTextValue="Tham chiếu biểu đồ tuần tự chi tiết Hinh_2_15_6a_3: Đóng ca và xếp hàng đồng bộ Hệ thống Khoa" />
@@ -8579,13 +8579,13 @@
 							<ModelRef id="LIFE0000000000BC" />
 						</ModelRefsProperty>
 						<DiagramElementRefProperty displayName="Master View" name="masterView">
-							<DiagramElementRef displayShapeType="Interaction Use" id="R215IOS00000232" model="R215IOM00000233" name="Hinh_2_15_6a_3: Đóng ca &amp; đồng bộ Khoa (closeShiftAndExport)" shapeType="InteractionOccurrence" />
+							<DiagramElementRef displayShapeType="Interaction Use" id="R215IOS00000232" model="R215IOM00000233" name="Hinh_2_15_6a_3: Close shift &amp; enqueue Faculty sync (closeShiftAndExport)" shapeType="InteractionOccurrence" />
 						</DiagramElementRefProperty>
 					</ModelProperties>
 				</Model>
-				<Model composite="false" considerDefaultProperties="false" displayModelType="Interaction Use" id="R215IOM00000235" modelType="InteractionOccurrence" name="Hinh_2_15_6a_4: Thử lại đồng bộ Khoa (retrySyncTask)">
+				<Model composite="false" considerDefaultProperties="false" displayModelType="Interaction Use" id="R215IOM00000235" modelType="InteractionOccurrence" name="Hinh_2_15_6a_4: Retry failed Faculty sync task (retrySyncTask)">
 					<ModelProperties>
-						<StringProperty displayName="Name" name="name" value="Hinh_2_15_6a_4: Thử lại đồng bộ Khoa (retrySyncTask)" />
+						<StringProperty displayName="Name" name="name" value="Hinh_2_15_6a_4: Retry failed Faculty sync task (retrySyncTask)" />
 						<StringProperty displayName="Model Type" name="modelType" value="InteractionOccurrence" />
 						<ModelsProperty displayName="Comments" name="comments" />
 						<HTMLProperty displayName="Description" name="documentation" plainTextValue="Tham chiếu biểu đồ tuần tự chi tiết Hinh_2_15_6a_4: Thử lại tác vụ đồng bộ Khoa thất bại" />
@@ -8620,7 +8620,7 @@
 							<ModelRef id="LIFE0000000000BC" />
 						</ModelRefsProperty>
 						<DiagramElementRefProperty displayName="Master View" name="masterView">
-							<DiagramElementRef displayShapeType="Interaction Use" id="R215IOS00000234" model="R215IOM00000235" name="Hinh_2_15_6a_4: Thử lại đồng bộ Khoa (retrySyncTask)" shapeType="InteractionOccurrence" />
+							<DiagramElementRef displayShapeType="Interaction Use" id="R215IOS00000234" model="R215IOM00000235" name="Hinh_2_15_6a_4: Retry failed Faculty sync task (retrySyncTask)" shapeType="InteractionOccurrence" />
 						</DiagramElementRefProperty>
 					</ModelProperties>
 				</Model>
@@ -10060,9 +10060,9 @@
 				</Model>
 			</ToEnd>
 		</Model>
-		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="2863fd05e937b0b0" modelType="Message" name="shift (phiên bản còn hiệu lực)">
+		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="2863fd05e937b0b0" modelType="Message" name="shift (version still valid)">
 			<ModelProperties>
-				<StringProperty displayName="Name" name="name" value="shift (phiên bản còn hiệu lực)" />
+				<StringProperty displayName="Name" name="name" value="shift (version still valid)" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelProperty displayName="Action Type" name="actionType">
 					<Model composite="true" considerDefaultProperties="false" displayModelType="Return" id="12f574e99253f920" modelType="ActionTypeReturn" name="Return">
@@ -10276,9 +10276,9 @@
 				</Model>
 			</ToEnd>
 		</Model>
-		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="f24c361f4b521b85" modelType="Message" name="taskId (lưu cùng giao dịch đóng ca)">
+		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="f24c361f4b521b85" modelType="Message" name="taskId (saved in the shift-closing transaction)">
 			<ModelProperties>
-				<StringProperty displayName="Name" name="name" value="taskId (lưu cùng giao dịch đóng ca)" />
+				<StringProperty displayName="Name" name="name" value="taskId (saved in the shift-closing transaction)" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelProperty displayName="Action Type" name="actionType">
 					<Model composite="true" considerDefaultProperties="false" displayModelType="Return" id="2d4f337ac9347492" modelType="ActionTypeReturn" name="Return">
@@ -10312,9 +10312,9 @@
 				</Model>
 			</ToEnd>
 		</Model>
-		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="671e884683996c25" modelType="Message" name="1.9: updateJobStatus(jobId, COMPLETED) [sau commit]">
+		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="671e884683996c25" modelType="Message" name="1.9: updateJobStatus(jobId, COMPLETED) [after commit]">
 			<ModelProperties>
-				<StringProperty displayName="Name" name="name" value="1.9: updateJobStatus(jobId, COMPLETED) [sau commit]" />
+				<StringProperty displayName="Name" name="name" value="1.9: updateJobStatus(jobId, COMPLETED) [after commit]" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelProperty displayName="Action Type" name="actionType">
 					<Model composite="true" considerDefaultProperties="false" displayModelType="Call" id="e1992d6428278e3c" modelType="ActionTypeCall" name="Call">
@@ -10528,9 +10528,9 @@
 				</Model>
 			</ToEnd>
 		</Model>
-		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="6eee3c74ae14be87" modelType="Message" name="kết quả đồng bộ">
+		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="6eee3c74ae14be87" modelType="Message" name="syncResult">
 			<ModelProperties>
-				<StringProperty displayName="Name" name="name" value="kết quả đồng bộ" />
+				<StringProperty displayName="Name" name="name" value="syncResult" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelProperty displayName="Action Type" name="actionType">
 					<Model composite="true" considerDefaultProperties="false" displayModelType="Return" id="a72ffa47a27d46bd" modelType="ActionTypeReturn" name="Return">
@@ -10564,9 +10564,9 @@
 				</Model>
 			</ToEnd>
 		</Model>
-		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="eac33c821b8edffd" modelType="Message" name="kết quả hoặc lỗi cần thử lại">
+		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="eac33c821b8edffd" modelType="Message" name="syncResult or retryable error">
 			<ModelProperties>
-				<StringProperty displayName="Name" name="name" value="kết quả hoặc lỗi cần thử lại" />
+				<StringProperty displayName="Name" name="name" value="syncResult or retryable error" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelProperty displayName="Action Type" name="actionType">
 					<Model composite="true" considerDefaultProperties="false" displayModelType="Return" id="0e9eee4bb1ceb0f9" modelType="ActionTypeReturn" name="Return">
@@ -30168,9 +30168,9 @@
 				</DiagramElementRefProperty>
 			</ModelProperties>
 		</Model>
-		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="MSGMR23000000001" modelType="Message" name="displayOutcome()">
+		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="MSGMR23000000001" modelType="Message" name="1.2: displayOutcome()">
 			<ModelProperties>
-				<StringProperty displayName="Name" name="name" value="displayOutcome()" />
+				<StringProperty displayName="Name" name="name" value="1.2: displayOutcome()" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelsProperty displayName="Comments" name="comments" />
 				<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
@@ -30245,7 +30245,7 @@
 					</Model>
 				</ModelProperty>
 				<DiagramElementRefProperty displayName="Master View" name="masterView">
-					<DiagramElementRef displayShapeType="Message" id="MCONR23000000002" model="MSGMR23000000001" name="displayOutcome()" shapeType="Message" />
+					<DiagramElementRef displayShapeType="Message" id="MCONR23000000002" model="MSGMR23000000001" name="1.2: displayOutcome()" shapeType="Message" />
 				</DiagramElementRefProperty>
 				<ModelRefProperty displayName="End Relationship From Meta Model Element" name="endRelationshipFromMetaModelElement">
 					<ModelRef id="LIFE00000000001J" />
@@ -30273,9 +30273,9 @@
 				</Model>
 			</ToEnd>
 		</Model>
-		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="MSGMR23000000008" modelType="Message" name="displayOutcome()">
+		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="MSGMR23000000008" modelType="Message" name="1.2: displayOutcome()">
 			<ModelProperties>
-				<StringProperty displayName="Name" name="name" value="displayOutcome()" />
+				<StringProperty displayName="Name" name="name" value="1.2: displayOutcome()" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelsProperty displayName="Comments" name="comments" />
 				<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
@@ -30350,7 +30350,7 @@
 					</Model>
 				</ModelProperty>
 				<DiagramElementRefProperty displayName="Master View" name="masterView">
-					<DiagramElementRef displayShapeType="Message" id="MCONR23000000009" model="MSGMR23000000008" name="displayOutcome()" shapeType="Message" />
+					<DiagramElementRef displayShapeType="Message" id="MCONR23000000009" model="MSGMR23000000008" name="1.2: displayOutcome()" shapeType="Message" />
 				</DiagramElementRefProperty>
 				<ModelRefProperty displayName="End Relationship From Meta Model Element" name="endRelationshipFromMetaModelElement">
 					<ModelRef id="LIFE00000000004J" />
@@ -30378,9 +30378,9 @@
 				</Model>
 			</ToEnd>
 		</Model>
-		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="MSGMR23000000015" modelType="Message" name="displaySyncQueued(taskId)">
+		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="MSGMR23000000015" modelType="Message" name="1.2: displaySyncQueued(taskId)">
 			<ModelProperties>
-				<StringProperty displayName="Name" name="name" value="displaySyncQueued(taskId)" />
+				<StringProperty displayName="Name" name="name" value="1.2: displaySyncQueued(taskId)" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelsProperty displayName="Comments" name="comments" />
 				<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
@@ -30455,7 +30455,7 @@
 					</Model>
 				</ModelProperty>
 				<DiagramElementRefProperty displayName="Master View" name="masterView">
-					<DiagramElementRef displayShapeType="Message" id="MCONR23000000016" model="MSGMR23000000015" name="displaySyncQueued(taskId)" shapeType="Message" />
+					<DiagramElementRef displayShapeType="Message" id="MCONR23000000016" model="MSGMR23000000015" name="1.2: displaySyncQueued(taskId)" shapeType="Message" />
 				</DiagramElementRefProperty>
 				<ModelRefProperty displayName="End Relationship From Meta Model Element" name="endRelationshipFromMetaModelElement">
 					<ModelRef id="LIFE000000000068" />
@@ -30483,9 +30483,9 @@
 				</Model>
 			</ToEnd>
 		</Model>
-		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="MSGMR23000000023" modelType="Message" name="displaySyncQueued()">
+		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="MSGMR23000000023" modelType="Message" name="1.2: displaySyncQueued()">
 			<ModelProperties>
-				<StringProperty displayName="Name" name="name" value="displaySyncQueued()" />
+				<StringProperty displayName="Name" name="name" value="1.2: displaySyncQueued()" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelsProperty displayName="Comments" name="comments" />
 				<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
@@ -30560,7 +30560,7 @@
 					</Model>
 				</ModelProperty>
 				<DiagramElementRefProperty displayName="Master View" name="masterView">
-					<DiagramElementRef displayShapeType="Message" id="MCONR23000000024" model="MSGMR23000000023" name="displaySyncQueued()" shapeType="Message" />
+					<DiagramElementRef displayShapeType="Message" id="MCONR23000000024" model="MSGMR23000000023" name="1.2: displaySyncQueued()" shapeType="Message" />
 				</DiagramElementRefProperty>
 				<ModelRefProperty displayName="End Relationship From Meta Model Element" name="endRelationshipFromMetaModelElement">
 					<ModelRef id="LIFE000000000083" />
@@ -30588,9 +30588,9 @@
 				</Model>
 			</ToEnd>
 		</Model>
-		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="MSGMR23000000030" modelType="Message" name="displayOutcome()">
+		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="MSGMR23000000030" modelType="Message" name="1.2: displayOutcome()">
 			<ModelProperties>
-				<StringProperty displayName="Name" name="name" value="displayOutcome()" />
+				<StringProperty displayName="Name" name="name" value="1.2: displayOutcome()" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelsProperty displayName="Comments" name="comments" />
 				<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
@@ -30665,7 +30665,7 @@
 					</Model>
 				</ModelProperty>
 				<DiagramElementRefProperty displayName="Master View" name="masterView">
-					<DiagramElementRef displayShapeType="Message" id="MCONR23000000031" model="MSGMR23000000030" name="displayOutcome()" shapeType="Message" />
+					<DiagramElementRef displayShapeType="Message" id="MCONR23000000031" model="MSGMR23000000030" name="1.2: displayOutcome()" shapeType="Message" />
 				</DiagramElementRefProperty>
 				<ModelRefProperty displayName="End Relationship From Meta Model Element" name="endRelationshipFromMetaModelElement">
 					<ModelRef id="LIFE0000000000Au" />
@@ -45912,7 +45912,7 @@
 						<Point x="96" y="1238" />
 					</Points>
 				</Connector>
-				<Connector connectorType="Message" from="SLIF00000000001K" id="MCONR23000000002" model="MSGMR23000000001" name="displayOutcome()" shapeType="Message" to="SLIF00000000001K" zorder="41" x="287" y="1190" width="192" height="74">
+				<Connector connectorType="Message" from="SLIF00000000001K" id="MCONR23000000002" model="MSGMR23000000001" name="1.2: displayOutcome()" shapeType="Message" to="SLIF00000000001K" zorder="41" x="287" y="1190" width="192" height="74">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="41" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -48015,7 +48015,7 @@
 						<Point x="96" y="574" />
 					</Points>
 				</Connector>
-				<Connector connectorType="Message" from="SLIF00000000004K" id="MCONR23000000009" model="MSGMR23000000008" name="displayOutcome()" shapeType="Message" to="SLIF00000000004K" zorder="41" x="281" y="526" width="192" height="74">
+				<Connector connectorType="Message" from="SLIF00000000004K" id="MCONR23000000009" model="MSGMR23000000008" name="1.2: displayOutcome()" shapeType="Message" to="SLIF00000000004K" zorder="41" x="281" y="526" width="192" height="74">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="41" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -49872,7 +49872,7 @@
 						<Point x="96" y="564" />
 					</Points>
 				</Connector>
-				<Connector connectorType="Message" from="SLIF000000000069" id="MCONR23000000016" model="MSGMR23000000015" name="displaySyncQueued(taskId)" shapeType="Message" to="SLIF000000000069" zorder="41" x="281" y="516" width="255" height="74">
+				<Connector connectorType="Message" from="SLIF000000000069" id="MCONR23000000016" model="MSGMR23000000015" name="1.2: displaySyncQueued(taskId)" shapeType="Message" to="SLIF000000000069" zorder="41" x="281" y="516" width="255" height="74">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="41" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -51125,7 +51125,7 @@
 						<Point x="682" y="212" />
 					</Points>
 				</Connector>
-				<Connector connectorType="Message" from="cb3ef9b8d4d18ecc" id="097adc8df17113ef" model="2863fd05e937b0b0" name="shift (phiên bản còn hiệu lực)" shapeType="Message" to="976a06d7e0526a94" zorder="105">
+				<Connector connectorType="Message" from="cb3ef9b8d4d18ecc" id="097adc8df17113ef" model="2863fd05e937b0b0" name="shift (version still valid)" shapeType="Message" to="976a06d7e0526a94" zorder="105">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="105" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -51314,7 +51314,7 @@
 						<Point x="952" y="476" />
 					</Points>
 				</Connector>
-				<Connector connectorType="Message" from="b3a1af566280b5bb" id="3515572907b790f4" model="f24c361f4b521b85" name="taskId (lưu cùng giao dịch đóng ca)" shapeType="Message" to="976a06d7e0526a94" zorder="111">
+				<Connector connectorType="Message" from="b3a1af566280b5bb" id="3515572907b790f4" model="f24c361f4b521b85" name="taskId (saved in the shift-closing transaction)" shapeType="Message" to="976a06d7e0526a94" zorder="111">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="111" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -51348,7 +51348,7 @@
 						<Point x="412" y="520" />
 					</Points>
 				</Connector>
-				<Connector connectorType="Message" from="976a06d7e0526a94" id="9a5ad7cd85be68da" model="671e884683996c25" name="1.9: updateJobStatus(jobId, COMPLETED) [sau commit]" shapeType="Message" to="8a8c8e48bb452f59" zorder="112">
+				<Connector connectorType="Message" from="976a06d7e0526a94" id="9a5ad7cd85be68da" model="671e884683996c25" name="1.9: updateJobStatus(jobId, COMPLETED) [after commit]" shapeType="Message" to="8a8c8e48bb452f59" zorder="112">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="112" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -51534,7 +51534,7 @@
 						<Point x="2032" y="784" />
 					</Points>
 				</Connector>
-				<Connector connectorType="Message" from="3e6ce3d5b952874a" id="06262521de524e7b" model="6eee3c74ae14be87" name="kết quả đồng bộ" shapeType="Message" to="4c79d70bdcf5df9b" zorder="118">
+				<Connector connectorType="Message" from="3e6ce3d5b952874a" id="06262521de524e7b" model="6eee3c74ae14be87" name="syncResult" shapeType="Message" to="4c79d70bdcf5df9b" zorder="118">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="118" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -51568,7 +51568,7 @@
 						<Point x="1762" y="828" />
 					</Points>
 				</Connector>
-				<Connector connectorType="Message" from="4c79d70bdcf5df9b" id="4e93bc6d7ac435d6" model="eac33c821b8edffd" name="kết quả hoặc lỗi cần thử lại" shapeType="Message" to="2a6e5a6126c39072" zorder="119">
+				<Connector connectorType="Message" from="4c79d70bdcf5df9b" id="4e93bc6d7ac435d6" model="eac33c821b8edffd" name="syncResult or retryable error" shapeType="Message" to="2a6e5a6126c39072" zorder="119">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="119" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -53096,7 +53096,7 @@
 						<Point x="96" y="276" />
 					</Points>
 				</Connector>
-				<Connector connectorType="Message" from="SLIF000000000084" id="MCONR23000000024" model="MSGMR23000000023" name="displaySyncQueued()" shapeType="Message" to="SLIF000000000084" zorder="41" x="281" y="228" width="213" height="74">
+				<Connector connectorType="Message" from="SLIF000000000084" id="MCONR23000000024" model="MSGMR23000000023" name="1.2: displaySyncQueued()" shapeType="Message" to="SLIF000000000084" zorder="41" x="281" y="228" width="213" height="74">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="41" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -54473,7 +54473,7 @@
 					</Line>
 					<FillColor color="Cr:255,255,255,0" style="1" transparency="100" type="1" />
 				</Shape>
-				<Shape height="74" id="R215IOS0000022E" model="R215IOM0000022F" name="Hinh_2_15_6a_1: Tạo ca đăng ký (createShift)" shapeType="InteractionOccurrence" width="3232" x="56" y="142" zorder="20">
+				<Shape height="74" id="R215IOS0000022E" model="R215IOM0000022F" name="Hinh_2_15_6a_1: Create registration shift (createShift)" shapeType="InteractionOccurrence" width="3232" x="56" y="142" zorder="20">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="20" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -54508,7 +54508,7 @@
 					<Caption height="20" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="3212" x="66" y="169" />
 					<FillColor color="Cr:245,248,255,255" style="1" transparency="0" type="1" />
 				</Shape>
-				<Shape height="74" id="R215IOS00000230" model="R215IOM00000231" name="Hinh_2_15_6a_2: Hủy ca đăng ký (cancelShift)" shapeType="InteractionOccurrence" width="3232" x="56" y="258" zorder="20">
+				<Shape height="74" id="R215IOS00000230" model="R215IOM00000231" name="Hinh_2_15_6a_2: Cancel registration shift (cancelShift)" shapeType="InteractionOccurrence" width="3232" x="56" y="258" zorder="20">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="20" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -54543,7 +54543,7 @@
 					<Caption height="20" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="3212" x="66" y="285" />
 					<FillColor color="Cr:245,248,255,255" style="1" transparency="0" type="1" />
 				</Shape>
-				<Shape height="74" id="R215IOS00000232" model="R215IOM00000233" name="Hinh_2_15_6a_3: Đóng ca &amp; đồng bộ Khoa (closeShiftAndExport)" shapeType="InteractionOccurrence" width="3232" x="56" y="374" zorder="20">
+				<Shape height="74" id="R215IOS00000232" model="R215IOM00000233" name="Hinh_2_15_6a_3: Close shift &amp; enqueue Faculty sync (closeShiftAndExport)" shapeType="InteractionOccurrence" width="3232" x="56" y="374" zorder="20">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="20" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -54578,7 +54578,7 @@
 					<Caption height="20" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="3212" x="66" y="401" />
 					<FillColor color="Cr:245,248,255,255" style="1" transparency="0" type="1" />
 				</Shape>
-				<Shape height="74" id="R215IOS00000234" model="R215IOM00000235" name="Hinh_2_15_6a_4: Thử lại đồng bộ Khoa (retrySyncTask)" shapeType="InteractionOccurrence" width="3232" x="56" y="490" zorder="20">
+				<Shape height="74" id="R215IOS00000234" model="R215IOM00000235" name="Hinh_2_15_6a_4: Retry failed Faculty sync task (retrySyncTask)" shapeType="InteractionOccurrence" width="3232" x="56" y="490" zorder="20">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="20" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -54649,7 +54649,7 @@
 						<Point x="96" y="638" />
 					</Points>
 				</Connector>
-				<Connector connectorType="Message" from="SLIF0000000000Av" id="MCONR23000000031" model="MSGMR23000000030" name="displayOutcome()" shapeType="Message" to="SLIF0000000000Av" zorder="41" x="289" y="3484" width="192" height="74">
+				<Connector connectorType="Message" from="SLIF0000000000Av" id="MCONR23000000031" model="MSGMR23000000030" name="1.2: displayOutcome()" shapeType="Message" to="SLIF0000000000Av" zorder="41" x="289" y="3484" width="192" height="74">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="41" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">

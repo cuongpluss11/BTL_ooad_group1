@@ -8137,9 +8137,9 @@
 						</Model>
 					</ChildModels>
 				</Model>
-				<Model composite="false" considerDefaultProperties="false" displayModelType="Interaction Use" id="R219IOM000001EB" modelType="InteractionOccurrence" name="Hinh_2_19_5a_1: Cập nhật vai trò RBAC (updateAccountRoles)">
+				<Model composite="false" considerDefaultProperties="false" displayModelType="Interaction Use" id="R219IOM000001EB" modelType="InteractionOccurrence" name="Hinh_2_19_5a_1: Update RBAC roles (updateAccountRoles)">
 					<ModelProperties>
-						<StringProperty displayName="Name" name="name" value="Hinh_2_19_5a_1: Cập nhật vai trò RBAC (updateAccountRoles)" />
+						<StringProperty displayName="Name" name="name" value="Hinh_2_19_5a_1: Update RBAC roles (updateAccountRoles)" />
 						<StringProperty displayName="Model Type" name="modelType" value="InteractionOccurrence" />
 						<ModelsProperty displayName="Comments" name="comments" />
 						<HTMLProperty displayName="Description" name="documentation" plainTextValue="Tham chiếu biểu đồ tuần tự chi tiết Hinh_2_19_5a_1: Cập nhật vai trò RBAC và thu hồi phiên" />
@@ -8175,13 +8175,13 @@
 							<ModelRef id="LIFE0000000000B2" />
 						</ModelRefsProperty>
 						<DiagramElementRefProperty displayName="Master View" name="masterView">
-							<DiagramElementRef displayShapeType="Interaction Use" id="R219IOS000001EA" model="R219IOM000001EB" name="Hinh_2_19_5a_1: Cập nhật vai trò RBAC (updateAccountRoles)" shapeType="InteractionOccurrence" />
+							<DiagramElementRef displayShapeType="Interaction Use" id="R219IOS000001EA" model="R219IOM000001EB" name="Hinh_2_19_5a_1: Update RBAC roles (updateAccountRoles)" shapeType="InteractionOccurrence" />
 						</DiagramElementRefProperty>
 					</ModelProperties>
 				</Model>
-				<Model composite="false" considerDefaultProperties="false" displayModelType="Interaction Use" id="R219IOM000001ED" modelType="InteractionOccurrence" name="Hinh_2_19_5a_2: Khóa tài khoản (lockAccount)">
+				<Model composite="false" considerDefaultProperties="false" displayModelType="Interaction Use" id="R219IOM000001ED" modelType="InteractionOccurrence" name="Hinh_2_19_5a_2: Lock account (lockAccount)">
 					<ModelProperties>
-						<StringProperty displayName="Name" name="name" value="Hinh_2_19_5a_2: Khóa tài khoản (lockAccount)" />
+						<StringProperty displayName="Name" name="name" value="Hinh_2_19_5a_2: Lock account (lockAccount)" />
 						<StringProperty displayName="Model Type" name="modelType" value="InteractionOccurrence" />
 						<ModelsProperty displayName="Comments" name="comments" />
 						<HTMLProperty displayName="Description" name="documentation" plainTextValue="Tham chiếu biểu đồ tuần tự chi tiết Hinh_2_19_5a_2: Khóa tài khoản, bảo vệ Admin cuối và thu hồi phiên/SSE" />
@@ -8217,13 +8217,13 @@
 							<ModelRef id="LIFE0000000000B2" />
 						</ModelRefsProperty>
 						<DiagramElementRefProperty displayName="Master View" name="masterView">
-							<DiagramElementRef displayShapeType="Interaction Use" id="R219IOS000001EC" model="R219IOM000001ED" name="Hinh_2_19_5a_2: Khóa tài khoản (lockAccount)" shapeType="InteractionOccurrence" />
+							<DiagramElementRef displayShapeType="Interaction Use" id="R219IOS000001EC" model="R219IOM000001ED" name="Hinh_2_19_5a_2: Lock account (lockAccount)" shapeType="InteractionOccurrence" />
 						</DiagramElementRefProperty>
 					</ModelProperties>
 				</Model>
-				<Model composite="false" considerDefaultProperties="false" displayModelType="Interaction Use" id="R219IOM000001EF" modelType="InteractionOccurrence" name="Hinh_2_19_5a_3: Mở khóa tài khoản (unlockAccount)">
+				<Model composite="false" considerDefaultProperties="false" displayModelType="Interaction Use" id="R219IOM000001EF" modelType="InteractionOccurrence" name="Hinh_2_19_5a_3: Unlock account (unlockAccount)">
 					<ModelProperties>
-						<StringProperty displayName="Name" name="name" value="Hinh_2_19_5a_3: Mở khóa tài khoản (unlockAccount)" />
+						<StringProperty displayName="Name" name="name" value="Hinh_2_19_5a_3: Unlock account (unlockAccount)" />
 						<StringProperty displayName="Model Type" name="modelType" value="InteractionOccurrence" />
 						<ModelsProperty displayName="Comments" name="comments" />
 						<HTMLProperty displayName="Description" name="documentation" plainTextValue="Tham chiếu biểu đồ tuần tự chi tiết Hinh_2_19_5a_3: Mở khóa tài khoản và đặt lại bộ đếm đăng nhập sai" />
@@ -8259,7 +8259,7 @@
 							<ModelRef id="LIFE0000000000B2" />
 						</ModelRefsProperty>
 						<DiagramElementRefProperty displayName="Master View" name="masterView">
-							<DiagramElementRef displayShapeType="Interaction Use" id="R219IOS000001EE" model="R219IOM000001EF" name="Hinh_2_19_5a_3: Mở khóa tài khoản (unlockAccount)" shapeType="InteractionOccurrence" />
+							<DiagramElementRef displayShapeType="Interaction Use" id="R219IOS000001EE" model="R219IOM000001EF" name="Hinh_2_19_5a_3: Unlock account (unlockAccount)" shapeType="InteractionOccurrence" />
 						</DiagramElementRefProperty>
 					</ModelProperties>
 				</Model>
@@ -28366,9 +28366,9 @@
 				</Model>
 			</ToEnd>
 		</Model>
-		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="MSGMR23000000001" modelType="Message" name="displayOutcome()">
+		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="MSGMR23000000001" modelType="Message" name="1.2: displayOutcome()">
 			<ModelProperties>
-				<StringProperty displayName="Name" name="name" value="displayOutcome()" />
+				<StringProperty displayName="Name" name="name" value="1.2: displayOutcome()" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelsProperty displayName="Comments" name="comments" />
 				<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
@@ -28443,7 +28443,7 @@
 					</Model>
 				</ModelProperty>
 				<DiagramElementRefProperty displayName="Master View" name="masterView">
-					<DiagramElementRef displayShapeType="Message" id="MCONR23000000002" model="MSGMR23000000001" name="displayOutcome()" shapeType="Message" />
+					<DiagramElementRef displayShapeType="Message" id="MCONR23000000002" model="MSGMR23000000001" name="1.2: displayOutcome()" shapeType="Message" />
 				</DiagramElementRefProperty>
 				<ModelRefProperty displayName="End Relationship From Meta Model Element" name="endRelationshipFromMetaModelElement">
 					<ModelRef id="LIFE00000000001L" />
@@ -28471,9 +28471,9 @@
 				</Model>
 			</ToEnd>
 		</Model>
-		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="MSGMR23000000008" modelType="Message" name="displayOutcome()">
+		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="MSGMR23000000008" modelType="Message" name="1.2: displayOutcome()">
 			<ModelProperties>
-				<StringProperty displayName="Name" name="name" value="displayOutcome()" />
+				<StringProperty displayName="Name" name="name" value="1.2: displayOutcome()" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelsProperty displayName="Comments" name="comments" />
 				<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
@@ -28548,7 +28548,7 @@
 					</Model>
 				</ModelProperty>
 				<DiagramElementRefProperty displayName="Master View" name="masterView">
-					<DiagramElementRef displayShapeType="Message" id="MCONR23000000009" model="MSGMR23000000008" name="displayOutcome()" shapeType="Message" />
+					<DiagramElementRef displayShapeType="Message" id="MCONR23000000009" model="MSGMR23000000008" name="1.2: displayOutcome()" shapeType="Message" />
 				</DiagramElementRefProperty>
 				<ModelRefProperty displayName="End Relationship From Meta Model Element" name="endRelationshipFromMetaModelElement">
 					<ModelRef id="LIFE00000000003t" />
@@ -28576,9 +28576,9 @@
 				</Model>
 			</ToEnd>
 		</Model>
-		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="MSGMR23000000015" modelType="Message" name="displayOutcome()">
+		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="MSGMR23000000015" modelType="Message" name="1.2: displayOutcome()">
 			<ModelProperties>
-				<StringProperty displayName="Name" name="name" value="displayOutcome()" />
+				<StringProperty displayName="Name" name="name" value="1.2: displayOutcome()" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelsProperty displayName="Comments" name="comments" />
 				<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
@@ -28653,7 +28653,7 @@
 					</Model>
 				</ModelProperty>
 				<DiagramElementRefProperty displayName="Master View" name="masterView">
-					<DiagramElementRef displayShapeType="Message" id="MCONR23000000016" model="MSGMR23000000015" name="displayOutcome()" shapeType="Message" />
+					<DiagramElementRef displayShapeType="Message" id="MCONR23000000016" model="MSGMR23000000015" name="1.2: displayOutcome()" shapeType="Message" />
 				</DiagramElementRefProperty>
 				<ModelRefProperty displayName="End Relationship From Meta Model Element" name="endRelationshipFromMetaModelElement">
 					<ModelRef id="LIFE00000000005x" />
@@ -28681,9 +28681,9 @@
 				</Model>
 			</ToEnd>
 		</Model>
-		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="MSGMR23000000022" modelType="Message" name="refreshAccountTable()">
+		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="MSGMR23000000022" modelType="Message" name="1.2: refreshAccountTable()">
 			<ModelProperties>
-				<StringProperty displayName="Name" name="name" value="refreshAccountTable()" />
+				<StringProperty displayName="Name" name="name" value="1.2: refreshAccountTable()" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelsProperty displayName="Comments" name="comments" />
 				<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
@@ -28758,7 +28758,7 @@
 					</Model>
 				</ModelProperty>
 				<DiagramElementRefProperty displayName="Master View" name="masterView">
-					<DiagramElementRef displayShapeType="Message" id="MCONR23000000023" model="MSGMR23000000022" name="refreshAccountTable()" shapeType="Message" />
+					<DiagramElementRef displayShapeType="Message" id="MCONR23000000023" model="MSGMR23000000022" name="1.2: refreshAccountTable()" shapeType="Message" />
 				</DiagramElementRefProperty>
 				<ModelRefProperty displayName="End Relationship From Meta Model Element" name="endRelationshipFromMetaModelElement">
 					<ModelRef id="LIFE00000000007z" />
@@ -28786,9 +28786,9 @@
 				</Model>
 			</ToEnd>
 		</Model>
-		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="MSGMR23000000029" modelType="Message" name="displayOutcome()">
+		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="MSGMR23000000029" modelType="Message" name="1.2: displayOutcome()">
 			<ModelProperties>
-				<StringProperty displayName="Name" name="name" value="displayOutcome()" />
+				<StringProperty displayName="Name" name="name" value="1.2: displayOutcome()" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelsProperty displayName="Comments" name="comments" />
 				<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
@@ -28863,7 +28863,7 @@
 					</Model>
 				</ModelProperty>
 				<DiagramElementRefProperty displayName="Master View" name="masterView">
-					<DiagramElementRef displayShapeType="Message" id="MCONR23000000030" model="MSGMR23000000029" name="displayOutcome()" shapeType="Message" />
+					<DiagramElementRef displayShapeType="Message" id="MCONR23000000030" model="MSGMR23000000029" name="1.2: displayOutcome()" shapeType="Message" />
 				</DiagramElementRefProperty>
 				<ModelRefProperty displayName="End Relationship From Meta Model Element" name="endRelationshipFromMetaModelElement">
 					<ModelRef id="LIFE0000000000Ao" />
@@ -31440,7 +31440,7 @@
 				</Model>
 			</ToEnd>
 		</Model>
-		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="R219MMM0000006D" modelType="Message" name="HTTP 422 Unprocessable Entity ({message})">
+		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="R219MMM0000006D" modelType="Message" name="HTTP 409 Conflict ({message})">
 			<ModelProperties>
 				<StringProperty displayName="Name" name="name" value="HTTP 422 Unprocessable Entity ({message})" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
@@ -35535,7 +35535,7 @@
 				</Model>
 			</ToEnd>
 		</Model>
-		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="R219MMM00000121" modelType="Message" name="HTTP 422 Unprocessable Entity ({message})">
+		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="R219MMM00000121" modelType="Message" name="HTTP 409 Conflict ({message})">
 			<ModelProperties>
 				<StringProperty displayName="Name" name="name" value="HTTP 422 Unprocessable Entity ({message})" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
@@ -41682,7 +41682,7 @@
 						<Point x="96" y="862" />
 					</Points>
 				</Connector>
-				<Connector connectorType="Message" from="SLIF00000000001M" id="MCONR23000000002" model="MSGMR23000000001" name="displayOutcome()" shapeType="Message" to="SLIF00000000001M" zorder="34" x="399" y="814" width="192" height="74">
+				<Connector connectorType="Message" from="SLIF00000000001M" id="MCONR23000000002" model="MSGMR23000000001" name="1.2: displayOutcome()" shapeType="Message" to="SLIF00000000001M" zorder="34" x="399" y="814" width="192" height="74">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="34" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -43557,7 +43557,7 @@
 						<Point x="96" y="492" />
 					</Points>
 				</Connector>
-				<Connector connectorType="Message" from="SLIF00000000003u" id="MCONR23000000009" model="MSGMR23000000008" name="displayOutcome()" shapeType="Message" to="SLIF00000000003u" zorder="34" x="293" y="444" width="192" height="74">
+				<Connector connectorType="Message" from="SLIF00000000003u" id="MCONR23000000009" model="MSGMR23000000008" name="1.2: displayOutcome()" shapeType="Message" to="SLIF00000000003u" zorder="34" x="293" y="444" width="192" height="74">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="34" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -45428,7 +45428,7 @@
 						<Point x="96" y="564" />
 					</Points>
 				</Connector>
-				<Connector connectorType="Message" from="SLIF00000000005y" id="MCONR23000000016" model="MSGMR23000000015" name="displayOutcome()" shapeType="Message" to="SLIF00000000005y" zorder="34" x="293" y="516" width="192" height="74">
+				<Connector connectorType="Message" from="SLIF00000000005y" id="MCONR23000000016" model="MSGMR23000000015" name="1.2: displayOutcome()" shapeType="Message" to="SLIF00000000005y" zorder="34" x="293" y="516" width="192" height="74">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="34" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -46772,7 +46772,7 @@
 						<Point x="96" y="276" />
 					</Points>
 				</Connector>
-				<Connector connectorType="Message" from="SLIF000000000080" id="MCONR23000000023" model="MSGMR23000000022" name="refreshAccountTable()" shapeType="Message" to="SLIF000000000080" zorder="34" x="293" y="228" width="227" height="74">
+				<Connector connectorType="Message" from="SLIF000000000080" id="MCONR23000000023" model="MSGMR23000000022" name="1.2: refreshAccountTable()" shapeType="Message" to="SLIF000000000080" zorder="34" x="293" y="228" width="227" height="74">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="34" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -47991,7 +47991,7 @@
 					</Line>
 					<FillColor color="Cr:255,255,255,0" style="1" transparency="100" type="1" />
 				</Shape>
-				<Shape height="74" id="R219IOS000001EA" model="R219IOM000001EB" name="Hinh_2_19_5a_1: Cập nhật vai trò RBAC (updateAccountRoles)" shapeType="InteractionOccurrence" width="2790" x="56" y="142" zorder="20">
+				<Shape height="74" id="R219IOS000001EA" model="R219IOM000001EB" name="Hinh_2_19_5a_1: Update RBAC roles (updateAccountRoles)" shapeType="InteractionOccurrence" width="2790" x="56" y="142" zorder="20">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="20" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -48026,7 +48026,7 @@
 					<Caption height="20" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="2770" x="66" y="169" />
 					<FillColor color="Cr:245,248,255,255" style="1" transparency="0" type="1" />
 				</Shape>
-				<Shape height="74" id="R219IOS000001EC" model="R219IOM000001ED" name="Hinh_2_19_5a_2: Khóa tài khoản (lockAccount)" shapeType="InteractionOccurrence" width="2790" x="56" y="258" zorder="20">
+				<Shape height="74" id="R219IOS000001EC" model="R219IOM000001ED" name="Hinh_2_19_5a_2: Lock account (lockAccount)" shapeType="InteractionOccurrence" width="2790" x="56" y="258" zorder="20">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="20" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -48061,7 +48061,7 @@
 					<Caption height="20" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="2770" x="66" y="285" />
 					<FillColor color="Cr:245,248,255,255" style="1" transparency="0" type="1" />
 				</Shape>
-				<Shape height="74" id="R219IOS000001EE" model="R219IOM000001EF" name="Hinh_2_19_5a_3: Mở khóa tài khoản (unlockAccount)" shapeType="InteractionOccurrence" width="2790" x="56" y="374" zorder="20">
+				<Shape height="74" id="R219IOS000001EE" model="R219IOM000001EF" name="Hinh_2_19_5a_3: Unlock account (unlockAccount)" shapeType="InteractionOccurrence" width="2790" x="56" y="374" zorder="20">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="20" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -48132,7 +48132,7 @@
 						<Point x="96" y="522" />
 					</Points>
 				</Connector>
-				<Connector connectorType="Message" from="SLIF0000000000Ap" id="MCONR23000000030" model="MSGMR23000000029" name="displayOutcome()" shapeType="Message" to="SLIF0000000000Ap" zorder="34" x="337" y="3246" width="192" height="74">
+				<Connector connectorType="Message" from="SLIF0000000000Ap" id="MCONR23000000030" model="MSGMR23000000029" name="1.2: displayOutcome()" shapeType="Message" to="SLIF0000000000Ap" zorder="34" x="337" y="3246" width="192" height="74">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="34" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -50091,7 +50091,7 @@
 						<Point x="1117" y="502" />
 					</Points>
 				</Connector>
-				<Connector connectorType="Message" from="R219SLL00000010" id="R219SCM0000006C" model="R219MMM0000006D" name="HTTP 422 Unprocessable Entity ({message})" shapeType="Message" to="R219SLL00000008" zorder="83">
+				<Connector connectorType="Message" from="R219SLL00000010" id="R219SCM0000006C" model="R219MMM0000006D" name="HTTP 409 Conflict ({message})" shapeType="Message" to="R219SLL00000008" zorder="83">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="83" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -52722,7 +52722,7 @@
 						<Point x="1117" y="672" />
 					</Points>
 				</Connector>
-				<Connector connectorType="Message" from="R219SLL000000B2" id="R219SCM00000120" model="R219MMM00000121" name="HTTP 422 Unprocessable Entity ({message})" shapeType="Message" to="R219SLL000000AA" zorder="110">
+				<Connector connectorType="Message" from="R219SLL000000B2" id="R219SCM00000120" model="R219MMM00000121" name="HTTP 409 Conflict ({message})" shapeType="Message" to="R219SLL000000AA" zorder="110">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="110" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">

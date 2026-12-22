@@ -333,3 +333,22 @@ Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi
 | `docs/ucd-2.14/xml/2.14.xml` | `de275720c34d58aa2e9f3893571aaa22362a347760cab0351a957dc3824a2c9e` |
 | `docs/ucd-2.15/xml/2.15.xml` | `a71b00ff4c664dda3655d08e09acca8dd865fd413fc5619dee61c5bccdbefca6` |
 | `docs/ucd-2.19/xml/2.19.xml` | `6d713aa0bd04e93586a09559c950ecd05ff6347f85f72024e34c932266e0a984` |
+
+### 14.1. Thu gọn hình, đánh số self message, tên khung ref tiếng Anh cho UC 2.13, 2.14, 2.15, 2.19 (22/12/2026 UTC+7, Vũ Việt Dũng)
+
+- **Lý do:** hình cũ quá rộng nên chữ khi lên trang A4 chỉ còn khoảng 1,6–5 pt ở phần lớn hình; thông điệp phản thân chưa có số; khung `ref` và Hình 2.15.4a còn chữ tiếng Việt.
+- **Thay đổi:**
+  - Bố trí lại 45 hình theo khổ A4 (cỡ chữ khoảng 4,3–16 pt), xuống dòng nhãn dài, bỏ phần đường sống thừa. Phần tử, thông điệp và quan hệ giữ nguyên.
+  - Đánh số 18 thông điệp phản thân còn thiếu số (`1.2: …`).
+  - 7 khung `ref` ở Hình 2.15.6a, 2.19.5a dùng tên tiếng Anh; 5 nhãn ở Hình 2.15.4a chuyển sang tiếng Anh.
+  - Hình 2.19.5a.1, 2.19.5a.2: lỗi quản trị viên cuối trả `HTTP 409 Conflict` (trước ghi 422), khớp `UserAccountManager.protectLastAdmin`. Thay cho mục "Xung đột đã biết" ở trên.
+- **Tệp:** 45 ảnh trong `docs/ucd-{2.13,2.14,2.15,2.19}/png/`; 4 XML chỉ đổi nhãn, chưa đổi tọa độ, nên mở bằng Visual Paradigm vẫn thấy bố cục cũ. Bốn XML trên Drive cần tải lại.
+- **Ảnh hưởng vận hành:** không (chỉ sơ đồ).
+- **Kiểm chứng:** đối chiếu tự động ảnh với XML: đủ 387 thông điệp và 111 quan hệ, chỉ khác các nhãn nêu trên.
+
+| Tệp | SHA-256 |
+| --- | --- |
+| `docs/ucd-2.13/xml/2.13.xml` | `0797549e3d658377614284c2d097e8cf8ef3dc9d21768acbb22b1d1fdbfdb8ac` |
+| `docs/ucd-2.14/xml/2.14.xml` | `5b4327d3513cdf526d52b711b7e1b481ad2e76e2b0d611378f18a6046a27799c` |
+| `docs/ucd-2.15/xml/2.15.xml` | `d37ab16bcecb621716394c88a9059ee90f587f87b9d2d37ff591c9cf2984a608` |
+| `docs/ucd-2.19/xml/2.19.xml` | `669ca8cce5f4b8c519705f2f0af4a5dd04223d1076b0fb1eb386b768204f7f70` |
