@@ -60,7 +60,19 @@ jobs:
         run: |
           python3 -m venv /tmp/venv
           /tmp/venv/bin/pip install -q playwright
-          /tmp/venv/bin/playwright install --with-deps firefox webkit > /tmp/playwright.log 2>&1 || { tail -20 /tmp/playwright.log; exit 1; }
+          # Kho gói và máy chủ tải trình duyệt đôi khi treo, nên giới hạn thời gian từng lần và thử lại.
+          thu_lai() {
+            for lan in 1 2 3; do
+              echo "$(date +%T) lần $lan: $*"
+              timeout -k 10 240 "$@" > /tmp/cai.log 2>&1 && return 0
+              echo "::warning title=Cài trình duyệt lần $lan::$(tail -3 /tmp/cai.log | tr '\n' ' ')"
+              sudo pkill -9 apt-get || true
+              sudo dpkg --configure -a || true
+            done
+            return 1
+          }
+          thu_lai /tmp/venv/bin/playwright install firefox webkit
+          thu_lai /tmp/venv/bin/playwright install-deps firefox webkit
       - name: UI-04, UI-05, UI-09, UI-12
         if: matrix.nhom == 'ui'
         timeout-minutes: 12
