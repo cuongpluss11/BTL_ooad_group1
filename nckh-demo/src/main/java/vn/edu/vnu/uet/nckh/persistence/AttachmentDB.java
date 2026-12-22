@@ -5,6 +5,8 @@ import java.util.List;
 import java.util.Map;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 public class AttachmentDB extends SqlStore {
@@ -59,6 +61,7 @@ public class AttachmentDB extends SqlStore {
             """);
     }
 
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void markUnavailable(String fileId) {
         run(
                 "UPDATE attachment_metadata SET storage_status='UNAVAILABLE' WHERE file_id=? AND storage_status='AVAILABLE'",

@@ -7,12 +7,14 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.List;
 import java.util.Map;
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
+import org.springframework.web.server.ResponseStatusException;
 import vn.edu.vnu.uet.nckh.domain.enums.ActorTypeEnum;
 import vn.edu.vnu.uet.nckh.persistence.AdminDB;
 import vn.edu.vnu.uet.nckh.persistence.UserDB;
@@ -97,6 +99,13 @@ class AuditLogSystem implements IAuditLogSystem {
 
     @Override
     public List<Map<String, Object>> retrieveAuditLogs(AuditLogFilter filter) {
+        var auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth != null
+                && auth.getPrincipal() instanceof PrincipalAccount actor
+                && !actor.roles().contains("ADMIN")) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN, "Chỉ Quản trị viên được tra cứu nhật ký hệ thống.");
+        }
         return db.findAuditLogs(filter).stream()
                 .map(row -> {
                     row.put("new_data_value", readMasked(row.get("new_data_value")));

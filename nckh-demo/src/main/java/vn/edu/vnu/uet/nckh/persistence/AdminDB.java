@@ -106,8 +106,8 @@ public class AdminDB extends SqlStore {
                 key);
     }
 
-    public void recoverFacultyTasks(LocalDateTime now) {
-        run("UPDATE faculty_sync_tasks SET status='PENDING' WHERE status='IN_PROGRESS' AND next_retry_at<=?", now);
+    public int recoverFacultyTasks(LocalDateTime now) {
+        return run("UPDATE faculty_sync_tasks SET status='PENDING' WHERE status='IN_PROGRESS' AND next_retry_at<=?", now);
     }
 
     public List<Map<String, Object>> claimPendingFacultyTasks(LocalDateTime now) {
@@ -307,10 +307,16 @@ public class AdminDB extends SqlStore {
         run("UPDATE scheduled_jobs SET status='CANCELLED' WHERE target_id=? AND status='PENDING'", targetId);
     }
 
-    public void resetInterruptedJobs() {
+    public int resetInterruptedJobs() {
+        int total = 0;
         for (String table : List.of("scheduled_jobs", "outbox_events", "faculty_sync_tasks")) {
-            run("UPDATE " + table + " SET status='PENDING',next_retry_at=NULL WHERE status='IN_PROGRESS'");
+            total += run("UPDATE " + table + " SET status='PENDING',next_retry_at=NULL WHERE status='IN_PROGRESS'");
         }
+        return total;
+    }
+
+    public int countOverduePendingJobs(LocalDateTime now) {
+        return count("SELECT COUNT(*) FROM scheduled_jobs WHERE status='PENDING' AND scheduled_at<=?", now);
     }
 
     public List<Map<String, Object>> claimDueJobs(LocalDateTime now) {

@@ -198,3 +198,35 @@ Ghi nhận ngày **11/12/2026 (UTC+7)** cho 06 hệ thống con của Assignment
 | Tệp | Drive ID | SHA-256 |
 | --- | --- | --- |
 | `2.4.xml` | `14m46VauM-zWDB6SB_-CyOccj9VdRYh4f` | `def0689d8f87247377938a98673c0b5ceb50fa3c40099d655849f83c09b83dd3` |
+
+## 11. Rà soát toàn diện bản chính thức Google Docs (38 ảnh), sửa 05 tệp XML (`2.2`–`2.6`) và bổ sung Phụ lục A & B (22/12/2026 12:04 UTC+7)
+
+- **Phạm vi xử lý:** Kiểm tra trực quan từng ảnh (`38/38` sơ đồ Mục 2) trên bản chính thức Google Docs `Thiết kế hệ thống con` (`1y_h0qgCpfqhzdv-8QOUu_rOCV6CFlVI1gsAaqbkN24w`), sửa dứt điểm toàn bộ lỗi gốc trong 05 tệp XML (`2.2.xml`–`2.6.xml`) trên Drive, chỉnh sửa văn bản/định dạng/bảng Lịch sử sửa đổi và bổ sung **Phụ lục A (Danh mục hình ảnh)** cùng **Phụ lục B (Bảng thuật ngữ và từ viết tắt)** trực tiếp lên Google Docs, đồng thời đồng bộ 05 điểm ghi vết/bảo mật trong mã nguồn `nckh-demo` (xem [Log 17](17-DEMO-IMPLEMENTATION-CHANGELOG.md#66-22122026-1204-utc7--đồng-bộ-ghi-vết-và-kiểm-soát-quyền-hệ-thống-con-với-ssd-bản-chính-thức)).
+- **Thay đổi trên 05 tệp XML Visual Paradigm (`2.2.xml`–`2.6.xml`):**
+  1. **Xóa sạch 08 nhãn phụ thuộc sai ngữ nghĩa `alerts Admin <= 1 min` sót trong `<StringProperty name="name">`:**
+     - `2.2.xml` (`Hinh_2_2_5`): đổi `CDEP00000000006h` (`FacultyPayloadSerializer -> RegistrationShift`) và `CDEP00000000006j` (`FacultyPayloadSerializer -> ResearchTopic`) thành `serializes`.
+     - `2.3.xml` (`Hinh_2_3_9`): đổi `CDEP0000000000A9` (`InteractionDB -> Notification`) và `CDEP0000000000AB` (`InteractionDB -> NotificationRecipient`) thành `persists`.
+     - `2.4.xml` (`Hinh_2_4_4`): đổi `CDEP00000000009H` (`AttachmentReconciliationService -> IAuditLogSystem`) thành `logs mismatch`.
+     - `2.5.xml` (`Hinh_2_5_8`): đổi `CDEP00000000009m` (`BackgroundJobSchedulerSystem -> IAuditLogSystem`) thành `logs recovery`.
+     - `2.6.xml` (`Hinh_2_6_4`): đổi `CDEP00000000004L` (`AuditEventSanitizer -> AuditEvent`) thành `sanitizes` và `CDEP00000000004T` (`AdminDB -> AuditLogFilter`) thành `filters by`.
+  2. **Sửa lỗi hiển thị & thanh kích hoạt trên sơ đồ tuần tự/phụ thuộc:**
+     - `2.2.xml`: di chuyển phần tử `SequenceParticipants` về gói gốc `Models` để bỏ tiền tố `: SequenceParticipants.FacultyClient` trên `Hinh_2_2_1`/`Hinh_2_2_2`; dịch 05 nhãn guard (`TBSH00000000003f`–`3j`) trên `Hinh_2_2_3` sang `x=370` tránh bị khung `alt` và thanh kích hoạt `:FacultySyncWorker` đè chữ.
+     - `2.3.xml`: kéo dài `ACTS00000000005H` (`:MailServer`, `h=270`) và `ACTS00000000005D` (`:EmailNotificationChannel`, `h=342`) kèm gắn `fromActivation`/`toActivation`/`messageEnds` cho nhánh lỗi SMTP (`MSGM00000000005Q`/`5S`) trên `Hinh_2_3_7`; dịch nhãn `[phiên đã thu hồi / hết hạn]` (`TBSH000000000066`) sang `x=1150`.
+     - `2.5.xml`: tách 04 thanh kích hoạt đích riêng (`height=36`) trên `:ResearchTopicDB` của `Hinh_2_5_7` (`MSGM00000000006Y`, `6a`, `6c`, `6m`); nới chiều rộng hộp gói `BackgroundJobSchedulerSystem` (`PSHP0000000000Aa`, `w=190 → 230`) trên `Hinh_2_5_9` để không ngắt giữa từ `BackgroundJobSchedulerSy/stem`.
+- **Thay đổi trực tiếp trên bản chính thức Google Docs (`1y_h0qgCpfqhzdv-8QOUu_rOCV6CFlVI1gsAaqbkN24w`):**
+  - Chuẩn hóa bảng `Lịch sử sửa đổi` (xóa 07 dòng trống thừa, sửa lỗi `RU`, `Hệ thống con UniversityDBSystem`, cập nhật mốc `1.0` → `Bản chính thức` ngày `22/12/2026`).
+  - Sửa thống nhất `19 thao tác` → `20 thao tác` (Mục `1.1`, `1.3`), cập nhật dẫn chiếu `Mục 3` → `Phụ lục` (Mục `1.2`), bổ sung đoạn mô tả trước `Hình 2.1.3` ở Mục `2.1.4`, bổ sung `ERROR_ATTACHMENT, CHAT_ATTACHMENT <= 10 MB` ở Mục `2.4.1`, xóa rác `(B3)` tại caption `Hình 2.2.4` và `Hình 2.3.8`, xóa số bước sót `(1.1)` ở `Hình 2.4.3`, sửa dấu cách (`1. Giới thiệu`, `academic. Khi`, `Đặng Đức Hạnh, Kiều Văn Tuyên`, `UNAVAILABLE,`).
+  - Áp dụng in nghiêng (`italic`) cho **101** vị trí tên lớp và phương thức trong văn bản thường (`NORMAL_TEXT`) theo quy chuẩn `gdocs-doc-formatting.md`.
+  - Bổ sung `Heading 1: Phụ lục`, `Heading 2: Phụ lục A. Danh mục hình ảnh` (Bảng `A.1` gồm `38` sơ đồ, viền đen `0.5pt`, tiêu đề `#a4c2f4`, tên lớp/phương thức in nghiêng) và `Heading 2: Phụ lục B. Bảng thuật ngữ và từ viết tắt` (Bảng `B.1` gồm `21` thuật ngữ).
+  - *(Ghi chú xuất hình thủ công trên Visual Paradigm: cần import lại 05 tệp XML mới nhất và xuất thay thế các ảnh lỗi trong Google Docs gồm `Hình 2.6.2` đang nhầm ảnh `2.6.1`, `Hình 2.4.1`, `2.2.1`–`2.2.3`, `2.2.5`, `2.3.7`, `2.3.9`, `2.4.4`, `2.5.7`–`2.5.9`, `2.6.4`.)*
+- **Kiểm chứng:** Cả 05 tệp XML đạt `0` lỗi (`0` trùng ID, `0` broken ref, `0` nhãn `alerts Admin\n` sót) và tải ngược từ Drive khớp byte-for-byte; Google Docs sau chỉnh sửa kiểm tra AST đạt `4` bảng (`5×3`, `8×4`, `39×4`, `22×2`), `0` chuỗi lỗi tồn đọng.
+
+### Bảng mã băm SHA-256 đợt chuẩn hóa 05 XML đã xác minh trên Drive (22/12/2026 12:04 UTC+7)
+
+| Tệp | Drive ID | SHA-256 |
+| --- | --- | --- |
+| `2.2.xml` | `1GmkA4fs7TSMpk5VPrpm_aX_5hKZ2cu2W` | `f1d9ac9c73ac94e5eb4b3e7e1b63ab1afe02dbe456e28b9c33575460faa4e224` |
+| `2.3.xml` | `1W0khkUF4byvZiylbq2xfpOUVcEkuZfW2` | `c5b4be047214c05453781c79e23c89f2e05414bc98dc0dc4dc06703786a581b5` |
+| `2.4.xml` | `14m46VauM-zWDB6SB_-CyOccj9VdRYh4f` | `b5b714ea72e550dd5a859554602d671ec497d9698683a53cb7725c493de2d6a8` |
+| `2.5.xml` | `1yX7bM87LyiRKeeEdkY-GDveeTZc5el4T` | `21dc81023304821ef623ee6b6c03ecf6e61f375b41de2eab4eaeec494063e265` |
+| `2.6.xml` | `1RLDHSPGh33NAINn9LPilwgbdi4A3hGZJ` | `f8cfe2c8c04007f9d8d0a34635daa7bafe7e8ed07487980170aeb9027537063a` |
