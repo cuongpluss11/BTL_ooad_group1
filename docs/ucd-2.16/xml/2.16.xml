@@ -11666,10 +11666,10 @@
 								<StringProperty displayName="Name" name="name" value="lecturerScheduleView" />
 								<StringProperty displayName="Model Type" name="modelType" value="Message" />
 								<ModelRefProperty displayName="End Relationship From Meta Model Element" name="endRelationshipFromMetaModelElement">
-									<ModelRef id="R216MLL00000075" />
+									<ModelRef id="R216MLL00000006" />
 								</ModelRefProperty>
 								<ModelRefProperty displayName="End Relationship To Meta Model Element" name="endRelationshipToMetaModelElement">
-									<ModelRef id="R216MLL00000073" />
+									<ModelRef id="R216MLL00000004" />
 								</ModelRefProperty>
 								<ModelsProperty displayName="Comments" name="comments" />
 								<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
@@ -11704,7 +11704,7 @@
 								<ModelRefProperty displayName="Return Message" name="returnMessage" />
 								<ModelRefProperty displayName="Branch Parent Message" name="branchParentMessage" />
 								<ModelRefProperty displayName="From Activation" name="fromActivation">
-									<ModelRef id="R216MAC00000076" />
+									<ModelRef id="R216MAC00000007" />
 								</ModelRefProperty>
 								<ModelRefProperty displayName="To Activation" name="toActivation" />
 								<IntegerProperty displayName="Duration Height" name="durationHeight" value="30" />
@@ -11759,7 +11759,7 @@
 										<StringProperty displayName="Name" name="name" />
 										<StringProperty displayName="Model Type" name="modelType" value="MessageEnd" />
 										<ModelRefProperty displayName="End Model Element" name="EndModelElement">
-											<ModelRef id="R216MLL00000075" />
+											<ModelRef id="R216MLL00000006" />
 										</ModelRefProperty>
 										<ModelsProperty displayName="Comments" name="comments" />
 										<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
@@ -11799,7 +11799,7 @@
 										<StringProperty displayName="Name" name="name" />
 										<StringProperty displayName="Model Type" name="modelType" value="MessageEnd" />
 										<ModelRefProperty displayName="End Model Element" name="EndModelElement">
-											<ModelRef id="R216MLL00000073" />
+											<ModelRef id="R216MLL00000004" />
 										</ModelRefProperty>
 										<ModelsProperty displayName="Comments" name="comments" />
 										<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
@@ -61892,7 +61892,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="223" x="59" y="146" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="214" x="64" y="146" />
 					<Points>
 						<Point x="62" y="163" />
 						<Point x="280" y="163" />
@@ -64914,7 +64914,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="210" x="60" y="180" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="202" x="64" y="180" />
 					<Points>
 						<Point x="62" y="197" />
 						<Point x="268" y="197" />
@@ -65100,7 +65100,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="236" x="482" y="356" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="226" x="487" y="356" />
 					<Points>
 						<Point x="715" y="373" />
 						<Point x="485" y="373" />
@@ -65288,7 +65288,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="277" x="713" y="662" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="277" x="702" y="662" />
 					<Points>
 						<Point x="981" y="679" />
 						<Point x="485" y="679" />
@@ -68367,7 +68367,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="223" x="59" y="186" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="214" x="64" y="186" />
 					<Points>
 						<Point x="62" y="203" />
 						<Point x="280" y="203" />
@@ -68429,7 +68429,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="314" x="281" y="239" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="297" x="290" y="239" />
 					<Points>
 						<Point x="288" y="256" />
 						<Point x="589" y="256" />
@@ -69239,7 +69239,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="268" x="597" y="908" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="264" x="599" y="908" />
 					<Points>
 						<Point x="597" y="925" />
 						<Point x="865" y="925" />
@@ -69923,7 +69923,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="291" x="585" y="1576" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="291" x="599" y="1576" />
 					<Points>
 						<Point x="597" y="1593" />
 						<Point x="1335" y="1593" />
@@ -70047,7 +70047,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="277" x="592" y="1648" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="277" x="599" y="1648" />
 					<Points>
 						<Point x="597" y="1665" />
 						<Point x="1187" y="1665" />
@@ -74311,7 +74311,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="223" x="59" y="146" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="214" x="64" y="146" />
 					<Points>
 						<Point x="62" y="163" />
 						<Point x="280" y="163" />
@@ -74745,7 +74745,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="410" x="277" y="607" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="384" x="290" y="607" />
 					<Points>
 						<Point x="288" y="624" />
 						<Point x="676" y="624" />
@@ -78001,7 +78001,7 @@
 					<Caption height="0" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="0" x="0" y="0" />
 					<FillColor color="Cr:122,207,245,255" style="1" transparency="0" type="1" />
 				</Shape>
-				<Shape height="759" id="R216SAC0000001B" model="R216MAC00000007" name="Activation" shapeType="Activation" width="10" x="280" y="96" zorder="140">
+				<Shape height="784" id="R216SAC0000001B" model="R216MAC00000007" name="Activation" shapeType="Activation" width="10" x="280" y="96" zorder="140">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="140" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -78011,7 +78011,7 @@
 						<IntegerProperty displayName="X" name="x" value="280" />
 						<IntegerProperty displayName="Y" name="y" value="96" />
 						<IntegerProperty displayName="Width" name="width" value="10" />
-						<IntegerProperty displayName="Height" name="height" value="759" />
+						<IntegerProperty displayName="Height" name="height" value="784" />
 						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
 						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
 						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
@@ -78477,7 +78477,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="223" x="59" y="79" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="214" x="64" y="79" />
 					<Points>
 						<Point x="62" y="96" />
 						<Point x="280" y="96" />
@@ -78539,7 +78539,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="378" x="279" y="132" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="355" x="290" y="132" />
 					<Points>
 						<Point x="288" y="149" />
 						<Point x="647" y="149" />
@@ -78663,7 +78663,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="236" x="652" y="204" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="227" x="657" y="204" />
 					<Points>
 						<Point x="886" y="221" />
 						<Point x="655" y="221" />
@@ -78849,7 +78849,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="30" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="258" x="1316" y="366" />
+					<Caption height="30" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="258" x="1327" y="366" />
 					<Points>
 						<Point x="1325" y="397" />
 						<Point x="1721" y="397" />
@@ -79355,7 +79355,67 @@
 						<Point x="288" y="849" />
 					</Points>
 				</Connector>
-			</Connectors>
+			<Connector connectorStyle="Follow Diagram" from="R216SAC0000001B" height="28" id="R216SCM000000D8" model="R216MMM000000D9" name="lecturerScheduleView" shapeType="Message" to="R216SLL00000003" width="246" x="48" y="862" zorder="30">
+					<DiagramElementProperties>
+						<IntegerProperty displayName="ZOrder" name="zOrder" value="30" />
+						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
+							<ModelRef id="R216MMM000000D9" />
+						</ModelRefProperty>
+						<ModelRefProperty displayName="Style" name="style" />
+						<IntegerProperty displayName="X" name="x" value="48" />
+						<IntegerProperty displayName="Y" name="y" value="862" />
+						<IntegerProperty displayName="Width" name="width" value="246" />
+						<IntegerProperty displayName="Height" name="height" value="28" />
+						<ColorProperty displayName="Background" name="background" value="Cr:0,0,0,255" />
+						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
+						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
+						<BooleanProperty displayName="Selectable" name="selectable" value="true" />
+						<BooleanProperty displayName="Request Reset Caption" name="requestResetCaption" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Size" name="requestResetCaptionSize" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Fit Width" name="requestResetCaptionFitWidth" value="false" />
+						<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+						<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+						<StringArrayProperty displayName="Layer Ids" name="layerIds" />
+						<IntegerProperty displayName="Model Element Name Alignment" name="modelElementNameAlignment" value="4" />
+						<StringProperty displayName="From Member Id" name="fromMemberId" />
+						<StringProperty displayName="To Member Id" name="toMemberId" />
+						<IntegerProperty displayName="Connector Style" name="connectorStyle" value="3" />
+						<IntegerProperty displayName="Connector Line Jumps" name="connectorLineJumps" value="4" />
+						<IntegerProperty displayName="Connector Label Orientation" name="connectorLabelOrientation" value="4" />
+						<IntegerProperty displayName="From Shape XDiff" name="fromShapeXDiff" value="0" />
+						<IntegerProperty displayName="From Shape YDiff" name="fromShapeYDiff" value="0" />
+						<IntegerProperty displayName="To Shape XDiff" name="toShapeXDiff" value="0" />
+						<IntegerProperty displayName="To Shape YDiff" name="toShapeYDiff" value="0" />
+						<IntegerProperty displayName="From Connect Type" name="fromConnectType" value="0" />
+						<IntegerProperty displayName="To Connect Type" name="toConnectType" value="0" />
+						<BooleanProperty displayName="Use From Shape Center" name="useFromShapeCenter" value="false" />
+						<BooleanProperty displayName="Use To Shape Center" name="useToShapeCenter" value="false" />
+						<IntegerProperty displayName="From Pin Type" name="fromPinType" value="1" />
+						<IntegerProperty displayName="To Pin Type" name="toPinType" value="1" />
+						<PointProperty displayName="From Pin Ratio" name="fromPinRatio" value="" />
+						<PointProperty displayName="To Pin Ratio" name="toPinRatio" value="" />
+						<BooleanProperty displayName="Request Rebuild" name="requestRebuild" value="false" />
+						<BooleanProperty displayName="Request Rebuild From End" name="requestRebuildFromEnd" value="false" />
+						<BooleanProperty displayName="Request Rebuild To End" name="requestRebuildToEnd" value="false" />
+						<IntegerProperty displayName="Show Connector Name" name="showConnectorName" value="2" />
+						<IntegerProperty displayName="Paint Through Label" name="paintThroughLabel" value="2" />
+						<BooleanProperty displayName="Folded" name="folded" value="false" />
+						<IntegerProperty displayName="Show Parameter Names In Message Operation Signature" name="showParameterNamesInMessageOperationSignature" value="0" />
+						<IntegerProperty displayName="Show Parameter Types In Message Operation Signature" name="showParameterTypesInMessageOperationSignature" value="0" />
+						<IntegerProperty displayName="Show Arguments In Message Operation Signature" name="showArgumentsInMessageOperationSignature" value="0" />
+						<IntegerProperty displayName="Show Return Type In Message Operation Signature" name="showReturnTypeInMessageOperationSignature" value="0" />
+						<IntegerProperty displayName="Show Message Operation Signature" name="showMessageOperationSignature" value="0" />
+						<IntegerProperty displayName="Show Message Name" name="showMessageName" value="0" />
+					</DiagramElementProperties>
+					<ElementFont color="Cr:0,0,0,255" name="Arial" size="11" style="0" />
+					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
+						<Stroke />
+					</Line>
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="138" x="102" y="859" />
+					<Points>
+						<Point x="280" y="876" /><Point x="62" y="876" /></Points>
+				</Connector>
+				</Connectors>
 		</Diagram>
 		<Diagram connectorStyle="Oblique" diagramType="InteractionDiagram" displayDiagramType="Sequence Diagram" documentation="Hinh_2_16_5a_2: Gửi yêu cầu đặt lịch hẹn và kiểm tra trùng giờ" id="R216SDG00000070" imageHeight="0" imageScale="1.0" imageWidth="0" name="Hinh_2_16_5a_2" rtfDocumentation="" trimmedHeight="0" trimmedWidth="0">
 			<DiagramProperties>
@@ -80363,58 +80423,6 @@
 					<Caption height="0" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="0" x="0" y="0" />
 					<FillColor color="Cr:122,207,245,255" style="1" transparency="0" type="1" />
 				</Shape>
-				<Shape height="16" id="R216SAC000000A2" model="R216MAC00000076" name="Activation" shapeType="Activation" width="10" x="244" y="89" zorder="140">
-					<DiagramElementProperties>
-						<IntegerProperty displayName="ZOrder" name="zOrder" value="140" />
-						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
-							<ModelRef id="R216MAC00000076" />
-						</ModelRefProperty>
-						<ModelRefProperty displayName="Style" name="style" />
-						<IntegerProperty displayName="X" name="x" value="244" />
-						<IntegerProperty displayName="Y" name="y" value="89" />
-						<IntegerProperty displayName="Width" name="width" value="10" />
-						<IntegerProperty displayName="Height" name="height" value="16" />
-						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
-						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
-						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
-						<BooleanProperty displayName="Selectable" name="selectable" value="true" />
-						<BooleanProperty displayName="Request Reset Caption" name="requestResetCaption" value="false" />
-						<BooleanProperty displayName="Request Reset Caption Size" name="requestResetCaptionSize" value="false" />
-						<BooleanProperty displayName="Request Reset Caption Fit Width" name="requestResetCaptionFitWidth" value="false" />
-						<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
-						<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
-						<StringArrayProperty displayName="Layer Ids" name="layerIds" />
-						<IntegerProperty displayName="Model Element Name Alignment" name="modelElementNameAlignment" value="4" />
-						<IntegerProperty displayName="Presentation Option" name="presentationOption" value="4" />
-						<IntegerProperty displayName="Primitive Shape Type" name="primitiveShapeType" value="0" />
-						<StringProperty displayName="Custom Text" name="customText" />
-						<IntegerProperty displayName="Show Stereotype Icon Name" name="showStereotypeIconName" value="0" />
-						<IntegerProperty displayName="Show Allocated From" name="showAllocatedFrom" value="0" />
-						<IntegerProperty displayName="Show Allocated To" name="showAllocatedTo" value="0" />
-						<StringProperty displayName="Display Image Path" name="displayImagePath" />
-						<StringProperty displayName="Display Stereotype Icon Stereotype Id" name="displayStereotypeIconStereotypeId" />
-						<StringArrayProperty displayName="Hidden Stereotype Ids" name="hiddenStereotypeIds" />
-						<BooleanProperty displayName="Override Appearance With Stereotype Icon" name="overrideAppearanceWithStereotypeIcon" value="true" />
-						<IntegerProperty displayName="Show Tagged Values" name="showTaggedValues" value="0" />
-						<StringArrayProperty displayName="Hidden Tagged Value Ids" name="hiddenTaggedValueIds" />
-						<IntegerProperty displayName="Request Set Size Option" name="requestSetSizeOption" value="0" />
-						<IntegerProperty displayName="Parent Connector Header Length" name="parentConnectorHeaderLength" value="0" />
-						<IntegerProperty displayName="Parent Connector Line Length" name="parentConnectorLineLength" value="0" />
-						<BooleanProperty displayName="Connect To Point" name="connectToPoint" value="false" />
-						<DoubleProperty displayName="Parent Connector DTheta" name="parentConnectorDTheta" value="0.0" />
-						<IntegerProperty displayName="Connection Point Type" name="connectionPointType" value="2" />
-						<BooleanProperty displayName="Cover Connector" name="coverConnector" value="false" />
-						<BooleanProperty displayName="Request Default Size" name="requestDefaultSize" value="false" />
-						<BooleanProperty displayName="Request Fit Size" name="requestFitSize" value="false" />
-						<BooleanProperty displayName="Request Fit Size From Center" name="requestFitSizeFromCenter" value="false" />
-					</DiagramElementProperties>
-					<ElementFont color="Cr:0,0,0,255" name="Dialog" size="11" style="0" />
-					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
-						<Stroke />
-					</Line>
-					<Caption height="0" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="0" x="0" y="0" />
-					<FillColor color="Cr:122,207,245,255" style="1" transparency="0" type="1" />
-				</Shape>
 				<Shape height="2785" id="R216SAC000000A3" model="R216MAC00000077" name="Activation" shapeType="Activation" width="10" x="244" y="194" zorder="142">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="142" />
@@ -81195,16 +81203,16 @@
 					<Caption height="0" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="0" x="0" y="0" />
 					<FillColor color="Cr:122,207,245,255" style="1" transparency="0" type="1" />
 				</Shape>
-				<Shape height="713" id="R216SCF000000B2" model="R216MCF000000B5" name="CombinedFragment5" shapeType="CombinedFragment" width="2874" x="8" y="2005" zorder="122">
+				<Shape height="713" id="R216SCF000000B2" model="R216MCF000000B5" name="CombinedFragment5" shapeType="CombinedFragment" width="2936" x="32" y="2005" zorder="122">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="122" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
 							<ModelRef id="R216MCF000000B5" />
 						</ModelRefProperty>
 						<ModelRefProperty displayName="Style" name="style" />
-						<IntegerProperty displayName="X" name="x" value="8" />
+						<IntegerProperty displayName="X" name="x" value="32" />
 						<IntegerProperty displayName="Y" name="y" value="2005" />
-						<IntegerProperty displayName="Width" name="width" value="2874" />
+						<IntegerProperty displayName="Width" name="width" value="2936" />
 						<IntegerProperty displayName="Height" name="height" value="713" />
 						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
 						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
@@ -81246,14 +81254,14 @@
 					</Line>
 					<Caption height="0" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="0" x="44" y="2005" />
 					<ChildShapes>
-						<Shape height="143" id="R216SOP000000B3" model="R216MCF000000B6" name="Operand9" shapeType="InteractionOperand" width="2668" x="44" y="2005" zorder="118">
+						<Shape height="143" id="R216SOP000000B3" model="R216MCF000000B6" name="Operand9" shapeType="InteractionOperand" width="2668" x="68" y="2005" zorder="118">
 							<DiagramElementProperties>
 								<IntegerProperty displayName="ZOrder" name="zOrder" value="118" />
 								<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
 									<ModelRef id="R216MCF000000B6" />
 								</ModelRefProperty>
 								<ModelRefProperty displayName="Style" name="style" />
-								<IntegerProperty displayName="X" name="x" value="44" />
+								<IntegerProperty displayName="X" name="x" value="68" />
 								<IntegerProperty displayName="Y" name="y" value="2005" />
 								<IntegerProperty displayName="Width" name="width" value="2668" />
 								<IntegerProperty displayName="Height" name="height" value="143" />
@@ -81298,14 +81306,14 @@
 							<Caption height="0" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="0" x="0" y="0" />
 							<FillColor color="Cr:122,207,245,0" style="1" transparency="100" type="1" />
 						</Shape>
-						<Shape height="552" id="R216SOP000000B4" model="R216MCF000000B8" name="Operand10" shapeType="InteractionOperand" width="2668" x="44" y="2148" zorder="120">
+						<Shape height="552" id="R216SOP000000B4" model="R216MCF000000B8" name="Operand10" shapeType="InteractionOperand" width="2668" x="68" y="2148" zorder="120">
 							<DiagramElementProperties>
 								<IntegerProperty displayName="ZOrder" name="zOrder" value="120" />
 								<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
 									<ModelRef id="R216MCF000000B8" />
 								</ModelRefProperty>
 								<ModelRefProperty displayName="Style" name="style" />
-								<IntegerProperty displayName="X" name="x" value="44" />
+								<IntegerProperty displayName="X" name="x" value="68" />
 								<IntegerProperty displayName="Y" name="y" value="2148" />
 								<IntegerProperty displayName="Width" name="width" value="2668" />
 								<IntegerProperty displayName="Height" name="height" value="552" />
@@ -81353,7 +81361,7 @@
 					</ChildShapes>
 					<FillColor color="Cr:122,207,245,0" style="1" transparency="100" type="1" />
 				</Shape>
-				<Shape height="1532" id="R216SCF000000BA" model="R216MCF000000BD" name="CombinedFragment4" shapeType="CombinedFragment" width="2874" x="8" y="1216" zorder="126">
+				<Shape height="1532" id="R216SCF000000BA" model="R216MCF000000BD" name="CombinedFragment4" shapeType="CombinedFragment" width="2984" x="8" y="1216" zorder="126">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="126" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -81362,7 +81370,7 @@
 						<ModelRefProperty displayName="Style" name="style" />
 						<IntegerProperty displayName="X" name="x" value="8" />
 						<IntegerProperty displayName="Y" name="y" value="1216" />
-						<IntegerProperty displayName="Width" name="width" value="2874" />
+						<IntegerProperty displayName="Width" name="width" value="2984" />
 						<IntegerProperty displayName="Height" name="height" value="1532" />
 						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
 						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
@@ -81511,7 +81519,7 @@
 					</ChildShapes>
 					<FillColor color="Cr:122,207,245,0" style="1" transparency="100" type="1" />
 				</Shape>
-				<Shape height="170" id="R216SCF000000C2" model="R216MCF000000C5" name="CombinedFragment6" shapeType="CombinedFragment" width="2874" x="8" y="2823" zorder="132">
+				<Shape height="170" id="R216SCF000000C2" model="R216MCF000000C5" name="CombinedFragment6" shapeType="CombinedFragment" width="2984" x="8" y="2823" zorder="132">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="132" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -81520,7 +81528,7 @@
 						<ModelRefProperty displayName="Style" name="style" />
 						<IntegerProperty displayName="X" name="x" value="8" />
 						<IntegerProperty displayName="Y" name="y" value="2823" />
-						<IntegerProperty displayName="Width" name="width" value="2874" />
+						<IntegerProperty displayName="Width" name="width" value="2984" />
 						<IntegerProperty displayName="Height" name="height" value="170" />
 						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
 						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
@@ -82042,68 +82050,6 @@
 				</Shape>
 			</Shapes>
 			<Connectors>
-				<Connector connectorStyle="Follow Diagram" from="R216SAC000000A2" height="28" id="R216SCM000000D8" model="R216MMM000000D9" name="lecturerScheduleView" shapeType="Message" to="R216SLL00000072" width="182" x="62" y="82" zorder="30">
-					<DiagramElementProperties>
-						<IntegerProperty displayName="ZOrder" name="zOrder" value="30" />
-						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
-							<ModelRef id="R216MMM000000D9" />
-						</ModelRefProperty>
-						<ModelRefProperty displayName="Style" name="style" />
-						<IntegerProperty displayName="X" name="x" value="62" />
-						<IntegerProperty displayName="Y" name="y" value="82" />
-						<IntegerProperty displayName="Width" name="width" value="182" />
-						<IntegerProperty displayName="Height" name="height" value="28" />
-						<ColorProperty displayName="Background" name="background" value="Cr:0,0,0,255" />
-						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
-						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
-						<BooleanProperty displayName="Selectable" name="selectable" value="true" />
-						<BooleanProperty displayName="Request Reset Caption" name="requestResetCaption" value="false" />
-						<BooleanProperty displayName="Request Reset Caption Size" name="requestResetCaptionSize" value="false" />
-						<BooleanProperty displayName="Request Reset Caption Fit Width" name="requestResetCaptionFitWidth" value="false" />
-						<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
-						<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
-						<StringArrayProperty displayName="Layer Ids" name="layerIds" />
-						<IntegerProperty displayName="Model Element Name Alignment" name="modelElementNameAlignment" value="4" />
-						<StringProperty displayName="From Member Id" name="fromMemberId" />
-						<StringProperty displayName="To Member Id" name="toMemberId" />
-						<IntegerProperty displayName="Connector Style" name="connectorStyle" value="3" />
-						<IntegerProperty displayName="Connector Line Jumps" name="connectorLineJumps" value="4" />
-						<IntegerProperty displayName="Connector Label Orientation" name="connectorLabelOrientation" value="4" />
-						<IntegerProperty displayName="From Shape XDiff" name="fromShapeXDiff" value="0" />
-						<IntegerProperty displayName="From Shape YDiff" name="fromShapeYDiff" value="0" />
-						<IntegerProperty displayName="To Shape XDiff" name="toShapeXDiff" value="0" />
-						<IntegerProperty displayName="To Shape YDiff" name="toShapeYDiff" value="0" />
-						<IntegerProperty displayName="From Connect Type" name="fromConnectType" value="0" />
-						<IntegerProperty displayName="To Connect Type" name="toConnectType" value="0" />
-						<BooleanProperty displayName="Use From Shape Center" name="useFromShapeCenter" value="false" />
-						<BooleanProperty displayName="Use To Shape Center" name="useToShapeCenter" value="false" />
-						<IntegerProperty displayName="From Pin Type" name="fromPinType" value="1" />
-						<IntegerProperty displayName="To Pin Type" name="toPinType" value="1" />
-						<PointProperty displayName="From Pin Ratio" name="fromPinRatio" value="" />
-						<PointProperty displayName="To Pin Ratio" name="toPinRatio" value="" />
-						<BooleanProperty displayName="Request Rebuild" name="requestRebuild" value="false" />
-						<BooleanProperty displayName="Request Rebuild From End" name="requestRebuildFromEnd" value="false" />
-						<BooleanProperty displayName="Request Rebuild To End" name="requestRebuildToEnd" value="false" />
-						<IntegerProperty displayName="Show Connector Name" name="showConnectorName" value="2" />
-						<IntegerProperty displayName="Paint Through Label" name="paintThroughLabel" value="2" />
-						<BooleanProperty displayName="Folded" name="folded" value="false" />
-						<IntegerProperty displayName="Show Parameter Names In Message Operation Signature" name="showParameterNamesInMessageOperationSignature" value="0" />
-						<IntegerProperty displayName="Show Parameter Types In Message Operation Signature" name="showParameterTypesInMessageOperationSignature" value="0" />
-						<IntegerProperty displayName="Show Arguments In Message Operation Signature" name="showArgumentsInMessageOperationSignature" value="0" />
-						<IntegerProperty displayName="Show Return Type In Message Operation Signature" name="showReturnTypeInMessageOperationSignature" value="0" />
-						<IntegerProperty displayName="Show Message Operation Signature" name="showMessageOperationSignature" value="0" />
-						<IntegerProperty displayName="Show Message Name" name="showMessageName" value="0" />
-					</DiagramElementProperties>
-					<ElementFont color="Cr:0,0,0,255" name="Arial" size="11" style="0" />
-					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
-						<Stroke />
-					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="138" x="84" y="79" />
-					<Points>
-						<Point x="244" y="96" />
-						<Point x="62" y="96" />
-					</Points>
-				</Connector>
 				<Connector connectorStyle="Follow Diagram" from="R216SLL00000072" height="28" id="R216SCM000000DD" model="R216MMM000000DE" name="1: submitAppointmentRequest&#10;(dto)" shapeType="Message" to="R216SAC000000A3" width="182" x="62" y="180" zorder="32">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="32" />
@@ -82160,7 +82106,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="30" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="183" x="61" y="163" />
+					<Caption height="30" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="178" x="64" y="163" />
 					<Points>
 						<Point x="62" y="194" />
 						<Point x="244" y="194" />
@@ -82222,7 +82168,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="410" x="241" y="230" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="384" x="254" y="230" />
 					<Points>
 						<Point x="252" y="247" />
 						<Point x="640" y="247" />
@@ -82346,7 +82292,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="236" x="645" y="302" />
+					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="226" x="650" y="302" />
 					<Points>
 						<Point x="878" y="319" />
 						<Point x="648" y="319" />

@@ -361,3 +361,14 @@ Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi
 - **Tệp:** `docs/ucd-2.5/xml/2.5.xml`, `docs/ucd-2.16/xml/2.16.xml` và ba ảnh trong `png-xml/`; thay hình trên Google Docs. Hai XML trên Drive cần tải lại.
 - **Ảnh hưởng:** không đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`.
 - **Kiểm chứng:** dò tọa độ trong XML của UC 2.5, 2.9, 2.16, 2.18 không còn đoạn đường chồng nhau; xuất bằng Visual Paradigm CE 18.1 và xem cả ba ảnh.
+
+### 12.17. Sửa lỗi trình bày ở UC 2.5, 2.9, 2.16, 2.18 (22/12/2026 UTC+7)
+
+- **Thay đổi:**
+  - Chuyển thông điệp trả về `lecturerScheduleView` từ Hình 2.16.5a.2 sang cuối Hình 2.16.5a.1 (bị đặt nhầm khi tách hình). Số thông điệp của 2.16.5a.1 tăng 1, của 2.16.5a.2 giảm 1; tổng số thông điệp mỗi UC không đổi.
+  - Khung `alt` lồng nhau ở 2.16.5a.2 và 2.18.5a.1–5a.3 được thụt vào so với khung ngoài.
+  - Nhãn thông điệp được đặt vào giữa hai đường sống ở hai đầu mũi tên.
+  - Hình 2.9.5b: giãn lớp `ResearchTopic` sang phải, đặt lại bản số để không đè viền.
+- **Tệp:** `docs/ucd-{2.5,2.9,2.16,2.18}/xml/*.xml` và 27 ảnh trong `png-xml/`.
+- **Ảnh hưởng vận hành:** không (chỉ sơ đồ).
+- **Kiểm chứng:** so tên connector trước/sau theo từng UC, khớp 161/167/176/158; đã mở xem các ảnh xuất lại.
