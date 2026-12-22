@@ -40024,7 +40024,7 @@
 				<StringArrayProperty displayName="Sync Diagram Element Ids" name="syncDiagramElementIds" />
 			</DiagramProperties>
 			<Shapes>
-				<Shape height="752" id="CFSH00000000001Y" model="CFMD00000000001X" name="" shapeType="CombinedFragment" width="1342" x="48" y="96" zorder="0">
+				<Shape height="726" id="CFSH00000000001Y" model="CFMD00000000001X" name="" shapeType="CombinedFragment" width="1342" x="48" y="96" zorder="0">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="0" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -40134,7 +40134,7 @@
 							<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="false" width="122" x="76" y="118" />
 							<FillColor color="Cr:255,255,255,0" style="1" transparency="100" type="1" />
 						</Shape>
-						<Shape height="376" id="IOPS000000000025" model="IOPM000000000024" name="" shapeType="InteractionOperand" width="1342" x="48" y="472" zorder="1">
+						<Shape height="350" id="IOPS000000000025" model="IOPM000000000024" name="" shapeType="InteractionOperand" width="1342" x="48" y="472" zorder="1">
 							<DiagramElementProperties>
 								<IntegerProperty displayName="ZOrder" name="zOrder" value="1" />
 								<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">

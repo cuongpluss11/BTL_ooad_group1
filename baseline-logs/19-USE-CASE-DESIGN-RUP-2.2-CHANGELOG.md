@@ -352,3 +352,17 @@ Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi
 | `docs/ucd-2.14/xml/2.14.xml` | `5b4327d3513cdf526d52b711b7e1b481ad2e76e2b0d611378f18a6046a27799c` |
 | `docs/ucd-2.15/xml/2.15.xml` | `d37ab16bcecb621716394c88a9059ee90f587f87b9d2d37ff591c9cf2984a608` |
 | `docs/ucd-2.19/xml/2.19.xml` | `669ca8cce5f4b8c519705f2f0af4a5dd04223d1076b0fb1eb386b768204f7f70` |
+
+### 14.2. Đưa `displayOutcome()` ra ngoài khung `alt` ở 5 hình UC 2.13, 2.14, 2.15, 2.19 (22/12/2026 UTC+7, Vũ Việt Dũng)
+
+- **Lý do:** thông điệp `1.2: displayOutcome()` nằm trong nhánh cuối của khung `alt`, nên theo UML nhánh thành công không hiển thị kết quả.
+- **Thay đổi:** thu cạnh dưới của khung `alt` và nhánh cuối ở Hình 2.13.2a, 2.14.2a, 2.15.1a, 2.15.2a, 2.19.1a để thông điệp này nằm sau khung. Thông điệp và quan hệ giữ nguyên. Mã băm XML thay cho bảng ở 14.1; bốn XML trên Drive cần tải lại.
+- **Ảnh hưởng vận hành:** không (chỉ sơ đồ).
+- **Kiểm chứng:** dò tọa độ trong XML không còn `displayOutcome()` nằm trong khung; đã xem lại 5 ảnh.
+
+| Tệp | SHA-256 |
+| --- | --- |
+| `docs/ucd-2.13/xml/2.13.xml` | `fc854adf4b6fdbc70c306e83dd55b522259016be5add89d18fee4d0df976057e` |
+| `docs/ucd-2.14/xml/2.14.xml` | `ea32290b37641e72775e7bd4ce3a562198b01c171f2c4e8d5d84fac2dcc858da` |
+| `docs/ucd-2.15/xml/2.15.xml` | `fec75cdc6d8b9f8ee8c61226d578251862469d09540afec5c384835777e0ff84` |
+| `docs/ucd-2.19/xml/2.19.xml` | `05ccc2d93c84d97277b0a2bfe2cd2dac98b413dcd741d62cdb176cb9462c1fa3` |

@@ -43553,7 +43553,7 @@
 				<StringArrayProperty displayName="Sync Diagram Element Ids" name="syncDiagramElementIds" />
 			</DiagramProperties>
 			<Shapes>
-				<Shape height="1128" id="CFSH00000000001a" model="CFMD00000000001Z" name="" shapeType="CombinedFragment" width="1696" x="48" y="96" zorder="0">
+				<Shape height="1102" id="CFSH00000000001a" model="CFMD00000000001Z" name="" shapeType="CombinedFragment" width="1696" x="48" y="96" zorder="0">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="0" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -43721,7 +43721,7 @@
 							<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="false" width="210" x="76" y="548" />
 							<FillColor color="Cr:255,255,255,0" style="1" transparency="100" type="1" />
 						</Shape>
-						<Shape height="304" id="IOPS00000000002g" model="IOPM00000000002f" name="" shapeType="InteractionOperand" width="1696" x="48" y="920" zorder="1">
+						<Shape height="278" id="IOPS00000000002g" model="IOPM00000000002f" name="" shapeType="InteractionOperand" width="1696" x="48" y="920" zorder="1">
 							<DiagramElementProperties>
 								<IntegerProperty displayName="ZOrder" name="zOrder" value="1" />
 								<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -46766,7 +46766,7 @@
 				<StringArrayProperty displayName="Sync Diagram Element Ids" name="syncDiagramElementIds" />
 			</DiagramProperties>
 			<Shapes>
-				<Shape height="320" id="CFSH00000000004k" model="CFMD00000000004j" name="" shapeType="CombinedFragment" width="1063" x="249" y="240" zorder="0">
+				<Shape height="294" id="CFSH00000000004k" model="CFMD00000000004j" name="" shapeType="CombinedFragment" width="1063" x="249" y="240" zorder="0">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="0" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -46876,7 +46876,7 @@
 							<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="false" width="105" x="277" y="262" />
 							<FillColor color="Cr:255,255,255,0" style="1" transparency="100" type="1" />
 						</Shape>
-						<Shape height="160" id="IOPS00000000004x" model="IOPM00000000004w" name="" shapeType="InteractionOperand" width="1063" x="249" y="400" zorder="1">
+						<Shape height="134" id="IOPS00000000004x" model="IOPM00000000004w" name="" shapeType="InteractionOperand" width="1063" x="249" y="400" zorder="1">
 							<DiagramElementProperties>
 								<IntegerProperty displayName="ZOrder" name="zOrder" value="1" />
 								<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">

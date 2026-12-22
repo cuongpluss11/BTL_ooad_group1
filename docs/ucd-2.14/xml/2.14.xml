@@ -23619,7 +23619,7 @@
 						</Shape>
 					</ChildShapes>
 				</Shape>
-				<Shape height="392" id="CFSH00000000004z" model="CFMD00000000004y" name="" shapeType="CombinedFragment" width="1368" x="242" y="522" zorder="0">
+				<Shape height="366" id="CFSH00000000004z" model="CFMD00000000004y" name="" shapeType="CombinedFragment" width="1368" x="242" y="522" zorder="0">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="0" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -23729,7 +23729,7 @@
 							<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="false" width="285" x="270" y="544" />
 							<FillColor color="Cr:255,255,255,0" style="1" transparency="100" type="1" />
 						</Shape>
-						<Shape height="88" id="IOPS00000000005O" model="IOPM00000000005N" name="" shapeType="InteractionOperand" width="1368" x="242" y="826" zorder="1">
+						<Shape height="62" id="IOPS00000000005O" model="IOPM00000000005N" name="" shapeType="InteractionOperand" width="1368" x="242" y="826" zorder="1">
 							<DiagramElementProperties>
 								<IntegerProperty displayName="ZOrder" name="zOrder" value="1" />
 								<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
