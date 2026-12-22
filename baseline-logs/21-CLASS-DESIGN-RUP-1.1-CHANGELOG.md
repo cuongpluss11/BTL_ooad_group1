@@ -174,6 +174,32 @@ Ngày 12/12/2026 (UTC+7). Phạm vi gồm 8 biểu đồ lớp và 8 biểu đ�
 | `sm.xml` (giữ nguyên bản đã xác minh `13:37`) | `1dgvRdwpAlK8lnCqs0SuTHzaE4atlhUAo` | `8448aa3394eeccdfaaa3b669923a8f42a0bc265507e8d2156d6831696e2674bb` |
 | `Thiết kế lớp ` (Bản chính thức v1.2 — chốt phạm vi Thiết kế chi tiết, `.docx` nguồn) | `12sXVWUuLEkAnjZTqqe4IuHxoJyHTul0RLDwQ_SVU4oo` | `a12c5f5cdae4ec7eb63f0798c6ac392b03ffcf6ef27bd99774fdab05779dd870` |
 
+## Khắc phục lỗi `metaModelElement`, cắt nhãn sơ đồ trên `cd.xml`/`sm.xml` và hoàn thiện văn bản Google Docs (22/12/2026 18:30 UTC+7)
+
+- **Phạm vi xử lý:** Sau khi kiểm chứng trực quan toàn bộ `16/16` ảnh bản cuối trên Google Docs [`Thiết kế lớp `](https://docs.google.com/document/d/12sXVWUuLEkAnjZTqqe4IuHxoJyHTul0RLDwQ_SVU4oo/edit) (tab `ver1.5`), khắc phục triệt để nguyên nhân gốc gây xuất sai Enum/Association/Transition trong Visual Paradigm trên [`cd.xml`](https://drive.google.com/file/d/1e4RLVDoHggoP0WWnrcNZS-zm7GtPN7us/view) và [`sm.xml`](https://drive.google.com/file/d/1dgvRdwpAlK8lnCqs0SuTHzaE4atlhUAo/view), đồng thời chỉnh tại chỗ các điểm biên tập văn bản và bảng Lịch sử sửa đổi trên Google Docs mà vẫn bảo toàn toàn bộ `18` hình nhúng (`2` ảnh bìa + `16` sơ đồ).
+- **Thay đổi trên `cd.xml` (`1.336` ID duy nhất, `0` lỗi `metaModelElement`, `0` lỗi `DiagramElementRef`):**
+  - Sửa `23/23` phần tử `metaModelElement` và `23/23` `DiagramElementRef` bị trỏ nhầm sang mẫu gốc (`CCLS00000000007D` `DeliveryStatusEnum` và `ASSC00000000004Y` `+registrations`), gồm `06` Enum + `06` Dependency ở `cd_02_domain_research` (`Hình 3.2`), `05` Enum + `05` Dependency ở `cd_05_domain_admin_infra` (`Hình 3.5`) và liên kết `SystemErrorReport (0..*) --> (0..1) AttachmentMetadata` (`ASSCV12000000101` / `CCONV12000000102`, vai trò `attachment`).
+  - Nới rộng `EvaluationDB` (`390 -> 440 px`) trên `cd_07_persistence_layer` (`Hình 3.7`) để chữ ký `lockEvaluationRound(...) : EvaluationRoundState` không chạm mép phải; dịch `NotificationRecipient` (`x=751 -> 810`) trên `cd_04_domain_interaction` (`Hình 3.4`) để bội số `0..*` không chạm `+updateDeliveryStatus(...)`.
+- **Thay đổi trên `sm.xml` (`316` ID duy nhất, `0` lỗi `metaModelElement`, `0` lỗi `DiagramElementRef`, `0` tọa độ `Caption` âm):**
+  - `sm_02_registration_shift` (`Hình 4.2`): sửa `metaModelElement` và `DiagramElementRef` của cạnh `UPCOMING -> CLOSED` (`TCONV12000000002`) về đúng `TRNSV12000000001`; tách rời `03` tuyến ngang phía trên (`UPCOMING -> CANCELLED`, `OPEN -> CLOSED`, `CANCELLED -> Final` đưa xuống dưới ở `y=315`) và mở rộng khung `Caption` (`450x60`) để hết cắt cụt `...`.
+  - `sm_03_research_topic` (`Hình 4.3`): dịch toàn bộ sơ đồ sang phải `+140 px` để nhãn `submitGradeAppeal() [within7WorkingDays && evidenceScanClean]` không còn tọa độ `x` âm (`x=-73 -> +20`), hết xén chữ mép trái.
+  - `sm_05_progress_report` (`Hình 4.5`): nới khung `Caption` (`340x58`) cho hai chuyển tiếp `submitProgressReport()` để hiển thị đủ 03 dòng điều kiện không còn `deadlin...`.
+  - `sm_06_grade_appeal` (`Hình 4.6`): tách cạnh `RESOLVED -> Final` xuống dưới (`y=225`) để không trùng đoạn ngang với `UNDER_REVIEW -> REJECTED`.
+- **Thay đổi tại chỗ trên Google Docs `Thiết kế lớp ` (`12sXVWUuLEkAnjZTqqe4IuHxoJyHTul0RLDwQ_SVU4oo`, tab `t.0`):**
+  - Điền đầy đủ lý do sửa đổi cho dòng phiên bản `1.2` trong bảng `Lịch sử sửa đổi`.
+  - Sửa mô tả Mục `5.3` cho khớp bố cục thực tế `Hình 5.1` (`bên trái / bên phải` → `phía trên / phía dưới`).
+  - Sửa `02` lỗi khoảng trắng ở Mục `1.1` (`Thiết kế lớp  cho` → `Thiết kế lớp cho`) và Mục `2` (`Middleware.Quá trình` → `Middleware. Quá trình`).
+- **Ảnh hưởng và kiểm chứng:** Không sửa đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`. Kiểm chứng tải ngược từ Google Drive khớp `2/2` SHA-256 trên `cd.xml` và `sm.xml`; kiểm chứng gói `.docx` xuất ngược từ Google Docs xác nhận giữ nguyên `18/18` ảnh nhúng, `5` bảng và `4/4` điểm sửa văn bản/bảng đã áp dụng đúng. Nhóm chỉ cần nhập lại `cd.xml` và `sm.xml` mới vào Visual Paradigm để xuất lại `5` ảnh bị ảnh hưởng (`Hình 3.2`, `3.5`, `4.2`, `4.3`, `4.5`, tùy chọn thêm `3.4`, `3.7`, `4.6`) và thay vào Google Docs.
+
+### Phiên bản đã xác minh trên Drive (22/12/2026 18:30 UTC+7)
+
+| Tệp | Drive ID | SHA-256 |
+| --- | --- | --- |
+| `cd.xml` (sửa `23` `metaModelElement` & `cd_04`/`cd_07`) | `1e4RLVDoHggoP0WWnrcNZS-zm7GtPN7us` | `bd093473931a41c612eb007b35715ad42af5815cbc1566a94fb29242b20a90a6` |
+| `sm.xml` (sửa `metaModelElement` `sm_02` & bố cục `sm_02`/`03`/`05`/`06`) | `1dgvRdwpAlK8lnCqs0SuTHzaE4atlhUAo` | `f113ffd1de2aa1e4799569866853c23f53af96c411f51330e879bfbc2ed20c60` |
+| `Thiết kế lớp ` (Google Docs — bản `.docx` xuất kiểm chứng sau sửa tại chỗ) | `12sXVWUuLEkAnjZTqqe4IuHxoJyHTul0RLDwQ_SVU4oo` | `f19f1bd71c680827d69f5cf499c8c84762a3b1f09062c028e6ef84193a47c756` |
+
+
 
 
 
