@@ -120,3 +120,10 @@ Bổ sung ma trận 19 UC lõi và biên bản E2E vào [kế hoạch kiểm th�
   - Tóm tắt baseline các đợt kiểm thử đã PASS (Cấp độ 1–4 trên `e238158`/`0325ff8` và `k6` nội mạng `150 VUs` mốc `06/12/2026`) để tránh làm trùng.
   - Phân công đồng đều cho đủ **05 thành viên Nhóm 1** trên cả **04 mảng**: kiểm thử UI chuyên sâu (`UI-01`–`UI-18` từ `KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md`), 15 ca NFR nền/tiêm lỗi/phục hồi (`BG`/`FI`/`RCV`), kiểm tải Kaggle Notebook (`LT-01`–`LT-05` + Cell 4/5), và rà soát/sửa câu chữ "quá AI" trên giao diện (kèm 06 tiêu chí theo `.agents/rules/humanizer.md`, 07 mẫu câu thực tế đã quét thấy trên `static/js/**` và quy tắc đồng bộ `messages-en.js` + `node --check` + `mvn -B test`).
 - Không thay đổi mã nguồn Java/JS, cấu hình Docker hay migration SQL; kiểm tra `git diff --check` đạt sạch.
+
+## 22/12/2026 23:06 (UTC+7) · Chuẩn hóa quy trình phân công song song không xung đột (02 pha)
+
+- Nâng cấp [`docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md`](../docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md) và đồng bộ [`nckh-demo/TESTING-PLAN.md`](../nckh-demo/TESTING-PLAN.md) sang mô hình **02 pha hoàn toàn không xung đột**:
+  - **Pha 1 (05 nhánh `test/<ten>` độc lập, 0 tệp dùng chung):** cấp riêng bộ cổng Docker (`8181`–`8185`), Cloudflare Quick Tunnel độc lập trên từng máy, thư mục bằng chứng độc quyền `nckh-demo/evidence/member-<ten>/` (`UI-RESULTS.md`, `NFR-RESULTS.md`, `COPY-REVIEW.md`, `screenshots/`, `k6/`), và tên script/lớp JUnit mới tách biệt (`check-nfr-<ten>.py`); khóa toàn bộ tệp dùng chung (`messages-en.js`, `check-demo.py`, `TESTING-PLAN.md`, `baseline-logs/25-...md`) trong Pha 1 để loại bỏ 100% merge conflict.
+  - **Pha 2 (hợp nhất 01 lần duy nhất):** sau khi 05 PR Pha 1 gộp sạch vào `main`, Cường áp trọn bộ `COPY-REVIEW.md` vào `static/js/**` + `messages-en.js`, chạy `node --check` + `mvn -B test`, cập nhật `TESTING-PLAN.md`, `baseline-logs/25-...md` và báo cáo chính thức; Duy Anh chạy Cell 4 tổng hợp `evidence/member-*/k6/` vào `evidence/kaggle-k6-summary/`.
+- Không thay đổi mã nguồn Java/JS, cấu hình Docker hay migration SQL; kiểm tra `git diff --check` đạt sạch.

@@ -237,7 +237,7 @@ Bảng dưới đây tổng hợp toàn bộ các đợt kiểm thử đã chạ
 | **Cấp độ 3** | `scripts/check-level3.py` (Đồng thời, `@Version`, lịch hẹn, phục hồi, RTO) | `e238158` (22/12/2026 21:38) | `5/5` PASS (`CONC-01` `1×200/19×409`, `CONC-02` `1×200/1×409`, `CONC-03` `1×200/1×409`, `REC-01` `12,25s`, `REC-02` RTO `7,33s`) | [`evidence/level3-e238158/RESULTS.md`](evidence/level3-e238158/RESULTS.md) |
 | **Cấp độ 4** | `scripts/check-level4.py` với `compose.tls.yml` (RBAC, ClamAV fail-closed, TLS 1.3) | `e238158` (22/12/2026 21:45) | `5/5` PASS (`SEC-01` cảnh báo `2,59s`, `SEC-02` `13/13` chặn vượt quyền, `SEC-03` fail-closed `503`, `SEC-04` ngắt SSE + `SQLSTATE 45000`, `SEC-05` `TLSv1.3`) | [`evidence/level4-e238158/RESULTS.md`](evidence/level4-e238158/RESULTS.md) |
 | **Cấp độ 5 (SLA 150 CCU nội mạng)** | `scripts/load-test.js` (`grafana/k6:latest`, `50->120->150->0` VUs / 80s) | Mốc 06/12/2026 (`nckh-sync-qa`) | `31.857` request (`395,3 req/s`), `0,00%` lỗi, `38.227/38.227` checks PASS, `avg = 113,28 ms`, `p(95) = 290,69 ms`, `p(99) = 383,86 ms`, `max = 676,24 ms` | [Log 17 Mục 4.6](../baseline-logs/17-DEMO-IMPLEMENTATION-CHANGELOG.md#46-06122026--mở-rộng-theo-srscsdl--mở-rộng-demoqa-hoàn-thiện-mục-63--đo-tải-sla-k6) |
-| **Đợt mở rộng (UI `UI-01`–`UI-18`, NFR `BG`/`FI`/`RCV`, Kaggle `LT-01`–`LT-05`, rà văn phong UI)** | Giao 05 thành viên thực hiện theo bảng phân công chung | Đang phân công | Chưa nộp biên bản thực đo (xem phân công chi tiết tại [`docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md`](../docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md)) | `evidence/ui-*`, `evidence/nfr-*`, `evidence/kaggle-k6/` |
+| **Đợt mở rộng (UI `UI-01`–`UI-18`, NFR `BG`/`FI`/`RCV`, Kaggle `LT-01`–`LT-05`, rà văn phong UI)** | Giao 05 thành viên thực hiện song song không xung đột theo quy trình 02 pha | Đang phân công | Chưa nộp biên bản thực đo (xem phân công độc quyền nhánh/cổng/thư mục tại [`docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md`](../docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md)) | `evidence/member-*/`, `evidence/kaggle-k6-summary/` |
 
 ### 4.1. Cấp độ 1: Kiểm thử đơn vị và kiểm tra tĩnh (commit `e238158`)
 
@@ -374,15 +374,14 @@ Không chờ thời gian thực (30 phút hoặc nhiều ngày) và không chỉ
 
 Bảng phân công đầy đủ cho đủ **04 mảng công việc** (Kiểm thử UI chuyên sâu `UI-01`–`UI-18`, 15 ca NFR tiến trình nền/tiêm lỗi/phục hồi `BG`/`FI`/`RCV`, Kiểm tải Kaggle `k6` `LT-01`–`LT-05` và Rà soát câu chữ giao diện VI/EN) được quản lý tập trung tại **[`docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md`](../docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md)**. Riêng mảng NFR chuyên sâu, mỗi thành viên phụ trách đúng **03 ca** (01 ca tiến trình nền `BG`, 01 ca tiêm lỗi `FI` và 01 ca phục hồi `RCV`) gắn liền với hệ thống con đã đảm nhiệm:
 
-| Thành viên | MSSV | Hệ thống con phụ trách chính | Danh mục 03 ca kiểm thử được giao | Thư mục nộp bằng chứng |
+| Thành viên | MSSV | Hệ thống con phụ trách chính | Danh mục 03 ca kiểm thử được giao | Thư mục nộp độc quyền (`Pha 1`) |
 | :--- | :---: | :--- | :--- | :--- |
-| **Nguyễn Mạnh Cường** | `24020052` | `BackgroundJobSchedulerSystem`, `UniversityDBSystem` | `BG-02`, `FI-02`, `RCV-01` (+ tổng hợp báo cáo) | `nckh-demo/evidence/nfr-cuong/` |
-| **Hoàng Xuân Lực** | `24020214` | `NotificationSystem`, Lịch hẹn (`UC 2.16`, `2.18`) | `BG-01`, `FI-03`, `RCV-02` | `nckh-demo/evidence/nfr-luc/` |
-| **Vũ Việt Dũng** | `24020097` | `FacultyManagementSystem`, Ca đăng ký (`UC 2.15`) | `BG-03`, `FI-01`, `RCV-03` | `nckh-demo/evidence/nfr-dung/` |
-| **Nguyễn Tuấn Lâm** | `24020196` | `FileSecurityAndStorageSystem`, `UserDB` / Phiên | `BG-04`, `FI-04`, `RCV-04` | `nckh-demo/evidence/nfr-lam/` |
-| **Tạ Duy Anh** | `24020025` | `AuditLogSystem`, Toàn vẹn hậu khôi phục & `k6` Cấp độ 5 | `BG-05`, `FI-05`, `RCV-05` | `nckh-demo/evidence/nfr-duyanh/` |
+| **Nguyễn Mạnh Cường** | `24020052` | `BackgroundJobSchedulerSystem`, `UniversityDBSystem` | `BG-02`, `FI-02`, `RCV-01` (+ hợp nhất Pha 2) | `nckh-demo/evidence/member-cuong/` |
+| **Hoàng Xuân Lực** | `24020214` | `NotificationSystem`, Lịch hẹn (`UC 2.16`, `2.18`) | `BG-01`, `FI-03`, `RCV-02` | `nckh-demo/evidence/member-luc/` |
+| **Vũ Việt Dũng** | `24020097` | `FacultyManagementSystem`, Ca đăng ký (`UC 2.15`) | `BG-03`, `FI-01`, `RCV-03` | `nckh-demo/evidence/member-dung/` |
+| **Nguyễn Tuấn Lâm** | `24020196` | `FileSecurityAndStorageSystem`, `UserDB` / Phiên | `BG-04`, `FI-04`, `RCV-04` | `nckh-demo/evidence/member-lam/` |
+| **Tạ Duy Anh** | `24020025` | `AuditLogSystem`, Toàn vẹn hậu khôi phục & `k6` Cấp độ 5 | `BG-05`, `FI-05`, `RCV-05` (+ tổng hợp `k6` Cell 4) | `nckh-demo/evidence/member-duyanh/` |
 
-**Quy chuẩn bàn giao cho từng thành viên:**
-1. **Cô lập môi trường:** Chạy trên dự án Docker Compose riêng theo tên thành viên (ví dụ `docker compose -p nckh-qa-luc up -d --build`) và dọn sạch bằng `down -v` sau khi hoàn tất để không ảnh hưởng dữ liệu của người khác.
-2. **Tệp biên bản `RESULTS.md`:** Lưu trong thư mục `nckh-demo/evidence/nfr-<ten>/RESULTS.md`, ghi rõ mã commit đã kiểm thử, câu lệnh đã chạy, bảng kết quả thực đo (kèm thời gian đo thực tế so với SLA), đầu ra nguyên bản (HTTP/SQL/log/k6) và ảnh chụp Mailpit hoặc màn hình liên quan (nếu có).
-3. **Tự động hóa & Pull Request:** Khuyến khích bổ sung ca tự động vào `src/test/java/...` (với `KT-A`) hoặc tập lệnh Python trong `nckh-demo/scripts/` (với `KT-B`/`KT-C`/`KT-D`), gửi Pull Request lên `main` kèm cập nhật mục mới trong [`baseline-logs/25-DEMO-REPORT-AND-TESTING-PLAN-CHANGELOG.md`](../baseline-logs/25-DEMO-REPORT-AND-TESTING-PLAN-CHANGELOG.md) để tổng hợp vào Bản chính thức *Báo cáo cài đặt thử nghiệm hệ thống*.
+**Quy chuẩn bàn giao không xung đột (02 pha):**
+1. **Pha 1 (05 nhánh `test/<ten>` song song):** Mỗi thành viên chạy stack QA và Cloudflare Tunnel riêng theo bộ cổng phân tách (`8181`–`8185`), chỉ ghi tệp trong thư mục `nckh-demo/evidence/member-<ten>/` (`UI-RESULTS.md`, `NFR-RESULTS.md`, `COPY-REVIEW.md`, `screenshots/`, `k6/`) và script/lớp JUnit mới mang tên riêng; **không sửa chung** `messages-en.js`, `check-demo.py`, `TESTING-PLAN.md` hay `baseline-logs/25-...md`.
+2. **Pha 2 (hợp nhất cuối):** Sau khi cả 05 PR Pha 1 gộp sạch vào `main`, Cường áp 01 lần toàn bộ câu chữ VI/EN từ 05 tệp `COPY-REVIEW.md` vào `static/js/**` + `messages-en.js`, cập nhật `TESTING-PLAN.md`, `baseline-logs/25-...md` và báo cáo chính thức; Duy Anh chạy Cell 4 tổng hợp `evidence/member-*/k6/` vào `evidence/kaggle-k6-summary/`.
