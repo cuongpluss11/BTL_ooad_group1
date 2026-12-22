@@ -180,3 +180,21 @@ Ghi nhận ngày **11/12/2026 (UTC+7)** cho 06 hệ thống con của Assignment
 | `Thiết kế hệ thống con v2.5 (6 hệ thống con - 39 sơ đồ).docx` | `1OO_DM6gmj1DHjZp98pbeb_OWEJDiAA_z` | `a93a1d6ee210208a265a35abeaf2a23b33efa6ba594d7c3d931cd37a4e544062` |
 | `2.3.xml` | `1W0khkUF4byvZiylbq2xfpOUVcEkuZfW2` | `80ae5baa20ec5e786f80dcd64bc2b1ada73fdc7b1fa302ab9d5f559066a01f23` |
 | `2.6.xml` | `1RLDHSPGh33NAINn9LPilwgbdi4A3hGZJ` | `9f3be08fffadce67b4e851832164ee14e26073dfcadb2c3a4146a1da440285cb` |
+
+## 10. Chuẩn hóa thanh kích hoạt (`Activation`) trên `2.4.xml` (`Hinh_2_4_1`, `Hinh_2_4_2`, `Hinh_2_4_3`) (22/12/2026 10:00 UTC+7)
+
+- **Nguyên nhân gốc rễ phát hiện:** Khi kiểm tra trực tiếp `Hinh_2_4_2` (`IFileSecurityAndStorageSystem::retrieveAttachment`) trên Visual Paradigm CE (`SSD_2.4`) và đối chiếu `2.4.xml` (`14m46VauM-zWDB6SB_-CyOccj9VdRYh4f`), phát hiện 03 lỗi thanh kích hoạt:
+  1. Thanh kích hoạt `ACTS00000000003L` (`:AttachmentAuthorizationGuard`) bị kéo thừa từ `y=334` tới `y=568` (sau khi đợt v2.0 bỏ reply `void` ở nhánh `[được phép truy cập]` mà không rút ngắn thanh kích hoạt), khiến mũi tên `1.3: recordRejectedLog(FILE_ACCESS_DENIED)` (`y=452`) đâm xuyên ngang thanh kích hoạt và đáy thanh thò lơ lửng trong nhánh `[được phép truy cập]`.
+  2. Tại khối `alt` cuối của `Hinh_2_4_2`, thanh kích hoạt `ACTS00000000003d` (`:FileStorage`, `y=766..848`) và `ACTS00000000003Z` (`:LocalFileStorageAdapter`, `y=730..884`) kết thúc ở nhánh 1, khiến hai phản hồi lỗi `FileNotFoundError` (`y=1000`) và `<<exception>> PhysicalFileMissingException` (`y=1036`) ở nhánh 2 thiếu `fromActivation`/`toActivation`.
+  3. Thiếu thanh kích hoạt trên `:FileClient (Application Managers)` và `:IAuditLogSystem` (`fromActivation`/`toActivation` trống), khiến Visual Paradigm tự sinh các ô vuông kích hoạt rời rạc trên từng mũi tên phản hồi. Rà soát toàn bộ `2.4.xml` cũng ghi nhận lỗi tương tự trên `Hinh_2_4_1` (`ACTS00000000000N` của `:FileValidationPolicy` kéo thừa đến `y=456`, thiếu `Activation` trên `:FileClient`/`:IAuditLogSystem`/`:INotificationSystem` và nhánh 2–3 của `:ClamAV`/`:ClamAvScanClient`, thiếu tham chiếu `MSGMV240000000104` trong `messageEnds` của `ACTM00000000001A`) và `Hinh_2_4_3` (thiếu `Activation` đích tại bước `1.3` và `1.4`).
+- **Thay đổi chi tiết trên `2.4.xml` (`14m46VauM-zWDB6SB_-CyOccj9VdRYh4f`):**
+  1. **`Hinh_2_4_2`:** Rút ngắn `ACTS00000000003L` (`:AttachmentAuthorizationGuard`) về `y=334..416` (`height=82`); kéo dài `ACTS00000000003d` (`:FileStorage`) tới `y=1000` (`height=234`) và `ACTS00000000003Z` (`:LocalFileStorageAdapter`) tới `y=1036` (`height=306`) kèm gắn đủ `fromActivation`/`toActivation`, `messageEnds` và khớp tọa độ `x` của `MCON00000000003l`/`MCON00000000003n`; bổ sung thanh kích hoạt liên tục cho `:FileClient` (`ACTMV260000000201`/`ACTSV260000000202`, `y=100..1360`) và 02 thanh kích hoạt cho `:IAuditLogSystem` tại `1.3` (`y=452`) và `1.5` (`y=1144`).
+  2. **`Hinh_2_4_1`:** Rút ngắn `ACTS00000000000N` (`:FileValidationPolicy`) về `y=136..340` (`height=204`); bổ sung thanh kích hoạt cho `:FileClient` (`y=100..1638`), nhánh 2–3 của `:ClamAV` và `:ClamAvScanClient`, `:IAuditLogSystem` (`y=682, 906, 1494`) và `:INotificationSystem` (`y=718, 942`); bổ sung `MSGMV240000000104` (`1.3.2: computeSha256(file)`) vào `messageEnds` của `ACTM00000000001A`.
+  3. **`Hinh_2_4_3`:** Bổ sung 02 thanh kích hoạt đích (`height=36`) cho `:AttachmentDB` tại `1.3: markUnavailable` (`y=450`) và `:IAuditLogSystem` tại `1.4: recordImmutableLog` (`y=486`).
+- **Ảnh hưởng và kiểm chứng:** Không thay đổi tên lớp, chữ ký phương thức, đánh số phân cấp hay mã nguồn `nckh-demo`. Kiểm chứng tự động toàn tệp `2.4.xml` đạt **`0` lỗi** (`628` định danh duy nhất, `0` trùng ID, `0` broken ref, `0` thiếu `Activation`, `0` lỗi `messageEnds`, `0` mũi tên cắt xuyên ngang thanh kích hoạt trung gian, giữ nguyên 100% thực thể HTML tiếng Việt). Đã tải đè in-place lên Drive và xác nhận tải ngược khớp byte-for-byte (`cmp -s`).
+
+### Bảng mã băm SHA-256 đợt chuẩn hóa `2.4.xml` đã xác minh trên Drive (22/12/2026 10:00 UTC+7)
+
+| Tệp | Drive ID | SHA-256 |
+| --- | --- | --- |
+| `2.4.xml` | `14m46VauM-zWDB6SB_-CyOccj9VdRYh4f` | `def0689d8f87247377938a98673c0b5ceb50fa3c40099d655849f83c09b83dd3` |
