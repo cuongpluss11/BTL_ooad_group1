@@ -4,6 +4,7 @@
 Cần: pip install playwright, Chrome, Edge và `playwright install firefox webkit`.
 """
 import argparse
+import base64
 import runpy
 import sys
 import time
@@ -21,7 +22,7 @@ WORKSPACE = "#workspace/topic-report"
 NEW_NOTICE = "Bạn vừa nhận một thông báo mới."
 
 # Trả về các lỗi bố cục nhìn thấy được trên trang hoặc trong hộp thoại đang mở.
-LAYOUT = """() => {
+LAYOUT = r"""() => {
   const width = document.documentElement.clientWidth, height = innerHeight, problems = [];
   const over = document.documentElement.scrollWidth - width;
   if (over > 0) problems.push(`trang tràn ngang ${over} px`);
@@ -54,10 +55,30 @@ LAYOUT = """() => {
     const x = Math.min(a.right, b.right) - Math.max(a.left, b.left), y = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
     if (x > 2 && y > 2) problems.push(`"${label(buttons[i])}" đè "${label(buttons[j])}"`);
   }
+  for (const e of area.querySelectorAll(".table-wrap button, .table-wrap a.button")) {
+    if (!shown(e)) continue;
+    const range = document.createRange(); range.selectNodeContents(e);
+    const lines = new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
+    if (lines > e.textContent.trim().split(/\s+/).length) problems.push(`"${label(e)}" bị ngắt chữ thành ${lines} dòng`);
+  }
   const scrolling = [...document.querySelectorAll("main .table-wrap")].filter((e) => e.scrollWidth > e.clientWidth);
   for (const e of scrolling) if (!["auto", "scroll"].includes(getComputedStyle(e).overflowX)) problems.push("bảng rộng nhưng không cuộn trong khung");
   return { problems: [...new Set(problems)], scrolling: scrolling.length, tables: document.querySelectorAll("main .table-wrap").length };
 }"""
+
+
+def red_pdf():
+    """PDF hợp lệ một trang tô đỏ, để nhận ra trên ảnh chụp rằng trình xem đã vẽ đúng tệp."""
+    page = b"1 0 0 rg 0 0 300 300 re f"
+    objects = [b"<</Type/Catalog/Pages 2 0 R>>", b"<</Type/Pages/Kids[3 0 R]/Count 1>>",
+               b"<</Type/Page/Parent 2 0 R/MediaBox[0 0 300 300]/Contents 4 0 R>>",
+               b"<</Length %d>>stream\n%s\nendstream" % (len(page), page)]
+    data, offsets = b"%PDF-1.4\n", []
+    for i, body in enumerate(objects, 1):
+        offsets.append(len(data))
+        data += b"%d 0 obj%s\nendobj\n" % (i, body)
+    table = b"".join(b"%010d 00000 n \n" % offset for offset in offsets)
+    return data + b"xref\n0 5\n0000000000 65535 f \n" + table + b"trailer<</Size 5/Root 1 0 R>>\nstartxref\n%d\n%%%%EOF" % len(data)
 
 
 class Run:
@@ -258,7 +279,7 @@ class Run:
         types = {"[Content_Types].xml": "<Types/>"}
         archive = demo["archive"]
         files = {
-            "anh.png": (page.screenshot(), None), "thiet-ke.pdf": (demo["FILE"], None),
+            "anh.png": (page.screenshot(), None), "thiet-ke.pdf": (red_pdf(), None),
             "thiet-ke.docx": (archive({**types, "word/document.xml": word}), "Biểu đồ lớp"),
             "trinh-bay.pptx": (archive({**types, "ppt/presentation.xml": "<presentation/>", "ppt/slides/slide1.xml": slide}), "Máy trạng thái"),
             "ma-nguon.zip": (archive({"so-do.puml": "@startuml"}), "so-do.puml"),
@@ -272,7 +293,9 @@ class Run:
                 with other.expect_response(lambda r: r.url.endswith("/file/preview")) as response:
                     button.click()
                 reply = response.value
-                ok, seen = reply.status == 200 and "application/pdf" in reply.headers["content-type"], f"iframe nhận HTTP {reply.status} {reply.headers['content-type']}"
+                other.wait_for_timeout(3000)
+                red = self.red_share(browser, other.locator("dialog[open] iframe").screenshot())
+                ok, seen = reply.status == 200 and red > 0.05, f"HTTP {reply.status}, trang PDF màu đỏ chiếm {red:.0%} khung xem trước"
             elif name.endswith(".png"):
                 button.click()
                 other.wait_for_function("() => document.querySelector('dialog[open] img.chat-image-preview')?.naturalWidth > 0")
@@ -290,6 +313,21 @@ class Run:
         problems = self.errors(page)[0] + self.errors(other)[0]
         self.check("UI-09 console và HTTP", not problems, problems or "0 lỗi ngoài /auth/me")
         browser.close()
+
+    @staticmethod
+    def red_share(browser, png):
+        blank = browser.new_page()
+        share = blank.evaluate("""async source => {
+            const image = new Image(); image.src = source; await image.decode();
+            const canvas = new OffscreenCanvas(image.width, image.height), pen = canvas.getContext("2d");
+            pen.drawImage(image, 0, 0);
+            const data = pen.getImageData(0, 0, image.width, image.height).data;
+            let red = 0;
+            for (let i = 0; i < data.length; i += 4) if (data[i] > 200 && data[i + 1] < 60 && data[i + 2] < 60) red++;
+            return red / (image.width * image.height);
+        }""", "data:image/png;base64," + base64.b64encode(png).decode())
+        blank.close()
+        return share
 
     def ui_12(self):
         browser = self.pw.chromium.launch(channel="chrome")
@@ -324,11 +362,14 @@ class Run:
         admin.locator("main tbody tr", has_text=title).locator('button:has-text("Thu hồi")').click()
         started = time.monotonic()
         admin.click('dialog button[type="submit"]')
-        entry.wait_for(state="detached")
+        # Trang vẽ lại khi có sự kiện thu hồi, nên chờ danh sách hiện lại rồi mới kết luận thông báo đã mất.
+        page.wait_for_function("title => !document.querySelector('main .loading') && document.querySelector('main article')"
+                               " && !document.querySelector('main').innerText.includes(title)", arg=title, polling=20)
         delay = (time.monotonic() - started) * 1000
         same = page.evaluate("() => window.chuaTaiLai === true")
         self.check("UI-12 thu hồi", same, f"biến khỏi hộp thư sau {delay:.0f} ms, trang không tải lại")
         self.shot(page, "UI-12-sau-thu-hoi")
+        admin.wait_for_function("() => document.querySelector('main tbody tr') && !document.querySelector('main .loading')")
         self.shot(admin, "UI-12-admin")
         problems = self.errors(page)[0] + self.errors(admin)[0]
         self.check("UI-12 console và HTTP", not problems, problems or "0 lỗi ngoài /auth/me")
