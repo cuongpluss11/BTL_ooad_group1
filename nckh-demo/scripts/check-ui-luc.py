@@ -55,7 +55,7 @@ LAYOUT = """() => {
   }
   const scrolling = [...document.querySelectorAll("main .table-wrap")].filter((e) => e.scrollWidth > e.clientWidth);
   for (const e of scrolling) if (!["auto", "scroll"].includes(getComputedStyle(e).overflowX)) problems.push("bảng rộng nhưng không cuộn trong khung");
-  return { problems: [...new Set(problems)], scrolling: scrolling.length };
+  return { problems: [...new Set(problems)], scrolling: scrolling.length, tables: document.querySelectorAll("main .table-wrap").length };
 }"""
 
 
@@ -132,7 +132,7 @@ class Run:
             ADMIN: [("admin-thong-bao", "#announcements", None), ("admin-gui", "#announcements", "Gửi thông báo")],
         }
         for size, (width, height) in VIEWPORTS.items():
-            problems, count, scrolling = [], 0, 0
+            problems, count, scrolling, tables = [], 0, 0, 0
             for username, items in screens.items():
                 page = self.open(browser, username, size)
                 for name, target, button in items:
@@ -142,16 +142,18 @@ class Run:
                         page.wait_for_selector("dialog[open]")
                     state = page.evaluate(LAYOUT)
                     count, scrolling = count + 1, scrolling + state["scrolling"]
+                    tables += state["tables"]
                     problems += [f"{name}: {p}" for p in state["problems"]]
                     self.shot(page, f"UI-04-{size}-{name}")
                     if button:
                         page.click("#close-dialog")
                 page.context.close()
             self.check(f"UI-04 {size} {width}×{height}", not problems,
-                       f"{count} màn hình, {scrolling} bảng cuộn trong khung" + (f"; lỗi: {'; '.join(problems)}" if problems else ""))
+                       f"{count} màn hình, {tables} bảng, {scrolling} bảng phải cuộn trong khung" + (f"; lỗi: {'; '.join(problems)}" if problems else ""))
         browser.close()
 
     def ui_05(self):
+        topic = demo["mysql"](self.args.project, "SELECT title FROM research_topics WHERE topic_code='NCKH-004'").strip()
         for name, (engine, channel) in BROWSERS.items():
             label = f"UI-05 {name}"
             browser = getattr(self.pw, engine).launch(channel=channel) if channel else getattr(self.pw, engine).launch()
@@ -176,11 +178,13 @@ class Run:
                 self.admin.call("POST", "/notifications", {"title": f"UI-05 {name}", "content": "Kiểm thử", "channel": "WEB"})
                 self.notice_received(page, unread)
                 delay = (time.monotonic() - started) * 1000
-                self.shot(page, f"UI-05-{name}")
+                # Đọc console trước khi chụp: Playwright chèn CSS lúc chụp ảnh và WebKit ghi việc đó thành lỗi CSP.
                 others, guest = self.errors(page)
-                self.check(label, "Giám sát vi khí hậu" in title and not others,
-                           f"bản {browser.version}: tra cứu, đăng nhập, tải tệp, SSE ({delay:.0f} ms) chạy được; "
-                           f"lỗi console khác: {others or 0}; lỗi 401 của /auth/me khi chưa đăng nhập: {guest}")
+                self.shot(page, f"UI-05-{name}")
+                self.check(label + " luồng chính", topic in title,
+                           f"bản {browser.version}: tra cứu, đăng nhập, tải tệp, SSE ({delay:.0f} ms)")
+                self.check(label + " console 0 lỗi đỏ", not others and not guest,
+                           f"lỗi khác: {others or 0}; lỗi 401 của /auth/me khi chưa đăng nhập: {guest}")
             except Exception as error:
                 self.shot(page, f"UI-05-{name}-loi")
                 self.check(label, False, f"{str(error).splitlines()[0]}; {self.errors(page)[0]}")
@@ -189,8 +193,11 @@ class Run:
     def submit_report(self, page):
         page.click('main .section-bar button:has-text("Nộp báo cáo")')
         page.set_input_files('dialog input[type="file"]', self.pdf)
-        page.click('dialog button[type="submit"]')
-        page.wait_for_function("() => document.querySelector('#toast').textContent.includes('Đã nộp báo cáo.')")
+        with page.expect_response(lambda r: r.request.method == "POST" and "/reports/topics/" in r.url) as response:
+            page.click('dialog button[type="submit"]')
+        assert response.value.status == 201, f"nộp báo cáo trả HTTP {response.value.status}"
+        page.wait_for_function("() => !document.querySelector('dialog[open]')")
+        page.wait_for_timeout(500)
 
     def latest_report(self, page):
         self.go(page, "#home")

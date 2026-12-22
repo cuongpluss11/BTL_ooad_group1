@@ -194,26 +194,40 @@ class Checks:
         mine = [row for row in self.messages(title) if any(to["Address"] == address for to in row["To"])]
         self.check("RCV-02 lease quá hạn được gửi bù", len(mine) == 1, f"DELIVERED sau {elapsed:.1f} s, {len(mine)} email")
 
-        # Nhánh 2: thu hồi khi email đang kẹt.
+        # Nhánh 2: thu hồi khi email đang kẹt. Worker kiểm tra thu hồi trước khi gọi SMTP, nên thử cả hai cách
+        # bật lại mailpit: sau khi lần gửi dở đã kết thúc, và ngay sau khi thu hồi.
+        for label, pause in (("bật mailpit 15 s sau khi thu hồi", 15), ("bật mailpit ngay sau khi thu hồi", 0)):
+            trials = [self.revoke_while_stuck(pause) for _ in range(3)]
+            self.check(f"RCV-02 thu hồi khi email đang kẹt, {label}",
+                       all(t["outbox"] == "CANCELLED" and t["email"] == 0 and not t["shown"] for t in trials),
+                       "; ".join(f"lần {i}: outbox {t['outbox']}, {t['email']} email, {t['sending']} thư IN_PROGRESS lúc thu hồi, "
+                                 f"còn trong hộp thư: {'có' if t['shown'] else 'không'}" for i, t in enumerate(trials, 1)))
+        # Lệnh thu hồi đã hủy outbox ngay. Đặt lại PENDING để đi đúng nhánh findActiveDeliveryTarget == null của worker.
+        title, notification = trials[-1]["title"], trials[-1]["id"]
+        before = len(self.messages(title))
+        self.sql("UPDATE outbox_events SET status='PENDING',next_retry_at=NULL "
+                 f"WHERE notification_id='{notification}' AND account_id='{self.student}' AND channel='EMAIL'")
+        wait_for(lambda: self.outbox(notification, "EMAIL")["status"] == "CANCELLED", 30)
+        self.check("RCV-02 worker tự hủy thư đã thu hồi", len(self.messages(title)) == before,
+                   f"outbox CANCELLED, thêm {len(self.messages(title)) - before} email")
+
+    def revoke_while_stuck(self, pause):
         title = "RCV-02 thu hồi " + uuid4().hex[:8]
         live = Listener(self.sv)
         self.compose("stop", "mailpit")
         notification = self.announce(title)
         self.failed_once(notification)
+        where = f"WHERE notification_id='{notification}' AND channel='EMAIL'"
+        sending = self.sql(f"SELECT COUNT(*) FROM outbox_events {where} AND status='IN_PROGRESS'")
         self.admin.call("POST", f"/notifications/{notification}/revoke")
         wait_for(lambda: live.seen("revoked", notification), 10)
+        time.sleep(pause)
         self.compose("start", "mailpit")
         wait_for(self.mail_up, 30)
         time.sleep(8)
-        states = self.sql(f"SELECT DISTINCT status FROM outbox_events WHERE notification_id='{notification}' AND channel='EMAIL'")
-        shown = any(row["notification_id"] == notification for row in self.sv.call("GET", "/notifications"))
-        self.check("RCV-02 thu hồi khi email đang kẹt", states == "CANCELLED" and not self.messages(title) and not shown,
-                   f"outbox {states}, {len(self.messages(title))} email, còn trong hộp thư: {'có' if shown else 'không'}")
-        # Lệnh thu hồi đã hủy outbox ngay. Đặt lại PENDING để đi đúng nhánh findActiveDeliveryTarget == null của worker.
-        self.sql("UPDATE outbox_events SET status='PENDING',next_retry_at=NULL "
-                 f"WHERE notification_id='{notification}' AND account_id='{self.student}' AND channel='EMAIL'")
-        wait_for(lambda: self.outbox(notification, "EMAIL")["status"] == "CANCELLED", 30)
-        self.check("RCV-02 worker tự hủy thư đã thu hồi", not self.messages(title), f"outbox CANCELLED, {len(self.messages(title))} email")
+        return {"title": title, "id": notification, "sending": sending, "email": len(self.messages(title)),
+                "outbox": self.sql(f"SELECT GROUP_CONCAT(DISTINCT status) FROM outbox_events {where}"),
+                "shown": any(row["notification_id"] == notification for row in self.sv.call("GET", "/notifications"))}
 
     def mail_up(self):
         try:
