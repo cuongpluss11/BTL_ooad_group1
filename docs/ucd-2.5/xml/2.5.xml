@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version='1.0' encoding='UTF-8'?>
 <Project author="Admin" commentTableSortAscending="false" commentTableSortColumn="Date Time" documentationType="html" exportedFromDifferentName="false" exporterVersion="16.1" name="UC2.5-Nop-bao-cao" textualAnalysisHighlightCaseSensitive="false" umlVersion="2.x" description="2.5 Nộp báo cáo. Thiết kế ca sử dụng theo RUP.">
 	<ProjectInfo>
 		<LogicalView />
@@ -56586,17 +56586,17 @@
 				<BooleanProperty displayName="Class Fit Size When Show Hide Member" name="classFitSizeWhenShowHideMember" value="true" />
 			</DiagramProperties>
 			<Connectors>
-				<Connector connectorStyle="1" from="Cb6Q.kWAUCwmsQ0_" height="118" id="zb6Q.kWAUCwmsQ1L" model="Tr6Q.kWAUCwmsQ0v" shapeType="Association" to="qb6Q.kWAUCwmsQ1B" width="28" x="1038" y="123" zorder="2">
+				<Connector connectorStyle="1" from="Cb6Q.kWAUCwmsQ0_" height="93" id="zb6Q.kWAUCwmsQ1L" model="Tr6Q.kWAUCwmsQ0v" shapeType="Association" to="qb6Q.kWAUCwmsQ1B" width="28" x="526" y="106" zorder="2">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="2" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
 							<ModelRef id="Tr6Q.kWAUCwmsQ0v" />
 						</ModelRefProperty>
 						<ModelRefProperty displayName="Style" name="style" />
-						<IntegerProperty displayName="X" name="x" value="1038" />
-						<IntegerProperty displayName="Y" name="y" value="123" />
+						<IntegerProperty displayName="X" name="x" value="526" />
+						<IntegerProperty displayName="Y" name="y" value="106" />
 						<IntegerProperty displayName="Width" name="width" value="28" />
-						<IntegerProperty displayName="Height" name="height" value="118" />
+						<IntegerProperty displayName="Height" name="height" value="93" />
 						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
 						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
 						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
@@ -56681,19 +56681,19 @@
 						<MultiplicityCaption height="40" width="40" x="109" y="146" />
 					</RoleB>
 					<Points>
-						<Point x="1052" y="137" /><Point x="1052" y="227" /></Points>
+						<Point x="540" y="120" /><Point x="540" y="185" /></Points>
 				</Connector>
-				<Connector connectorStyle="1" from="qb6Q.kWAUCwmsQ1B" height="294" id="rb6Q.kWAUCwmsQ1N" model="vr6Q.kWAUCwmsQ02" shapeType="Association" to="Gb6Q.kWAUCwmsQ1D" width="28" x="1038" y="311" zorder="4">
+				<Connector connectorStyle="1" from="qb6Q.kWAUCwmsQ1B" height="103" id="rb6Q.kWAUCwmsQ1N" model="vr6Q.kWAUCwmsQ02" shapeType="Association" to="Gb6Q.kWAUCwmsQ1D" width="28" x="526" y="261" zorder="4">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="4" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
 							<ModelRef id="vr6Q.kWAUCwmsQ02" />
 						</ModelRefProperty>
 						<ModelRefProperty displayName="Style" name="style" />
-						<IntegerProperty displayName="X" name="x" value="1038" />
-						<IntegerProperty displayName="Y" name="y" value="311" />
+						<IntegerProperty displayName="X" name="x" value="526" />
+						<IntegerProperty displayName="Y" name="y" value="261" />
 						<IntegerProperty displayName="Width" name="width" value="28" />
-						<IntegerProperty displayName="Height" name="height" value="294" />
+						<IntegerProperty displayName="Height" name="height" value="103" />
 						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
 						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
 						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
@@ -56778,19 +56778,19 @@
 						<MultiplicityCaption height="42" width="42" x="101" y="299" />
 					</RoleB>
 					<Points>
-						<Point x="1052" y="325" /><Point x="1052" y="591" /></Points>
+						<Point x="540" y="275" /><Point x="540" y="350" /></Points>
 				</Connector>
-				<Connector connectorStyle="1" from="qb6Q.kWAUCwmsQ1B" height="28" id="7b6Q.kWAUCwmsQ1P" model="gb6Q.kWAUCwmsQ08" shapeType="Dependency" to="Wb6Q.kWAUCwmsQ1F" width="158" x="1430" y="262" zorder="6">
+				<Connector connectorStyle="1" from="qb6Q.kWAUCwmsQ1B" height="633" id="7b6Q.kWAUCwmsQ1P" model="gb6Q.kWAUCwmsQ08" shapeType="Dependency" to="Wb6Q.kWAUCwmsQ1F" width="143" x="46" y="201" zorder="6">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="6" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
 							<ModelRef id="gb6Q.kWAUCwmsQ08" />
 						</ModelRefProperty>
 						<ModelRefProperty displayName="Style" name="style" />
-						<IntegerProperty displayName="X" name="x" value="1430" />
-						<IntegerProperty displayName="Y" name="y" value="262" />
-						<IntegerProperty displayName="Width" name="width" value="158" />
-						<IntegerProperty displayName="Height" name="height" value="28" />
+						<IntegerProperty displayName="X" name="x" value="46" />
+						<IntegerProperty displayName="Y" name="y" value="201" />
+						<IntegerProperty displayName="Width" name="width" value="143" />
+						<IntegerProperty displayName="Height" name="height" value="633" />
 						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
 						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
 						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
@@ -56831,19 +56831,19 @@
 					</Line>
 					<Caption height="0" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="0" x="0" y="0" />
 					<Points>
-						<Point x="1444" y="276" /><Point x="1574" y="276" /></Points>
+						<Point x="148" y="215" /><Point x="60" y="215" /><Point x="60" y="820" /><Point x="175" y="820" /></Points>
 				</Connector>
-				<Connector connectorStyle="1" from="qb6Q.kWAUCwmsQ1B" height="146" id="nb6Q.kWAUCwmsQ1R" model="Yb6Q.kWAUCwmsQ09" shapeType="Dependency" to="Ob6Q.kWAUCwmsQ1H" width="315" x="516" y="311" zorder="8">
+				<Connector connectorStyle="1" from="qb6Q.kWAUCwmsQ1B" height="436" id="nb6Q.kWAUCwmsQ1R" model="Yb6Q.kWAUCwmsQ09" shapeType="Dependency" to="Ob6Q.kWAUCwmsQ1H" width="66" x="918" y="218" zorder="8">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="8" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
 							<ModelRef id="Yb6Q.kWAUCwmsQ09" />
 						</ModelRefProperty>
 						<ModelRefProperty displayName="Style" name="style" />
-						<IntegerProperty displayName="X" name="x" value="516" />
-						<IntegerProperty displayName="Y" name="y" value="311" />
-						<IntegerProperty displayName="Width" name="width" value="315" />
-						<IntegerProperty displayName="Height" name="height" value="146" />
+						<IntegerProperty displayName="X" name="x" value="918" />
+						<IntegerProperty displayName="Y" name="y" value="218" />
+						<IntegerProperty displayName="Width" name="width" value="66" />
+						<IntegerProperty displayName="Height" name="height" value="436" />
 						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
 						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
 						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
@@ -56884,19 +56884,19 @@
 					</Line>
 					<Caption height="0" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="0" x="0" y="0" />
 					<Points>
-						<Point x="816" y="325" /><Point x="816" y="442" /><Point x="530" y="442" /></Points>
+						<Point x="932" y="232" /><Point x="970" y="232" /><Point x="970" y="640" /></Points>
 				</Connector>
-				<Connector connectorStyle="1" from="qb6Q.kWAUCwmsQ1B" height="28" id="nb6Q.kWAUCwmsQ1T" model="Eb6Q.kWAUCwmsQ0." shapeType="Dependency" to="ub6Q.kWAUCwmsQ1J" width="158" x="516" y="262" zorder="10">
+				<Connector connectorStyle="1" from="qb6Q.kWAUCwmsQ1B" height="418" id="nb6Q.kWAUCwmsQ1T" model="Eb6Q.kWAUCwmsQ0." shapeType="Dependency" to="ub6Q.kWAUCwmsQ1J" width="66" x="96" y="236" zorder="10">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="10" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
 							<ModelRef id="Eb6Q.kWAUCwmsQ0." />
 						</ModelRefProperty>
 						<ModelRefProperty displayName="Style" name="style" />
-						<IntegerProperty displayName="X" name="x" value="516" />
-						<IntegerProperty displayName="Y" name="y" value="262" />
-						<IntegerProperty displayName="Width" name="width" value="158" />
-						<IntegerProperty displayName="Height" name="height" value="28" />
+						<IntegerProperty displayName="X" name="x" value="96" />
+						<IntegerProperty displayName="Y" name="y" value="236" />
+						<IntegerProperty displayName="Width" name="width" value="66" />
+						<IntegerProperty displayName="Height" name="height" value="418" />
 						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
 						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
 						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
@@ -56937,21 +56937,21 @@
 					</Line>
 					<Caption height="0" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="0" x="0" y="0" />
 					<Points>
-						<Point x="660" y="276" /><Point x="530" y="276" /></Points>
+						<Point x="148" y="250" /><Point x="110" y="250" /><Point x="110" y="640" /></Points>
 				</Connector>
 			</Connectors>
 			<Shapes>
-				<Shape height="117" id="Cb6Q.kWAUCwmsQ0_" model="b03a1eac2fa51511" name="ReportSubmissionForm" shapeType="Class" width="660" x="722" y="20" zorder="12">
+				<Shape height="100" id="Cb6Q.kWAUCwmsQ0_" model="b03a1eac2fa51511" name="ReportSubmissionForm" shapeType="Class" width="660" x="210" y="20" zorder="12">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="12" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
 							<ModelRef id="b03a1eac2fa51511" />
 						</ModelRefProperty>
 						<ModelRefProperty displayName="Style" name="style" />
-						<IntegerProperty displayName="X" name="x" value="722" />
+						<IntegerProperty displayName="X" name="x" value="210" />
 						<IntegerProperty displayName="Y" name="y" value="20" />
 						<IntegerProperty displayName="Width" name="width" value="660" />
-						<IntegerProperty displayName="Height" name="height" value="117" />
+						<IntegerProperty displayName="Height" name="height" value="100" />
 						<ColorProperty displayName="Background" name="background" value="Cr:255,255,190,255" />
 						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
 						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
@@ -57042,17 +57042,17 @@
 					<FillColor color="Cr:255,255,190,255" style="1" transparency="0" type="1" />
 					<CompartmentFont value="none" />
 				</Shape>
-				<Shape height="98" id="qb6Q.kWAUCwmsQ1B" model="a93f00a1b4e0bdce" name="ReportTrackingManager" shapeType="Class" width="784" x="660" y="227" zorder="14">
+				<Shape height="90" id="qb6Q.kWAUCwmsQ1B" model="a93f00a1b4e0bdce" name="ReportTrackingManager" shapeType="Class" width="784" x="148" y="185" zorder="14">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="14" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
 							<ModelRef id="a93f00a1b4e0bdce" />
 						</ModelRefProperty>
 						<ModelRefProperty displayName="Style" name="style" />
-						<IntegerProperty displayName="X" name="x" value="660" />
-						<IntegerProperty displayName="Y" name="y" value="227" />
+						<IntegerProperty displayName="X" name="x" value="148" />
+						<IntegerProperty displayName="Y" name="y" value="185" />
 						<IntegerProperty displayName="Width" name="width" value="784" />
-						<IntegerProperty displayName="Height" name="height" value="98" />
+						<IntegerProperty displayName="Height" name="height" value="90" />
 						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
 						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
 						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
@@ -57143,17 +57143,17 @@
 					<FillColor color="Cr:122,207,245,255" style="1" transparency="0" type="1" />
 					<CompartmentFont value="none" />
 				</Shape>
-				<Shape height="250" id="Gb6Q.kWAUCwmsQ1D" model="266b91df2e082459" name="ProgressReport" shapeType="Class" width="789" x="657" y="591" zorder="16">
+				<Shape height="232" id="Gb6Q.kWAUCwmsQ1D" model="266b91df2e082459" name="ProgressReport" shapeType="Class" width="789" x="145" y="350" zorder="16">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="16" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
 							<ModelRef id="266b91df2e082459" />
 						</ModelRefProperty>
 						<ModelRefProperty displayName="Style" name="style" />
-						<IntegerProperty displayName="X" name="x" value="657" />
-						<IntegerProperty displayName="Y" name="y" value="591" />
+						<IntegerProperty displayName="X" name="x" value="145" />
+						<IntegerProperty displayName="Y" name="y" value="350" />
 						<IntegerProperty displayName="Width" name="width" value="789" />
-						<IntegerProperty displayName="Height" name="height" value="250" />
+						<IntegerProperty displayName="Height" name="height" value="232" />
 						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
 						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
 						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
@@ -57243,17 +57243,17 @@
 					<FillColor color="Cr:122,207,245,255" style="1" transparency="0" type="1" />
 					<CompartmentFont value="none" />
 				</Shape>
-				<Shape height="117" id="Wb6Q.kWAUCwmsQ1F" model="3a7b93b0e979ca87" name="IFileSecurityAndStorageSystem" shapeType="Class" width="600" x="1574" y="227" zorder="18">
+				<Shape height="100" id="Wb6Q.kWAUCwmsQ1F" model="3a7b93b0e979ca87" name="IFileSecurityAndStorageSystem" shapeType="Class" width="600" x="175" y="770" zorder="18">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="18" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
 							<ModelRef id="3a7b93b0e979ca87" />
 						</ModelRefProperty>
 						<ModelRefProperty displayName="Style" name="style" />
-						<IntegerProperty displayName="X" name="x" value="1574" />
-						<IntegerProperty displayName="Y" name="y" value="227" />
+						<IntegerProperty displayName="X" name="x" value="175" />
+						<IntegerProperty displayName="Y" name="y" value="770" />
 						<IntegerProperty displayName="Width" name="width" value="600" />
-						<IntegerProperty displayName="Height" name="height" value="117" />
+						<IntegerProperty displayName="Height" name="height" value="100" />
 						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
 						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
 						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
@@ -57343,17 +57343,17 @@
 					<FillColor color="Cr:122,207,245,255" style="1" transparency="0" type="1" />
 					<CompartmentFont value="none" />
 				</Shape>
-				<Shape height="117" id="Ob6Q.kWAUCwmsQ1H" model="e5ec41faa2454372" name="INotificationSystem" shapeType="Class" width="510" x="20" y="384" zorder="20">
+				<Shape height="100" id="Ob6Q.kWAUCwmsQ1H" model="e5ec41faa2454372" name="INotificationSystem" shapeType="Class" width="510" x="492" y="640" zorder="20">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="20" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
 							<ModelRef id="e5ec41faa2454372" />
 						</ModelRefProperty>
 						<ModelRefProperty displayName="Style" name="style" />
-						<IntegerProperty displayName="X" name="x" value="20" />
-						<IntegerProperty displayName="Y" name="y" value="384" />
+						<IntegerProperty displayName="X" name="x" value="492" />
+						<IntegerProperty displayName="Y" name="y" value="640" />
 						<IntegerProperty displayName="Width" name="width" value="510" />
-						<IntegerProperty displayName="Height" name="height" value="117" />
+						<IntegerProperty displayName="Height" name="height" value="100" />
 						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
 						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
 						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
@@ -57443,17 +57443,17 @@
 					<FillColor color="Cr:122,207,245,255" style="1" transparency="0" type="1" />
 					<CompartmentFont value="none" />
 				</Shape>
-				<Shape height="117" id="ub6Q.kWAUCwmsQ1J" model="09ba6527de1908d0" name="IAuditLogSystem" shapeType="Class" width="372" x="158" y="227" zorder="22">
+				<Shape height="100" id="ub6Q.kWAUCwmsQ1J" model="09ba6527de1908d0" name="IAuditLogSystem" shapeType="Class" width="372" x="79" y="640" zorder="22">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="22" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
 							<ModelRef id="09ba6527de1908d0" />
 						</ModelRefProperty>
 						<ModelRefProperty displayName="Style" name="style" />
-						<IntegerProperty displayName="X" name="x" value="158" />
-						<IntegerProperty displayName="Y" name="y" value="227" />
+						<IntegerProperty displayName="X" name="x" value="79" />
+						<IntegerProperty displayName="Y" name="y" value="640" />
 						<IntegerProperty displayName="Width" name="width" value="372" />
-						<IntegerProperty displayName="Height" name="height" value="117" />
+						<IntegerProperty displayName="Height" name="height" value="100" />
 						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
 						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
 						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />

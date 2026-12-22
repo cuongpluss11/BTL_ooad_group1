@@ -321,3 +321,11 @@ Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi
 - **Tệp:** `docs/mo-hinh-3.1/3.1.xml`, `docs/mo-hinh-3.1/Hinh_3_1.png`; thay Hình 3.1 trên Google Docs. SHA-256 XML: `37936ec6ccda31b615bd8a92641027a3f7b9aed43964333f17e23cad67b779c6`. Tệp `3.1.xml` trên Drive chưa được thay.
 - **Ảnh hưởng:** không đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`. `SecurityIntrusionRecorder` dùng `IAuditLogSystem`, nhưng `3.2.xml` chưa có phụ thuộc từ `Security Framework` sang `ExternalSystemInterfaces`.
 - **Kiểm chứng trên XML:** không mất lớp cũ, mọi lớp đều có hình, không có tham chiếu hỏng; xuất ảnh bằng Visual Paradigm CE 18.1 và xem lại, không có nhãn đè hộp.
+
+## 12.12. Thu gọn bố cục Hình 2.5.1b (22/12/2026 UTC+7)
+
+- **Lý do:** hình rộng khoảng 2.160 px nên chữ rất nhỏ khi đặt lên trang A4.
+- **Thay đổi:** xếp `ProgressReport` ngay dưới `ReportTrackingManager`, chuyển ba giao diện hệ thống con xuống dưới; bề ngang còn khoảng 945 px. Lớp, thao tác, thuộc tính và quan hệ giữ nguyên.
+- **Tệp:** `docs/ucd-2.5/xml/2.5.xml` (chỉ đổi tọa độ của biểu đồ `Hinh_2_5_1b`), `docs/ucd-2.5/png-xml/Hinh_2_5_1b.png`; thay hình trên Google Docs. Bản `2.5.xml` trên Drive cần tải lại.
+- **Ảnh hưởng:** không đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`.
+- **Kiểm chứng:** xuất lại bằng Visual Paradigm CE 18.1 và xem ảnh, không có đường cắt nhau hay nhãn đè hộp.
