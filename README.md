@@ -5,7 +5,8 @@ Bài tập lớn môn **Phân tích và Thiết kế Hướng đối tượng (O
 ## Tài liệu hướng dẫn chính trên GitHub
 
 - **[`nckh-demo/README.md`](nckh-demo/README.md)**: Tài liệu cài đặt thử nghiệm ứng dụng, cấu trúc mã nguồn, môi trường thực thi (Docker Compose, MySQL 8.0, ClamAV, Mailpit, WireMock), và bảng ánh xạ từ Thiết kế sang Cài đặt (phân biệt rõ **19 ca sử dụng cốt lõi** đã thiết kế chi tiết và **trọn bộ 28 ca sử dụng**).
-- **[`nckh-demo/TESTING-PLAN.md`](nckh-demo/TESTING-PLAN.md)**: **Kế hoạch kiểm thử chi tiết** cho 05 cấp độ (Kiểm thử đơn vị & hợp đồng API, Kiểm thử chức năng đầu-cuối 19/28 UC, Kiểm thử đồng thời/giao dịch/phục hồi, Kiểm thử bảo mật/RBAC/ClamAV, và Kiểm thử chịu tải Grafana `k6` ở 100-150 CCU và tải đỉnh 300-500 CCU).
+- **[`nckh-demo/TESTING-PLAN.md`](nckh-demo/TESTING-PLAN.md)**: **Kế hoạch và kết quả kiểm thử chi tiết** cho 05 cấp độ (Đơn vị & hợp đồng API, E2E 19/28 UC, Đồng thời/giao dịch/phục hồi, Bảo mật/RBAC/ClamAV/TLS 1.3, Chịu tải Grafana `k6` và 15 ca NFR tiến trình nền/tiêm lỗi/phục hồi).
+- **[`docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md`](docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md)**: **Phân công kiểm thử cho 05 thành viên** (UI chuyên sâu `UI-01`–`UI-18`, NFR nền/tiêm lỗi/phục hồi `BG`/`FI`/`RCV`, kiểm tải Kaggle `k6` `LT-01`–`LT-05` và rà soát câu chữ AI trên giao diện).
 
 ## Cấu trúc kho lưu trữ
 

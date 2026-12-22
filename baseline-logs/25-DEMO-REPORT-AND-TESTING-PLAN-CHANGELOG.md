@@ -110,3 +110,13 @@ Bổ sung ma trận 19 UC lõi và biên bản E2E vào [kế hoạch kiểm th�
     - Phục hồi sự cố tiến trình nền & toàn vẹn (`RCV-01`–`RCV-05`): `docker kill` `backend` (`RPO = 0`) & phục hồi B3 đa bảng, thu hồi lease `outbox_events` 10 phút & hủy gửi khi thu hồi thông báo đang kẹt, thu hồi lease `FacultySyncWorker` 2 phút & giữ nguyên `Idempotency-Key`, sao lưu/RTO + kiểm tra mất tệp/sai `SHA-256` (`AttachmentReconciliationService`) + dọn `.upload` quá hạn, đối soát toàn vẹn chéo hậu khôi phục & chạy bổ sung Cấp độ 5 `k6` (`300–500 VUs` + tệp `10/45 MB`).
   - **5.3. Bảng phân công 05 thành viên Nhóm 1** (đúng `03` ca/người khớp mảng Hệ thống con từng thành viên: Cường `BG-02/FI-02/RCV-01`, Lực `BG-01/FI-03/RCV-02`, Dũng `BG-03/FI-01/RCV-03`, Lâm `BG-04/FI-04/RCV-04`, Duy Anh `BG-05/FI-05/RCV-05`) kèm quy chuẩn cô lập stack QA và thư mục bàn giao bằng chứng `nckh-demo/evidence/nfr-<ten>/`.
 - Không thay đổi mã nguồn Java, cấu hình Docker hay migration SQL của `nckh-demo`; kiểm tra định dạng sạch bằng `git diff --check`.
+
+## 22/12/2026 22:58 (UTC+7) · Cập nhật kết quả trực tiếp vào `TESTING-PLAN.md` & tạo tệp phân công kiểm thử 05 thành viên (`docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md`)
+
+- Cập nhật [`nckh-demo/TESTING-PLAN.md`](../nckh-demo/TESTING-PLAN.md):
+  - Bổ sung cột **`Kết quả thực đo (e238158)`** trực tiếp vào bảng Cấp độ 3 (`CONC-01`–`CONC-03`, `REC-01`–`REC-02`) và Cấp độ 4 (`SEC-01`–`SEC-05`).
+  - Bổ sung mục dẫn chiếu kiểm thử UI chuyên sâu (`UI-01`–`UI-18`) ở Cấp độ 2, bổ sung Mục `5.4` về kiểm tải từ xa trên Kaggle Notebook (`LT-01`–`LT-05`) ở Cấp độ 5, và gắn liên kết sang tệp phân công chung ở Mục `4` và Mục `5.3`.
+- Khởi tạo [`docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md`](../docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md) (và thêm liên kết tại [`README.md`](../README.md)):
+  - Tóm tắt baseline các đợt kiểm thử đã PASS (Cấp độ 1–4 trên `e238158`/`0325ff8` và `k6` nội mạng `150 VUs` mốc `06/12/2026`) để tránh làm trùng.
+  - Phân công đồng đều cho đủ **05 thành viên Nhóm 1** trên cả **04 mảng**: kiểm thử UI chuyên sâu (`UI-01`–`UI-18` từ `KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md`), 15 ca NFR nền/tiêm lỗi/phục hồi (`BG`/`FI`/`RCV`), kiểm tải Kaggle Notebook (`LT-01`–`LT-05` + Cell 4/5), và rà soát/sửa câu chữ "quá AI" trên giao diện (kèm 06 tiêu chí theo `.agents/rules/humanizer.md`, 07 mẫu câu thực tế đã quét thấy trên `static/js/**` và quy tắc đồng bộ `messages-en.js` + `node --check` + `mvn -B test`).
+- Không thay đổi mã nguồn Java/JS, cấu hình Docker hay migration SQL; kiểm tra `git diff --check` đạt sạch.

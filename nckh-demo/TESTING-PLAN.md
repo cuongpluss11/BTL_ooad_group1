@@ -145,19 +145,21 @@ Chạy tự động qua `scripts/check-demo.py` trên stack `nckh-qa` kết hợ
 python3 scripts/check-demo.py --project nckh-qa
 ```
 
+**Kiểm thử giao diện chuyên sâu (`UI-01`–`UI-18`) và rà soát câu chữ giao diện:** Đợt `0325ff8` đã xác minh phần nền trên Chrome headless (`1440×900`, `390×844`, VI/EN, 05 tài khoản vai trò, SSE 2 phiên). Bộ đầy đủ `18` ca UI chuyên sâu (`UI-01`–`UI-18`, gồm responsive 4 kích thước, đa trình duyệt Chrome/Edge/Firefox/Safari, chống nhấn đúp, khóa trường cốt lõi, kiểm soát tệp/cảnh báo, biểu đồ tổng hợp, che điểm `[MASKED]` trên UI) theo [`docs/KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md`](../docs/KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md#2-kịch-bản-kiểm-thử-giao-diện-ui--usability-testing) và hạng mục rà soát câu chữ "quá AI" trên giao diện được phân công cho 05 thành viên tại [`docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md`](../docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md).
+
 ---
 
 ### Cấp độ 3: Kiểm thử đồng thời, giao dịch và sao lưu/phục hồi
 
 Biên bản ngày 22/12/2026 cho commit `e238158` ghi nhận **`5/5` ca đạt** (`CONC-01`–`CONC-03`, `REC-01`–`REC-02`) qua kịch bản tự động [`scripts/check-level3.py`](scripts/check-level3.py) trên stack QA sạch `nckh-level3`. [Xem kết quả thực chạy](evidence/level3-e238158/RESULTS.md).
 
-| Mã ca | Hạng mục kiểm thử | Cách thực hiện | Kỳ vọng đạt |
-| :--- | :--- | :--- | :--- |
-| `CONC-01` | Duyệt suất cuối 20 luồng đồng thời | Gửi 20 yêu cầu `POST /api/v1/registrations/{id}/approve` song song cho suất cuối cùng (có sẵn trong `DS-04`). | Đúng `1` sinh viên được duyệt, `current_approved_students == max_quota`, không có sinh viên thuộc 2 đề tài hoạt động trong cùng đợt, `0` lỗi deadlock thoát ra cho người dùng. |
-| `CONC-02` | Ghi đè điểm hội đồng (`@Version`) | 02 thành viên hoặc 02 phiên cập nhật đồng thời cùng `evaluation_record` với `expectedVersion` cũ (`DS-05`). | 01 yêu cầu thành công, yêu cầu còn lại nhận `HTTP 409 Conflict`, dữ liệu điểm không bị ghi đè âm thầm. |
-| `CONC-03` | Trùng khung giờ lịch hẹn | 02 yêu cầu xác nhận lịch hẹn chồng lấn thời gian cho cùng `lecturer_id`. | Chỉ 01 lịch chuyển `CONFIRMED`, lịch còn lại bị từ chối với lỗi xung đột. |
-| `REC-01` | Phục hồi tác vụ treo khi khởi động lại | Đặt 01 bản ghi `scheduled_jobs`, `outbox_events`, `faculty_sync_tasks` sang `IN_PROGRESS` quá hạn, chạy `docker compose -p nckh-qa restart backend`. | Trong vòng 01 chu kỳ polling sau khi khởi động, toàn bộ bản ghi được thu hồi và hoàn tất (`COMPLETED` / `DELIVERED`). |
-| `REC-02` | Sao lưu, khôi phục và đối soát tệp thiếu | Chạy `mysqldump --single-transaction`, khôi phục toàn bộ CSDL để đo RTO, xóa 01 tệp vật lý trong volume `/var/nckh/files` và truy vấn tải tệp. | Thời gian khôi phục `RTO <= 2 giờ` (thực tế demo `< 5 phút`); bản ghi mất tệp gốc trả `404`, tự động đánh dấu `storage_status = UNAVAILABLE` qua `REQUIRES_NEW` và ghi audit `FILE_MISSING_AFTER_RESTORE`. |
+| Mã ca | Hạng mục kiểm thử | Cách thực hiện | Kỳ vọng đạt | Kết quả thực đo (`e238158`) |
+| :--- | :--- | :--- | :--- | :--- |
+| `CONC-01` | Duyệt suất cuối 20 luồng đồng thời | Gửi 20 yêu cầu `POST /api/v1/registrations/{id}/approve` song song cho suất cuối cùng (có sẵn trong `DS-04`). | Đúng `1` sinh viên được duyệt, `current_approved_students == max_quota`, không có sinh viên thuộc 2 đề tài hoạt động trong cùng đợt, `0` lỗi deadlock thoát ra cho người dùng. | **PASS** (`1×200`, `19×409`, `0×403`, `0×500`; `FULL_QUOTA`, `active_members = 1`) |
+| `CONC-02` | Ghi đè điểm hội đồng (`@Version`) | 02 thành viên hoặc 02 phiên cập nhật đồng thời cùng `evaluation_record` với `expectedVersion` cũ (`DS-05`). | 01 yêu cầu thành công, yêu cầu còn lại nhận `HTTP 409 Conflict`, dữ liệu điểm không bị ghi đè âm thầm. | **PASS** (`1×200`, `1×409`, `0×500`; `version = 1`) |
+| `CONC-03` | Trùng khung giờ lịch hẹn | 02 yêu cầu xác nhận lịch hẹn chồng lấn thời gian cho cùng `lecturer_id`. | Chỉ 01 lịch chuyển `CONFIRMED`, lịch còn lại bị từ chối với lỗi xung đột. | **PASS** (`1×200`, `1×409`, `0×500`; `confirmed = 1`, `APPOINTMENT_REMINDER = 1`) |
+| `REC-01` | Phục hồi tác vụ treo khi khởi động lại | Đặt 01 bản ghi `scheduled_jobs`, `outbox_events`, `faculty_sync_tasks` sang `IN_PROGRESS` quá hạn, chạy `docker compose -p nckh-qa restart backend`. | Trong vòng 01 chu kỳ polling sau khi khởi động, toàn bộ bản ghi được thu hồi và hoàn tất (`COMPLETED` / `DELIVERED`). | **PASS** (thu hồi đủ 03 bảng trong `12,25` giây: `COMPLETED` / `DELIVERED` / `COMPLETED`) |
+| `REC-02` | Sao lưu, khôi phục và đối soát tệp thiếu | Chạy `mysqldump --single-transaction`, khôi phục toàn bộ CSDL để đo RTO, xóa 01 tệp vật lý trong volume `/var/nckh/files` và truy vấn tải tệp. | Thời gian khôi phục `RTO <= 2 giờ` (thực tế demo `< 5 phút`); bản ghi mất tệp gốc trả `404`, tự động đánh dấu `storage_status = UNAVAILABLE` qua `REQUIRES_NEW` và ghi audit `FILE_MISSING_AFTER_RESTORE`. | **PASS** (`92,1 KB` trong `0,59s`; RTO = `7,33s`; tải tệp thiếu trả `404`, `UNAVAILABLE`, audit `FILE_MISSING_AFTER_RESTORE`) |
 
 **Lệnh thực thi:**
 ```bash
@@ -170,13 +172,13 @@ python3 scripts/check-level3.py --project nckh-qa
 
 Biên bản ngày 22/12/2026 cho commit `e238158` ghi nhận **`5/5` ca đạt** (`SEC-01`–`SEC-05`) qua kịch bản tự động [`scripts/check-level4.py`](scripts/check-level4.py) trên stack QA sạch bật `compose.tls.yml` (`TLSv1.3`). [Xem kết quả thực chạy](evidence/level4-e238158/RESULTS.md).
 
-| Mã ca | Hạng mục bảo mật | Cách thực hiện | Kỳ vọng đạt |
-| :--- | :--- | :--- | :--- |
-| `SEC-01` | Chống dò mật khẩu & khóa 30 phút | Gửi 05 lần sai mật khẩu liên tiếp trong 05 phút từ cùng IP. | Trả `401` đồng nhất (không lộ tồn tại tài khoản), lần thứ 5 khóa tạm 30 phút và gửi cảnh báo cho Admin trong `<= 01` phút. |
-| `SEC-02` | Kiểm tra ma trận RBAC `7 x 5` | Dùng token của từng vai trò (Khách, SV, GV, HĐ, Trưởng khoa, Admin) gọi các endpoint vượt quyền (Admin xem điểm, SV tải CV SV khác, GV duyệt đề tài mình, SV xem điểm trước `result_publish_date`). | `100%` trả `401`/`403`/`404`, không rò rỉ `password_hash` hay điểm chưa công bố, và ghi nhận `ACCESS_DENIED`/`UNAUTHENTICATED_ACCESS` vào `audit_logs`. |
-| `SEC-03` | Quét mã độc fail-closed & magic bytes | Tải lên tệp `.exe`, tệp `.pdf` giả mạo header, tệp chứa chuỗi `EICAR`, và thử tải lên khi dừng container `clamav`. | Chặn 100% tệp độc hại/giả mạo (`400`/`422`); khi `clamav` dừng phải từ chối fail-closed (`503`), không phát hành tệp chưa quét và dọn sạch tệp tạm. |
-| `SEC-04` | Thu hồi phiên tức thời & bất biến nhật ký | Admin khóa tài khoản đang mở phiên Web + SSE; thử chạy `UPDATE`/`DELETE` trực tiếp trên `audit_logs` trong MySQL. | Phiên HTTP trả `401` ngay lập tức, kết nối SSE nhận `session-ended` và đóng; MySQL từ chối `UPDATE`/`DELETE` với `SQLSTATE 45000`. |
-| `SEC-05` | Mã hóa đường truyền TLS 1.3 & CSRF | Khởi động với `compose.tls.yml`, kiểm tra giao thức `TLSv1.3` qua `openssl s_client` / SSLSocket, gửi `POST` không kèm `X-CSRF-TOKEN`. | Kết nối chỉ đàm phán `TLSv1.3` (từ chối `TLSv1.2`), cookie gắn `HttpOnly` + `Secure`, yêu cầu thiếu CSRF bị chặn `403`. |
+| Mã ca | Hạng mục bảo mật | Cách thực hiện | Kỳ vọng đạt | Kết quả thực đo (`e238158`) |
+| :--- | :--- | :--- | :--- | :--- |
+| `SEC-01` | Chống dò mật khẩu & khóa 30 phút | Gửi 05 lần sai mật khẩu liên tiếp trong 05 phút từ cùng IP. | Trả `401` đồng nhất (không lộ tồn tại tài khoản), lần thứ 5 khóa tạm 30 phút và gửi cảnh báo cho Admin trong `<= 01` phút. | **PASS** (`401` đồng nhất, khóa `29-30` phút, cảnh báo Admin trong `2,59s`) |
+| `SEC-02` | Kiểm tra ma trận RBAC `7 x 5` | Dùng token của từng vai trò (Khách, SV, GV, HĐ, Trưởng khoa, Admin) gọi các endpoint vượt quyền (Admin xem điểm, SV tải CV SV khác, GV duyệt đề tài mình, SV xem điểm trước `result_publish_date`). | `100%` trả `401`/`403`/`404`, không rò rỉ `password_hash` hay điểm chưa công bố, và ghi nhận `ACCESS_DENIED`/`UNAUTHENTICATED_ACCESS` vào `audit_logs`. | **PASS** (`13/13` chặn trên `06` nhóm vai trò, `0` rò rỉ, `9` `ACCESS_DENIED` + `2` `UNAUTHENTICATED_ACCESS`) |
+| `SEC-03` | Quét mã độc fail-closed & magic bytes | Tải lên tệp `.exe`, tệp `.pdf` giả mạo header, tệp chứa chuỗi `EICAR`, và thử tải lên khi dừng container `clamav`. | Chặn 100% tệp độc hại/giả mạo (`400`/`422`); khi `clamav` dừng phải từ chối fail-closed (`503`), không phát hành tệp chưa quét và dọn sạch tệp tạm. | **PASS** (`422` + `FILE_MALWARE_BLOCKED` cho `.exe`/PDF giả/`EICAR`; dừng `clamav` trả `503`, `0` tệp `.upload` rác) |
+| `SEC-04` | Thu hồi phiên tức thời & bất biến nhật ký | Admin khóa tài khoản đang mở phiên Web + SSE; thử chạy `UPDATE`/`DELETE` trực tiếp trên `audit_logs` trong MySQL. | Phiên HTTP trả `401` ngay lập tức, kết nối SSE nhận `session-ended` và đóng; MySQL từ chối `UPDATE`/`DELETE` với `SQLSTATE 45000`. | **PASS** (khóa `sv02` đóng SSE `session-ended` + `401`; MySQL chặn `UPDATE`/`DELETE` bằng `SQLSTATE 45000`) |
+| `SEC-05` | Mã hóa đường truyền TLS 1.3 & CSRF | Khởi động với `compose.tls.yml`, kiểm tra giao thức `TLSv1.3` qua `openssl s_client` / SSLSocket, gửi `POST` không kèm `X-CSRF-TOKEN`. | Kết nối chỉ đàm phán `TLSv1.3` (từ chối `TLSv1.2`), cookie gắn `HttpOnly` + `Secure`, yêu cầu thiếu CSRF bị chặn `403`. | **PASS** (`TLSv1.3` `TLS_AES_256_GCM_SHA384`, từ chối `TLSv1.2`, `HttpOnly`+`Secure`, thiếu CSRF trả `403`) |
 
 **Lệnh thực thi:**
 ```bash
@@ -185,11 +187,11 @@ python3 scripts/check-level4.py --project nckh-qa --url https://127.0.0.1:8180
 
 ---
 
-### Cấp độ 5: Kiểm thử hiệu năng và chịu tải (Grafana `k6`)
+### Cấp độ 5: Kiểm thử hiệu năng và chịu tải (Grafana `k6` nội mạng & Kaggle Notebook)
 
-Sử dụng kịch bản [`scripts/load-test.js`](scripts/load-test.js) chạy trong cùng mạng Docker với `nckh-qa` để loại trừ nhiễu mạng ngoài. Kịch bản tải chuẩn `100 - 150 CCU` đã được chạy kiểm chứng ngày 06/12/2026 trên stack QA `nckh-sync-qa` (đạt `0,00%` lỗi, `p(95) = 290,69 ms`, xem Mục 4.5); hai kịch bản tải đỉnh `300 - 500 CCU` và tải tệp lớn `<= 50 MB` chưa thực thi trên bản `e238158`.
+Sử dụng kịch bản nội mạng [`scripts/load-test.js`](scripts/load-test.js) kết hợp bộ kịch bản phát tải từ xa trên **Kaggle Notebook** ([`docs/KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md`](../docs/KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md#5-kiểm-tải-nfr-trên-kaggle-notebook-bằng-grafana-k6), gồm 05 hồ sơ `LT-01` đến `LT-05`) để tách máy phát tải khỏi tài nguyên Docker backend. Kịch bản tải chuẩn nội mạng `100 - 150 CCU` đã chạy đạt ngày 06/12/2026 (`0,00%` lỗi, `p(95) = 290,69 ms`, xem Mục 4.5); các hồ sơ Kaggle `LT-01`–`LT-05` (`smoke`, `standard_150`, `peak_500`, `spike_500`, `upload_50mb`) được phân công thực thi trong [`docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md`](../docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md).
 
-#### 5.1. Kịch bản tải chuẩn (`100 - 150 CCU` — kiểm chứng SLA NFR 5.2)
+#### 5.1. Kịch bản tải chuẩn nội mạng (`100 - 150 CCU` — kiểm chứng SLA NFR 5.2)
 - **Đường cong tải:** Ramp lên `50 VUs` (15s) -> duy trì `120 VUs` (30s) -> đỉnh `150 VUs` (20s) -> hạ về `0` (15s).
 - **Tổ hợp yêu cầu mỗi vòng lặp:** `GET /api/v1/topics?page=0`, `GET /api/v1/periods/current`, `GET /api/v1/profile`, `GET /api/v1/registrations`, `GET /api/v1/notifications`.
 - **Ngưỡng đạt:** `http_req_failed < 1%`, `p(95) < 500 ms` (chặt hơn mục tiêu NFR `< 1.5s` / `< 2.0s`), `p(99) < 1200 ms`, `checks > 99%`.
@@ -203,7 +205,7 @@ docker run --rm --network "$NET" \
   grafana/k6:latest run /scripts/load-test.js
 ```
 
-#### 5.2. Kịch bản tải đỉnh (`300 - 500 CCU` — Stress Test giờ mở ca đăng ký NFR 5.1 & 5.3)
+#### 5.2. Kịch bản tải đỉnh nội mạng (`300 - 500 CCU` — Stress Test giờ mở ca đăng ký NFR 5.1 & 5.3)
 - **Mục tiêu:** Đo khả năng chịu tải tối đa trên cấu hình 01 node Docker (`DB_POOL_SIZE=30`), xác định thông lượng đỉnh (`req/s`, số giao dịch tra cứu/phút `>= 250`, số giao dịch đăng ký/xét duyệt/phút `>= 100`), theo dõi `docker stats` (CPU/RAM của `backend` và `mysql`) và điểm bão hòa.
 
 ```bash
@@ -218,6 +220,9 @@ docker run --rm --network "$NET" \
 - Tạo tệp PDF hợp lệ kích thước `10 MB` và `45 MB`, đo thời gian trọn gói `POST /api/v1/reports/topics/{topic}` (gồm truyền multipart + kiểm tra magic bytes + quét ClamAV + lưu đĩa + ghi DB) và `GET /api/v1/reports/{id}/files/{file}`.
 - **Ngưỡng đạt:** `95%` hoàn tất dưới `10 giây` theo Đặc tả bổ sung Mục 5.2.
 
+#### 5.4. Kiểm tải từ xa trên Kaggle Notebook (`LT-01` đến `LT-05`)
+- Mở Cloudflare Quick Tunnel (`cloudflared tunnel --url http://localhost:8080`) trỏ vào stack QA và chạy lần lượt 05 Cell trong [`docs/KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md`](../docs/KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md#53-mã-nguồn-kaggle-notebook-copy-paste-chạy-tuần-tự-05-cell) cho 05 hồ sơ: `LT-01` (`smoke`, 10 VUs / 30s), `LT-02` (`standard_150`, 150 VUs / 3 phút), `LT-03` (`peak_500`, 500 VUs / 4 phút), `LT-04` (`spike_500`, 20 -> 500 VUs đột biến), `LT-05` (`upload_50mb`, 4,5 MB qua tunnel và 10/45 MB nội mạng), xuất `nckh_sla_report.csv`, `nckh_k6_latency_charts.png` và log `docker stats`.
+
 ---
 
 ## 4. Kết quả kiểm thử đã thực thi và hồ sơ bằng chứng
@@ -228,11 +233,11 @@ Bảng dưới đây tổng hợp toàn bộ các đợt kiểm thử đã chạ
 | :--- | :--- | :--- | :--- | :--- |
 | **Cấp độ 1** | JUnit 5 (`mvn -B test`) & JS (`node --check`) | `e238158` (22/12/2026) | `34/34` ca `@Test` PASS (`0` lỗi, `0` bỏ qua); `39/39` tệp JS đạt `0` lỗi | [Log 25](../baseline-logs/25-DEMO-REPORT-AND-TESTING-PLAN-CHANGELOG.md) |
 | **Cấp độ 2 (API E2E)** | `scripts/check-demo.py` trên stack QA sạch (ClamAV thật) | `e238158` (22/12/2026 21:25) | `20/20` nhóm PASS trong `53` giây (mã thoát `0`), SSE `DS-07` = `0,364s`, phủ đủ `19/19` UC lõi + `9` UC bổ sung | [Log 25](../baseline-logs/25-DEMO-REPORT-AND-TESTING-PLAN-CHANGELOG.md) · [Biên bản `044969c`](#42-cấp-độ-2-biên-bản-e2e-và-kiểm-thử-trình-duyệt-chrome) |
-| **Cấp độ 2 (UI Browser)** | Playwright Chrome (`1440×900`, `390×844`, 05 vai trò, VI/EN, 2 phiên SSE) | `0325ff8` (22/12/2026 20:28) | `20/20` E2E PASS (SSE `0,331s`); không tràn ngang ở Desktop/Mobile, giữ ngôn ngữ VI/EN, gửi/thu hồi SSE trực tiếp trong `927 ms` | [`evidence/level2-0325ff8/RESULTS.md`](evidence/level2-0325ff8/RESULTS.md) · [`desktop-admin.png`](evidence/level2-0325ff8/desktop-admin.png) · [`mobile-student.png`](evidence/level2-0325ff8/mobile-student.png) |
+| **Cấp độ 2 (UI Browser nền)** | Playwright Chrome (`1440×900`, `390×844`, 05 vai trò, VI/EN, 2 phiên SSE) | `0325ff8` (22/12/2026 20:28) | `20/20` E2E PASS (SSE `0,331s`); không tràn ngang ở Desktop/Mobile, giữ ngôn ngữ VI/EN, gửi/thu hồi SSE trực tiếp trong `927 ms` | [`evidence/level2-0325ff8/RESULTS.md`](evidence/level2-0325ff8/RESULTS.md) · [`desktop-admin.png`](evidence/level2-0325ff8/desktop-admin.png) · [`mobile-student.png`](evidence/level2-0325ff8/mobile-student.png) |
 | **Cấp độ 3** | `scripts/check-level3.py` (Đồng thời, `@Version`, lịch hẹn, phục hồi, RTO) | `e238158` (22/12/2026 21:38) | `5/5` PASS (`CONC-01` `1×200/19×409`, `CONC-02` `1×200/1×409`, `CONC-03` `1×200/1×409`, `REC-01` `12,25s`, `REC-02` RTO `7,33s`) | [`evidence/level3-e238158/RESULTS.md`](evidence/level3-e238158/RESULTS.md) |
 | **Cấp độ 4** | `scripts/check-level4.py` với `compose.tls.yml` (RBAC, ClamAV fail-closed, TLS 1.3) | `e238158` (22/12/2026 21:45) | `5/5` PASS (`SEC-01` cảnh báo `2,59s`, `SEC-02` `13/13` chặn vượt quyền, `SEC-03` fail-closed `503`, `SEC-04` ngắt SSE + `SQLSTATE 45000`, `SEC-05` `TLSv1.3`) | [`evidence/level4-e238158/RESULTS.md`](evidence/level4-e238158/RESULTS.md) |
-| **Cấp độ 5 (SLA 150 CCU)** | `scripts/load-test.js` (`grafana/k6:latest`, `50->120->150->0` VUs / 80s) | Mốc 06/12/2026 (`nckh-sync-qa`) | `31.857` request (`395,3 req/s`), `0,00%` lỗi, `38.227/38.227` checks PASS, `avg = 113,28 ms`, `p(95) = 290,69 ms`, `p(99) = 383,86 ms`, `max = 676,24 ms` | [Log 17 Mục 4.6](../baseline-logs/17-DEMO-IMPLEMENTATION-CHANGELOG.md#46-06122026--mở-rộng-theo-srscsdl--mở-rộng-demoqa-hoàn-thiện-mục-63--đo-tải-sla-k6) |
-| **Cấp độ 5 (Stress 500 CCU & Tệp 50 MB)** | `load-test.js` (`TARGET_VUS=500`) & upload `10/45 MB` | Chưa thực thi | Chưa có biên bản chạy trên bản `e238158` (cần chạy bổ sung khi chuẩn bị vận hành thực tế) | *(Chưa có)* |
+| **Cấp độ 5 (SLA 150 CCU nội mạng)** | `scripts/load-test.js` (`grafana/k6:latest`, `50->120->150->0` VUs / 80s) | Mốc 06/12/2026 (`nckh-sync-qa`) | `31.857` request (`395,3 req/s`), `0,00%` lỗi, `38.227/38.227` checks PASS, `avg = 113,28 ms`, `p(95) = 290,69 ms`, `p(99) = 383,86 ms`, `max = 676,24 ms` | [Log 17 Mục 4.6](../baseline-logs/17-DEMO-IMPLEMENTATION-CHANGELOG.md#46-06122026--mở-rộng-theo-srscsdl--mở-rộng-demoqa-hoàn-thiện-mục-63--đo-tải-sla-k6) |
+| **Đợt mở rộng (UI `UI-01`–`UI-18`, NFR `BG`/`FI`/`RCV`, Kaggle `LT-01`–`LT-05`, rà văn phong UI)** | Giao 05 thành viên thực hiện theo bảng phân công chung | Đang phân công | Chưa nộp biên bản thực đo (xem phân công chi tiết tại [`docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md`](../docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md)) | `evidence/ui-*`, `evidence/nfr-*`, `evidence/kaggle-k6/` |
 
 ### 4.1. Cấp độ 1: Kiểm thử đơn vị và kiểm tra tĩnh (commit `e238158`)
 
@@ -367,7 +372,7 @@ Không chờ thời gian thực (30 phút hoặc nhiều ngày) và không chỉ
 
 ### 5.3. Tổng hợp phân công 05 thành viên và quy chuẩn bàn giao
 
-Mỗi thành viên phụ trách đúng **03 ca kiểm thử chuyên sâu** (gồm 01 ca tiến trình nền `BG`, 01 ca tiêm lỗi `FI` và 01 ca phục hồi `RCV`) gắn liền với hệ thống con đã đảm nhiệm:
+Bảng phân công đầy đủ cho đủ **04 mảng công việc** (Kiểm thử UI chuyên sâu `UI-01`–`UI-18`, 15 ca NFR tiến trình nền/tiêm lỗi/phục hồi `BG`/`FI`/`RCV`, Kiểm tải Kaggle `k6` `LT-01`–`LT-05` và Rà soát câu chữ giao diện VI/EN) được quản lý tập trung tại **[`docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md`](../docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md)**. Riêng mảng NFR chuyên sâu, mỗi thành viên phụ trách đúng **03 ca** (01 ca tiến trình nền `BG`, 01 ca tiêm lỗi `FI` và 01 ca phục hồi `RCV`) gắn liền với hệ thống con đã đảm nhiệm:
 
 | Thành viên | MSSV | Hệ thống con phụ trách chính | Danh mục 03 ca kiểm thử được giao | Thư mục nộp bằng chứng |
 | :--- | :---: | :--- | :--- | :--- |
