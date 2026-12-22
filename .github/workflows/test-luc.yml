@@ -55,13 +55,16 @@ jobs:
         run: |
           curl -sSfL https://github.com/grafana/k6/releases/download/v0.54.0/k6-v0.54.0-linux-amd64.tar.gz | tar -xz -C /tmp --strip-components=1
           python3 scripts/check-load-luc.py --k6 /tmp/k6 --out target/luc/k6
-      - name: UI-04, UI-05, UI-09, UI-12
+      - name: Cài trình duyệt
         if: matrix.nhom == 'ui'
         run: |
           python3 -m venv /tmp/venv
           /tmp/venv/bin/pip install -q playwright
           /tmp/venv/bin/playwright install --with-deps firefox webkit > /tmp/playwright.log 2>&1 || { tail -20 /tmp/playwright.log; exit 1; }
-          /tmp/venv/bin/python scripts/check-ui-luc.py --out target/luc
+      - name: UI-04, UI-05, UI-09, UI-12
+        if: matrix.nhom == 'ui'
+        timeout-minutes: 12
+        run: /tmp/venv/bin/python scripts/check-ui-luc.py --out target/luc
       - name: Hiện kết quả
         if: always()
         run: |

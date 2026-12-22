@@ -202,6 +202,12 @@ class Checks:
                        all(t["outbox"] == "CANCELLED" and t["email"] == 0 and not t["shown"] for t in trials),
                        "; ".join(f"lần {i}: outbox {t['outbox']}, {t['email']} email, {t['sending']} thư IN_PROGRESS lúc thu hồi, "
                                  f"còn trong hộp thư: {'có' if t['shown'] else 'không'}" for i, t in enumerate(trials, 1)))
+        # Ép đúng thời điểm: thu hồi khi worker đã đọc thông báo và đang gọi SMTP.
+        races = [t for t in (self.revoke_while_stuck(0, wait_sending=True) for _ in range(4)) if t["sending"] != "0"]
+        leaked = sum(t["email"] for t in races)
+        self.check("RCV-02 thu hồi đúng lúc worker đang gửi dở", bool(races) and leaked == 0,
+                   f"{len(races)}/4 lần bắt được thư IN_PROGRESS; số email vẫn tới Mailpit từng lần: {[t['email'] for t in races]}; "
+                   f"outbox: {[t['outbox'] for t in races]}")
         # Lệnh thu hồi đã hủy outbox ngay. Đặt lại PENDING để đi đúng nhánh findActiveDeliveryTarget == null của worker.
         title, notification = trials[-1]["title"], trials[-1]["id"]
         before = len(self.messages(title))
@@ -211,14 +217,18 @@ class Checks:
         self.check("RCV-02 worker tự hủy thư đã thu hồi", len(self.messages(title)) == before,
                    f"outbox CANCELLED, thêm {len(self.messages(title)) - before} email")
 
-    def revoke_while_stuck(self, pause):
+    def revoke_while_stuck(self, pause, wait_sending=False):
         title = "RCV-02 thu hồi " + uuid4().hex[:8]
         live = Listener(self.sv)
         self.compose("stop", "mailpit")
         notification = self.announce(title)
         self.failed_once(notification)
         where = f"WHERE notification_id='{notification}' AND channel='EMAIL'"
-        sending = self.sql(f"SELECT COUNT(*) FROM outbox_events {where} AND status='IN_PROGRESS'")
+        count = lambda: self.sql(f"SELECT COUNT(*) FROM outbox_events {where} AND status='IN_PROGRESS'")
+        sending = count()
+        deadline = time.time() + 15
+        while wait_sending and sending == "0" and time.time() < deadline:
+            sending = count()
         self.admin.call("POST", f"/notifications/{notification}/revoke")
         wait_for(lambda: live.seen("revoked", notification), 10)
         time.sleep(pause)

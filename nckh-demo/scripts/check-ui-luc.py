@@ -7,6 +7,7 @@ import argparse
 import runpy
 import sys
 import time
+from datetime import datetime, timedelta
 from pathlib import Path
 from uuid import uuid4
 
@@ -98,8 +99,10 @@ class Run:
         return page
 
     def go(self, page, target):
-        page.evaluate("hash => { location.hash = hash }", target)
-        page.wait_for_function("() => !document.querySelector('main .loading')")
+        # Đánh dấu nội dung cũ để chắc chắn trang mới đã vẽ xong trước khi đo.
+        page.evaluate("""hash => { if (location.hash !== hash) {
+            document.querySelector("main").firstElementChild?.setAttribute("data-cu", ""); location.hash = hash; } }""", target)
+        page.wait_for_function("() => !document.querySelector('main .loading, main > [data-cu]')")
         page.wait_for_timeout(250)
 
     def shot(self, page, name):
@@ -120,6 +123,13 @@ class Run:
 
     # --- Bốn ca được giao ---
     def ui_04(self):
+        start = (datetime.now(demo["VIETNAM"]) + timedelta(days=2)).replace(microsecond=0, tzinfo=None)
+        student = demo["Client"](self.base + "/api/v1")
+        student.login(STUDENT)
+        student.call("POST", "/appointments", {
+            "topicId": "topic-report", "lecturerId": "gv01", "startTime": start.isoformat(),
+            "endTime": (start + timedelta(minutes=30)).isoformat(), "meetingMode": "OFFLINE",
+            "location": "Phòng 302", "content": "Trao đổi báo cáo"}, expected=201)
         browser = self.pw.chromium.launch(channel="chrome")
         screens = {
             None: [("khach", "#home", None)],
@@ -148,12 +158,12 @@ class Run:
                     if button:
                         page.click("#close-dialog")
                 page.context.close()
-            self.check(f"UI-04 {size} {width}×{height}", not problems,
+            self.check(f"UI-04 {size} {width}×{height}", not problems and tables > 0,
                        f"{count} màn hình, {tables} bảng, {scrolling} bảng phải cuộn trong khung" + (f"; lỗi: {'; '.join(problems)}" if problems else ""))
         browser.close()
 
     def ui_05(self):
-        topic = demo["mysql"](self.args.project, "SELECT title FROM research_topics WHERE topic_code='NCKH-004'").strip()
+        topic = self.admin.call("GET", "/topics/topic-report")["title"]
         for name, (engine, channel) in BROWSERS.items():
             label = f"UI-05 {name}"
             browser = getattr(self.pw, engine).launch(channel=channel) if channel else getattr(self.pw, engine).launch()
@@ -192,7 +202,9 @@ class Run:
 
     def submit_report(self, page):
         page.click('main .section-bar button:has-text("Nộp báo cáo")')
-        page.set_input_files('dialog input[type="file"]', self.pdf)
+        # Hộp thoại đã đóng vẫn còn trong DOM, nên phải chờ hộp thoại mới mở rồi mới gắn tệp.
+        page.wait_for_selector('dialog[open] input[type="file"]')
+        page.set_input_files('dialog[open] input[type="file"]', self.pdf)
         with page.expect_response(lambda r: r.request.method == "POST" and "/reports/topics/" in r.url) as response:
             page.click('dialog button[type="submit"]')
         assert response.value.status == 201, f"nộp báo cáo trả HTTP {response.value.status}"
@@ -322,11 +334,14 @@ class Run:
         browser.close()
 
     def run(self):
-        for name in ("ui_04", "ui_05", "ui_09", "ui_12"):
+        # UI-04 chạy cuối để các trang đã có báo cáo, lịch hẹn và thông báo trong bảng.
+        for name in ("ui_05", "ui_09", "ui_12", "ui_04"):
+            started = time.monotonic()
             try:
                 getattr(self, name)()
             except Exception as error:  # một ca hỏng không làm mất kết quả các ca khác
                 self.check(name.upper().replace("_", "-") + " chạy trọn ca", False, f"{type(error).__name__}: {' '.join(str(error).split())[:400]}")
+            print(f"{name}: {time.monotonic() - started:.0f} s", flush=True)
         (self.out / "ui.txt").write_text("\n".join(self.lines) + "\n", encoding="utf-8")
         return 1 if self.failed else 0
 
