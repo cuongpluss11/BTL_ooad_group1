@@ -11,7 +11,7 @@ Bài tập lớn môn **Phân tích và Thiết kế Hướng đối tượng (O
 
 | Thư mục / Tệp | Nội dung chính |
 | :--- | :--- |
-| [`nckh-demo/`](nckh-demo/) | Mã nguồn ứng dụng thử nghiệm (Java 21, Spring Boot 3.3.13, MySQL 8.0, Flyway `V1`-`V15`, ClamAV, Vanilla JS/SSE), kịch bản E2E `check-demo.py`, kịch bản đo tải `load-test.js` và bộ kiểm thử JUnit 5 (`32` ca `@Test`). |
+| [`nckh-demo/`](nckh-demo/) | Mã nguồn ứng dụng thử nghiệm (Java 21, Spring Boot 3.3.13, MySQL 8.0, Flyway `V1`-`V15`, ClamAV, Vanilla JS/SSE), bộ kiểm thử JUnit 5 (`34` ca `@Test`), `04` kịch bản tự động (`check-demo.py`, `check-level3.py`, `check-level4.py`, `load-test.js`) và thư mục bằng chứng [`evidence/`](nckh-demo/evidence/). |
 | [`docs/`](docs/) | Tài liệu bảo vệ kiến trúc, bảng ánh xạ API thiết kế với demo ([`anh-xa-api-thiet-ke-va-demo.md`](docs/anh-xa-api-thiet-ke-va-demo.md)), báo cáo kiểm chứng và các dự án/ảnh sơ đồ Visual Paradigm. |
 | [`baseline-logs/`](baseline-logs/) | Nhật ký chuẩn hóa dữ liệu qua các pha Phân tích, Thiết kế kiến trúc, Thiết kế chi tiết và Cài đặt thử nghiệm (bắt đầu từ [`00-INDEX-AND-KNOWN-CONFLICTS.md`](baseline-logs/00-INDEX-AND-KNOWN-CONFLICTS.md)). |
 | [`.agents/rules/`](.agents/rules/) | Bộ quy tắc làm việc hợp nhất của nhóm (chuẩn trình bày tài liệu, đối chiếu XML, văn phong kỹ thuật và ghi nhật ký GitHub). |

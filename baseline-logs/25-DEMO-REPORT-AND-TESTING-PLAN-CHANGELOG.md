@@ -77,3 +77,25 @@ Bổ sung ma trận 19 UC lõi và biên bản E2E vào [kế hoạch kiểm th�
   - `SEC-04`: khóa `sv02` ngắt ngay SSE (`session-ended`) & thu hồi HTTP (`401`); trigger MySQL chặn `UPDATE`/`DELETE` trên `audit_logs` (`SQLSTATE 45000`).
   - `SEC-05`: đàm phán **`TLSv1.3`** (`TLS_AES_256_GCM_SHA384`), từ chối `TLSv1.2`, cookie gắn đủ `HttpOnly` + `Secure`, thiếu `X-CSRF-TOKEN` trả `403`.
 - Lưu biên bản bằng chứng tại [`nckh-demo/evidence/level4-e238158/RESULTS.md`](../nckh-demo/evidence/level4-e238158/RESULTS.md), cập nhật dẫn chiếu vào [`nckh-demo/TESTING-PLAN.md`](../nckh-demo/TESTING-PLAN.md), dọn sạch stack (`docker compose -p nckh-level4 down -v`) và xóa chứng chỉ tạm `tls/server.p12`.
+
+## 22/12/2026 22:08 (UTC+7) · Bổ sung kết quả kiểm thử thực đo và bằng chứng vào Báo cáo chính thức (`v1.1`) & README kiểm thử
+
+- **Bản chính thức Google Docs [`Báo cáo cài đặt thử nghiệm hệ thống `](https://docs.google.com/document/d/1TZM7L-LdjEonzBKXBgqOdwP929rjgChhEjdHdlKEw_I/edit) (`v1.0` → `v1.1`):**
+  - Cập nhật `Bảng 0.1` (bổ sung dòng `v1.1`), `Bảng 2.1` và `Bảng 2.3` đồng bộ kiểm kê thực tế (`34` ca `@Test` JUnit 5, `04` kịch bản tự động `check-demo.py`, `check-level3.py`, `check-level4.py`, `load-test.js`, Playwright Chrome và `03` bộ bằng chứng trong `nckh-demo/evidence/`).
+  - Cập nhật `Mục 4.1` và `Bảng 4.1`: điền đầy đủ kết quả `34/34` ca JUnit 5 trên `11` lớp (gồm `05` ca trên *FileValidationAndScannerTest*) và `39/39` tệp JS (`0` lỗi) tại commit `e238158`.
+  - Cập nhật `Mục 4.2` và `Bảng 4.2`: điền kết quả `20/20` nhóm E2E trên `e238158` (`53` giây, SSE `0,364` giây; đối chứng `0,306s` trên `044969c` và `0,331s` trên `0325ff8`), kết quả kiểm thử trình duyệt Chrome/Playwright trên `0325ff8` (`1440×900`, `390×844`, VI/EN, 05 tài khoản vai trò, SSE gửi/thu hồi `927 ms`), đồng thời **chèn trực tiếp 02 ảnh bằng chứng thật** (`desktop-admin.png` thành **Hình 4.1** và `mobile-student.png` thành **Hình 4.2**, căn giữa cùng chú thích in nghiêng trên cùng trang).
+  - Cập nhật `Mục 4.3` và `Bảng 4.3`: điền đầy đủ kết quả thực đo của `11` hạng mục phi chức năng trên `e238158` (`SEC-01`–`SEC-05`, `CONC-01`–`CONC-03`, `SSE & Outbox`, `REC-01` `12,25s`, `REC-02` RTO `7,33s`), bổ sung dòng `CONC-03` (trùng lịch hẹn).
+  - Cập nhật `Mục 4.4`, `Bảng 4.4` và `Mục 5`: điền kết quả đo tải chuẩn `k6` `100–150 CCU` mốc `06/12/2026` (`395,3 req/s`, `31.857` request, `p95 = 290,69 ms`, `p99 = 383,86 ms`, `0,00%` lỗi, `38.227/38.227` checks PASS), ghi trung thực trạng thái `Chưa thực thi` cho stress test `300–500 VUs` và tải tệp `10/45 MB`, đánh lại số `Hình 4.3` và bổ sung tổng kết kiểm thử vào Mục 5.
+- **README kiểm thử & README GitHub:**
+  - [`nckh-demo/TESTING-PLAN.md`](../nckh-demo/TESTING-PLAN.md): bổ sung cột kết quả thực đo Cấp độ 1, lệnh thực thi Cấp độ 3–4, bảng tổng hợp 05 cấp độ và các tiểu mục biên bản `4.1`–`4.5` kèm dẫn chiếu trực tiếp sang `evidence/level2-0325ff8/`, `evidence/level3-e238158/`, `evidence/level4-e238158/` và Log 17 Mục 4.6.
+  - [`nckh-demo/README.md`](../nckh-demo/README.md) & [`README.md`](../README.md): đồng bộ số lượng `34` ca `@Test`, `04` kịch bản tự động, cây thư mục `evidence/` và tóm tắt kết quả kiểm thử đã thực thi.
+- **Kiểm chứng:**
+  - Xuất kiểm chứng bản `.docx` và `.pdf` từ Google Docs xác nhận giữ nguyên `8` `Heading 1`, `15` `Heading 2`, `14` bảng (`#a4c2f4`, viền đen `#000000`), `4` hình ảnh (`i.0`, `d.0`, `Hình 4.1`, `Hình 4.2`), `0` dấu gạch ngang dài (`—`, `–`), `0` chuỗi chờ `[Chờ...]`, và hình `Hình 4.1`–`Hình 4.2` hiển thị gọn cùng chú thích trên từng trang.
+  - Không thay đổi mã nguồn Java, cấu hình Docker hay migration SQL của `nckh-demo`.
+
+### Phiên bản đã xác minh trên Drive (22/12/2026 22:08 UTC+7)
+
+| Tệp | Drive ID | SHA-256 |
+| --- | --- | --- |
+| `Báo cáo cài đặt thử nghiệm hệ thống ` (`.docx` xuất ngược kiểm chứng bản `v1.1`) | `1TZM7L-LdjEonzBKXBgqOdwP929rjgChhEjdHdlKEw_I` | `8aff7d77c8cbc02102e05a95cdaa1efae15fa27647a3d514d26785c55742837a` |
+| `Báo cáo cài đặt thử nghiệm hệ thống ` (`.pdf` xuất kiểm chứng trực quan bản `v1.1`) | `1TZM7L-LdjEonzBKXBgqOdwP929rjgChhEjdHdlKEw_I` | `d2c1901429cd21a1c7c2aef5a050bc90cf8069a37284fef9dabb97ed214172a1` |

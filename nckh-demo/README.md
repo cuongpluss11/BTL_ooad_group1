@@ -21,7 +21,7 @@
 
 ## 1. Cấu trúc cài đặt và tổ chức mã nguồn
 
-Toàn bộ mã nguồn ứng dụng gồm **163 tệp Java** (`src/main/java`), **39 mô-đun JavaScript ES6** (`src/main/resources/static/js`), **15 tệp migration Flyway** (`V1`-`V15`), **11 lớp kiểm thử JUnit 5 (`32` ca `@Test`)** và **02 kịch bản kiểm thử tích hợp/chịu tải** (`scripts/`).
+Toàn bộ mã nguồn ứng dụng gồm **163 tệp Java** (`src/main/java`), **39 mô-đun JavaScript ES6** (`src/main/resources/static/js`), **15 tệp migration Flyway** (`V1`-`V15`), **11 lớp kiểm thử JUnit 5 (`34` ca `@Test`)**, **04 kịch bản kiểm thử tích hợp/chịu tải** (`scripts/`) và **03 bộ biên bản bằng chứng** (`evidence/`).
 
 ```text
 nckh-demo/
@@ -30,10 +30,13 @@ nckh-demo/
 ├── docker-compose.yml              # Stack đầy đủ: backend, mysql:8.0, clamav, mailpit, external-mock
 ├── compose.tls.yml                 # Ghi đè bật HTTPS / TLS 1.3 (PKCS#12) và cookie Secure
 ├── compose.mock-clamav.yml         # Ghi đè chạy profile demo-mock-clamav cho máy ít RAM
-├── TESTING-PLAN.md                 # Kế hoạch kiểm thử chi tiết (05 cấp độ)
+├── TESTING-PLAN.md                 # Kế hoạch và kết quả kiểm thử chi tiết (05 cấp độ)
+├── evidence/                       # Biên bản và ảnh bằng chứng kiểm thử (level2-0325ff8, level3-e238158, level4-e238158)
 ├── mock-server/                    # Image WireMock 3.13.2 mô phỏng UniversityAPI (8091) và FacultyAPI (8092)
 ├── scripts/
-│   ├── check-demo.py               # Bộ kiểm thử E2E tự động (20 kịch bản DS-01..DS-10 + mở rộng + B3)
+│   ├── check-demo.py               # Bộ kiểm thử E2E tự động (20 nhóm DS-01..DS-10 + mở rộng + B3)
+│   ├── check-level3.py             # Bộ kiểm thử đồng thời, giao dịch và phục hồi/sao lưu (CONC-01..03, REC-01..02)
+│   ├── check-level4.py             # Bộ kiểm thử bảo mật, RBAC, ClamAV fail-closed và TLS 1.3 (SEC-01..05)
 │   └── load-test.js                # Kịch bản đo tải Grafana k6 (100-150 CCU SLA và stress test)
 └── src/
     ├── main/
@@ -71,7 +74,7 @@ nckh-demo/
     │               ├── views/              # 07 màn hình (Home, Guest, Notification, Result, Report, Workspace, Chat)
     │               ├── components/         # 04 thành phần giao diện dùng lại
     │               └── *.js                # 07 mô-đun lõi (app, api, ui, i18n, messages-en, research, oversight)
-    └── test/java/vn/edu/vnu/uet/nckh/      # 11 lớp kiểm thử JUnit 5 / Mockito (32 ca @Test)
+    └── test/java/vn/edu/vnu/uet/nckh/      # 11 lớp kiểm thử JUnit 5 / Mockito (34 ca @Test)
 ```
 
 ---
@@ -165,9 +168,16 @@ Bộ tài liệu Thiết kế chi tiết (Thiết kế ca sử dụng, Thiết k
 
 ---
 
-## 4. Kiểm thử hệ thống
+## 4. Kiểm thử hệ thống và bằng chứng đã thực thi
 
-Toàn bộ chiến lược, ma trận kịch bản kiểm thử chức năng (19/28 UC), kiểm thử phi chức năng (bảo mật, đồng thời, toàn vẹn, phục hồi), kiểm thử chịu tải Grafana `k6` (100-150 CCU và tải đỉnh 300-500 CCU) cùng lệnh thực thi chi tiết được trình bày đầy đủ tại **[`TESTING-PLAN.md`](TESTING-PLAN.md)**.
+Toàn bộ chiến lược, ma trận kịch bản kiểm thử chức năng (19/28 UC), kiểm thử phi chức năng (đồng thời, phục hồi, bảo mật, TLS 1.3), kiểm thử chịu tải Grafana `k6` cùng biên bản thực chạy được quản lý đầy đủ tại **[`TESTING-PLAN.md`](TESTING-PLAN.md)**.
+
+Tóm tắt các đợt kiểm thử đã thực hiện:
+- **Cấp độ 1 (Đơn vị & tĩnh, commit `e238158`):** `34/34` ca `@Test` JUnit 5 trên `11` lớp kiểm thử đạt `0` lỗi (`mvn -B test`) và `39/39` mô-đun ES6 đạt `0` lỗi (`node --check`).
+- **Cấp độ 2 (E2E & giao diện, commit `0325ff8` và `e238158`):** `20/20` nhóm kịch bản `scripts/check-demo.py` đạt mã thoát `0` trên stack QA sạch với ClamAV thật (SSE `0,364s` trên `e238158`, `0,331s` trên `0325ff8`); kiểm thử trình duyệt Chrome (Playwright) đạt trên 05 tài khoản vai trò ở desktop `1440×900` và mobile `390×844` ([`evidence/level2-0325ff8/RESULTS.md`](evidence/level2-0325ff8/RESULTS.md)).
+- **Cấp độ 3 (Đồng thời & phục hồi, commit `e238158`):** `5/5` ca PASS (`CONC-01`–`CONC-03`, `REC-01` `12,25s`, `REC-02` RTO `7,33s`) qua `scripts/check-level3.py` ([`evidence/level3-e238158/RESULTS.md`](evidence/level3-e238158/RESULTS.md)).
+- **Cấp độ 4 (Bảo mật & TLS 1.3, commit `e238158`):** `5/5` ca PASS (`SEC-01`–`SEC-05`, đàm phán `TLSv1.3`, ClamAV fail-closed `503`, trigger `audit_logs` `SQLSTATE 45000`) qua `scripts/check-level4.py` ([`evidence/level4-e238158/RESULTS.md`](evidence/level4-e238158/RESULTS.md)).
+- **Cấp độ 5 (Đo tải `k6`):** Kịch bản tải chuẩn `150 VUs` (`scripts/load-test.js`, mốc `06/12/2026`) đạt `395,3 req/s`, `p(95) = 290,69 ms`, `p(99) = 383,86 ms`, `0,00%` lỗi; kịch bản stress `300-500 VUs` và tải tệp lớn `<= 50 MB` chưa thực thi trên bản `e238158`.
 
 Lệnh chạy nhanh kiểm thử tĩnh và đơn vị tại thư mục `nckh-demo`:
 
