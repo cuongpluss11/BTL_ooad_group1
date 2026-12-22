@@ -112,6 +112,8 @@ find src/main/resources/static/js -name '*.js' -exec node --check {} +
 
 ### Cấp độ 2: Kiểm thử chức năng đầu-cuối (19 UC cốt lõi và trọn bộ 28 UC)
 
+Biên bản ngày 22/12/2026 cho commit `0325ff8` ghi nhận 20/20 nhóm E2E đạt, kết quả kiểm tra giao diện trên Chrome và ảnh hai phiên Admin/SV. [Xem kết quả thực chạy](evidence/level2-0325ff8/RESULTS.md).
+
 Chạy tự động qua `scripts/check-demo.py` trên stack `nckh-qa` kết hợp kiểm thử giao diện đa vai trò trên trình duyệt (Desktop `1440 px` và Mobile `390 px`, kiểm tra 2 cửa sổ độc lập song song cho SSE và chuyển đổi song ngữ VI/EN).
 
 | Mã kịch bản (`check-demo.py`) | Phạm vi UC ánh xạ | Kịch bản kiểm chứng chính |

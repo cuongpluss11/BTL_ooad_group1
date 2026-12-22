@@ -41,4 +41,6 @@ Ngày 22/12/2026 19:42 (UTC+7). Phạm vi gồm khởi tạo bản chính thức
 
 ## 22/12/2026 · Kiểm chứng bản bảo vệ
 
+Lần chạy tiếp theo trên `0325ff8` đạt 32/32 test Maven, 39/39 tệp JS và 20/20 nhóm E2E. Đã kiểm tra thêm giao diện Chrome ở hai kích thước, năm tài khoản, đổi ngôn ngữ và gửi/thu hồi thông báo giữa hai phiên. [Biên bản và ảnh](../nckh-demo/evidence/level2-0325ff8/RESULTS.md).
+
 Bổ sung ma trận 19 UC lõi và biên bản E2E vào [kế hoạch kiểm thử](../nckh-demo/TESTING-PLAN.md). Bản 044969c đạt 20/20 nhóm trên stack QA riêng với ClamAV thật, mã thoát 0. Độ trễ SSE đo tại DS-07 là 0,306 giây.
