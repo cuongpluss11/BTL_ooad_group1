@@ -329,3 +329,11 @@ Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi
 - **Tệp:** `docs/ucd-2.5/xml/2.5.xml` (chỉ đổi tọa độ của biểu đồ `Hinh_2_5_1b`), `docs/ucd-2.5/png-xml/Hinh_2_5_1b.png`; thay hình trên Google Docs. Bản `2.5.xml` trên Drive cần tải lại.
 - **Ảnh hưởng:** không đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`.
 - **Kiểm chứng:** xuất lại bằng Visual Paradigm CE 18.1 và xem ảnh, không có đường cắt nhau hay nhãn đè hộp.
+
+## 12.13. Thu gọn bố cục Hình 2.5.2b (22/12/2026 UTC+7)
+
+- **Lý do:** hình rộng khoảng 2.000 px nên chữ rất nhỏ khi đặt lên trang A4.
+- **Thay đổi:** xếp luồng chính theo chiều dọc, đặt hai giao diện hệ thống con ở hàng cuối; bề ngang còn khoảng 990 px. Lớp, thao tác và quan hệ giữ nguyên.
+- **Tệp:** `docs/ucd-2.5/xml/2.5.xml` (chỉ đổi tọa độ của biểu đồ `Hinh_2_5_2b`), `docs/ucd-2.5/png-xml/Hinh_2_5_2b.png`; thay hình trên Google Docs. Bản `2.5.xml` trên Drive cần tải lại.
+- **Ảnh hưởng:** không đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`.
+- **Kiểm chứng:** xuất lại bằng Visual Paradigm CE 18.1 và xem ảnh, không có đường cắt nhau hay nhãn đè hộp.
