@@ -132,6 +132,35 @@ Ngày 12/12/2026 (UTC+7). Phạm vi gồm 8 biểu đồ lớp và 8 biểu đ�
 | --- | --- | --- |
 | `Thiết kế lớp ` (Bản chính thức v1.1 — Google Docs, cập nhật 22/12/2026 00:57 UTC+7) | `12sXVWUuLEkAnjZTqqe4IuHxoJyHTul0RLDwQ_SVU4oo` | `ba216e600979337a6ca246164128e8e1c464ba4989880fdbe19b6f371eac2562` |
 
+## Đồng bộ toàn diện trước khi xuất ảnh: `cd.xml`, `sm.xml` và Bản chính thức v1.2 (22/12/2026 13:37 UTC+7)
+
+- **Phạm vi xử lý:** Rà soát toàn diện trước khi xuất 16 ảnh thủ công từ Visual Paradigm theo IBM RUP Lecture 13, tài liệu khóa trước, bộ UCD/SSD v2.5/DB v1.2 và mã nguồn `nckh-demo` (`ebb11a1`); cập nhật đồng bộ tại chỗ trên Google Drive cho [`cd.xml`](https://drive.google.com/file/d/1e4RLVDoHggoP0WWnrcNZS-zm7GtPN7us/view), [`sm.xml`](https://drive.google.com/file/d/1dgvRdwpAlK8lnCqs0SuTHzaE4atlhUAo/view) và bản chính thức Google Docs [`Thiết kế lớp `](https://docs.google.com/document/d/12sXVWUuLEkAnjZTqqe4IuHxoJyHTul0RLDwQ_SVU4oo/edit) (nâng lên `v1.2`).
+- **Thay đổi trên `cd.xml` (`1.457` ID định nghĩa, `8` sơ đồ lớp, `0` chồng hộp, `0` hộp thiếu chiều cao, `0` lỗi tham chiếu):**
+  - `cd_01_domain_user`: sửa chữ ký `StudentProfile.updateAcademicFields(className: String, academicYear: String, gpa: BigDecimal, cpa: BigDecimal, now: LocalDateTime): void` khớp `StudentProfile.java`; nới rộng hộp lên `390 px` và căn lại cạnh.
+  - `cd_05_domain_admin_infra`: khắc phục lỗi P0 chồng hộp bằng cách dời hàng `05` Enum (`AttachmentTypeEnum`, `ScanStatusEnum`, `StorageStatusEnum`, `ActorTypeEnum`, `ErrorReportStatusEnum`) từ `y=920` xuống `y=1060` và nối lại `05` cạnh `Dependency`.
+  - `cd_06_application_layer`: khắc phục lỗi P0 `height=56` cắt cụt thao tác trên toàn bộ cột Service Manager và Security; đồng thời bổ sung `03` cặp lớp nghiệp vụ chuẩn từ phạm vi 28 UC và mã nguồn `nckh-demo` (`NotificationApiController` ↔ `NotificationManager`, `SystemConfigApiController` ↔ `SystemConfigManager`, `SystemErrorReportApiController` ↔ `SystemErrorReportManager`), nâng tổng quy mô lên **`32` lớp (`14` Controller, `14` Service Manager, `4` Security) và `19` quan hệ**, nới hộp `380–420 px` và giãn khoảng cách sạch không chồng lấn.
+  - `cd_07_persistence_layer`: nới rộng `06` hộp `*DB` lên `390 px` để chữ ký truy vấn dài hiển thị rõ ràng khi xuất ảnh.
+  - `cd_08_analysis_to_design_refactor`: xóa ký hiệu nháp nội bộ (`Report 2 -`, `As3 -`, `, R-04`) khỏi tên `02` gói, chuẩn hóa thành `Analysis Model (Generalization {overlapping})` và `Design Model (RBAC Composition)`.
+- **Thay đổi trên `sm.xml` (`324` ID định nghĩa, `8` máy trạng thái, `77` chuyển tiếp, `9/9` `InitialPseudoState` có đúng `1` cạnh ra):**
+  - `sm_02_registration_shift`: sửa cú pháp đa sự kiện `OPEN -> CLOSED` từ `onShiftCloseTime() / closeShift()` sang `onShiftCloseTime(), closeShift()` đúng chuẩn UML 2.5.
+  - `sm_08_async_job_outbox`: đổi guard nội bộ `[Startup Recovery B3]` thành `[onStartupRecovery]`.
+- **Thay đổi trên Bản chính thức Google Docs `Thiết kế lớp ` (`v1.2`, `27` trang Letter):**
+  - Xóa `02` đoạn `Heading1` trống sau `Lịch sử sửa đổi`; sửa lỗi gõ `Nguyễn Tuấn  Lâm`, cắt `10` hàng trống thừa và bổ sung dòng lịch sử `1.1`, `1.2` (`22/12/2026`).
+  - Khôi phục khung chờ `Hình 3.1` (`[Vị trí chèn Hình 3.1 (xuất từ Visual Paradigm: tệp cd.xml, sơ đồ cd_01_domain_user)]`) và thống nhất ký tự đầu dòng `• ` cho Mục `3.1`.
+  - Đồng bộ 1-1 `04` chữ ký và tên thuộc tính với `cd.xml` và mã nguồn: `StudentProfile.updateAcademicFields(..., now)` + `updatedAt` (bỏ `lastAcademicSyncAt`), `ProgressReport.submissionStatus`, `EvaluationRecord.updateScore(newScore, comment, now)` + `EvaluationDB.saveScoreWithVersionCheck(record, expectedVersion)`, tách riêng `GradeAppeal.resolve(newScore, comment, now)` và `GradeAppeal.reject(comment, now)`.
+  - Đồng bộ `Bảng 2.1`, Mục `3`, Mục `3.6`, Mục `5.1`, Mục `6.2` sang `14` Controller / `14` Service Manager (`32` lớp, `19` quan hệ trên `Hình 3.6`), bổ sung giải trình ngắn phạm vi `19` lớp biên `*Form` và bổ sung `AttachmentDB.markUnavailable()` trong quy chuẩn giao dịch độc lập `REQUIRES_NEW` khớp SSD v2.5.
+  - Bổ sung **`Phụ lục`** đồng nhất cấu trúc với tài liệu Thiết kế hệ thống con gồm **`Phụ lục A. Danh mục hình ảnh`** (`Bảng A.1`, `16` hình kèm tên tệp & sơ đồ XML) và **`Phụ lục B. Bảng thuật ngữ và từ viết tắt`** (`Bảng B.1`, `18` mục).
+- **Ảnh hưởng và kiểm chứng:** Không sửa đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`. Kiểm chứng tự động đạt `0` lỗi trên cả hai XML (`0` ID trùng, `0` broken ref, `0` chồng hộp, `0` hộp thiếu chiều cao, `0` thẻ rác) và khớp `2/2` SHA-256 khi tải ngược từ Google Drive; xuất ngược Google Docs sang DOCX/PDF xác nhận `27` trang Letter, bảo toàn `2/2` ảnh trang bìa, `9` `H1`, `26` `H2`, `0` Heading trống, `16/16` khung chờ hình, `0` lỗi thiếu in nghiêng lớp/phương thức và `4/4` bảng nội dung nền tiêu đề `#a4c2f4`.
+
+### Phiên bản đã xác minh trên Drive (22/12/2026 13:37 UTC+7)
+
+| Tệp | Drive ID | SHA-256 |
+| --- | --- | --- |
+| `cd.xml` (đồng bộ trước xuất ảnh) | `1e4RLVDoHggoP0WWnrcNZS-zm7GtPN7us` | `e619044d8bad30c7fdba01c7213365a749c608ff76498e3d0a3975de5e2ee6d7` |
+| `sm.xml` (đồng bộ trước xuất ảnh) | `1dgvRdwpAlK8lnCqs0SuTHzaE4atlhUAo` | `8448aa3394eeccdfaaa3b669923a8f42a0bc265507e8d2156d6831696e2674bb` |
+| `Thiết kế lớp ` (Bản chính thức v1.2 — Google Docs, `.docx` nguồn nạp lên Drive) | `12sXVWUuLEkAnjZTqqe4IuHxoJyHTul0RLDwQ_SVU4oo` | `d6639fcfff4a2589cd718c16d48055bc8abe6072b204d8caa5ac83c47231b92d` |
+
+
 
 
 
