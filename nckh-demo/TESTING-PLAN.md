@@ -145,6 +145,8 @@ python3 scripts/check-demo.py --project nckh-qa
 
 ### Cấp độ 3: Kiểm thử đồng thời, giao dịch và sao lưu/phục hồi
 
+Biên bản ngày 22/12/2026 cho commit `e238158` ghi nhận **`5/5` ca đạt** (`CONC-01`–`CONC-03`, `REC-01`–`REC-02`) qua kịch bản tự động [`scripts/check-level3.py`](scripts/check-level3.py) trên stack QA sạch `nckh-level3`. [Xem kết quả thực chạy](evidence/level3-e238158/RESULTS.md).
+
 | Mã ca | Hạng mục kiểm thử | Cách thực hiện | Kỳ vọng đạt |
 | :--- | :--- | :--- | :--- |
 | `CONC-01` | Duyệt suất cuối 20 luồng đồng thời | Gửi 20 yêu cầu `POST /api/v1/registrations/{id}/approve` song song cho suất cuối cùng (có sẵn trong `DS-04`). | Đúng `1` sinh viên được duyệt, `current_approved_students == max_quota`, không có sinh viên thuộc 2 đề tài hoạt động trong cùng đợt, `0` lỗi deadlock thoát ra cho người dùng. |
@@ -156,6 +158,8 @@ python3 scripts/check-demo.py --project nckh-qa
 ---
 
 ### Cấp độ 4: Kiểm thử bảo mật, phân quyền và TLS 1.3
+
+Biên bản ngày 22/12/2026 cho commit `e238158` ghi nhận **`5/5` ca đạt** (`SEC-01`–`SEC-05`) qua kịch bản tự động [`scripts/check-level4.py`](scripts/check-level4.py) trên stack QA sạch bật `compose.tls.yml` (`TLSv1.3`). [Xem kết quả thực chạy](evidence/level4-e238158/RESULTS.md).
 
 | Mã ca | Hạng mục bảo mật | Cách thực hiện | Kỳ vọng đạt |
 | :--- | :--- | :--- | :--- |

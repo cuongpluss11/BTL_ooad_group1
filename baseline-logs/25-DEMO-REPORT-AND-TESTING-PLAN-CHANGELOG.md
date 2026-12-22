@@ -57,3 +57,23 @@ Bổ sung ma trận 19 UC lõi và biên bản E2E vào [kế hoạch kiểm th�
   - `UC 2.15` (`DS-08`): bổ sung kịch bản hủy ca `DS08-cancel` (chặn lý do trống `400`, chuyển `CANCELLED`, hủy `scheduled_jobs` `PENDING`, ghi audit `SHIFT_CANCELLED`).
   - Kết quả chạy thực tế `python -X utf8 scripts/check-demo.py --project nckh-qa-verify`: **mã thoát `0`, đạt `20/20` nhóm trong `53` giây, độ trễ SSE tại `DS-07` là `0,364` giây** (`< 1,0` giây); đã dọn sạch stack bằng `docker compose -p nckh-qa-verify down -v`.
 - **Đồng bộ tài liệu:** Cập nhật liên kết truy vết `UC 3.7 (2.5)` cùng các dòng `UC 3.21`, `3.22`, `3.28` và tổng `34/34` `@Test` trong [`nckh-demo/TESTING-PLAN.md`](../nckh-demo/TESTING-PLAN.md); đồng bộ mã trạng thái `201`/`204` và phản hồi `ProgressReportDTO`/`AppointmentDTO` trong [`docs/anh-xa-api-thiet-ke-va-demo.md`](../docs/anh-xa-api-thiet-ke-va-demo.md).
+
+## 22/12/2026 21:38 (UTC+7) · Kiểm chứng Cấp độ 3 (Đồng thời, Giao dịch & Phục hồi/Sao lưu)
+
+- Khởi tạo kịch bản tự động [`nckh-demo/scripts/check-level3.py`](../nckh-demo/scripts/check-level3.py) và chạy thực tế trên stack QA sạch `nckh-level3` (commit `e238158`, `MySQL 8.0`, `ClamAV` thật, `Mailpit`, `WireMock`): đạt **`5/5` PASS** (mã thoát `0`):
+  - `CONC-01`: 20 luồng duyệt song song → `1×200`, `19×409`, `0×500`, `FULL_QUOTA`, `active_members = 1`.
+  - `CONC-02`: 02 luồng ghi song song cùng `@Version = 0` → `1×200`, `1×409`, `version = 1`.
+  - `CONC-03`: 02 luồng xác nhận song song lịch hẹn chồng lấn → `1×200`, `1×409`, `confirmed = 1`, `APPOINTMENT_REMINDER = 1`.
+  - `REC-01`: restart `backend` thu hồi tác vụ treo `IN_PROGRESS` trong **`12,25` giây** trên đủ 03 bảng (`scheduled_jobs = COMPLETED`, `outbox_events = DELIVERED`, `faculty_sync_tasks = COMPLETED`).
+  - `REC-02`: `mysqldump --single-transaction` (`92,1 KB` trong `0,59s`), khôi phục toàn bộ CSDL **RTO = `7,33` giây** (`<= 7.200s`), xóa tệp vật lý trong `/var/nckh/files` → API trả `404`, `storage_status = UNAVAILABLE` và ghi audit `FILE_MISSING_AFTER_RESTORE`.
+- Lưu biên bản bằng chứng tại [`nckh-demo/evidence/level3-e238158/RESULTS.md`](../nckh-demo/evidence/level3-e238158/RESULTS.md), cập nhật dẫn chiếu vào [`nckh-demo/TESTING-PLAN.md`](../nckh-demo/TESTING-PLAN.md) và dọn sạch stack (`docker compose -p nckh-level3 down -v`).
+
+## 22/12/2026 21:45 (UTC+7) · Kiểm chứng Cấp độ 4 (Bảo mật, Phân quyền RBAC, ClamAV fail-closed & TLS 1.3)
+
+- Khởi tạo kịch bản tự động [`nckh-demo/scripts/check-level4.py`](../nckh-demo/scripts/check-level4.py) và chạy thực tế trên stack QA sạch `nckh-level4` bật `compose.tls.yml` (commit `e238158`, `MySQL 8.0`, `ClamAV` thật, `Mailpit`, `WireMock`): đạt **`5/5` PASS** (mã thoát `0`):
+  - `SEC-01`: `401` đồng nhất, 5 lần sai khóa `29–30` phút, cảnh báo Admin trong **`2,59` giây** (`<= 60s`).
+  - `SEC-02`: 13 phép thử vượt quyền trên 6 nhóm vai trò đều trả `401`/`403`/`404`, `0` rò rỉ điểm chưa công bố hay `password_hash`, ghi `9` dòng `ACCESS_DENIED` và `2` dòng `UNAUTHENTICATED_ACCESS`.
+  - `SEC-03`: chặn `.exe`, `.pdf` giả mạo magic bytes và `EICAR` (`422` + `FILE_MALWARE_BLOCKED`); dừng `clamav` → từ chối **fail-closed `503`**, `0` tệp `.upload` rác.
+  - `SEC-04`: khóa `sv02` ngắt ngay SSE (`session-ended`) & thu hồi HTTP (`401`); trigger MySQL chặn `UPDATE`/`DELETE` trên `audit_logs` (`SQLSTATE 45000`).
+  - `SEC-05`: đàm phán **`TLSv1.3`** (`TLS_AES_256_GCM_SHA384`), từ chối `TLSv1.2`, cookie gắn đủ `HttpOnly` + `Secure`, thiếu `X-CSRF-TOKEN` trả `403`.
+- Lưu biên bản bằng chứng tại [`nckh-demo/evidence/level4-e238158/RESULTS.md`](../nckh-demo/evidence/level4-e238158/RESULTS.md), cập nhật dẫn chiếu vào [`nckh-demo/TESTING-PLAN.md`](../nckh-demo/TESTING-PLAN.md), dọn sạch stack (`docker compose -p nckh-level4 down -v`) và xóa chứng chỉ tạm `tls/server.p12`.
