@@ -9,24 +9,25 @@ Nguồn đối chiếu chi tiết từng ca kiểm thử:
 
 ---
 
-## 1. Kiến trúc phân tách để 05 người làm đồng thời không xung đột
+## 1. Nguyên tắc làm song song và gộp thẳng vào `main` không xung đột
 
-Quy trình chia làm **02 pha tách bạch**:
+Quy trình tuân thủ nguyên tắc: **ai làm xong trước có thể tạo PR và gộp thẳng vào `main` ngay lập tức, không cần chờ các thành viên khác; phần tổng hợp số liệu và đồng bộ tài liệu chung thực hiện sau.**
 
-1. **Pha 1 — Thực thi song song (05 nhánh độc lập, 0 tệp dùng chung):**
+1. **Pha 1 — Ai xong gộp luôn vào `main` (05 nhánh độc lập, 0 tệp dùng chung):**
    - Mỗi thành viên tạo **01 nhánh Git riêng** từ `main` (`test/cuong`, `test/luc`, `test/dung`, `test/lam`, `test/duyanh`).
    - Mỗi thành viên dựng **01 stack Docker QA + 01 Cloudflare Quick Tunnel độc lập ngay trên máy của mình** theo bộ cổng riêng để chạy UI, NFR và Kaggle `k6` cùng lúc mà không phải chờ người khác.
    - Mỗi thành viên **chỉ tạo/sửa tệp trong phạm vi sở hữu độc quyền của mình**:
      - Thư mục bằng chứng riêng: `nckh-demo/evidence/member-<ten>/` (`UI-RESULTS.md`, `NFR-RESULTS.md`, `COPY-REVIEW.md`, `k6/`, `screenshots/`).
      - Script tự động mới riêng (nếu viết thêm): `nckh-demo/scripts/check-nfr-<ten>.py`.
      - Lớp JUnit 5 mới riêng (nếu viết thêm): đặt tên riêng theo mảng phụ trách, không sửa chung lớp test có sẵn.
-   - **Danh sách tệp KHÓA trong Pha 1 (tuyệt đối không sửa trên 05 nhánh song song để tránh merge conflict):**
-     - `nckh-demo/src/main/resources/static/js/messages-en.js` và các tệp `static/js/**` đang chạy (đề xuất sửa câu chữ ghi vào `COPY-REVIEW.md` của từng người).
+   - **Danh sách tệp KHÔNG sửa trên 05 nhánh cá nhân (để bất kỳ ai merge vào `main` theo thứ tự nào cũng đạt 0% xung đột Git):**
+     - `nckh-demo/src/main/resources/static/js/messages-en.js` và các tệp `static/js/**` đang chạy (đề xuất sửa câu chữ ghi vào `COPY-REVIEW.md` trong thư mục riêng của từng người).
      - `nckh-demo/scripts/check-demo.py`, `check-level3.py`, `check-level4.py`.
      - `nckh-demo/TESTING-PLAN.md`.
      - `baseline-logs/25-DEMO-REPORT-AND-TESTING-PLAN-CHANGELOG.md`.
-2. **Pha 2 — Hợp nhất 01 lần duy nhất (sau khi cả 05 PR Pha 1 đã gộp sạch vào `main`):**
-   - **Nguyễn Mạnh Cường** (tích hợp mã & tài liệu) tạo đúng **01 PR hợp nhất** để áp toàn bộ câu chữ VI/EN từ 05 tệp `COPY-REVIEW.md` vào `static/js/**` + `messages-en.js` (chạy `node --check` + `mvn -B test`), đồng bộ `TESTING-PLAN.md`, `baseline-logs/25-...md` và cập nhật Mục 4 Google Docs *Báo cáo cài đặt thử nghiệm hệ thống*.
+   - Làm xong kiểm thử phần mình → chạy `git diff --check` (và `mvn -B test` nếu có thêm lớp JUnit mới) → mở PR và **gộp thẳng vào `main` ngay**, không phải đợi 04 người còn lại.
+2. **Pha 2 — Tổng hợp sau (chạy sau khi các PR đã vào `main`):**
+   - **Nguyễn Mạnh Cường** gom kết quả từ các thư mục `nckh-demo/evidence/member-*/` đã có trên `main` để áp toàn bộ câu chữ VI/EN từ các tệp `COPY-REVIEW.md` vào `static/js/**` + `messages-en.js` (chạy `node --check` + `mvn -B test`), cập nhật 01 lần vào `TESTING-PLAN.md`, `baseline-logs/25-...md` và Mục 4 Google Docs *Báo cáo cài đặt thử nghiệm hệ thống*.
    - **Tạ Duy Anh** chạy Cell 4 trên toàn bộ `*_summary.json` / `*_raw.csv` đã gộp trong `nckh-demo/evidence/member-*/k6/` để xuất `nckh_sla_report.csv` và biểu đồ `nckh_k6_latency_charts.png` vào `nckh-demo/evidence/kaggle-k6-summary/`.
 
 ---
@@ -145,7 +146,7 @@ nckh-demo/evidence/member-<ten>/
 └── k6/                   # <profile>_summary.json, <profile>_raw.csv, docker-stats.txt
 ```
 
-- **Pha 1 (05 PR song song):** Mỗi thành viên đẩy nhánh `test/<ten>` và mở PR vào `main` (chỉ chứa thư mục `evidence/member-<ten>/` và script/JUnit mới mang tên riêng nếu có). Do không có tệp nào trùng nhau, cả 05 PR gộp vào `main` **không xung đột**.
-- **Pha 2 (hợp nhất cuối):**
+- **Pha 1 (ai xong trước gộp luôn vào `main`):** Ngay khi xong phần việc của mình, mỗi thành viên đẩy nhánh `test/<ten>`, mở PR và gộp thẳng vào `main` (chỉ chứa thư mục `evidence/member-<ten>/` và script/JUnit mới mang tên riêng nếu có). Không cần chờ 04 người còn lại và không xảy ra xung đột Git bất kể thứ tự gộp.
+- **Pha 2 (tổng hợp sau khi các PR đã vào `main`):**
   1. **Nguyễn Mạnh Cường** áp trọn bộ chỉnh sửa câu chữ từ 05 tệp `COPY-REVIEW.md` vào `static/js/**` và `messages-en.js`, chạy `node --check` (`39/39`) + `mvn -B test`, sau đó cập nhật 01 lần duy nhất vào `nckh-demo/TESTING-PLAN.md`, `baseline-logs/25-DEMO-REPORT-AND-TESTING-PLAN-CHANGELOG.md` và Mục 4 Google Docs *Báo cáo cài đặt thử nghiệm hệ thống*.
   2. **Tạ Duy Anh** chạy Cell 4 trên toàn bộ kết quả `evidence/member-*/k6/` để xuất bảng `nckh_sla_report.csv` và biểu đồ `nckh_k6_latency_charts.png` vào `nckh-demo/evidence/kaggle-k6-summary/` gửi Cường chèn làm **Hình 4.3** trong báo cáo chính thức.
