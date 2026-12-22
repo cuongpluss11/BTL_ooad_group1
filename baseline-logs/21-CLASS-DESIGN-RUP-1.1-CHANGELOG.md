@@ -199,6 +199,21 @@ Ngày 12/12/2026 (UTC+7). Phạm vi gồm 8 biểu đồ lớp và 8 biểu đ�
 | `sm.xml` (sửa `metaModelElement` `sm_02` & bố cục `sm_02`/`03`/`05`/`06`) | `1dgvRdwpAlK8lnCqs0SuTHzaE4atlhUAo` | `f113ffd1de2aa1e4799569866853c23f53af96c411f51330e879bfbc2ed20c60` |
 | `Thiết kế lớp ` (Google Docs — bản `.docx` xuất kiểm chứng sau sửa tại chỗ) | `12sXVWUuLEkAnjZTqqe4IuHxoJyHTul0RLDwQ_SVU4oo` | `f19f1bd71c680827d69f5cf499c8c84762a3b1f09062c028e6ef84193a47c756` |
 
+## Áp dụng 06 nhóm chỉnh sửa biên tập cuối và bổ sung `Bảng 5.1` Visibility trên Google Docs (23/12/2026 02:07 UTC+7)
+
+- **Phạm vi xử lý:** Chỉnh sửa trực tiếp theo chế độ an toàn tại chỗ trên bản chính thức Google Docs [`Thiết kế lớp `](https://docs.google.com/document/d/12sXVWUuLEkAnjZTqqe4IuHxoJyHTul0RLDwQ_SVU4oo/edit?tab=t.0) (tab `t.0` / `ver1.5`), giữ nguyên `18/18` ảnh nhúng (`2` ảnh bìa + `16` sơ đồ) và không thay đổi tệp XML hay mã nguồn `nckh-demo`.
+- **Chi tiết thay đổi đã áp dụng (`36` thao tác cấu trúc/văn bản + `20` ô `Bảng 5.1` + `64` thao tác định dạng):**
+  1. **Bảng `Lịch sử sửa đổi` (dòng phiên bản `1.2`):** Sửa lỗi gõ thừa `Hoàn thiện 16 biểu đồ i, đồng bộ...` → `Hoàn thiện 16 biểu đồ, đồng bộ chữ ký và bổ sung Phụ lục A, B`.
+  2. **Mục `1.4. Tài liệu tham khảo`:** Bổ sung trích dẫn chuẩn phương pháp luận `[3] IBM Rational Software (2003), Lecture 13: Class Design & Payroll System Class Design Solution, Rational Unified Process (RUP).` và đánh số nối tiếp `[4]`–`[7]` cho các tài liệu nội bộ Nhóm 1.
+  3. **Mục `3.1` & `3.6` & `Phụ lục A (Bảng A.1)`:**
+     - Mục `3.1`: thống nhất quy chuẩn hai chữ số `05 lớp thực thể`, `09 thao tác`, `05 mã vai trò` khớp `02`, `06`, `03`, `01` trong cùng đoạn và toàn bài.
+     - Mục `3.6`: xóa dấu cách thừa đầu đoạn `[87]` (`Nhóm biên Web API...`) và `[89]` (`Nhóm Middleware::Security Framework gồm 04 lớp`) để giữ nguyên định dạng in đậm đồng nhất cho cả 03 nhóm.
+     - `Bảng A.1` (dòng `STT 2`): bỏ in nghiêng chữ `ResearchTopic` trong tên gói `Business Services::Domain::ResearchTopic` khớp `User`, `Evaluation`, `Interaction`.
+  4. **Mục `5.1. Phụ thuộc và tầm nhìn`:** Bổ sung tiêu đề `Bảng 5.1. Phân loại tầm nhìn (Visibility) giữa các lớp thiết kế` (`CENTER`, in đậm, `keepWithNext`) và bảng `5×4` (`#a4c2f4` tiêu đề in đậm căn giữa, viền đen `0.5 pt`, nền thân trắng Arial căn trái) tóm tắt 04 loại tầm nhìn `Field`, `Parameter`, `Local`, `Global`.
+  5. **Mục `5.3. Tổng quát hóa và tái cấu trúc kế thừa`:** Bổ sung 01 câu khẳng định toàn bộ biểu đồ VOPC trong *Tài liệu Thiết kế ca sử dụng* và lược đồ 27 bảng trong *Tài liệu Thiết kế cơ sở dữ liệu* đều dùng thống nhất mô hình RBAC sau tái cấu trúc, không còn tồn dư kế thừa chồng lấp.
+  6. **Mục `6.1` & `6.2`:** Đánh số rõ `1.`–`7.` cho 07 xung đột ở Mục `6.1` và `1.`–`8.` cho 08 quy chuẩn ở Mục `6.2`, in đậm tiêu đề trước dấu `:` (giữ nguyên in nghiêng tên lớp/phương thức bên trong), xóa dấu cách thừa đầu dòng, và bổ sung quy chuẩn thứ **`8. Đóng gói tệp nhị phân ngoài cơ sở dữ liệu và ủy quyền theo đối tượng`** (*AttachmentMetadata*, *IFileSecurityAndStorageSystem*) để khớp 100% câu mở đầu `"Tám quy chuẩn thiết kế mức lớp dưới đây..."`.
+- **Ảnh hưởng và kiểm chứng:** Không sửa đổi mã nguồn, cấu hình hay migration của `nckh-demo`. Kiểm chứng lại AST Google Docs sau khi sửa: bảo toàn `18/18` ảnh, tổng `6` bảng dữ liệu/bìa, `8/8` hạng mục kiểm tra đạt 100% (`0` lỗi chữ `biểu đồ i`, `7` tài liệu tham khảo, `05`/`09`/`05` đồng bộ ở `3.1`, `0` dấu cách thừa đầu dòng `3.6`, `Bảng 5.1` đủ `5×4`, đủ `7` mục đánh số in đậm ở `6.1` và `8` mục ở `6.2`, `0` chữ in nghiêng lỗi ở `Bảng A.1` dòng 2).
+
 
 
 
