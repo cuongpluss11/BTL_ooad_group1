@@ -369,6 +369,6 @@ Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi
   - Khung `alt` lồng nhau ở 2.16.5a.2 và 2.18.5a.1–5a.3 được thụt vào so với khung ngoài.
   - Nhãn thông điệp được đặt vào giữa hai đường sống ở hai đầu mũi tên.
   - Hình 2.9.5b: giãn lớp `ResearchTopic` sang phải, đặt lại bản số để không đè viền.
-- **Tệp:** `docs/ucd-{2.5,2.9,2.16,2.18}/xml/*.xml` và 27 ảnh trong `png-xml/`.
+- **Tệp:** `docs/ucd-{2.5,2.9,2.16,2.18}/xml/*.xml` và 25 ảnh trong `png-xml/` (2.9.4a, 2.18.5a đổi XML nhưng ảnh xuất ra y nguyên).
 - **Ảnh hưởng vận hành:** không (chỉ sơ đồ).
 - **Kiểm chứng:** so tên connector trước/sau theo từng UC, khớp 161/167/176/158; đã mở xem các ảnh xuất lại.
