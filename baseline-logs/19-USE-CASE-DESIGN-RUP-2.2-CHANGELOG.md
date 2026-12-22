@@ -353,3 +353,11 @@ Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi
 - **Tệp:** `docs/ucd-2.5/xml/2.5.xml` (chỉ đổi tọa độ của `Hinh_2_5_3b`), `docs/ucd-2.5/png-xml/Hinh_2_5_3b.png`; thay hình trên Google Docs. Bản `2.5.xml` trên Drive cần tải lại.
 - **Ảnh hưởng:** không đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`.
 - **Kiểm chứng:** xuất bằng Visual Paradigm CE 18.1 và xem ảnh; không còn đoạn đường chồng nhau.
+
+## 12.16. Tách đường quan hệ ở Hình 2.5.5b, 2.16.2b, 2.16.5b (22/12/2026 UTC+7)
+
+- **Lý do:** một số quan hệ đi chung một đoạn nên nhìn như một đường tách thành nhiều mũi tên; vài nhãn che đường quan hệ.
+- **Thay đổi:** đổi tọa độ đường quan hệ để không còn đoạn chồng nhau; đưa nhãn `exception handled by` (2.5.5b, 2.16.5b) và `reportFile` (2.5.5b) lên trên đường. Lớp, thao tác và quan hệ giữ nguyên.
+- **Tệp:** `docs/ucd-2.5/xml/2.5.xml`, `docs/ucd-2.16/xml/2.16.xml` và ba ảnh trong `png-xml/`; thay hình trên Google Docs. Hai XML trên Drive cần tải lại.
+- **Ảnh hưởng:** không đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`.
+- **Kiểm chứng:** dò tọa độ trong XML của UC 2.5, 2.9, 2.16, 2.18 không còn đoạn đường chồng nhau; xuất bằng Visual Paradigm CE 18.1 và xem cả ba ảnh.

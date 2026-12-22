@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version='1.0' encoding='UTF-8'?>
 <Project author="Admin" commentTableSortAscending="false" commentTableSortColumn="Date Time" documentationType="html" exportedFromDifferentName="false" exporterVersion="16.1" name="UC2.16-Dat-lich-hen" textualAnalysisHighlightCaseSensitive="false" umlVersion="2.x" description="2.16 Đặt lịch hẹn. Thiết kế ca sử dụng theo RUP.">
 	<ProjectInfo>
 		<LogicalView />
@@ -67380,7 +67380,7 @@
 					<Points>
 						<Point x="1640" y="415" /><Point x="1640" y="325" /></Points>
 				</Connector>
-				<Connector connectorStyle="1" from="pTlQ.kWAUCwmsQ5y" height="306" id="1TlQ.kWAUCwmsQ6A" model="GTlQ.kWAUCwmsQ5n" shapeType="Dependency" to="pTlQ.kWAUCwmsQ50" width="1466" x="188" y="311" zorder="12">
+				<Connector connectorStyle="1" from="pTlQ.kWAUCwmsQ5y" height="306" id="1TlQ.kWAUCwmsQ6A" model="GTlQ.kWAUCwmsQ5n" shapeType="Dependency" to="pTlQ.kWAUCwmsQ50" width="1326" x="188" y="311" zorder="12">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="12" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -67389,7 +67389,7 @@
 						<ModelRefProperty displayName="Style" name="style" />
 						<IntegerProperty displayName="X" name="x" value="188" />
 						<IntegerProperty displayName="Y" name="y" value="311" />
-						<IntegerProperty displayName="Width" name="width" value="1466" />
+						<IntegerProperty displayName="Width" name="width" value="1326" />
 						<IntegerProperty displayName="Height" name="height" value="306" />
 						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
 						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
@@ -67431,9 +67431,9 @@
 					</Line>
 					<Caption height="0" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="0" x="0" y="0" />
 					<Points>
-						<Point x="1640" y="325" /><Point x="1640" y="355" /><Point x="202" y="355" /><Point x="202" y="603" /></Points>
+						<Point x="1500" y="325" /><Point x="1500" y="355" /><Point x="202" y="355" /><Point x="202" y="603" /></Points>
 				</Connector>
-				<Connector connectorStyle="1" from="RTlQ.kWAUCwmsQ5s" height="118" id="RCONF22000000002" model="DEPMF22000000001" shapeType="Dependency" to="JTlQ.kWAUCwmsQ5w" width="796" x="972" y="311" zorder="8" name="handles 401/403">
+				<Connector connectorStyle="1" from="RTlQ.kWAUCwmsQ5s" height="118" id="RCONF22000000002" model="DEPMF22000000001" shapeType="Dependency" to="JTlQ.kWAUCwmsQ5w" width="797" x="972" y="311" zorder="8" name="handles 401/403">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="8" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -67442,7 +67442,7 @@
 						<ModelRefProperty displayName="Style" name="style" />
 						<IntegerProperty displayName="X" name="x" value="972" />
 						<IntegerProperty displayName="Y" name="y" value="311" />
-						<IntegerProperty displayName="Width" name="width" value="796" />
+						<IntegerProperty displayName="Width" name="width" value="797" />
 						<IntegerProperty displayName="Height" name="height" value="118" />
 						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
 						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
@@ -67484,7 +67484,7 @@
 					</Line>
 					<Caption height="0" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="137" x="1302" y="352" />
 					<Points>
-						<Point x="986" y="325" /><Point x="986" y="370" /><Point x="1755" y="370" /><Point x="1755" y="415" /></Points>
+						<Point x="986" y="325" /><Point x="986" y="385" /><Point x="1755" y="385" /><Point x="1755" y="415" /></Points>
 				</Connector>
 			</Connectors>
 			<Shapes>
@@ -84896,7 +84896,7 @@
 					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
 						<Stroke />
 					</Line>
-					<Caption height="19" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="164" x="1294" y="503" />
+					<Caption height="19" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="164" x="1294" y="495" />
 					<Points>
 						<Point x="1282" y="521" /><Point x="1470" y="521" /></Points>
 				</Connector>
@@ -85094,7 +85094,7 @@
 					<Points>
 						<Point x="978" y="589" /><Point x="978" y="679" /></Points>
 				</Connector>
-				<Connector connectorStyle="1" from="ykNQ.kWAUCwmsRPz" height="325" id="PUNQ.kWAUCwmsRQF" model="CENQ.kWAUCwmsROz" shapeType="Dependency" to="KkNQ.kWAUCwmsRP1" width="1466" x="361" y="368" zorder="14">
+				<Connector connectorStyle="1" from="ykNQ.kWAUCwmsRPz" height="325" id="PUNQ.kWAUCwmsRQF" model="CENQ.kWAUCwmsROz" shapeType="Dependency" to="KkNQ.kWAUCwmsRP1" width="1303" x="361" y="368" zorder="14">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="14" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -85103,7 +85103,7 @@
 						<ModelRefProperty displayName="Style" name="style" />
 						<IntegerProperty displayName="X" name="x" value="361" />
 						<IntegerProperty displayName="Y" name="y" value="368" />
-						<IntegerProperty displayName="Width" name="width" value="1466" />
+						<IntegerProperty displayName="Width" name="width" value="1303" />
 						<IntegerProperty displayName="Height" name="height" value="325" />
 						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
 						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
@@ -85145,7 +85145,7 @@
 					</Line>
 					<Caption height="0" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="0" x="0" y="0" />
 					<Points>
-						<Point x="1813" y="382" /><Point x="1813" y="412" /><Point x="375" y="412" /><Point x="375" y="679" /></Points>
+						<Point x="1650" y="382" /><Point x="1650" y="412" /><Point x="375" y="412" /><Point x="375" y="679" /></Points>
 				</Connector>
 				<Connector connectorStyle="1" from="kkNQ.kWAUCwmsRPh" height="162" id="PUNQ.kWAUCwmsRQH" model="SENQ.kWAUCwmsRO0" shapeType="Association" to="UkNQ.kWAUCwmsRPj" width="489" x="1265" y="796" zorder="16">
 					<DiagramElementProperties>
