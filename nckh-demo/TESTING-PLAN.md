@@ -1,0 +1,184 @@
+# Kế hoạch kiểm thử hệ thống (`nckh-demo`)
+
+Tài liệu này mô tả chi tiết kế hoạch kiểm thử cho bản cài đặt thử nghiệm **Hệ thống Quản lý Sinh viên Nghiên cứu Khoa học (Nhóm 1)** nhằm chứng minh mã nguồn đáp ứng đầy đủ yêu cầu chức năng (19 ca sử dụng cốt lõi trong Thiết kế chi tiết và trọn bộ 28 ca sử dụng của Mô hình ca sử dụng), yêu cầu phi chức năng (bảo mật, đồng thời, toàn vẹn, phục hồi) và chỉ tiêu hiệu năng/chịu tải.
+
+> **Lưu ý về phân tách tài liệu:** Tài liệu này trình bày **kế hoạch, kịch bản và hướng dẫn thực thi kiểm thử**. Toàn bộ **số liệu và kết quả thực đo sau khi chạy kiểm thử** được tổng hợp tại Mục 4 của tài liệu chính thức **Báo cáo cài đặt thử nghiệm hệ thống**.
+
+---
+
+## 1. Mục tiêu, phạm vi và tiêu chí hoàn tất
+
+### 1.1. Phạm vi kiểm thử
+- **Chức năng lõi (19 UC đã thiết kế chi tiết):** `3.1`, `3.2`, `3.5`, `3.6`, `3.7`, `3.8`, `3.10`, `3.11`, `3.12`, `3.13`, `3.15`, `3.17`, `3.18`, `3.19`, `3.20`, `3.21`, `3.22`, `3.24`, `3.28`.
+- **Chức năng bổ sung (09 UC hoàn thiện trọn bộ 28 UC):** `3.3`, `3.4`, `3.9`, `3.14`, `3.16`, `3.23`, `3.25`, `3.26`, `3.27` và cấu hình động `system_configs`.
+- **Mở rộng demo/UX:** Không gian làm việc nhóm (`workspace`), trao đổi tệp đính kèm, tiêu chí ngoại lệ và mục báo cáo giao riêng theo đề tài.
+- **Yêu cầu phi chức năng (theo Đặc tả bổ sung v2.0):**
+  - Toàn vẹn dữ liệu & đồng thời (chỉ tiêu 1-5 SV, 01 đề tài hoạt động/SV/đợt, chống trùng `Idempotency-Key`, khóa lạc quan `@Version`, trigger bất biến `audit_logs`).
+  - Bảo mật (khóa tạm 30 phút sau 05 lần sai/05 phút, cảnh báo Admin `<= 01` phút, ma trận RBAC `7 x 5`, ẩn điểm trước ngày công bố, che điểm `[MASKED]` trên `AuditLog`, quét mã độc ClamAV 100% tệp fail-closed, chặn tệp thực thi & giả mạo magic bytes, TLS 1.3).
+  - Tiến trình nền & phục hồi (đóng/mở cổng `<= 01` phút, đồng bộ Khoa `<= 05` phút, nhắc hẹn trước 30 phút, thu hồi tác vụ treo `IN_PROGRESS` khi khởi động lại, sao lưu và đối soát tệp thiếu `UNAVAILABLE`).
+  - Hiệu năng & chịu tải (ở `100-150 CCU`: 95% xem danh sách `< 1.5s`, tìm kiếm `< 2.0s`, SSE `< 1.0s`, tải tệp `<= 50 MB` `< 10s`; chịu tải đỉnh hướng tới `500 CCU`, thông lượng `>= 100` đăng ký/xét duyệt/phút và `>= 250` tra cứu/phút).
+
+### 1.2. Tiêu chí đạt (Exit Criteria)
+1. **100% kiểm thử đơn vị & hợp đồng (`32/32` `@Test`)** và **kiểm tra cú pháp JavaScript (`39/39` tệp)** đạt 0 lỗi.
+2. **100% kịch bản E2E tự động (`20/20` mục trong `scripts/check-demo.py`)** đạt trên stack Docker QA sạch (MySQL 8.0 + ClamAV thật + Mailpit + WireMock).
+3. **0 lỗi nghiêm trọng** về rò rỉ dữ liệu nhạy cảm, vượt quyền RBAC, ghi đè điểm hoặc vượt chỉ tiêu khi chạy đồng thời.
+4. **Kiểm tải `k6` đạt toàn bộ ngưỡng SLA** (`http_req_failed < 1%`, `p(95) < 500 ms`, `p(99) < 1200 ms`, `checks > 99%` ở tải chuẩn 100-150 CCU) và ghi nhận đầy đủ ngưỡng giới hạn tại tải đỉnh 300-500 CCU.
+
+---
+
+## 2. Môi trường kiểm thử độc lập (QA Stack)
+
+Để không làm thay đổi dữ liệu của stack trình diễn chính (`nckh-demo`, cổng `8080`), toàn bộ kiểm thử tích hợp và kiểm tải chạy trên một dự án Docker Compose độc lập `nckh-qa` với CSDL khởi tạo mới từ đầu:
+
+| Biến môi trường / Dịch vụ | Giá trị trên stack `nckh-qa` | Ghi chú |
+| :--- | :--- | :--- |
+| `NCKH_PORT` (`backend`) | `8180` | Cổng Web UI và REST API kiểm thử |
+| `NCKH_MAILPIT_PORT` (`mailpit`) | `8125` | Kiểm tra email gửi ra qua API Mailpit |
+| `NCKH_UNIVERSITY_PORT` (`external-mock`) | `8191` | API học vụ Nhà trường giả lập |
+| `NCKH_FACULTY_PORT` (`external-mock`) | `8192` | API đồng bộ Khoa giả lập (hỗ trợ cấu hình mã lỗi `503`/`422`) |
+| `clamav` | `clamav/clamav:stable` | Quét mã độc thật cho mẫu chuẩn `EICAR` |
+| `mysql` | `mysql:8.0` | `REPEATABLE READ`, `innodb_flush_log_at_trx_commit=1`, `sync_binlog=1`, Flyway `V1`-`V15` |
+
+Khởi tạo và dọn dẹp môi trường QA (Bash / PowerShell):
+
+```bash
+# Khởi tạo stack QA sạch
+NCKH_PORT=8180 NCKH_MAILPIT_PORT=8125 NCKH_UNIVERSITY_PORT=8191 NCKH_FACULTY_PORT=8192 \
+  docker compose -p nckh-qa up -d --build
+
+# Chờ healthcheck sẵn sàng
+curl -sf http://127.0.0.1:8180/actuator/health
+
+# Dọn sạch sau đợt kiểm thử
+docker compose -p nckh-qa down -v
+```
+
+---
+
+## 3. Kế hoạch kiểm thử theo 05 cấp độ
+
+### Cấp độ 1: Kiểm thử đơn vị, hợp đồng API và kiểm tra tĩnh
+
+Xác minh logic miền, chuyển trạng thái, quy tắc bảo mật, bộ quét tệp, lịch làm việc và hợp đồng HTTP Controller không phụ thuộc hạ tầng ngoài.
+
+| Lớp kiểm thử (`src/test/java/...`) | Số ca `@Test` | Trọng tâm xác minh |
+| :--- | :---: | :--- |
+| `DomainRulesAndStateTest` | 04 | Khóa tài khoản 5 lần/5 phút, khóa trường cốt lõi đề tài & whitelist sửa thông tin, gắn nhãn báo cáo đúng/trễ hạn, `AuditLog.copyWithMaskedScores()`, các phép chuyển trạng thái lớp miền. |
+| `UseCaseApiContractTest` | 05 | Mã trả về `201` vs replay `200` (`Idempotency-Key`), nộp báo cáo multipart, đóng ca trả `202` kèm task đồng bộ, xuất báo cáo đợt với header tải tệp, ẩn `finalDefenseScore` trước ngày công bố. |
+| `UseCase28GapClosureTest` | 09 | Khép kín 09 UC bổ sung: `UC 3.9` chặn Admin/ẩn điểm, `UC 3.14` ẩn trường học vụ riêng tư, `UC 3.19` & `3.20` chặn GVHD tự chấm/phúc khảo đề tài mình, `UC 3.23` xuất CSV/JSON + audit, `UC 3.24` thông báo khóa/mở TK, `UC 3.26` gửi theo nhóm vai trò, `UC 3.27` gửi email phản hồi báo cáo ẩn danh, `UC 3.28` thông báo cả SV và GV khi tạo ca. |
+| `FileValidationAndScannerTest` | 03 | Chặn đuôi thực thi (`.exe`, `.bat`, `.sh`, `.vbs`, `.cmd`, `.msi`), từ chối tệp PDF giả mạo magic bytes, phát hiện mẫu `EICAR` và cho qua tệp sạch. |
+| `AuditLogSecurityTest` | 02 | `AuditEventSanitizer` lọc khóa nhạy cảm đệ quy, `ScoreMaskingFilter` che điểm/nhận xét trên bản sao mà không làm biến đổi nguồn. |
+| `ScheduledJobHandlerTest` | 02 | Tác vụ lệch `scheduleVersion` chuyển sang `SKIPPED`; tác vụ khớp phiên bản chuyển `COMPLETED`. |
+| `WorkingDayCalendarTest` | 02 | Tính cửa sổ 07 ngày làm việc bỏ qua cuối tuần, ngày lễ dương lịch và âm lịch đọc từ `SystemConfig`. |
+| `AcademicProfileMapperTest` | 02 | Chấp nhận hồ sơ học vụ đầy đủ và từ chối hồ sơ thiếu trường bắt buộc trước khi cập nhật `StudentProfile`. |
+| `LoginAttemptPersistenceHelperTest` | 01 | Giao dịch độc lập `REQUIRES_NEW` lưu bộ đếm đăng nhập sai và trạng thái khóa 30 phút. |
+| `ReportTrackingManagerTest` | 01 | Từ chối nộp báo cáo nếu quá trình quét tệp hoàn tất đúng hoặc sau mốc giờ bảo vệ. |
+| `FacultyApiClientTest` | 01 | Phân tích đúng header `Retry-After` dạng số giây và dạng `HTTP-date`. |
+| **Kiểm tra tĩnh Frontend (`node --check`)** | **39 tệp** | Kiểm tra cú pháp ES6 không lỗi trên 21 forms, 07 views, 04 components và 07 mô-đun lõi. |
+
+**Lệnh thực thi:**
+```bash
+mvn -B test
+find src/main/resources/static/js -name '*.js' -exec node --check {} +
+```
+
+---
+
+### Cấp độ 2: Kiểm thử chức năng đầu-cuối (19 UC cốt lõi và trọn bộ 28 UC)
+
+Chạy tự động qua `scripts/check-demo.py` trên stack `nckh-qa` kết hợp kiểm thử giao diện đa vai trò trên trình duyệt (Desktop `1440 px` và Mobile `390 px`, kiểm tra 2 cửa sổ độc lập song song cho SSE và chuyển đổi song ngữ VI/EN).
+
+| Mã kịch bản (`check-demo.py`) | Phạm vi UC ánh xạ | Kịch bản kiểm chứng chính |
+| :--- | :--- | :--- |
+| `DS-01` | `UC 3.1` (`2.1`) | Đăng nhập sai tài khoản/mật khẩu trả `401` đồng nhất; 5 lần sai/5 phút khóa 30 phút (`V5`), cảnh báo Admin và ghi `ACCESS_DENIED`/`UNAUTHENTICATED_ACCESS`. |
+| `DS-02` | `UC 3.5` (`2.3`) | Đồng bộ học vụ chỉ đọc từ `UniversityAPI`, bảo toàn dữ liệu tự khai; ClamAV thật chặn tệp `EICAR` (`422`) và cho qua tệp PDF sạch. |
+| `DS-03` | `UC 3.11`, `3.13`, `3.18` (`2.7`, `2.17`, `2.10`) | Đề xuất đề tài, chặn GVHD tự duyệt (`403`), Hội đồng phê duyệt khóa `is_core_locked = true`, kiểm tra whitelist chặn sửa trường cốt lõi (`409`). |
+| `DS-04` | `UC 3.6`, `3.12` (`2.4`, `2.8`) | Gửi trùng `Idempotency-Key`, kiểm tra quyền sở hữu đề tài, 20 luồng duyệt song song suất cuối, tự chuyển `FULL_QUOTA`, từ chối đơn chờ và hủy đơn khác của SV. |
+| `DS-05` | `UC 3.19` (`2.11`) | Phân công hội đồng, khóa lạc quan `@Version` trả `409` khi hai thành viên ghi đè đồng thời, tổng hợp điểm khi đạt 100% hội đồng, ẩn `final_defense_score` trước `result_publish_date`. |
+| `DS-06` | `UC 3.10`, `3.20` (`2.6`, `2.12`) | Kiểm tra cửa sổ 07 ngày làm việc, giới hạn 01 đơn mở/đề tài, phân công hội đồng phúc khảo không trùng GVHD/HĐ cũ, chốt điểm phúc khảo mà bảo toàn phiếu chấm vòng đầu. |
+| `DS-07` | `UC 3.3`, `3.16`, `3.26` | Transactional Outbox đẩy thông báo SSE dưới `1.0s`, xác nhận email trên Mailpit và kiểm tra Admin thu hồi thông báo. |
+| `DS-08` | `UC 3.25`, `3.28` (`2.15`) | Tạo ca, gắn đề tài, đóng ca thủ công/tự động, xử lý lỗi `503` (retry lùi thời gian), lỗi `422` (`FAILED_INTERVENTION_REQUIRED` + cảnh báo Admin) và Admin `retrySync` giữ nguyên `idempotency_key`. |
+| `DS-09` | `UC 3.24` (`2.19`) | Phân quyền đa vai trò, khóa tài khoản thu hồi ngay phiên DB và ngắt kênh SSE, chặn khóa Quản trị viên hoạt động cuối cùng. |
+| `DS-10` | Toàn hệ thống | Admin tra cứu `audit_logs` thấy điểm/nhận xét bị che `[MASKED]`, trigger MySQL chặn `UPDATE`/`DELETE`, xác nhận đúng 30 bảng nghiệp vụ. |
+| `UC 3.4 & 3.27` | `UC 3.4`, `3.27` | Gửi báo cáo lỗi khi chưa đăng nhập và khi đã đăng nhập; Admin tiếp nhận, giải quyết/từ chối và gửi email phản hồi. |
+| `UC 3.9 & 3.26` | `UC 3.9`, `3.26` | Kiểm tra phân quyền xem kết quả (chặn Admin, ẩn điểm chưa công bố) và gửi thông báo theo nhóm vai trò cụ thể. |
+| `UC 3.23` | `UC 3.23` | Trưởng khoa xem thống kê đợt, xuất tệp CSV/JSON và chốt đợt sang trạng thái `SUMMARIZED`. |
+| `NFR 6` | Cấu hình động | Admin xem, kiểm tra hợp lệ và cập nhật tham số trong `system_configs` có ghi `audit_logs`. |
+| `Reports & Appointments` | `UC 3.7`, `3.8`, `3.15`, `3.17` (`2.5`, `2.9`, `2.16`, `2.18`) | Nộp nhiều phiên bản báo cáo (`version_no`), phân quyền tải tệp, chấm điểm quá trình, nhắc nộp quá hạn, đặt lịch hẹn và chặn trùng khung giờ đã xác nhận. |
+| `Current Period & Extensions` | `UC 3.2`, `3.14` + Mở rộng UX | Chuyển đợt hiện hành, tiêu chí ngoại lệ GPA/năm học, bản chụp hồ sơ lịch sử, không gian nhóm (chat, tệp đính kèm, xem trước PDF/DOCX/PPTX/ZIP), mục báo cáo giao riêng (`V15`). |
+| `Startup Recovery B3` | Tác vụ nền | Mô phỏng tác vụ `IN_PROGRESS` bị ngắt giữa chừng, khởi động lại `backend`, xác nhận hệ thống thu hồi về `PENDING` và thực thi bù thành `COMPLETED`. |
+
+**Lệnh thực thi:**
+```bash
+python3 scripts/check-demo.py --project nckh-qa
+```
+
+---
+
+### Cấp độ 3: Kiểm thử đồng thời, giao dịch và sao lưu/phục hồi
+
+| Mã ca | Hạng mục kiểm thử | Cách thực hiện | Kỳ vọng đạt |
+| :--- | :--- | :--- | :--- |
+| `CONC-01` | Duyệt suất cuối 20 luồng đồng thời | Gửi 20 yêu cầu `POST /api/v1/registrations/{id}/approve` song song cho suất cuối cùng (có sẵn trong `DS-04`). | Đúng `1` sinh viên được duyệt, `current_approved_students == max_quota`, không có sinh viên thuộc 2 đề tài hoạt động trong cùng đợt, `0` lỗi deadlock thoát ra cho người dùng. |
+| `CONC-02` | Ghi đè điểm hội đồng (`@Version`) | 02 thành viên hoặc 02 phiên cập nhật đồng thời cùng `evaluation_record` với `expectedVersion` cũ (`DS-05`). | 01 yêu cầu thành công, yêu cầu còn lại nhận `HTTP 409 Conflict`, dữ liệu điểm không bị ghi đè âm thầm. |
+| `CONC-03` | Trùng khung giờ lịch hẹn | 02 yêu cầu xác nhận lịch hẹn chồng lấn thời gian cho cùng `lecturer_id`. | Chỉ 01 lịch chuyển `CONFIRMED`, lịch còn lại bị từ chối với lỗi xung đột. |
+| `REC-01` | Phục hồi tác vụ treo khi khởi động lại | Đặt 01 bản ghi `scheduled_jobs` sang `IN_PROGRESS` quá hạn, chạy `docker compose -p nckh-qa restart backend`. | Trong vòng 01 chu kỳ polling sau khi khởi động, bản ghi được thu hồi và chuyển sang `COMPLETED`. |
+| `REC-02` | Sao lưu, khôi phục và đối soát tệp thiếu | Chạy `mysqldump --single-transaction`, xóa 01 tệp vật lý trong volume `/var/nckh/files`, kích hoạt `AttachmentReconciliationService` và khôi phục DB. | Thời gian khôi phục `RTO <= 2 giờ` (thực tế demo `< 5 phút`); bản ghi mất tệp gốc tự động đánh dấu `storage_status = UNAVAILABLE` qua `REQUIRES_NEW`. |
+
+---
+
+### Cấp độ 4: Kiểm thử bảo mật, phân quyền và TLS 1.3
+
+| Mã ca | Hạng mục bảo mật | Cách thực hiện | Kỳ vọng đạt |
+| :--- | :--- | :--- | :--- |
+| `SEC-01` | Chống dò mật khẩu & khóa 30 phút | Gửi 05 lần sai mật khẩu liên tiếp trong 05 phút từ cùng IP. | Trả `401` đồng nhất (không lộ tồn tại tài khoản), lần thứ 5 khóa tạm 30 phút và gửi cảnh báo cho Admin trong `<= 01` phút. |
+| `SEC-02` | Kiểm tra ma trận RBAC `7 x 5` | Dùng token của từng vai trò (Khách, SV, GV, HĐ, Trưởng khoa, Admin) gọi các endpoint vượt quyền (Admin xem điểm, SV tải CV SV khác, GV duyệt đề tài mình, SV xem điểm trước `result_publish_date`). | `100%` trả `401`/`403`, không rò rỉ `password_hash` hay điểm chưa công bố, và ghi nhận `ACCESS_DENIED` vào `audit_logs`. |
+| `SEC-03` | Quét mã độc fail-closed & magic bytes | Tải lên tệp `.exe`, tệp `.pdf` giả mạo header, tệp chứa chuỗi `EICAR`, và thử tải lên khi dừng container `clamav`. | Chặn 100% tệp độc hại/giả mạo (`400`/`422`); khi `clamav` dừng phải từ chối fail-closed (`503`), không phát hành tệp chưa quét và dọn sạch tệp tạm. |
+| `SEC-04` | Thu hồi phiên tức thời & bất biến nhật ký | Admin khóa tài khoản đang mở phiên Web + SSE; thử chạy `UPDATE`/`DELETE` trực tiếp trên `audit_logs` trong MySQL. | Phiên HTTP trả `401` ngay lập tức, kết nối SSE bị đóng; MySQL từ chối `UPDATE`/`DELETE` với `SQLSTATE 45000`. |
+| `SEC-05` | Mã hóa đường truyền TLS 1.3 & CSRF | Khởi động với `compose.tls.yml`, kiểm tra giao thức `TLSv1.3` qua `openssl s_client`, gửi `POST` không kèm `X-CSRF-TOKEN`. | Kết nối chỉ đàm phán `TLSv1.3`, cookie gắn `HttpOnly` + `Secure`, yêu cầu thiếu CSRF bị chặn `403`. |
+
+---
+
+### Cấp độ 5: Kiểm thử hiệu năng và chịu tải (Grafana `k6`)
+
+Sử dụng kịch bản [`scripts/load-test.js`](scripts/load-test.js) chạy trong cùng mạng Docker với `nckh-qa` để loại trừ nhiễu mạng ngoài.
+
+#### 5.1. Kịch bản tải chuẩn (`100 - 150 CCU` — kiểm chứng SLA NFR 5.2)
+- **Đường cong tải:** Ramp lên `50 VUs` (15s) -> duy trì `120 VUs` (30s) -> đỉnh `150 VUs` (20s) -> hạ về `0` (15s).
+- **Tổ hợp yêu cầu mỗi vòng lặp:** `GET /api/v1/topics?page=0`, `GET /api/v1/periods/current`, `GET /api/v1/profile`, `GET /api/v1/registrations`, `GET /api/v1/notifications`.
+- **Ngưỡng đạt:** `http_req_failed < 1%`, `p(95) < 500 ms` (chặt hơn mục tiêu NFR `< 1.5s` / `< 2.0s`), `p(99) < 1200 ms`, `checks > 99%`.
+
+```bash
+NET=$(docker inspect nckh-qa-backend-1 --format '{{range $k,$v := .NetworkSettings.Networks}}{{$k}}{{end}}')
+docker run --rm --network "$NET" \
+  -v "$(pwd)/scripts:/scripts:ro" \
+  -e BASE_URL=http://backend:8080 \
+  -e TARGET_VUS=150 \
+  grafana/k6:latest run /scripts/load-test.js
+```
+
+#### 5.2. Kịch bản tải đỉnh (`300 - 500 CCU` — Stress Test giờ mở ca đăng ký NFR 5.1 & 5.3)
+- **Mục tiêu:** Đo khả năng chịu tải tối đa trên cấu hình 01 node Docker (`DB_POOL_SIZE=30`), xác định thông lượng đỉnh (`req/s`, số giao dịch tra cứu/phút `>= 250`, số giao dịch đăng ký/xét duyệt/phút `>= 100`), theo dõi `docker stats` (CPU/RAM của `backend` và `mysql`) và điểm bão hòa.
+
+```bash
+docker run --rm --network "$NET" \
+  -v "$(pwd)/scripts:/scripts:ro" \
+  -e BASE_URL=http://backend:8080 \
+  -e TARGET_VUS=500 \
+  grafana/k6:latest run /scripts/load-test.js
+```
+
+#### 5.3. Kịch bản tải tệp dung lượng lớn (`<= 50 MB`)
+- Tạo tệp PDF hợp lệ kích thước `10 MB` và `45 MB`, đo thời gian trọn gói `POST /api/v1/reports/topics/{topic}` (gồm truyền multipart + kiểm tra magic bytes + quét ClamAV + lưu đĩa + ghi DB) và `GET /api/v1/reports/{id}/files/{file}`.
+- **Ngưỡng đạt:** `95%` hoàn tất dưới `10 giây` theo Đặc tả bổ sung Mục 5.2.
+
+---
+
+## 4. Quy trình ghi nhận bằng chứng cho Báo cáo chính thức
+
+Sau mỗi đợt chạy kiểm thử trên máy kiểm thử mục tiêu, nhóm xuất và lưu các tệp kết quả sau để điền trực tiếp vào **Mục 4 (Kết quả kiểm thử hệ thống)** của tài liệu chính thức *Báo cáo cài đặt thử nghiệm hệ thống*:
+
+1. **Báo cáo JUnit 5 & JS:** Ảnh chụp / đầu ra tóm tắt `mvn -B test` (`Tests run: 32, Failures: 0, Errors: 0`) và kết quả `node --check` (`39/39` tệp).
+2. **Báo cáo E2E `check-demo.py`:** Log đầy đủ `20/20` dòng `PASS ...` kèm giá trị độ trễ SSE thực đo (`DS-07`) và ảnh chụp màn hình giao diện các vai trò chính.
+3. **Báo cáo bảo mật & phục hồi:** Đầu ra xác nhận `SQLSTATE 45000` trên `audit_logs`, ảnh Mailpit cảnh báo bảo mật/nhắc hạn, log `Startup Recovery B3` và kết quả kiểm tra `TLSv1.3`.
+4. **Báo cáo đo tải `k6`:** Tóm tắt `http_reqs`, `http_req_duration` (`avg`, `med`, `p90`, `p95`, `p99`), `http_req_failed`, `checks`, cùng thống kê `docker stats` (CPU/RAM) tại hai mốc `150 CCU` và `500 CCU`.
