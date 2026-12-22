@@ -12,7 +12,7 @@ Dùng nguyên script k6 ở Cell 2 của [tài liệu kịch bản](../../../../
 | [2](https://github.com/cuongpluss11/BTL_ooad_group1/actions/runs/51126857152) | 148.787 | 1.096,0 | 0,000% | 100% | 215 | 501 | 471 | 435 | 667 | 0 |
 | [3](https://github.com/cuongpluss11/BTL_ooad_group1/actions/runs/51131712433) | 222.899 | 1.644,1 | 0,000% | 100% | 113 | 288 | 267 | 240 | 437 | 0 |
 
-Cả ba lượt đạt mọi ngưỡng trong script (lỗi dưới 3%, checks trên 97%).
+Cả ba lượt đạt mọi ngưỡng trong script (lỗi dưới 3%, checks trên 97%). [Lượt 4](https://github.com/cuongpluss11/BTL_ooad_group1/actions/runs/51135565339) chạy lại để xác nhận phần giao diện cũng đạt: 164.955 yêu cầu, lỗi 0%, P95 432 ms.
 
 ## Diễn biến lượt 2, lượt chậm nhất
 

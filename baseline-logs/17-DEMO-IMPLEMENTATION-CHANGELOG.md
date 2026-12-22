@@ -544,7 +544,7 @@ Rà soát toàn bộ mã nguồn `nckh-demo` (15 Controller, 15 Manager, 6 `*DB`
 - **Thay đổi:** Thêm script cho các ca được giao trong [bảng phân công kiểm thử](../docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md): `BG-01`, `FI-03`, `RCV-02`, `LT-04`, `UI-04`, `UI-05`, `UI-09`, `UI-12`. Thêm 4 kiểm thử đơn vị cho tác vụ nhắc lịch hẹn và workflow chạy tất cả trên máy ảo GitHub.
 - **Tệp chính:** `nckh-demo/scripts/check-nfr-luc.py`, `check-load-luc.py`, `check-ui-luc.py`, `nckh-demo/src/test/java/vn/edu/vnu/uet/nckh/subsystem/scheduler/AppointmentReminderJobTest.java`, `.github/workflows/test-luc.yml`, `nckh-demo/evidence/member-luc/`.
 - **Ảnh hưởng vận hành:** Không đổi mã ứng dụng, image, thư viện của demo hay migration. Playwright và k6 v0.54.0 chỉ cài trên máy ảo. Stack `nckh-qa-luc` dùng cổng 8182, 8122, 8192, 8292.
-- **Kiểm chứng:** `LT-04`, `BG-01`, `FI-03`, `UI-12` đạt; `mvn -B test` 38 ca, 0 lỗi. `UI-04` không đạt ở 390 px (trang Báo cáo tràn ngang 173 px), `UI-05` còn lỗi 401 của `/auth/me` trên Console, `UI-09` thiếu thanh tiến độ, `RCV-02` có 1/13 lần thu hồi vẫn lọt 1 email. Chưa sửa mã ứng dụng. Chưa kiểm trên Safari thật. Chi tiết trong `nckh-demo/evidence/member-luc/`.
+- **Kiểm chứng:** `LT-04`, `BG-01`, `FI-03` đạt; `UI-12` đạt 19/20 lần, 1 lần thông báo tới sau 2.397 ms (ngưỡng 1 s); `mvn -B test` 38 ca, 0 lỗi. `UI-04` không đạt ở 390 px (trang Báo cáo tràn ngang 173 px), `UI-05` còn lỗi 401 của `/auth/me` trên Console, `UI-09` thiếu thanh tiến độ, `RCV-02` có 1/13 lần thu hồi vẫn lọt 1 email. Chưa sửa mã ứng dụng. Chưa kiểm trên Safari thật. Chi tiết trong `nckh-demo/evidence/member-luc/`.
 
 ## 5. Cách cập nhật log khi sửa mã
 
