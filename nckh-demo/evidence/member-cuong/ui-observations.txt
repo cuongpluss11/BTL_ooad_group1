@@ -1,0 +1,143 @@
+﻿24020052 Nghiên cứu khoa học
+Trường Đại học Công nghệ
+Tổng quan
+Tra cứu đề tài
+Lịch NCKH
+Báo cáo lỗi
+
+SINH VIÊN
+
+Hồ sơ cá nhân
+Đăng ký của tôi
+NCKH-004
+Sửa mô hình tối ưu do LLM sinh bằng phản hồi từ bộ giải
+Kết quả đánh giá
+Đặt lịch hẹn
+Khiếu nại điểm
+
+THÔNG BÁO
+
+Hộp thông báo
+Đại học Quốc gia Hà Nội
+reload en false
+Tổng quan/Tra cứu đề tài
+
+Tra cứu đề tài
+
+Tìm theo tên đề tài, mã, lĩnh vực hoặc giảng viên hướng dẫn.
+
+Từ khóa
+Lĩnh vực
+Đợt nghiên cứu
+Tất cả các đợt
+Đợt mở đề xuất
+Đợt đăng ký đề tài
+Đợt thực hiện nghiên cứu
+Đợt nghiệm thu
+Đợt công bố kết quả
+Trạng thái
+Tất cả trạng thái
+Đã duyệt
+Đủ chỉ tiêu
+Đang thực hiện
+Đang nghiệm thu
+Đã chấm
+Đang phúc khảo
+Tìm kiếm
+Số đề tài: 0
+Không tìm thấy đề tài phù hợp.
+page_errors [] server_errors []
+gv01 Nghiên cứu khoa học
+Trường Đại học Công nghệ
+Tổng quan
+Tra cứu đề tài
+Lịch NCKH
+Báo cáo lỗi
+
+GIẢNG VIÊN
+
+Đề tài hướng dẫn
+Hồ sơ đăng ký
+Theo dõi báo cáo
+Quản lý lịch hẹn
+
+HỘI ĐỒNG
+
+Phê duyệt đề tài
+Chấm nghiệm thu
+Hội đồng phúc khảo
+
+THÔNG BÁO
+
+Hộp thông báo
+Đại học Quốc gia Hà Nội
+page_errors [] server_errors []
+hd01 Nghiên cứu khoa học
+Trường Đại học Công nghệ
+Tổng quan
+Tra cứu đề tài
+Lịch NCKH
+Báo cáo lỗi
+
+HỘI ĐỒNG
+
+Phê duyệt đề tài
+Chấm nghiệm thu
+Hội đồng phúc khảo
+
+THÔNG BÁO
+
+Hộp thông báo
+Đại học Quốc gia Hà Nội
+page_errors [] server_errors []
+dean01 Nghiên cứu khoa học
+Trường Đại học Công nghệ
+Tổng quan
+Tra cứu đề tài
+Lịch và công bố đợt
+Báo cáo lỗi
+
+GIẢNG VIÊN
+
+Đề tài hướng dẫn
+Hồ sơ đăng ký
+Theo dõi báo cáo
+Quản lý lịch hẹn
+
+HỘI ĐỒNG
+
+Phê duyệt đề tài
+Chấm nghiệm thu
+Hội đồng phúc khảo
+
+TRƯỞNG KHOA
+
+Phân công hội đồng
+Tổng hợp đợt NCKH
+
+THÔNG BÁO
+
+Hộp thông báo
+Đại học Quốc gia Hà Nội
+page_errors [] server_errors []
+admin01 Nghiên cứu khoa học
+Trường Đại học Công nghệ
+Tổng quan
+Tra cứu đề tài
+Lịch NCKH
+Báo cáo lỗi
+
+QUẢN TRỊ
+
+Ca đăng ký
+Quản lý tài khoản
+Cấu hình hệ thống
+Xử lý báo cáo lỗi
+Nhật ký kiểm toán
+Thông báo chung
+
+THÔNG BÁO
+
+Hộp thông báo
+Đại học Quốc gia Hà Nội
+page_errors [] server_errors []

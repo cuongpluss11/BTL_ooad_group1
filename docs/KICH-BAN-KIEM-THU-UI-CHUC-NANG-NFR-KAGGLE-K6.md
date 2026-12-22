@@ -199,12 +199,20 @@ Kaggle Notebook cung cấp miễn phí môi trường Linux 4 vCPU / 30 GB RAM c
    cd nckh-demo
    docker compose -p nckh-load up -d --build
    ```
-2. Mở đường hầm HTTPS công khai bằng Cloudflare Tunnel (miễn phí, không cần tài khoản, không giới hạn số request như ngrok free):
+2. Mở đường hầm HTTPS công khai bằng Cloudflare Tunnel (miễn phí, không cần tài khoản) hoặc đường hầm SSH dự phòng nếu `trycloudflare.com` bị lỗi DNS (`NXDOMAIN`):
    ```bash
-   # Cài đặt 1 lần nếu chưa có: winget install Cloudflare.cloudflared (hoặc brew install cloudflared)
+   # Cách 1: Cloudflare Quick Tunnel (cài 1 lần: winget install Cloudflare.cloudflared)
    cloudflared tunnel --url http://localhost:8080
+
+   # Cách 2 (dự phòng khi trycloudflare.com trả NXDOMAIN, không cần cài thêm phần mềm):
+   # Dùng serveo.net qua OpenSSH có sẵn trên Windows/macOS/Linux (chịu tải tốt >= 150 VUs).
+   # Lưu ý: phiên ẩn danh hết hạn sau 10 phút; mở ngay trước khi chạy Cell 1 hoặc thêm SSH key miễn phí tại https://console.serveo.net/ssh/keys.
+   ssh -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -R 80:127.0.0.1:8080 serveo.net
+
+   # Cách 3 (khi mạng chặn cổng 22, hạn 60 phút, phù hợp smoke/upload; >= 150 VUs gói free có thể reset TCP):
+   ssh -p 443 -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -R0:127.0.0.1:8080 a.pinggy.io
    ```
-   Sao chép đường dẫn `https://<random-subdomain>.trycloudflare.com` để điền vào biến `BASE_URL` trên Kaggle.
+   Sao chép đường dẫn HTTPS nhận được (`https://<subdomain>.trycloudflare.com`, `https://<id>.serveousercontent.com` hoặc `https://<id>.free.pinggy.net`) để điền vào biến `BASE_URL` trên Kaggle. Trước khi chạy Kaggle, có thể kiểm nhanh `curl -sS <BASE_URL>/actuator/health` trả `{"status":"UP"}`.
 3. Tạo Notebook mới trên [kaggle.com/code](https://www.kaggle.com/code) → mở bảng phải **Notebook Options** → bật **Internet: ON** (Accelerator để **None / CPU** là đủ).
 
 ### 5.2. Danh mục 05 Hồ sơ Kiểm tải (`LT-01` đến `LT-05`)
@@ -230,12 +238,12 @@ import os, subprocess, urllib.request, json
 os.environ["BASE_URL"] = "https://YOUR-TUNNEL-SUBDOMAIN.trycloudflare.com"
 os.environ["DEMO_PASSWORD"] = "Demo@123456"
 
-# Tải và cài Grafana k6 bản Linux amd64 (không cần sudo apt)
-!mkdir -p /kaggle/working/bin /kaggle/working/results
+# Tải và cài Grafana k6 vào /tmp/bin (không đóng gói tệp nhị phân 61 MB vào Kaggle output)
+!mkdir -p /tmp/bin /kaggle/working/results
 !curl -sSL https://github.com/grafana/k6/releases/download/v0.54.0/k6-v0.54.0-linux-amd64.tar.gz \
-  | tar -xz -C /kaggle/working/bin --strip-components=1 k6-v0.54.0-linux-amd64/k6
-!chmod +x /kaggle/working/bin/k6
-!/kaggle/working/bin/k6 version
+  | tar -xz -C /tmp/bin --strip-components=1 k6-v0.54.0-linux-amd64/k6
+!chmod +x /tmp/bin/k6
+!/tmp/bin/k6 version
 
 # Kiểm tra hệ thống đích đang UP
 health_url = os.environ["BASE_URL"].rstrip("/") + "/actuator/health"
@@ -501,9 +509,9 @@ export default function (data) {
 #### Cell 3 — Chạy tuần tự các hồ sơ kiểm tải và xuất báo cáo JSON/CSV
 
 ```python
-import os, subprocess
+import os, subprocess, gzip, shutil
 
-K6 = "/kaggle/working/bin/k6"
+K6 = "/tmp/bin/k6"
 SCRIPT = "/kaggle/working/nckh-sla-k6.js"
 OUT_DIR = "/kaggle/working/results"
 
@@ -513,16 +521,22 @@ def run_profile(profile_name, extra_env=None):
     if extra_env:
         env.update(extra_env)
     summary_file = f"{OUT_DIR}/{profile_name}_summary.json"
-    csv_file = f"{OUT_DIR}/{profile_name}_raw.csv"
+    csv_tmp = f"/tmp/{profile_name}_raw.csv"
+    csv_gz = f"{OUT_DIR}/{profile_name}_raw.csv.gz"
     cmd = [
         K6, "run",
         "--summary-export", summary_file,
-        "--out", f"csv={csv_file}",
+        "--out", f"csv={csv_tmp}",
         SCRIPT
     ]
     print(f"\n================ RUNNING PROFILE: {profile_name} ================")
     res = subprocess.run(cmd, env=env)
     print(f"Exit code ({profile_name}): {res.returncode} (0 = đạt toàn bộ threshold)")
+    if os.path.exists(csv_tmp):
+        with open(csv_tmp, "rb") as f_in, gzip.open(csv_gz, "wb", compresslevel=6) as f_out:
+            shutil.copyfileobj(f_in, f_out)
+        os.remove(csv_tmp)
+        print(f"Saved {csv_gz} ({os.path.getsize(csv_gz)/1024/1024:.2f} MB)")
 
 # 1. Smoke test xác nhận thông luồng
 run_profile("smoke")
@@ -596,6 +610,8 @@ df_summary.to_csv(f"{OUT_DIR}/nckh_sla_report.csv", index=False)
 fig, axes = plt.subplots(1, 2, figsize=(15, 5))
 for ax, prof, sla_line in zip(axes, ["standard_150", "peak_500"], [1500, 2000]):
     csv_path = f"{OUT_DIR}/{prof}_raw.csv"
+    if not os.path.exists(csv_path):
+        csv_path = f"{OUT_DIR}/{prof}_raw.csv.gz"
     if not os.path.exists(csv_path):
         ax.set_title(f"{prof} (chưa có dữ liệu)")
         continue

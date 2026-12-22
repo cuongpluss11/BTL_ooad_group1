@@ -23,8 +23,8 @@ export const periodMilestones = [
   ["proposal_start_date", "Bắt đầu nhận đề xuất"],
   ["proposal_end_date", "Hạn đề xuất"],
   ["approval_end_date", "Hạn phê duyệt"],
-  ["registration_start_date", "Mở cửa sổ đăng ký"],
-  ["registration_end_date", "Hạn cửa sổ đăng ký"],
+  ["registration_start_date", "Bắt đầu đăng ký"],
+  ["registration_end_date", "Hạn đăng ký"],
   ["report_deadline", "Hạn báo cáo"],
   ["defense_date", "Nghiệm thu"],
   ["result_publish_date", "Công bố điểm"]
@@ -53,8 +53,8 @@ export function renderPeriodSchedule({ data: period }) {
                 dateField(t("Bắt đầu nhận đề xuất"), "proposalStart") +
                 dateField(t("Hạn đề xuất"), "proposalEnd") +
                 dateField(t("Hạn phê duyệt"), "approvalEnd") +
-                dateField(t("Mở đăng ký"), "registrationStart") +
-                dateField(t("Kết thúc đăng ký"), "registrationEnd") +
+                dateField(t("Bắt đầu đăng ký"), "registrationStart") +
+                dateField(t("Hạn đăng ký"), "registrationEnd") +
                 dateField(t("Hạn báo cáo"), "reportDeadline") +
                 dateField(t("Ngày nghiệm thu"), "defenseDate") +
                 dateField(t("Công bố kết quả"), "resultPublishDate") +
