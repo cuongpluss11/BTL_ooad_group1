@@ -539,6 +539,13 @@ Rà soát toàn bộ mã nguồn `nckh-demo` (15 Controller, 15 Manager, 6 `*DB`
   - Bổ sung 11 kiểm thử đơn vị mới (`UseCase28GapClosureTest`: 9 test; `UseCaseApiContractTest`: +2 test). Chạy `mvn -o -B test` đạt **32/32 kiểm thử** (11 lớp test, 0 lỗi, 0 thất bại, 0 bỏ qua).
   - Kiểm tra cú pháp `node --check` đạt **39/39 mô-đun JS**; kiểm tra `messages-en.js` đạt **0 khóa trùng lặp**; `python3 -m py_compile scripts/check-demo.py` đạt; `git diff --check` đạt sạch.
 
+### 4.31. 23/12/2026 (UTC+7) — Kịch bản kiểm thử phi chức năng chạy trên GitHub Actions (Hoàng Xuân Lực)
+
+- **Thay đổi:** Thêm bộ kịch bản đo hiệu năng, thông lượng, sức chứa, bảo mật và phục hồi theo Đặc tả bổ sung, workflow chạy bộ này trên máy ảo GitHub và kế hoạch kiểm thử. `load-test.js` và `check-demo.py` giữ nguyên.
+- **Tệp chính:** `nckh-demo/scripts/nfr/{nfr_test.py,tai.js,seed.sql,tom_tat.py}`, `.github/workflows/nfr-test.yml`, `docs/kiem-thu-phi-chuc-nang/KE-HOACH-KIEM-THU.md`.
+- **Ảnh hưởng vận hành:** Không đổi mã ứng dụng, image, thư viện hay migration. Workflow chỉ chạy khi kịch bản đổi trên nhánh `test/nfr-luc` hoặc khi bấm chạy tay. Script dựng stack tạm `nckh-nfr` ở cổng 8180, 8125, 8191, 8192.
+- **Kiểm chứng:** Trước lần đẩy đầu tiên mới kiểm tra cú pháp Python và `k6 inspect` cho 5 chế độ. Chưa có số đo.
+
 ## 5. Cách cập nhật log khi sửa mã
 
 Mỗi đợt thay đổi mã hoặc cấu hình cần một mục mới trong phần 4, hoặc một dòng bổ sung vào mục đang thực hiện nếu cùng một thay đổi. Ghi ngày theo UTC+7, chức năng hoặc lỗi, tệp chính, ảnh hưởng đến bản build/dữ liệu và kết quả kiểm chứng thực tế. Khi có phụ thuộc, image, cổng hoặc migration mới, cập nhật thêm mục 2 hoặc 3. Có thể ghi mã commit khi đã tạo commit.

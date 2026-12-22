@@ -1,0 +1,56 @@
+name: Kiểm thử phi chức năng
+
+# Chỉ đo khi kịch bản đổi trên nhánh này, hoặc khi bấm chạy tay.
+on:
+  push:
+    branches: [test/nfr-luc]
+    paths:
+      - .github/workflows/nfr-test.yml
+      - nckh-demo/scripts/nfr/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nfr-test
+  cancel-in-progress: true
+
+jobs:
+  do:
+    name: ${{ matrix.nhom }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    # Mỗi nhóm có máy ảo và stack riêng. Trong một nhóm, các bước đo vẫn chạy lần lượt.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - nhom: tai-chuan
+            buoc: dung,nap,chuan,giao-dich,tep,thong-bao
+          - nhom: suc-chua
+            buoc: dung,nap,suc-chua,dot-bien
+          - nhom: an-toan
+            buoc: dung,chuc-nang,nap,bao-mat,phuc-hoi,tls
+    defaults:
+      run:
+        working-directory: nckh-demo
+    steps:
+      - uses: actions/checkout@v6
+      - name: Tải sẵn image
+        run: docker pull -q grafana/k6:latest && docker pull -q eclipse-temurin:21-jre
+      - name: Đo
+        run: |
+          code=0
+          python3 scripts/nfr/nfr_test.py --stages ${{ matrix.buoc }} --real-clamav --k6-memory 4g --out target/nfr/ci || code=$?
+          docker compose -p nckh-nfr logs --no-color backend > target/nfr/ci/backend.log || true
+          # Mã 1 là có chỉ tiêu không đạt, đã ghi trong kết quả. Từ mã 2 trở lên mới là lượt đo hỏng.
+          [ "$code" -le 1 ]
+      - name: Tóm tắt
+        if: always()
+        run: python3 scripts/nfr/tom_tat.py target/nfr/ci
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: ket-qua-nfr-${{ matrix.nhom }}
+          path: nckh-demo/target/nfr/ci
