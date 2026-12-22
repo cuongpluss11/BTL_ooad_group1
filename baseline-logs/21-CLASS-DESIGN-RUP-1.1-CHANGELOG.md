@@ -160,6 +160,21 @@ Ngày 12/12/2026 (UTC+7). Phạm vi gồm 8 biểu đồ lớp và 8 biểu đ�
 | `sm.xml` (đồng bộ trước xuất ảnh) | `1dgvRdwpAlK8lnCqs0SuTHzaE4atlhUAo` | `8448aa3394eeccdfaaa3b669923a8f42a0bc265507e8d2156d6831696e2674bb` |
 | `Thiết kế lớp ` (Bản chính thức v1.2 — Google Docs, `.docx` nguồn nạp lên Drive) | `12sXVWUuLEkAnjZTqqe4IuHxoJyHTul0RLDwQ_SVU4oo` | `d6639fcfff4a2589cd718c16d48055bc8abe6072b204d8caa5ac83c47231b92d` |
 
+## Chốt phạm vi đồng bộ chuẩn bộ tài liệu Thiết kế chi tiết (`11` Controller + `11` Manager) (22/12/2026 13:43 UTC+7)
+
+- **Phạm vi xử lý:** Theo yêu cầu giữ `Thiết kế lớp` đồng bộ 1-1 với phạm vi `19` ca sử dụng lõi của bộ tài liệu Thiết kế chi tiết (UCD RUP v2.2, SSD v2.5, CSDL v1.2) và tách phần mở rộng đủ `28` UC sang tài liệu demo, cập nhật lại `cd.xml` và bản chính thức Google Docs `Thiết kế lớp ` (`v1.2`), giữ nguyên `sm.xml` (`8448aa33...`), toàn bộ bản sửa lỗi XML/văn bản và `Phụ lục A`, `Phụ lục B`.
+- **Thay đổi cụ thể:**
+  - `cd.xml` (`1.344` ID định nghĩa, `0` ID trùng, `0` broken ref, `0` chồng hộp, `0` hộp thiếu chiều cao): giữ `cd_06_application_layer` ở đúng **`26` lớp (`11` Controller, `11` Service Manager, `4` Security) và `16` quan hệ** khớp 1-1 với UCD RUP v2.2, bảo toàn toàn bộ bản sửa chiều cao/chiều rộng (`height >= 84 px`, `width 380–420 px`), bản sửa `cd_01` (`StudentProfile.updateAcademicFields` 5 tham số), bản sửa hết chồng hộp `cd_05` (`y=1060`), nới rộng `cd_07` và dọn nhãn nháp `cd_08`.
+  - Bản chính thức Google Docs `Thiết kế lớp ` (`v1.2`, `27` trang Letter): chốt lại `Bảng 2.1`, Mục `3`, `3.6`, `5.1`, `6.2` về `11` Controller / `11` Service Manager (`26` lớp, `16` quan hệ trên `Hình 3.6`), ghi rõ đại diện đồng bộ `19` ca sử dụng lõi của Thiết kế ca sử dụng; bảo toàn toàn bộ sửa lỗi đồng bộ chữ ký/thuộc tính (`updatedAt`, `submissionStatus`, `updateScore`, `resolve`/`reject`), `AttachmentDB.markUnavailable()` (`REQUIRES_NEW`), `16/16` khung chờ hình, `Bảng 0.1` và `Phụ lục A`, `Phụ lục B`.
+- **Kiểm chứng:** Tải ngược `cd.xml` khớp SHA-256 100%; xuất ngược Google Docs sang DOCX/PDF xác nhận `27` trang Letter, `2/2` ảnh bìa, `16/16` khung chờ hình, `5` bảng (`0` vết `14 Controller` / `32 lớp`). Không thay đổi mã nguồn `nckh-demo`.
+
+| Tệp | Drive ID | SHA-256 |
+| --- | --- | --- |
+| `cd.xml` (chốt phạm vi `11+11` khớp UCD v2.2) | `1e4RLVDoHggoP0WWnrcNZS-zm7GtPN7us` | `513aab3595aaf9d790516a0129421b1ede8fa01c06f1edc60da6984812c3bc18` |
+| `sm.xml` (giữ nguyên bản đã xác minh `13:37`) | `1dgvRdwpAlK8lnCqs0SuTHzaE4atlhUAo` | `8448aa3394eeccdfaaa3b669923a8f42a0bc265507e8d2156d6831696e2674bb` |
+| `Thiết kế lớp ` (Bản chính thức v1.2 — chốt phạm vi Thiết kế chi tiết, `.docx` nguồn) | `12sXVWUuLEkAnjZTqqe4IuHxoJyHTul0RLDwQ_SVU4oo` | `a12c5f5cdae4ec7eb63f0798c6ac392b03ffcf6ef27bd99774fdab05779dd870` |
+
+
 
 
 
