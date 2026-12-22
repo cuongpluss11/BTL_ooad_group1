@@ -8811,7 +8811,49 @@
 						<BooleanProperty displayName="Class Level Stereotype" name="classLevelStereotype" value="false" />
 						<BooleanProperty displayName="Active" name="active" value="false" />
 						<ModelsProperty displayName="Activations" name="activations">
-							</ModelsProperty>
+							<Model composite="false" considerDefaultProperties="false" displayModelType="Activation" id="ACTM215A4A000000" modelType="Activation" name="">
+								<ModelProperties>
+									<StringProperty displayName="Name" name="name" value="" />
+									<StringProperty displayName="Model Type" name="modelType" value="Activation" />
+									<ModelsProperty displayName="Comments" name="comments" />
+									<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
+									<ModelsProperty displayName="Voices" name="voices" />
+									<ModelsProperty displayName="References" name="references" />
+									<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+									<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+									<StringProperty displayName="Transit From" name="transitFrom" />
+									<StringProperty displayName="Transit To" name="transitTo" />
+									<ModelRefProperty displayName="Pm Status" name="pmStatus" />
+									<ModelRefProperty displayName="Pm Difficulty" name="pmDifficulty" />
+									<ModelRefProperty displayName="Pm Priority" name="pmPriority" />
+									<ModelRefProperty displayName="Pm Version" name="pmVersion" />
+									<ModelRefProperty displayName="Pm Iteration" name="pmIteration" />
+									<ModelRefProperty displayName="Pm Phase" name="pmPhase" />
+									<ModelRefProperty displayName="Pm Discipline" name="pmDiscipline" />
+									<StringProperty displayName="Pm Author" name="pmAuthor" value="tuanl" />
+									<StringProperty displayName="Pm Create Date Time" name="pmCreateDateTime" value="1796742000000" />
+									<StringProperty displayName="Pm Last Modified" name="pmLastModified" value="1796742000000" />
+									<StringProperty displayName="Id" name="userID" />
+									<IntegerProperty displayName="User IDLast Numeric Value" name="userIDLastNumericValue" value="0" />
+									<IntegerProperty displayName="Backlog Activity Id" name="backlogActivityId" value="0" />
+									<ModelsProperty displayName="Generic Values" name="genericValues" />
+									<ModelRefsProperty displayName="Stereotypes" name="stereotypes" />
+									<ModelProperty displayName="Tagged Values" name="taggedValues" />
+									<ModelRefsProperty displayName="Sync Mapping Models" name="syncMappingModels" />
+									<ModelRefsProperty displayName="Analysis Item Models" name="analysisItemModels" />
+									<StringArrayProperty displayName="Analysis Item Diagram Ids" name="analysisItemDiagramIds" />
+									<IntegerProperty displayName="Quality Score" name="qualityScore" value="-1" />
+									<StringProperty displayName="Quality Reason" name="qualityReason" />
+									<ModelsProperty displayName="Activations" name="activations" />
+									<ModelRefsProperty displayName="Message Ends" name="messageEnds">
+										<ModelRef id="ff611a8d6414e4f1" />
+									</ModelRefsProperty>
+									<DiagramElementRefProperty displayName="Master View" name="masterView">
+										<DiagramElementRef displayShapeType="Activation" id="ACTS215A4A000000" model="ACTM215A4A000000" name="" shapeType="Activation" />
+									</DiagramElementRefProperty>
+								</ModelProperties>
+							</Model>
+						</ModelsProperty>
 						<ModelRefsProperty displayName="Concurrents" name="concurrents" />
 						<BooleanProperty displayName="Stopped" name="stopped" value="false" />
 						<BooleanProperty displayName="Multi Object" name="multiObject" value="false" />
@@ -8867,7 +8909,60 @@
 						<BooleanProperty displayName="Class Level Stereotype" name="classLevelStereotype" value="false" />
 						<BooleanProperty displayName="Active" name="active" value="false" />
 						<ModelsProperty displayName="Activations" name="activations">
-							</ModelsProperty>
+							<Model composite="false" considerDefaultProperties="false" displayModelType="Activation" id="ACTM215A4A000001" modelType="Activation" name="">
+								<ModelProperties>
+									<StringProperty displayName="Name" name="name" value="" />
+									<StringProperty displayName="Model Type" name="modelType" value="Activation" />
+									<ModelsProperty displayName="Comments" name="comments" />
+									<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
+									<ModelsProperty displayName="Voices" name="voices" />
+									<ModelsProperty displayName="References" name="references" />
+									<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+									<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+									<StringProperty displayName="Transit From" name="transitFrom" />
+									<StringProperty displayName="Transit To" name="transitTo" />
+									<ModelRefProperty displayName="Pm Status" name="pmStatus" />
+									<ModelRefProperty displayName="Pm Difficulty" name="pmDifficulty" />
+									<ModelRefProperty displayName="Pm Priority" name="pmPriority" />
+									<ModelRefProperty displayName="Pm Version" name="pmVersion" />
+									<ModelRefProperty displayName="Pm Iteration" name="pmIteration" />
+									<ModelRefProperty displayName="Pm Phase" name="pmPhase" />
+									<ModelRefProperty displayName="Pm Discipline" name="pmDiscipline" />
+									<StringProperty displayName="Pm Author" name="pmAuthor" value="tuanl" />
+									<StringProperty displayName="Pm Create Date Time" name="pmCreateDateTime" value="1796742000000" />
+									<StringProperty displayName="Pm Last Modified" name="pmLastModified" value="1796742000000" />
+									<StringProperty displayName="Id" name="userID" />
+									<IntegerProperty displayName="User IDLast Numeric Value" name="userIDLastNumericValue" value="0" />
+									<IntegerProperty displayName="Backlog Activity Id" name="backlogActivityId" value="0" />
+									<ModelsProperty displayName="Generic Values" name="genericValues" />
+									<ModelRefsProperty displayName="Stereotypes" name="stereotypes" />
+									<ModelProperty displayName="Tagged Values" name="taggedValues" />
+									<ModelRefsProperty displayName="Sync Mapping Models" name="syncMappingModels" />
+									<ModelRefsProperty displayName="Analysis Item Models" name="analysisItemModels" />
+									<StringArrayProperty displayName="Analysis Item Diagram Ids" name="analysisItemDiagramIds" />
+									<IntegerProperty displayName="Quality Score" name="qualityScore" value="-1" />
+									<StringProperty displayName="Quality Reason" name="qualityReason" />
+									<ModelsProperty displayName="Activations" name="activations" />
+									<ModelRefsProperty displayName="Message Ends" name="messageEnds">
+										<ModelRef id="ff611a8d6414e4f1" />
+										<ModelRef id="4b71253a9f8dd743" />
+										<ModelRef id="0b54a24b459da63d" />
+										<ModelRef id="eb9a071a9977124f" />
+										<ModelRef id="2863fd05e937b0b0" />
+										<ModelRef id="9d5042328defa857" />
+										<ModelRef id="b5d65367e4eb0c8e" />
+										<ModelRef id="ac8aa6b846fe366b" />
+										<ModelRef id="729b122124abc13f" />
+										<ModelRef id="59d07a060220519f" />
+										<ModelRef id="f24c361f4b521b85" />
+										<ModelRef id="671e884683996c25" />
+									</ModelRefsProperty>
+									<DiagramElementRefProperty displayName="Master View" name="masterView">
+										<DiagramElementRef displayShapeType="Activation" id="ACTS215A4A000001" model="ACTM215A4A000001" name="" shapeType="Activation" />
+									</DiagramElementRefProperty>
+								</ModelProperties>
+							</Model>
+						</ModelsProperty>
 						<ModelRefsProperty displayName="Concurrents" name="concurrents" />
 						<BooleanProperty displayName="Stopped" name="stopped" value="false" />
 						<BooleanProperty displayName="Multi Object" name="multiObject" value="false" />
@@ -8936,7 +9031,176 @@
 						<BooleanProperty displayName="Class Level Stereotype" name="classLevelStereotype" value="false" />
 						<BooleanProperty displayName="Active" name="active" value="false" />
 						<ModelsProperty displayName="Activations" name="activations">
-							</ModelsProperty>
+							<Model composite="false" considerDefaultProperties="false" displayModelType="Activation" id="ACTM215A4A000009" modelType="Activation" name="">
+								<ModelProperties>
+									<StringProperty displayName="Name" name="name" value="" />
+									<StringProperty displayName="Model Type" name="modelType" value="Activation" />
+									<ModelsProperty displayName="Comments" name="comments" />
+									<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
+									<ModelsProperty displayName="Voices" name="voices" />
+									<ModelsProperty displayName="References" name="references" />
+									<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+									<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+									<StringProperty displayName="Transit From" name="transitFrom" />
+									<StringProperty displayName="Transit To" name="transitTo" />
+									<ModelRefProperty displayName="Pm Status" name="pmStatus" />
+									<ModelRefProperty displayName="Pm Difficulty" name="pmDifficulty" />
+									<ModelRefProperty displayName="Pm Priority" name="pmPriority" />
+									<ModelRefProperty displayName="Pm Version" name="pmVersion" />
+									<ModelRefProperty displayName="Pm Iteration" name="pmIteration" />
+									<ModelRefProperty displayName="Pm Phase" name="pmPhase" />
+									<ModelRefProperty displayName="Pm Discipline" name="pmDiscipline" />
+									<StringProperty displayName="Pm Author" name="pmAuthor" value="tuanl" />
+									<StringProperty displayName="Pm Create Date Time" name="pmCreateDateTime" value="1796742000000" />
+									<StringProperty displayName="Pm Last Modified" name="pmLastModified" value="1796742000000" />
+									<StringProperty displayName="Id" name="userID" />
+									<IntegerProperty displayName="User IDLast Numeric Value" name="userIDLastNumericValue" value="0" />
+									<IntegerProperty displayName="Backlog Activity Id" name="backlogActivityId" value="0" />
+									<ModelsProperty displayName="Generic Values" name="genericValues" />
+									<ModelRefsProperty displayName="Stereotypes" name="stereotypes" />
+									<ModelProperty displayName="Tagged Values" name="taggedValues" />
+									<ModelRefsProperty displayName="Sync Mapping Models" name="syncMappingModels" />
+									<ModelRefsProperty displayName="Analysis Item Models" name="analysisItemModels" />
+									<StringArrayProperty displayName="Analysis Item Diagram Ids" name="analysisItemDiagramIds" />
+									<IntegerProperty displayName="Quality Score" name="qualityScore" value="-1" />
+									<StringProperty displayName="Quality Reason" name="qualityReason" />
+									<ModelsProperty displayName="Activations" name="activations" />
+									<ModelRefsProperty displayName="Message Ends" name="messageEnds">
+										<ModelRef id="eb9a071a9977124f" />
+										<ModelRef id="2863fd05e937b0b0" />
+									</ModelRefsProperty>
+									<DiagramElementRefProperty displayName="Master View" name="masterView">
+										<DiagramElementRef displayShapeType="Activation" id="ACTS215A4A000009" model="ACTM215A4A000009" name="" shapeType="Activation" />
+									</DiagramElementRefProperty>
+								</ModelProperties>
+							</Model>
+							<Model composite="false" considerDefaultProperties="false" displayModelType="Activation" id="ACTM215A4A000010" modelType="Activation" name="">
+								<ModelProperties>
+									<StringProperty displayName="Name" name="name" value="" />
+									<StringProperty displayName="Model Type" name="modelType" value="Activation" />
+									<ModelsProperty displayName="Comments" name="comments" />
+									<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
+									<ModelsProperty displayName="Voices" name="voices" />
+									<ModelsProperty displayName="References" name="references" />
+									<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+									<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+									<StringProperty displayName="Transit From" name="transitFrom" />
+									<StringProperty displayName="Transit To" name="transitTo" />
+									<ModelRefProperty displayName="Pm Status" name="pmStatus" />
+									<ModelRefProperty displayName="Pm Difficulty" name="pmDifficulty" />
+									<ModelRefProperty displayName="Pm Priority" name="pmPriority" />
+									<ModelRefProperty displayName="Pm Version" name="pmVersion" />
+									<ModelRefProperty displayName="Pm Iteration" name="pmIteration" />
+									<ModelRefProperty displayName="Pm Phase" name="pmPhase" />
+									<ModelRefProperty displayName="Pm Discipline" name="pmDiscipline" />
+									<StringProperty displayName="Pm Author" name="pmAuthor" value="tuanl" />
+									<StringProperty displayName="Pm Create Date Time" name="pmCreateDateTime" value="1796742000000" />
+									<StringProperty displayName="Pm Last Modified" name="pmLastModified" value="1796742000000" />
+									<StringProperty displayName="Id" name="userID" />
+									<IntegerProperty displayName="User IDLast Numeric Value" name="userIDLastNumericValue" value="0" />
+									<IntegerProperty displayName="Backlog Activity Id" name="backlogActivityId" value="0" />
+									<ModelsProperty displayName="Generic Values" name="genericValues" />
+									<ModelRefsProperty displayName="Stereotypes" name="stereotypes" />
+									<ModelProperty displayName="Tagged Values" name="taggedValues" />
+									<ModelRefsProperty displayName="Sync Mapping Models" name="syncMappingModels" />
+									<ModelRefsProperty displayName="Analysis Item Models" name="analysisItemModels" />
+									<StringArrayProperty displayName="Analysis Item Diagram Ids" name="analysisItemDiagramIds" />
+									<IntegerProperty displayName="Quality Score" name="qualityScore" value="-1" />
+									<StringProperty displayName="Quality Reason" name="qualityReason" />
+									<ModelsProperty displayName="Activations" name="activations" />
+									<ModelRefsProperty displayName="Message Ends" name="messageEnds">
+										<ModelRef id="9d5042328defa857" />
+									</ModelRefsProperty>
+									<DiagramElementRefProperty displayName="Master View" name="masterView">
+										<DiagramElementRef displayShapeType="Activation" id="ACTS215A4A000010" model="ACTM215A4A000010" name="" shapeType="Activation" />
+									</DiagramElementRefProperty>
+								</ModelProperties>
+							</Model>
+							<Model composite="false" considerDefaultProperties="false" displayModelType="Activation" id="ACTM215A4A000011" modelType="Activation" name="">
+								<ModelProperties>
+									<StringProperty displayName="Name" name="name" value="" />
+									<StringProperty displayName="Model Type" name="modelType" value="Activation" />
+									<ModelsProperty displayName="Comments" name="comments" />
+									<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
+									<ModelsProperty displayName="Voices" name="voices" />
+									<ModelsProperty displayName="References" name="references" />
+									<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+									<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+									<StringProperty displayName="Transit From" name="transitFrom" />
+									<StringProperty displayName="Transit To" name="transitTo" />
+									<ModelRefProperty displayName="Pm Status" name="pmStatus" />
+									<ModelRefProperty displayName="Pm Difficulty" name="pmDifficulty" />
+									<ModelRefProperty displayName="Pm Priority" name="pmPriority" />
+									<ModelRefProperty displayName="Pm Version" name="pmVersion" />
+									<ModelRefProperty displayName="Pm Iteration" name="pmIteration" />
+									<ModelRefProperty displayName="Pm Phase" name="pmPhase" />
+									<ModelRefProperty displayName="Pm Discipline" name="pmDiscipline" />
+									<StringProperty displayName="Pm Author" name="pmAuthor" value="tuanl" />
+									<StringProperty displayName="Pm Create Date Time" name="pmCreateDateTime" value="1796742000000" />
+									<StringProperty displayName="Pm Last Modified" name="pmLastModified" value="1796742000000" />
+									<StringProperty displayName="Id" name="userID" />
+									<IntegerProperty displayName="User IDLast Numeric Value" name="userIDLastNumericValue" value="0" />
+									<IntegerProperty displayName="Backlog Activity Id" name="backlogActivityId" value="0" />
+									<ModelsProperty displayName="Generic Values" name="genericValues" />
+									<ModelRefsProperty displayName="Stereotypes" name="stereotypes" />
+									<ModelProperty displayName="Tagged Values" name="taggedValues" />
+									<ModelRefsProperty displayName="Sync Mapping Models" name="syncMappingModels" />
+									<ModelRefsProperty displayName="Analysis Item Models" name="analysisItemModels" />
+									<StringArrayProperty displayName="Analysis Item Diagram Ids" name="analysisItemDiagramIds" />
+									<IntegerProperty displayName="Quality Score" name="qualityScore" value="-1" />
+									<StringProperty displayName="Quality Reason" name="qualityReason" />
+									<ModelsProperty displayName="Activations" name="activations" />
+									<ModelRefsProperty displayName="Message Ends" name="messageEnds">
+										<ModelRef id="b5d65367e4eb0c8e" />
+									</ModelRefsProperty>
+									<DiagramElementRefProperty displayName="Master View" name="masterView">
+										<DiagramElementRef displayShapeType="Activation" id="ACTS215A4A000011" model="ACTM215A4A000011" name="" shapeType="Activation" />
+									</DiagramElementRefProperty>
+								</ModelProperties>
+							</Model>
+							<Model composite="false" considerDefaultProperties="false" displayModelType="Activation" id="ACTM215A4A000012" modelType="Activation" name="">
+								<ModelProperties>
+									<StringProperty displayName="Name" name="name" value="" />
+									<StringProperty displayName="Model Type" name="modelType" value="Activation" />
+									<ModelsProperty displayName="Comments" name="comments" />
+									<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
+									<ModelsProperty displayName="Voices" name="voices" />
+									<ModelsProperty displayName="References" name="references" />
+									<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+									<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+									<StringProperty displayName="Transit From" name="transitFrom" />
+									<StringProperty displayName="Transit To" name="transitTo" />
+									<ModelRefProperty displayName="Pm Status" name="pmStatus" />
+									<ModelRefProperty displayName="Pm Difficulty" name="pmDifficulty" />
+									<ModelRefProperty displayName="Pm Priority" name="pmPriority" />
+									<ModelRefProperty displayName="Pm Version" name="pmVersion" />
+									<ModelRefProperty displayName="Pm Iteration" name="pmIteration" />
+									<ModelRefProperty displayName="Pm Phase" name="pmPhase" />
+									<ModelRefProperty displayName="Pm Discipline" name="pmDiscipline" />
+									<StringProperty displayName="Pm Author" name="pmAuthor" value="tuanl" />
+									<StringProperty displayName="Pm Create Date Time" name="pmCreateDateTime" value="1796742000000" />
+									<StringProperty displayName="Pm Last Modified" name="pmLastModified" value="1796742000000" />
+									<StringProperty displayName="Id" name="userID" />
+									<IntegerProperty displayName="User IDLast Numeric Value" name="userIDLastNumericValue" value="0" />
+									<IntegerProperty displayName="Backlog Activity Id" name="backlogActivityId" value="0" />
+									<ModelsProperty displayName="Generic Values" name="genericValues" />
+									<ModelRefsProperty displayName="Stereotypes" name="stereotypes" />
+									<ModelProperty displayName="Tagged Values" name="taggedValues" />
+									<ModelRefsProperty displayName="Sync Mapping Models" name="syncMappingModels" />
+									<ModelRefsProperty displayName="Analysis Item Models" name="analysisItemModels" />
+									<StringArrayProperty displayName="Analysis Item Diagram Ids" name="analysisItemDiagramIds" />
+									<IntegerProperty displayName="Quality Score" name="qualityScore" value="-1" />
+									<StringProperty displayName="Quality Reason" name="qualityReason" />
+									<ModelsProperty displayName="Activations" name="activations" />
+									<ModelRefsProperty displayName="Message Ends" name="messageEnds">
+										<ModelRef id="ac8aa6b846fe366b" />
+									</ModelRefsProperty>
+									<DiagramElementRefProperty displayName="Master View" name="masterView">
+										<DiagramElementRef displayShapeType="Activation" id="ACTS215A4A000012" model="ACTM215A4A000012" name="" shapeType="Activation" />
+									</DiagramElementRefProperty>
+								</ModelProperties>
+							</Model>
+						</ModelsProperty>
 						<ModelRefsProperty displayName="Concurrents" name="concurrents" />
 						<BooleanProperty displayName="Stopped" name="stopped" value="false" />
 						<BooleanProperty displayName="Multi Object" name="multiObject" value="false" />
@@ -8998,7 +9262,50 @@
 						<BooleanProperty displayName="Class Level Stereotype" name="classLevelStereotype" value="false" />
 						<BooleanProperty displayName="Active" name="active" value="false" />
 						<ModelsProperty displayName="Activations" name="activations">
-							</ModelsProperty>
+							<Model composite="false" considerDefaultProperties="false" displayModelType="Activation" id="ACTM215A4A000013" modelType="Activation" name="">
+								<ModelProperties>
+									<StringProperty displayName="Name" name="name" value="" />
+									<StringProperty displayName="Model Type" name="modelType" value="Activation" />
+									<ModelsProperty displayName="Comments" name="comments" />
+									<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
+									<ModelsProperty displayName="Voices" name="voices" />
+									<ModelsProperty displayName="References" name="references" />
+									<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+									<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+									<StringProperty displayName="Transit From" name="transitFrom" />
+									<StringProperty displayName="Transit To" name="transitTo" />
+									<ModelRefProperty displayName="Pm Status" name="pmStatus" />
+									<ModelRefProperty displayName="Pm Difficulty" name="pmDifficulty" />
+									<ModelRefProperty displayName="Pm Priority" name="pmPriority" />
+									<ModelRefProperty displayName="Pm Version" name="pmVersion" />
+									<ModelRefProperty displayName="Pm Iteration" name="pmIteration" />
+									<ModelRefProperty displayName="Pm Phase" name="pmPhase" />
+									<ModelRefProperty displayName="Pm Discipline" name="pmDiscipline" />
+									<StringProperty displayName="Pm Author" name="pmAuthor" value="tuanl" />
+									<StringProperty displayName="Pm Create Date Time" name="pmCreateDateTime" value="1796742000000" />
+									<StringProperty displayName="Pm Last Modified" name="pmLastModified" value="1796742000000" />
+									<StringProperty displayName="Id" name="userID" />
+									<IntegerProperty displayName="User IDLast Numeric Value" name="userIDLastNumericValue" value="0" />
+									<IntegerProperty displayName="Backlog Activity Id" name="backlogActivityId" value="0" />
+									<ModelsProperty displayName="Generic Values" name="genericValues" />
+									<ModelRefsProperty displayName="Stereotypes" name="stereotypes" />
+									<ModelProperty displayName="Tagged Values" name="taggedValues" />
+									<ModelRefsProperty displayName="Sync Mapping Models" name="syncMappingModels" />
+									<ModelRefsProperty displayName="Analysis Item Models" name="analysisItemModels" />
+									<StringArrayProperty displayName="Analysis Item Diagram Ids" name="analysisItemDiagramIds" />
+									<IntegerProperty displayName="Quality Score" name="qualityScore" value="-1" />
+									<StringProperty displayName="Quality Reason" name="qualityReason" />
+									<ModelsProperty displayName="Activations" name="activations" />
+									<ModelRefsProperty displayName="Message Ends" name="messageEnds">
+										<ModelRef id="59d07a060220519f" />
+										<ModelRef id="f24c361f4b521b85" />
+									</ModelRefsProperty>
+									<DiagramElementRefProperty displayName="Master View" name="masterView">
+										<DiagramElementRef displayShapeType="Activation" id="ACTS215A4A000013" model="ACTM215A4A000013" name="" shapeType="Activation" />
+									</DiagramElementRefProperty>
+								</ModelProperties>
+							</Model>
+						</ModelsProperty>
 						<ModelRefsProperty displayName="Concurrents" name="concurrents" />
 						<BooleanProperty displayName="Stopped" name="stopped" value="false" />
 						<BooleanProperty displayName="Multi Object" name="multiObject" value="false" />
@@ -9057,7 +9364,301 @@
 						<BooleanProperty displayName="Class Level Stereotype" name="classLevelStereotype" value="false" />
 						<BooleanProperty displayName="Active" name="active" value="false" />
 						<ModelsProperty displayName="Activations" name="activations">
-							</ModelsProperty>
+							<Model composite="false" considerDefaultProperties="false" displayModelType="Activation" id="ACTM215A4A000002" modelType="Activation" name="">
+								<ModelProperties>
+									<StringProperty displayName="Name" name="name" value="" />
+									<StringProperty displayName="Model Type" name="modelType" value="Activation" />
+									<ModelsProperty displayName="Comments" name="comments" />
+									<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
+									<ModelsProperty displayName="Voices" name="voices" />
+									<ModelsProperty displayName="References" name="references" />
+									<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+									<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+									<StringProperty displayName="Transit From" name="transitFrom" />
+									<StringProperty displayName="Transit To" name="transitTo" />
+									<ModelRefProperty displayName="Pm Status" name="pmStatus" />
+									<ModelRefProperty displayName="Pm Difficulty" name="pmDifficulty" />
+									<ModelRefProperty displayName="Pm Priority" name="pmPriority" />
+									<ModelRefProperty displayName="Pm Version" name="pmVersion" />
+									<ModelRefProperty displayName="Pm Iteration" name="pmIteration" />
+									<ModelRefProperty displayName="Pm Phase" name="pmPhase" />
+									<ModelRefProperty displayName="Pm Discipline" name="pmDiscipline" />
+									<StringProperty displayName="Pm Author" name="pmAuthor" value="tuanl" />
+									<StringProperty displayName="Pm Create Date Time" name="pmCreateDateTime" value="1796742000000" />
+									<StringProperty displayName="Pm Last Modified" name="pmLastModified" value="1796742000000" />
+									<StringProperty displayName="Id" name="userID" />
+									<IntegerProperty displayName="User IDLast Numeric Value" name="userIDLastNumericValue" value="0" />
+									<IntegerProperty displayName="Backlog Activity Id" name="backlogActivityId" value="0" />
+									<ModelsProperty displayName="Generic Values" name="genericValues" />
+									<ModelRefsProperty displayName="Stereotypes" name="stereotypes" />
+									<ModelProperty displayName="Tagged Values" name="taggedValues" />
+									<ModelRefsProperty displayName="Sync Mapping Models" name="syncMappingModels" />
+									<ModelRefsProperty displayName="Analysis Item Models" name="analysisItemModels" />
+									<StringArrayProperty displayName="Analysis Item Diagram Ids" name="analysisItemDiagramIds" />
+									<IntegerProperty displayName="Quality Score" name="qualityScore" value="-1" />
+									<StringProperty displayName="Quality Reason" name="qualityReason" />
+									<ModelsProperty displayName="Activations" name="activations" />
+									<ModelRefsProperty displayName="Message Ends" name="messageEnds">
+										<ModelRef id="4b71253a9f8dd743" />
+									</ModelRefsProperty>
+									<DiagramElementRefProperty displayName="Master View" name="masterView">
+										<DiagramElementRef displayShapeType="Activation" id="ACTS215A4A000002" model="ACTM215A4A000002" name="" shapeType="Activation" />
+									</DiagramElementRefProperty>
+								</ModelProperties>
+							</Model>
+							<Model composite="false" considerDefaultProperties="false" displayModelType="Activation" id="ACTM215A4A000003" modelType="Activation" name="">
+								<ModelProperties>
+									<StringProperty displayName="Name" name="name" value="" />
+									<StringProperty displayName="Model Type" name="modelType" value="Activation" />
+									<ModelsProperty displayName="Comments" name="comments" />
+									<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
+									<ModelsProperty displayName="Voices" name="voices" />
+									<ModelsProperty displayName="References" name="references" />
+									<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+									<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+									<StringProperty displayName="Transit From" name="transitFrom" />
+									<StringProperty displayName="Transit To" name="transitTo" />
+									<ModelRefProperty displayName="Pm Status" name="pmStatus" />
+									<ModelRefProperty displayName="Pm Difficulty" name="pmDifficulty" />
+									<ModelRefProperty displayName="Pm Priority" name="pmPriority" />
+									<ModelRefProperty displayName="Pm Version" name="pmVersion" />
+									<ModelRefProperty displayName="Pm Iteration" name="pmIteration" />
+									<ModelRefProperty displayName="Pm Phase" name="pmPhase" />
+									<ModelRefProperty displayName="Pm Discipline" name="pmDiscipline" />
+									<StringProperty displayName="Pm Author" name="pmAuthor" value="tuanl" />
+									<StringProperty displayName="Pm Create Date Time" name="pmCreateDateTime" value="1796742000000" />
+									<StringProperty displayName="Pm Last Modified" name="pmLastModified" value="1796742000000" />
+									<StringProperty displayName="Id" name="userID" />
+									<IntegerProperty displayName="User IDLast Numeric Value" name="userIDLastNumericValue" value="0" />
+									<IntegerProperty displayName="Backlog Activity Id" name="backlogActivityId" value="0" />
+									<ModelsProperty displayName="Generic Values" name="genericValues" />
+									<ModelRefsProperty displayName="Stereotypes" name="stereotypes" />
+									<ModelProperty displayName="Tagged Values" name="taggedValues" />
+									<ModelRefsProperty displayName="Sync Mapping Models" name="syncMappingModels" />
+									<ModelRefsProperty displayName="Analysis Item Models" name="analysisItemModels" />
+									<StringArrayProperty displayName="Analysis Item Diagram Ids" name="analysisItemDiagramIds" />
+									<IntegerProperty displayName="Quality Score" name="qualityScore" value="-1" />
+									<StringProperty displayName="Quality Reason" name="qualityReason" />
+									<ModelsProperty displayName="Activations" name="activations" />
+									<ModelRefsProperty displayName="Message Ends" name="messageEnds">
+										<ModelRef id="0b54a24b459da63d" />
+									</ModelRefsProperty>
+									<DiagramElementRefProperty displayName="Master View" name="masterView">
+										<DiagramElementRef displayShapeType="Activation" id="ACTS215A4A000003" model="ACTM215A4A000003" name="" shapeType="Activation" />
+									</DiagramElementRefProperty>
+								</ModelProperties>
+							</Model>
+							<Model composite="false" considerDefaultProperties="false" displayModelType="Activation" id="ACTM215A4A000004" modelType="Activation" name="">
+								<ModelProperties>
+									<StringProperty displayName="Name" name="name" value="" />
+									<StringProperty displayName="Model Type" name="modelType" value="Activation" />
+									<ModelsProperty displayName="Comments" name="comments" />
+									<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
+									<ModelsProperty displayName="Voices" name="voices" />
+									<ModelsProperty displayName="References" name="references" />
+									<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+									<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+									<StringProperty displayName="Transit From" name="transitFrom" />
+									<StringProperty displayName="Transit To" name="transitTo" />
+									<ModelRefProperty displayName="Pm Status" name="pmStatus" />
+									<ModelRefProperty displayName="Pm Difficulty" name="pmDifficulty" />
+									<ModelRefProperty displayName="Pm Priority" name="pmPriority" />
+									<ModelRefProperty displayName="Pm Version" name="pmVersion" />
+									<ModelRefProperty displayName="Pm Iteration" name="pmIteration" />
+									<ModelRefProperty displayName="Pm Phase" name="pmPhase" />
+									<ModelRefProperty displayName="Pm Discipline" name="pmDiscipline" />
+									<StringProperty displayName="Pm Author" name="pmAuthor" value="tuanl" />
+									<StringProperty displayName="Pm Create Date Time" name="pmCreateDateTime" value="1796742000000" />
+									<StringProperty displayName="Pm Last Modified" name="pmLastModified" value="1796742000000" />
+									<StringProperty displayName="Id" name="userID" />
+									<IntegerProperty displayName="User IDLast Numeric Value" name="userIDLastNumericValue" value="0" />
+									<IntegerProperty displayName="Backlog Activity Id" name="backlogActivityId" value="0" />
+									<ModelsProperty displayName="Generic Values" name="genericValues" />
+									<ModelRefsProperty displayName="Stereotypes" name="stereotypes" />
+									<ModelProperty displayName="Tagged Values" name="taggedValues" />
+									<ModelRefsProperty displayName="Sync Mapping Models" name="syncMappingModels" />
+									<ModelRefsProperty displayName="Analysis Item Models" name="analysisItemModels" />
+									<StringArrayProperty displayName="Analysis Item Diagram Ids" name="analysisItemDiagramIds" />
+									<IntegerProperty displayName="Quality Score" name="qualityScore" value="-1" />
+									<StringProperty displayName="Quality Reason" name="qualityReason" />
+									<ModelsProperty displayName="Activations" name="activations" />
+									<ModelRefsProperty displayName="Message Ends" name="messageEnds">
+										<ModelRef id="729b122124abc13f" />
+									</ModelRefsProperty>
+									<DiagramElementRefProperty displayName="Master View" name="masterView">
+										<DiagramElementRef displayShapeType="Activation" id="ACTS215A4A000004" model="ACTM215A4A000004" name="" shapeType="Activation" />
+									</DiagramElementRefProperty>
+								</ModelProperties>
+							</Model>
+							<Model composite="false" considerDefaultProperties="false" displayModelType="Activation" id="ACTM215A4A000005" modelType="Activation" name="">
+								<ModelProperties>
+									<StringProperty displayName="Name" name="name" value="" />
+									<StringProperty displayName="Model Type" name="modelType" value="Activation" />
+									<ModelsProperty displayName="Comments" name="comments" />
+									<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
+									<ModelsProperty displayName="Voices" name="voices" />
+									<ModelsProperty displayName="References" name="references" />
+									<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+									<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+									<StringProperty displayName="Transit From" name="transitFrom" />
+									<StringProperty displayName="Transit To" name="transitTo" />
+									<ModelRefProperty displayName="Pm Status" name="pmStatus" />
+									<ModelRefProperty displayName="Pm Difficulty" name="pmDifficulty" />
+									<ModelRefProperty displayName="Pm Priority" name="pmPriority" />
+									<ModelRefProperty displayName="Pm Version" name="pmVersion" />
+									<ModelRefProperty displayName="Pm Iteration" name="pmIteration" />
+									<ModelRefProperty displayName="Pm Phase" name="pmPhase" />
+									<ModelRefProperty displayName="Pm Discipline" name="pmDiscipline" />
+									<StringProperty displayName="Pm Author" name="pmAuthor" value="tuanl" />
+									<StringProperty displayName="Pm Create Date Time" name="pmCreateDateTime" value="1796742000000" />
+									<StringProperty displayName="Pm Last Modified" name="pmLastModified" value="1796742000000" />
+									<StringProperty displayName="Id" name="userID" />
+									<IntegerProperty displayName="User IDLast Numeric Value" name="userIDLastNumericValue" value="0" />
+									<IntegerProperty displayName="Backlog Activity Id" name="backlogActivityId" value="0" />
+									<ModelsProperty displayName="Generic Values" name="genericValues" />
+									<ModelRefsProperty displayName="Stereotypes" name="stereotypes" />
+									<ModelProperty displayName="Tagged Values" name="taggedValues" />
+									<ModelRefsProperty displayName="Sync Mapping Models" name="syncMappingModels" />
+									<ModelRefsProperty displayName="Analysis Item Models" name="analysisItemModels" />
+									<StringArrayProperty displayName="Analysis Item Diagram Ids" name="analysisItemDiagramIds" />
+									<IntegerProperty displayName="Quality Score" name="qualityScore" value="-1" />
+									<StringProperty displayName="Quality Reason" name="qualityReason" />
+									<ModelsProperty displayName="Activations" name="activations" />
+									<ModelRefsProperty displayName="Message Ends" name="messageEnds">
+										<ModelRef id="671e884683996c25" />
+									</ModelRefsProperty>
+									<DiagramElementRefProperty displayName="Master View" name="masterView">
+										<DiagramElementRef displayShapeType="Activation" id="ACTS215A4A000005" model="ACTM215A4A000005" name="" shapeType="Activation" />
+									</DiagramElementRefProperty>
+								</ModelProperties>
+							</Model>
+							<Model composite="false" considerDefaultProperties="false" displayModelType="Activation" id="ACTM215A4A000006" modelType="Activation" name="">
+								<ModelProperties>
+									<StringProperty displayName="Name" name="name" value="" />
+									<StringProperty displayName="Model Type" name="modelType" value="Activation" />
+									<ModelsProperty displayName="Comments" name="comments" />
+									<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
+									<ModelsProperty displayName="Voices" name="voices" />
+									<ModelsProperty displayName="References" name="references" />
+									<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+									<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+									<StringProperty displayName="Transit From" name="transitFrom" />
+									<StringProperty displayName="Transit To" name="transitTo" />
+									<ModelRefProperty displayName="Pm Status" name="pmStatus" />
+									<ModelRefProperty displayName="Pm Difficulty" name="pmDifficulty" />
+									<ModelRefProperty displayName="Pm Priority" name="pmPriority" />
+									<ModelRefProperty displayName="Pm Version" name="pmVersion" />
+									<ModelRefProperty displayName="Pm Iteration" name="pmIteration" />
+									<ModelRefProperty displayName="Pm Phase" name="pmPhase" />
+									<ModelRefProperty displayName="Pm Discipline" name="pmDiscipline" />
+									<StringProperty displayName="Pm Author" name="pmAuthor" value="tuanl" />
+									<StringProperty displayName="Pm Create Date Time" name="pmCreateDateTime" value="1796742000000" />
+									<StringProperty displayName="Pm Last Modified" name="pmLastModified" value="1796742000000" />
+									<StringProperty displayName="Id" name="userID" />
+									<IntegerProperty displayName="User IDLast Numeric Value" name="userIDLastNumericValue" value="0" />
+									<IntegerProperty displayName="Backlog Activity Id" name="backlogActivityId" value="0" />
+									<ModelsProperty displayName="Generic Values" name="genericValues" />
+									<ModelRefsProperty displayName="Stereotypes" name="stereotypes" />
+									<ModelProperty displayName="Tagged Values" name="taggedValues" />
+									<ModelRefsProperty displayName="Sync Mapping Models" name="syncMappingModels" />
+									<ModelRefsProperty displayName="Analysis Item Models" name="analysisItemModels" />
+									<StringArrayProperty displayName="Analysis Item Diagram Ids" name="analysisItemDiagramIds" />
+									<IntegerProperty displayName="Quality Score" name="qualityScore" value="-1" />
+									<StringProperty displayName="Quality Reason" name="qualityReason" />
+									<ModelsProperty displayName="Activations" name="activations" />
+									<ModelRefsProperty displayName="Message Ends" name="messageEnds">
+										<ModelRef id="3be6072063a120f1" />
+									</ModelRefsProperty>
+									<DiagramElementRefProperty displayName="Master View" name="masterView">
+										<DiagramElementRef displayShapeType="Activation" id="ACTS215A4A000006" model="ACTM215A4A000006" name="" shapeType="Activation" />
+									</DiagramElementRefProperty>
+								</ModelProperties>
+							</Model>
+							<Model composite="false" considerDefaultProperties="false" displayModelType="Activation" id="ACTM215A4A000007" modelType="Activation" name="">
+								<ModelProperties>
+									<StringProperty displayName="Name" name="name" value="" />
+									<StringProperty displayName="Model Type" name="modelType" value="Activation" />
+									<ModelsProperty displayName="Comments" name="comments" />
+									<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
+									<ModelsProperty displayName="Voices" name="voices" />
+									<ModelsProperty displayName="References" name="references" />
+									<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+									<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+									<StringProperty displayName="Transit From" name="transitFrom" />
+									<StringProperty displayName="Transit To" name="transitTo" />
+									<ModelRefProperty displayName="Pm Status" name="pmStatus" />
+									<ModelRefProperty displayName="Pm Difficulty" name="pmDifficulty" />
+									<ModelRefProperty displayName="Pm Priority" name="pmPriority" />
+									<ModelRefProperty displayName="Pm Version" name="pmVersion" />
+									<ModelRefProperty displayName="Pm Iteration" name="pmIteration" />
+									<ModelRefProperty displayName="Pm Phase" name="pmPhase" />
+									<ModelRefProperty displayName="Pm Discipline" name="pmDiscipline" />
+									<StringProperty displayName="Pm Author" name="pmAuthor" value="tuanl" />
+									<StringProperty displayName="Pm Create Date Time" name="pmCreateDateTime" value="1796742000000" />
+									<StringProperty displayName="Pm Last Modified" name="pmLastModified" value="1796742000000" />
+									<StringProperty displayName="Id" name="userID" />
+									<IntegerProperty displayName="User IDLast Numeric Value" name="userIDLastNumericValue" value="0" />
+									<IntegerProperty displayName="Backlog Activity Id" name="backlogActivityId" value="0" />
+									<ModelsProperty displayName="Generic Values" name="genericValues" />
+									<ModelRefsProperty displayName="Stereotypes" name="stereotypes" />
+									<ModelProperty displayName="Tagged Values" name="taggedValues" />
+									<ModelRefsProperty displayName="Sync Mapping Models" name="syncMappingModels" />
+									<ModelRefsProperty displayName="Analysis Item Models" name="analysisItemModels" />
+									<StringArrayProperty displayName="Analysis Item Diagram Ids" name="analysisItemDiagramIds" />
+									<IntegerProperty displayName="Quality Score" name="qualityScore" value="-1" />
+									<StringProperty displayName="Quality Reason" name="qualityReason" />
+									<ModelsProperty displayName="Activations" name="activations" />
+									<ModelRefsProperty displayName="Message Ends" name="messageEnds">
+										<ModelRef id="d1ac6081d5a2a556" />
+									</ModelRefsProperty>
+									<DiagramElementRefProperty displayName="Master View" name="masterView">
+										<DiagramElementRef displayShapeType="Activation" id="ACTS215A4A000007" model="ACTM215A4A000007" name="" shapeType="Activation" />
+									</DiagramElementRefProperty>
+								</ModelProperties>
+							</Model>
+							<Model composite="false" considerDefaultProperties="false" displayModelType="Activation" id="ACTM215A4A000008" modelType="Activation" name="">
+								<ModelProperties>
+									<StringProperty displayName="Name" name="name" value="" />
+									<StringProperty displayName="Model Type" name="modelType" value="Activation" />
+									<ModelsProperty displayName="Comments" name="comments" />
+									<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
+									<ModelsProperty displayName="Voices" name="voices" />
+									<ModelsProperty displayName="References" name="references" />
+									<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+									<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+									<StringProperty displayName="Transit From" name="transitFrom" />
+									<StringProperty displayName="Transit To" name="transitTo" />
+									<ModelRefProperty displayName="Pm Status" name="pmStatus" />
+									<ModelRefProperty displayName="Pm Difficulty" name="pmDifficulty" />
+									<ModelRefProperty displayName="Pm Priority" name="pmPriority" />
+									<ModelRefProperty displayName="Pm Version" name="pmVersion" />
+									<ModelRefProperty displayName="Pm Iteration" name="pmIteration" />
+									<ModelRefProperty displayName="Pm Phase" name="pmPhase" />
+									<ModelRefProperty displayName="Pm Discipline" name="pmDiscipline" />
+									<StringProperty displayName="Pm Author" name="pmAuthor" value="tuanl" />
+									<StringProperty displayName="Pm Create Date Time" name="pmCreateDateTime" value="1796742000000" />
+									<StringProperty displayName="Pm Last Modified" name="pmLastModified" value="1796742000000" />
+									<StringProperty displayName="Id" name="userID" />
+									<IntegerProperty displayName="User IDLast Numeric Value" name="userIDLastNumericValue" value="0" />
+									<IntegerProperty displayName="Backlog Activity Id" name="backlogActivityId" value="0" />
+									<ModelsProperty displayName="Generic Values" name="genericValues" />
+									<ModelRefsProperty displayName="Stereotypes" name="stereotypes" />
+									<ModelProperty displayName="Tagged Values" name="taggedValues" />
+									<ModelRefsProperty displayName="Sync Mapping Models" name="syncMappingModels" />
+									<ModelRefsProperty displayName="Analysis Item Models" name="analysisItemModels" />
+									<StringArrayProperty displayName="Analysis Item Diagram Ids" name="analysisItemDiagramIds" />
+									<IntegerProperty displayName="Quality Score" name="qualityScore" value="-1" />
+									<StringProperty displayName="Quality Reason" name="qualityReason" />
+									<ModelsProperty displayName="Activations" name="activations" />
+									<ModelRefsProperty displayName="Message Ends" name="messageEnds">
+										<ModelRef id="ccb393176094731e" />
+									</ModelRefsProperty>
+									<DiagramElementRefProperty displayName="Master View" name="masterView">
+										<DiagramElementRef displayShapeType="Activation" id="ACTS215A4A000008" model="ACTM215A4A000008" name="" shapeType="Activation" />
+									</DiagramElementRefProperty>
+								</ModelProperties>
+							</Model>
+						</ModelsProperty>
 						<ModelRefsProperty displayName="Concurrents" name="concurrents" />
 						<BooleanProperty displayName="Stopped" name="stopped" value="false" />
 						<BooleanProperty displayName="Multi Object" name="multiObject" value="false" />
@@ -9119,7 +9720,53 @@
 						<BooleanProperty displayName="Class Level Stereotype" name="classLevelStereotype" value="false" />
 						<BooleanProperty displayName="Active" name="active" value="false" />
 						<ModelsProperty displayName="Activations" name="activations">
-							</ModelsProperty>
+							<Model composite="false" considerDefaultProperties="false" displayModelType="Activation" id="ACTM215A4A000014" modelType="Activation" name="">
+								<ModelProperties>
+									<StringProperty displayName="Name" name="name" value="" />
+									<StringProperty displayName="Model Type" name="modelType" value="Activation" />
+									<ModelsProperty displayName="Comments" name="comments" />
+									<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
+									<ModelsProperty displayName="Voices" name="voices" />
+									<ModelsProperty displayName="References" name="references" />
+									<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+									<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+									<StringProperty displayName="Transit From" name="transitFrom" />
+									<StringProperty displayName="Transit To" name="transitTo" />
+									<ModelRefProperty displayName="Pm Status" name="pmStatus" />
+									<ModelRefProperty displayName="Pm Difficulty" name="pmDifficulty" />
+									<ModelRefProperty displayName="Pm Priority" name="pmPriority" />
+									<ModelRefProperty displayName="Pm Version" name="pmVersion" />
+									<ModelRefProperty displayName="Pm Iteration" name="pmIteration" />
+									<ModelRefProperty displayName="Pm Phase" name="pmPhase" />
+									<ModelRefProperty displayName="Pm Discipline" name="pmDiscipline" />
+									<StringProperty displayName="Pm Author" name="pmAuthor" value="tuanl" />
+									<StringProperty displayName="Pm Create Date Time" name="pmCreateDateTime" value="1796742000000" />
+									<StringProperty displayName="Pm Last Modified" name="pmLastModified" value="1796742000000" />
+									<StringProperty displayName="Id" name="userID" />
+									<IntegerProperty displayName="User IDLast Numeric Value" name="userIDLastNumericValue" value="0" />
+									<IntegerProperty displayName="Backlog Activity Id" name="backlogActivityId" value="0" />
+									<ModelsProperty displayName="Generic Values" name="genericValues" />
+									<ModelRefsProperty displayName="Stereotypes" name="stereotypes" />
+									<ModelProperty displayName="Tagged Values" name="taggedValues" />
+									<ModelRefsProperty displayName="Sync Mapping Models" name="syncMappingModels" />
+									<ModelRefsProperty displayName="Analysis Item Models" name="analysisItemModels" />
+									<StringArrayProperty displayName="Analysis Item Diagram Ids" name="analysisItemDiagramIds" />
+									<IntegerProperty displayName="Quality Score" name="qualityScore" value="-1" />
+									<StringProperty displayName="Quality Reason" name="qualityReason" />
+									<ModelsProperty displayName="Activations" name="activations" />
+									<ModelRefsProperty displayName="Message Ends" name="messageEnds">
+										<ModelRef id="3be6072063a120f1" />
+										<ModelRef id="d1ac6081d5a2a556" />
+										<ModelRef id="ccb393176094731e" />
+										<ModelRef id="62d2d7a1b1fe44a3" />
+										<ModelRef id="eac33c821b8edffd" />
+									</ModelRefsProperty>
+									<DiagramElementRefProperty displayName="Master View" name="masterView">
+										<DiagramElementRef displayShapeType="Activation" id="ACTS215A4A000014" model="ACTM215A4A000014" name="" shapeType="Activation" />
+									</DiagramElementRefProperty>
+								</ModelProperties>
+							</Model>
+						</ModelsProperty>
 						<ModelRefsProperty displayName="Concurrents" name="concurrents" />
 						<BooleanProperty displayName="Stopped" name="stopped" value="false" />
 						<BooleanProperty displayName="Multi Object" name="multiObject" value="false" />
@@ -9181,7 +9828,52 @@
 						<BooleanProperty displayName="Class Level Stereotype" name="classLevelStereotype" value="false" />
 						<BooleanProperty displayName="Active" name="active" value="false" />
 						<ModelsProperty displayName="Activations" name="activations">
-							</ModelsProperty>
+							<Model composite="false" considerDefaultProperties="false" displayModelType="Activation" id="ACTM215A4A000015" modelType="Activation" name="">
+								<ModelProperties>
+									<StringProperty displayName="Name" name="name" value="" />
+									<StringProperty displayName="Model Type" name="modelType" value="Activation" />
+									<ModelsProperty displayName="Comments" name="comments" />
+									<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
+									<ModelsProperty displayName="Voices" name="voices" />
+									<ModelsProperty displayName="References" name="references" />
+									<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+									<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+									<StringProperty displayName="Transit From" name="transitFrom" />
+									<StringProperty displayName="Transit To" name="transitTo" />
+									<ModelRefProperty displayName="Pm Status" name="pmStatus" />
+									<ModelRefProperty displayName="Pm Difficulty" name="pmDifficulty" />
+									<ModelRefProperty displayName="Pm Priority" name="pmPriority" />
+									<ModelRefProperty displayName="Pm Version" name="pmVersion" />
+									<ModelRefProperty displayName="Pm Iteration" name="pmIteration" />
+									<ModelRefProperty displayName="Pm Phase" name="pmPhase" />
+									<ModelRefProperty displayName="Pm Discipline" name="pmDiscipline" />
+									<StringProperty displayName="Pm Author" name="pmAuthor" value="tuanl" />
+									<StringProperty displayName="Pm Create Date Time" name="pmCreateDateTime" value="1796742000000" />
+									<StringProperty displayName="Pm Last Modified" name="pmLastModified" value="1796742000000" />
+									<StringProperty displayName="Id" name="userID" />
+									<IntegerProperty displayName="User IDLast Numeric Value" name="userIDLastNumericValue" value="0" />
+									<IntegerProperty displayName="Backlog Activity Id" name="backlogActivityId" value="0" />
+									<ModelsProperty displayName="Generic Values" name="genericValues" />
+									<ModelRefsProperty displayName="Stereotypes" name="stereotypes" />
+									<ModelProperty displayName="Tagged Values" name="taggedValues" />
+									<ModelRefsProperty displayName="Sync Mapping Models" name="syncMappingModels" />
+									<ModelRefsProperty displayName="Analysis Item Models" name="analysisItemModels" />
+									<StringArrayProperty displayName="Analysis Item Diagram Ids" name="analysisItemDiagramIds" />
+									<IntegerProperty displayName="Quality Score" name="qualityScore" value="-1" />
+									<StringProperty displayName="Quality Reason" name="qualityReason" />
+									<ModelsProperty displayName="Activations" name="activations" />
+									<ModelRefsProperty displayName="Message Ends" name="messageEnds">
+										<ModelRef id="62d2d7a1b1fe44a3" />
+										<ModelRef id="3d56af0ac5ca56ff" />
+										<ModelRef id="6eee3c74ae14be87" />
+										<ModelRef id="eac33c821b8edffd" />
+									</ModelRefsProperty>
+									<DiagramElementRefProperty displayName="Master View" name="masterView">
+										<DiagramElementRef displayShapeType="Activation" id="ACTS215A4A000015" model="ACTM215A4A000015" name="" shapeType="Activation" />
+									</DiagramElementRefProperty>
+								</ModelProperties>
+							</Model>
+						</ModelsProperty>
 						<ModelRefsProperty displayName="Concurrents" name="concurrents" />
 						<BooleanProperty displayName="Stopped" name="stopped" value="false" />
 						<BooleanProperty displayName="Multi Object" name="multiObject" value="false" />
@@ -9242,7 +9934,50 @@
 						<BooleanProperty displayName="Class Level Stereotype" name="classLevelStereotype" value="false" />
 						<BooleanProperty displayName="Active" name="active" value="false" />
 						<ModelsProperty displayName="Activations" name="activations">
-							</ModelsProperty>
+							<Model composite="false" considerDefaultProperties="false" displayModelType="Activation" id="ACTM215A4A000016" modelType="Activation" name="">
+								<ModelProperties>
+									<StringProperty displayName="Name" name="name" value="" />
+									<StringProperty displayName="Model Type" name="modelType" value="Activation" />
+									<ModelsProperty displayName="Comments" name="comments" />
+									<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
+									<ModelsProperty displayName="Voices" name="voices" />
+									<ModelsProperty displayName="References" name="references" />
+									<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+									<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+									<StringProperty displayName="Transit From" name="transitFrom" />
+									<StringProperty displayName="Transit To" name="transitTo" />
+									<ModelRefProperty displayName="Pm Status" name="pmStatus" />
+									<ModelRefProperty displayName="Pm Difficulty" name="pmDifficulty" />
+									<ModelRefProperty displayName="Pm Priority" name="pmPriority" />
+									<ModelRefProperty displayName="Pm Version" name="pmVersion" />
+									<ModelRefProperty displayName="Pm Iteration" name="pmIteration" />
+									<ModelRefProperty displayName="Pm Phase" name="pmPhase" />
+									<ModelRefProperty displayName="Pm Discipline" name="pmDiscipline" />
+									<StringProperty displayName="Pm Author" name="pmAuthor" value="tuanl" />
+									<StringProperty displayName="Pm Create Date Time" name="pmCreateDateTime" value="1796742000000" />
+									<StringProperty displayName="Pm Last Modified" name="pmLastModified" value="1796742000000" />
+									<StringProperty displayName="Id" name="userID" />
+									<IntegerProperty displayName="User IDLast Numeric Value" name="userIDLastNumericValue" value="0" />
+									<IntegerProperty displayName="Backlog Activity Id" name="backlogActivityId" value="0" />
+									<ModelsProperty displayName="Generic Values" name="genericValues" />
+									<ModelRefsProperty displayName="Stereotypes" name="stereotypes" />
+									<ModelProperty displayName="Tagged Values" name="taggedValues" />
+									<ModelRefsProperty displayName="Sync Mapping Models" name="syncMappingModels" />
+									<ModelRefsProperty displayName="Analysis Item Models" name="analysisItemModels" />
+									<StringArrayProperty displayName="Analysis Item Diagram Ids" name="analysisItemDiagramIds" />
+									<IntegerProperty displayName="Quality Score" name="qualityScore" value="-1" />
+									<StringProperty displayName="Quality Reason" name="qualityReason" />
+									<ModelsProperty displayName="Activations" name="activations" />
+									<ModelRefsProperty displayName="Message Ends" name="messageEnds">
+										<ModelRef id="3d56af0ac5ca56ff" />
+										<ModelRef id="6eee3c74ae14be87" />
+									</ModelRefsProperty>
+									<DiagramElementRefProperty displayName="Master View" name="masterView">
+										<DiagramElementRef displayShapeType="Activation" id="ACTS215A4A000016" model="ACTM215A4A000016" name="" shapeType="Activation" />
+									</DiagramElementRefProperty>
+								</ModelProperties>
+							</Model>
+						</ModelsProperty>
 						<ModelRefsProperty displayName="Concurrents" name="concurrents" />
 						<BooleanProperty displayName="Stopped" name="stopped" value="false" />
 						<BooleanProperty displayName="Multi Object" name="multiObject" value="false" />
@@ -9918,6 +10653,12 @@
 		</Model>
 		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="ff611a8d6414e4f1" modelType="Message" name="1: runDue()">
 			<ModelProperties>
+				<ModelRefProperty displayName="To Activation" name="toActivation">
+					<ModelRef id="ACTM215A4A000001" />
+				</ModelRefProperty>
+				<ModelRefProperty displayName="From Activation" name="fromActivation">
+					<ModelRef id="ACTM215A4A000000" />
+				</ModelRefProperty>
 				<StringProperty displayName="Name" name="name" value="1: runDue()" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelProperty displayName="Action Type" name="actionType">
@@ -9954,6 +10695,12 @@
 		</Model>
 		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="4b71253a9f8dd743" modelType="Message" name="1.1: claimDueJobs(now)">
 			<ModelProperties>
+				<ModelRefProperty displayName="To Activation" name="toActivation">
+					<ModelRef id="ACTM215A4A000002" />
+				</ModelRefProperty>
+				<ModelRefProperty displayName="From Activation" name="fromActivation">
+					<ModelRef id="ACTM215A4A000001" />
+				</ModelRefProperty>
 				<StringProperty displayName="Name" name="name" value="1.1: claimDueJobs(now)" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelProperty displayName="Action Type" name="actionType">
@@ -9990,6 +10737,12 @@
 		</Model>
 		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="0b54a24b459da63d" modelType="Message" name="1.2: leaseScheduledJob(jobId)">
 			<ModelProperties>
+				<ModelRefProperty displayName="To Activation" name="toActivation">
+					<ModelRef id="ACTM215A4A000003" />
+				</ModelRefProperty>
+				<ModelRefProperty displayName="From Activation" name="fromActivation">
+					<ModelRef id="ACTM215A4A000001" />
+				</ModelRefProperty>
 				<StringProperty displayName="Name" name="name" value="1.2: leaseScheduledJob(jobId)" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelProperty displayName="Action Type" name="actionType">
@@ -10026,6 +10779,12 @@
 		</Model>
 		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="eb9a071a9977124f" modelType="Message" name="1.3: lockShift(shiftId)">
 			<ModelProperties>
+				<ModelRefProperty displayName="To Activation" name="toActivation">
+					<ModelRef id="ACTM215A4A000009" />
+				</ModelRefProperty>
+				<ModelRefProperty displayName="From Activation" name="fromActivation">
+					<ModelRef id="ACTM215A4A000001" />
+				</ModelRefProperty>
 				<StringProperty displayName="Name" name="name" value="1.3: lockShift(shiftId)" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelProperty displayName="Action Type" name="actionType">
@@ -10062,6 +10821,12 @@
 		</Model>
 		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="2863fd05e937b0b0" modelType="Message" name="shift (version still valid)">
 			<ModelProperties>
+				<ModelRefProperty displayName="To Activation" name="toActivation">
+					<ModelRef id="ACTM215A4A000001" />
+				</ModelRefProperty>
+				<ModelRefProperty displayName="From Activation" name="fromActivation">
+					<ModelRef id="ACTM215A4A000009" />
+				</ModelRefProperty>
 				<StringProperty displayName="Name" name="name" value="shift (version still valid)" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelProperty displayName="Action Type" name="actionType">
@@ -10098,6 +10863,12 @@
 		</Model>
 		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="9d5042328defa857" modelType="Message" name="1.4: findTopicIdsInShift(shiftId)">
 			<ModelProperties>
+				<ModelRefProperty displayName="To Activation" name="toActivation">
+					<ModelRef id="ACTM215A4A000010" />
+				</ModelRefProperty>
+				<ModelRefProperty displayName="From Activation" name="fromActivation">
+					<ModelRef id="ACTM215A4A000001" />
+				</ModelRefProperty>
 				<StringProperty displayName="Name" name="name" value="1.4: findTopicIdsInShift(shiftId)" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelProperty displayName="Action Type" name="actionType">
@@ -10134,6 +10905,12 @@
 		</Model>
 		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="b5d65367e4eb0c8e" modelType="Message" name="1.5: rejectPendingRegistrationsInShift(shiftId)">
 			<ModelProperties>
+				<ModelRefProperty displayName="To Activation" name="toActivation">
+					<ModelRef id="ACTM215A4A000011" />
+				</ModelRefProperty>
+				<ModelRefProperty displayName="From Activation" name="fromActivation">
+					<ModelRef id="ACTM215A4A000001" />
+				</ModelRefProperty>
 				<StringProperty displayName="Name" name="name" value="1.5: rejectPendingRegistrationsInShift(shiftId)" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelProperty displayName="Action Type" name="actionType">
@@ -10170,6 +10947,12 @@
 		</Model>
 		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="ac8aa6b846fe366b" modelType="Message" name="1.6: closeShift(shiftId, nextVersion)">
 			<ModelProperties>
+				<ModelRefProperty displayName="To Activation" name="toActivation">
+					<ModelRef id="ACTM215A4A000012" />
+				</ModelRefProperty>
+				<ModelRefProperty displayName="From Activation" name="fromActivation">
+					<ModelRef id="ACTM215A4A000001" />
+				</ModelRefProperty>
 				<StringProperty displayName="Name" name="name" value="1.6: closeShift(shiftId, nextVersion)" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelProperty displayName="Action Type" name="actionType">
@@ -10206,6 +10989,12 @@
 		</Model>
 		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="729b122124abc13f" modelType="Message" name="1.7: cancelPendingJobs(shiftId)">
 			<ModelProperties>
+				<ModelRefProperty displayName="To Activation" name="toActivation">
+					<ModelRef id="ACTM215A4A000004" />
+				</ModelRefProperty>
+				<ModelRefProperty displayName="From Activation" name="fromActivation">
+					<ModelRef id="ACTM215A4A000001" />
+				</ModelRefProperty>
 				<StringProperty displayName="Name" name="name" value="1.7: cancelPendingJobs(shiftId)" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelProperty displayName="Action Type" name="actionType">
@@ -10242,6 +11031,12 @@
 		</Model>
 		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="59d07a060220519f" modelType="Message" name="1.8: exportApprovedTopicsAndGroups(shift, approved)">
 			<ModelProperties>
+				<ModelRefProperty displayName="To Activation" name="toActivation">
+					<ModelRef id="ACTM215A4A000013" />
+				</ModelRefProperty>
+				<ModelRefProperty displayName="From Activation" name="fromActivation">
+					<ModelRef id="ACTM215A4A000001" />
+				</ModelRefProperty>
 				<StringProperty displayName="Name" name="name" value="1.8: exportApprovedTopicsAndGroups(shift, approved)" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelProperty displayName="Action Type" name="actionType">
@@ -10278,6 +11073,12 @@
 		</Model>
 		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="f24c361f4b521b85" modelType="Message" name="taskId (saved in the shift-closing transaction)">
 			<ModelProperties>
+				<ModelRefProperty displayName="To Activation" name="toActivation">
+					<ModelRef id="ACTM215A4A000001" />
+				</ModelRefProperty>
+				<ModelRefProperty displayName="From Activation" name="fromActivation">
+					<ModelRef id="ACTM215A4A000013" />
+				</ModelRefProperty>
 				<StringProperty displayName="Name" name="name" value="taskId (saved in the shift-closing transaction)" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelProperty displayName="Action Type" name="actionType">
@@ -10314,6 +11115,12 @@
 		</Model>
 		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="671e884683996c25" modelType="Message" name="1.9: updateJobStatus(jobId, COMPLETED) [after commit]">
 			<ModelProperties>
+				<ModelRefProperty displayName="To Activation" name="toActivation">
+					<ModelRef id="ACTM215A4A000005" />
+				</ModelRefProperty>
+				<ModelRefProperty displayName="From Activation" name="fromActivation">
+					<ModelRef id="ACTM215A4A000001" />
+				</ModelRefProperty>
 				<StringProperty displayName="Name" name="name" value="1.9: updateJobStatus(jobId, COMPLETED) [after commit]" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelProperty displayName="Action Type" name="actionType">
@@ -10350,6 +11157,12 @@
 		</Model>
 		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="3be6072063a120f1" modelType="Message" name="2: recoverFacultyTasks(now)">
 			<ModelProperties>
+				<ModelRefProperty displayName="To Activation" name="toActivation">
+					<ModelRef id="ACTM215A4A000006" />
+				</ModelRefProperty>
+				<ModelRefProperty displayName="From Activation" name="fromActivation">
+					<ModelRef id="ACTM215A4A000014" />
+				</ModelRefProperty>
 				<StringProperty displayName="Name" name="name" value="2: recoverFacultyTasks(now)" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelProperty displayName="Action Type" name="actionType">
@@ -10386,6 +11199,12 @@
 		</Model>
 		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="d1ac6081d5a2a556" modelType="Message" name="3: claimPendingFacultyTasks(now)">
 			<ModelProperties>
+				<ModelRefProperty displayName="To Activation" name="toActivation">
+					<ModelRef id="ACTM215A4A000007" />
+				</ModelRefProperty>
+				<ModelRefProperty displayName="From Activation" name="fromActivation">
+					<ModelRef id="ACTM215A4A000014" />
+				</ModelRefProperty>
 				<StringProperty displayName="Name" name="name" value="3: claimPendingFacultyTasks(now)" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelProperty displayName="Action Type" name="actionType">
@@ -10422,6 +11241,12 @@
 		</Model>
 		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="ccb393176094731e" modelType="Message" name="4: leaseFacultyTask(taskId, now, lease)">
 			<ModelProperties>
+				<ModelRefProperty displayName="To Activation" name="toActivation">
+					<ModelRef id="ACTM215A4A000008" />
+				</ModelRefProperty>
+				<ModelRefProperty displayName="From Activation" name="fromActivation">
+					<ModelRef id="ACTM215A4A000014" />
+				</ModelRefProperty>
 				<StringProperty displayName="Name" name="name" value="4: leaseFacultyTask(taskId, now, lease)" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelProperty displayName="Action Type" name="actionType">
@@ -10458,6 +11283,12 @@
 		</Model>
 		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="62d2d7a1b1fe44a3" modelType="Message" name="5: sync(idempotencyKey, approvedPayload)">
 			<ModelProperties>
+				<ModelRefProperty displayName="To Activation" name="toActivation">
+					<ModelRef id="ACTM215A4A000015" />
+				</ModelRefProperty>
+				<ModelRefProperty displayName="From Activation" name="fromActivation">
+					<ModelRef id="ACTM215A4A000014" />
+				</ModelRefProperty>
 				<StringProperty displayName="Name" name="name" value="5: sync(idempotencyKey, approvedPayload)" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelProperty displayName="Action Type" name="actionType">
@@ -10494,6 +11325,12 @@
 		</Model>
 		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="3d56af0ac5ca56ff" modelType="Message" name="5.1: REST/HTTPS (payload, key)">
 			<ModelProperties>
+				<ModelRefProperty displayName="To Activation" name="toActivation">
+					<ModelRef id="ACTM215A4A000016" />
+				</ModelRefProperty>
+				<ModelRefProperty displayName="From Activation" name="fromActivation">
+					<ModelRef id="ACTM215A4A000015" />
+				</ModelRefProperty>
 				<StringProperty displayName="Name" name="name" value="5.1: REST/HTTPS (payload, key)" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelProperty displayName="Action Type" name="actionType">
@@ -10530,6 +11367,12 @@
 		</Model>
 		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="6eee3c74ae14be87" modelType="Message" name="syncResult">
 			<ModelProperties>
+				<ModelRefProperty displayName="To Activation" name="toActivation">
+					<ModelRef id="ACTM215A4A000015" />
+				</ModelRefProperty>
+				<ModelRefProperty displayName="From Activation" name="fromActivation">
+					<ModelRef id="ACTM215A4A000016" />
+				</ModelRefProperty>
 				<StringProperty displayName="Name" name="name" value="syncResult" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelProperty displayName="Action Type" name="actionType">
@@ -10566,6 +11409,12 @@
 		</Model>
 		<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="eac33c821b8edffd" modelType="Message" name="syncResult or retryable error">
 			<ModelProperties>
+				<ModelRefProperty displayName="To Activation" name="toActivation">
+					<ModelRef id="ACTM215A4A000014" />
+				</ModelRefProperty>
+				<ModelRefProperty displayName="From Activation" name="fromActivation">
+					<ModelRef id="ACTM215A4A000015" />
+				</ModelRefProperty>
 				<StringProperty displayName="Name" name="name" value="syncResult or retryable error" />
 				<StringProperty displayName="Model Type" name="modelType" value="Message" />
 				<ModelProperty displayName="Action Type" name="actionType">
@@ -50999,6 +51848,941 @@
 					<Caption height="0" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="0" x="0" y="0" />
 					<FillColor color="Cr:236,239,241,255" style="1" transparency="0" type="1" />
 				</Shape>
+				<Shape height="510" id="ACTS215A4A000000" model="ACTM215A4A000000" name="" shapeType="Activation" width="8" x="138" y="70" zorder="24">
+					<DiagramElementProperties>
+						<IntegerProperty displayName="ZOrder" name="zOrder" value="24" />
+						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
+							<ModelRef id="ACTM215A4A000000" />
+						</ModelRefProperty>
+						<ModelRefProperty displayName="Style" name="style" />
+						<IntegerProperty displayName="X" name="x" value="138" />
+						<IntegerProperty displayName="Y" name="y" value="70" />
+						<IntegerProperty displayName="Width" name="width" value="8" />
+						<IntegerProperty displayName="Height" name="height" value="510" />
+						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
+						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
+						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
+						<BooleanProperty displayName="Selectable" name="selectable" value="true" />
+						<BooleanProperty displayName="Request Reset Caption" name="requestResetCaption" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Size" name="requestResetCaptionSize" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Fit Width" name="requestResetCaptionFitWidth" value="false" />
+						<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+						<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+						<StringArrayProperty displayName="Layer Ids" name="layerIds" />
+						<IntegerProperty displayName="Model Element Name Alignment" name="modelElementNameAlignment" value="4" />
+						<IntegerProperty displayName="Presentation Option" name="presentationOption" value="0" />
+						<IntegerProperty displayName="Primitive Shape Type" name="primitiveShapeType" value="0" />
+						<StringProperty displayName="Custom Text" name="customText" />
+						<IntegerProperty displayName="Show Stereotype Icon Name" name="showStereotypeIconName" value="0" />
+						<IntegerProperty displayName="Show Allocated From" name="showAllocatedFrom" value="0" />
+						<IntegerProperty displayName="Show Allocated To" name="showAllocatedTo" value="0" />
+						<StringProperty displayName="Display Image Path" name="displayImagePath" />
+						<StringProperty displayName="Display Stereotype Icon Stereotype Id" name="displayStereotypeIconStereotypeId" />
+						<StringArrayProperty displayName="Hidden Stereotype Ids" name="hiddenStereotypeIds" />
+						<BooleanProperty displayName="Override Appearance With Stereotype Icon" name="overrideAppearanceWithStereotypeIcon" value="true" />
+						<IntegerProperty displayName="Show Tagged Values" name="showTaggedValues" value="0" />
+						<StringArrayProperty displayName="Hidden Tagged Value Ids" name="hiddenTaggedValueIds" />
+						<IntegerProperty displayName="Request Set Size Option" name="requestSetSizeOption" value="0" />
+						<IntegerProperty displayName="Parent Connector Header Length" name="parentConnectorHeaderLength" value="40" />
+						<IntegerProperty displayName="Parent Connector Line Length" name="parentConnectorLineLength" value="10" />
+						<BooleanProperty displayName="Connect To Point" name="connectToPoint" value="true" />
+						<DoubleProperty displayName="Parent Connector DTheta" name="parentConnectorDTheta" value="0.0" />
+						<IntegerProperty displayName="Connection Point Type" name="connectionPointType" value="2" />
+						<BooleanProperty displayName="Cover Connector" name="coverConnector" value="false" />
+						<BooleanProperty displayName="Request Default Size" name="requestDefaultSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size" name="requestFitSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size From Center" name="requestFitSizeFromCenter" value="false" />
+						<ModelRefProperty displayName="Parent Frame" name="parentFrame">
+							<ModelRef id="baa9257298b69c0f" />
+						</ModelRefProperty>
+					</DiagramElementProperties>
+					<ElementFont color="Cr:0,0,0,255" name="Dialog" size="11" style="0" />
+					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
+						<Stroke />
+					</Line>
+					<Caption height="15" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="false" width="8" x="299" y="142" />
+					<FillColor color="Cr:122,207,245,255" style="1" transparency="0" type="1" />
+				</Shape>
+				<Shape height="494" id="ACTS215A4A000001" model="ACTM215A4A000001" name="" shapeType="Activation" width="8" x="408" y="80" zorder="25">
+					<DiagramElementProperties>
+						<IntegerProperty displayName="ZOrder" name="zOrder" value="25" />
+						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
+							<ModelRef id="ACTM215A4A000001" />
+						</ModelRefProperty>
+						<ModelRefProperty displayName="Style" name="style" />
+						<IntegerProperty displayName="X" name="x" value="408" />
+						<IntegerProperty displayName="Y" name="y" value="80" />
+						<IntegerProperty displayName="Width" name="width" value="8" />
+						<IntegerProperty displayName="Height" name="height" value="494" />
+						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
+						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
+						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
+						<BooleanProperty displayName="Selectable" name="selectable" value="true" />
+						<BooleanProperty displayName="Request Reset Caption" name="requestResetCaption" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Size" name="requestResetCaptionSize" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Fit Width" name="requestResetCaptionFitWidth" value="false" />
+						<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+						<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+						<StringArrayProperty displayName="Layer Ids" name="layerIds" />
+						<IntegerProperty displayName="Model Element Name Alignment" name="modelElementNameAlignment" value="4" />
+						<IntegerProperty displayName="Presentation Option" name="presentationOption" value="0" />
+						<IntegerProperty displayName="Primitive Shape Type" name="primitiveShapeType" value="0" />
+						<StringProperty displayName="Custom Text" name="customText" />
+						<IntegerProperty displayName="Show Stereotype Icon Name" name="showStereotypeIconName" value="0" />
+						<IntegerProperty displayName="Show Allocated From" name="showAllocatedFrom" value="0" />
+						<IntegerProperty displayName="Show Allocated To" name="showAllocatedTo" value="0" />
+						<StringProperty displayName="Display Image Path" name="displayImagePath" />
+						<StringProperty displayName="Display Stereotype Icon Stereotype Id" name="displayStereotypeIconStereotypeId" />
+						<StringArrayProperty displayName="Hidden Stereotype Ids" name="hiddenStereotypeIds" />
+						<BooleanProperty displayName="Override Appearance With Stereotype Icon" name="overrideAppearanceWithStereotypeIcon" value="true" />
+						<IntegerProperty displayName="Show Tagged Values" name="showTaggedValues" value="0" />
+						<StringArrayProperty displayName="Hidden Tagged Value Ids" name="hiddenTaggedValueIds" />
+						<IntegerProperty displayName="Request Set Size Option" name="requestSetSizeOption" value="0" />
+						<IntegerProperty displayName="Parent Connector Header Length" name="parentConnectorHeaderLength" value="40" />
+						<IntegerProperty displayName="Parent Connector Line Length" name="parentConnectorLineLength" value="10" />
+						<BooleanProperty displayName="Connect To Point" name="connectToPoint" value="true" />
+						<DoubleProperty displayName="Parent Connector DTheta" name="parentConnectorDTheta" value="0.0" />
+						<IntegerProperty displayName="Connection Point Type" name="connectionPointType" value="2" />
+						<BooleanProperty displayName="Cover Connector" name="coverConnector" value="false" />
+						<BooleanProperty displayName="Request Default Size" name="requestDefaultSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size" name="requestFitSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size From Center" name="requestFitSizeFromCenter" value="false" />
+						<ModelRefProperty displayName="Parent Frame" name="parentFrame">
+							<ModelRef id="baa9257298b69c0f" />
+						</ModelRefProperty>
+					</DiagramElementProperties>
+					<ElementFont color="Cr:0,0,0,255" name="Dialog" size="11" style="0" />
+					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
+						<Stroke />
+					</Line>
+					<Caption height="15" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="false" width="8" x="299" y="142" />
+					<FillColor color="Cr:122,207,245,255" style="1" transparency="0" type="1" />
+				</Shape>
+				<Shape height="14" id="ACTS215A4A000002" model="ACTM215A4A000002" name="" shapeType="Activation" width="8" x="1218" y="124" zorder="26">
+					<DiagramElementProperties>
+						<IntegerProperty displayName="ZOrder" name="zOrder" value="26" />
+						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
+							<ModelRef id="ACTM215A4A000002" />
+						</ModelRefProperty>
+						<ModelRefProperty displayName="Style" name="style" />
+						<IntegerProperty displayName="X" name="x" value="1218" />
+						<IntegerProperty displayName="Y" name="y" value="124" />
+						<IntegerProperty displayName="Width" name="width" value="8" />
+						<IntegerProperty displayName="Height" name="height" value="14" />
+						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
+						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
+						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
+						<BooleanProperty displayName="Selectable" name="selectable" value="true" />
+						<BooleanProperty displayName="Request Reset Caption" name="requestResetCaption" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Size" name="requestResetCaptionSize" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Fit Width" name="requestResetCaptionFitWidth" value="false" />
+						<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+						<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+						<StringArrayProperty displayName="Layer Ids" name="layerIds" />
+						<IntegerProperty displayName="Model Element Name Alignment" name="modelElementNameAlignment" value="4" />
+						<IntegerProperty displayName="Presentation Option" name="presentationOption" value="0" />
+						<IntegerProperty displayName="Primitive Shape Type" name="primitiveShapeType" value="0" />
+						<StringProperty displayName="Custom Text" name="customText" />
+						<IntegerProperty displayName="Show Stereotype Icon Name" name="showStereotypeIconName" value="0" />
+						<IntegerProperty displayName="Show Allocated From" name="showAllocatedFrom" value="0" />
+						<IntegerProperty displayName="Show Allocated To" name="showAllocatedTo" value="0" />
+						<StringProperty displayName="Display Image Path" name="displayImagePath" />
+						<StringProperty displayName="Display Stereotype Icon Stereotype Id" name="displayStereotypeIconStereotypeId" />
+						<StringArrayProperty displayName="Hidden Stereotype Ids" name="hiddenStereotypeIds" />
+						<BooleanProperty displayName="Override Appearance With Stereotype Icon" name="overrideAppearanceWithStereotypeIcon" value="true" />
+						<IntegerProperty displayName="Show Tagged Values" name="showTaggedValues" value="0" />
+						<StringArrayProperty displayName="Hidden Tagged Value Ids" name="hiddenTaggedValueIds" />
+						<IntegerProperty displayName="Request Set Size Option" name="requestSetSizeOption" value="0" />
+						<IntegerProperty displayName="Parent Connector Header Length" name="parentConnectorHeaderLength" value="40" />
+						<IntegerProperty displayName="Parent Connector Line Length" name="parentConnectorLineLength" value="10" />
+						<BooleanProperty displayName="Connect To Point" name="connectToPoint" value="true" />
+						<DoubleProperty displayName="Parent Connector DTheta" name="parentConnectorDTheta" value="0.0" />
+						<IntegerProperty displayName="Connection Point Type" name="connectionPointType" value="2" />
+						<BooleanProperty displayName="Cover Connector" name="coverConnector" value="false" />
+						<BooleanProperty displayName="Request Default Size" name="requestDefaultSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size" name="requestFitSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size From Center" name="requestFitSizeFromCenter" value="false" />
+						<ModelRefProperty displayName="Parent Frame" name="parentFrame">
+							<ModelRef id="baa9257298b69c0f" />
+						</ModelRefProperty>
+					</DiagramElementProperties>
+					<ElementFont color="Cr:0,0,0,255" name="Dialog" size="11" style="0" />
+					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
+						<Stroke />
+					</Line>
+					<Caption height="15" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="false" width="8" x="299" y="142" />
+					<FillColor color="Cr:122,207,245,255" style="1" transparency="0" type="1" />
+				</Shape>
+				<Shape height="14" id="ACTS215A4A000003" model="ACTM215A4A000003" name="" shapeType="Activation" width="8" x="1218" y="168" zorder="27">
+					<DiagramElementProperties>
+						<IntegerProperty displayName="ZOrder" name="zOrder" value="27" />
+						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
+							<ModelRef id="ACTM215A4A000003" />
+						</ModelRefProperty>
+						<ModelRefProperty displayName="Style" name="style" />
+						<IntegerProperty displayName="X" name="x" value="1218" />
+						<IntegerProperty displayName="Y" name="y" value="168" />
+						<IntegerProperty displayName="Width" name="width" value="8" />
+						<IntegerProperty displayName="Height" name="height" value="14" />
+						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
+						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
+						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
+						<BooleanProperty displayName="Selectable" name="selectable" value="true" />
+						<BooleanProperty displayName="Request Reset Caption" name="requestResetCaption" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Size" name="requestResetCaptionSize" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Fit Width" name="requestResetCaptionFitWidth" value="false" />
+						<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+						<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+						<StringArrayProperty displayName="Layer Ids" name="layerIds" />
+						<IntegerProperty displayName="Model Element Name Alignment" name="modelElementNameAlignment" value="4" />
+						<IntegerProperty displayName="Presentation Option" name="presentationOption" value="0" />
+						<IntegerProperty displayName="Primitive Shape Type" name="primitiveShapeType" value="0" />
+						<StringProperty displayName="Custom Text" name="customText" />
+						<IntegerProperty displayName="Show Stereotype Icon Name" name="showStereotypeIconName" value="0" />
+						<IntegerProperty displayName="Show Allocated From" name="showAllocatedFrom" value="0" />
+						<IntegerProperty displayName="Show Allocated To" name="showAllocatedTo" value="0" />
+						<StringProperty displayName="Display Image Path" name="displayImagePath" />
+						<StringProperty displayName="Display Stereotype Icon Stereotype Id" name="displayStereotypeIconStereotypeId" />
+						<StringArrayProperty displayName="Hidden Stereotype Ids" name="hiddenStereotypeIds" />
+						<BooleanProperty displayName="Override Appearance With Stereotype Icon" name="overrideAppearanceWithStereotypeIcon" value="true" />
+						<IntegerProperty displayName="Show Tagged Values" name="showTaggedValues" value="0" />
+						<StringArrayProperty displayName="Hidden Tagged Value Ids" name="hiddenTaggedValueIds" />
+						<IntegerProperty displayName="Request Set Size Option" name="requestSetSizeOption" value="0" />
+						<IntegerProperty displayName="Parent Connector Header Length" name="parentConnectorHeaderLength" value="40" />
+						<IntegerProperty displayName="Parent Connector Line Length" name="parentConnectorLineLength" value="10" />
+						<BooleanProperty displayName="Connect To Point" name="connectToPoint" value="true" />
+						<DoubleProperty displayName="Parent Connector DTheta" name="parentConnectorDTheta" value="0.0" />
+						<IntegerProperty displayName="Connection Point Type" name="connectionPointType" value="2" />
+						<BooleanProperty displayName="Cover Connector" name="coverConnector" value="false" />
+						<BooleanProperty displayName="Request Default Size" name="requestDefaultSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size" name="requestFitSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size From Center" name="requestFitSizeFromCenter" value="false" />
+						<ModelRefProperty displayName="Parent Frame" name="parentFrame">
+							<ModelRef id="baa9257298b69c0f" />
+						</ModelRefProperty>
+					</DiagramElementProperties>
+					<ElementFont color="Cr:0,0,0,255" name="Dialog" size="11" style="0" />
+					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
+						<Stroke />
+					</Line>
+					<Caption height="15" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="false" width="8" x="299" y="142" />
+					<FillColor color="Cr:122,207,245,255" style="1" transparency="0" type="1" />
+				</Shape>
+				<Shape height="14" id="ACTS215A4A000004" model="ACTM215A4A000004" name="" shapeType="Activation" width="8" x="1218" y="432" zorder="28">
+					<DiagramElementProperties>
+						<IntegerProperty displayName="ZOrder" name="zOrder" value="28" />
+						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
+							<ModelRef id="ACTM215A4A000004" />
+						</ModelRefProperty>
+						<ModelRefProperty displayName="Style" name="style" />
+						<IntegerProperty displayName="X" name="x" value="1218" />
+						<IntegerProperty displayName="Y" name="y" value="432" />
+						<IntegerProperty displayName="Width" name="width" value="8" />
+						<IntegerProperty displayName="Height" name="height" value="14" />
+						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
+						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
+						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
+						<BooleanProperty displayName="Selectable" name="selectable" value="true" />
+						<BooleanProperty displayName="Request Reset Caption" name="requestResetCaption" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Size" name="requestResetCaptionSize" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Fit Width" name="requestResetCaptionFitWidth" value="false" />
+						<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+						<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+						<StringArrayProperty displayName="Layer Ids" name="layerIds" />
+						<IntegerProperty displayName="Model Element Name Alignment" name="modelElementNameAlignment" value="4" />
+						<IntegerProperty displayName="Presentation Option" name="presentationOption" value="0" />
+						<IntegerProperty displayName="Primitive Shape Type" name="primitiveShapeType" value="0" />
+						<StringProperty displayName="Custom Text" name="customText" />
+						<IntegerProperty displayName="Show Stereotype Icon Name" name="showStereotypeIconName" value="0" />
+						<IntegerProperty displayName="Show Allocated From" name="showAllocatedFrom" value="0" />
+						<IntegerProperty displayName="Show Allocated To" name="showAllocatedTo" value="0" />
+						<StringProperty displayName="Display Image Path" name="displayImagePath" />
+						<StringProperty displayName="Display Stereotype Icon Stereotype Id" name="displayStereotypeIconStereotypeId" />
+						<StringArrayProperty displayName="Hidden Stereotype Ids" name="hiddenStereotypeIds" />
+						<BooleanProperty displayName="Override Appearance With Stereotype Icon" name="overrideAppearanceWithStereotypeIcon" value="true" />
+						<IntegerProperty displayName="Show Tagged Values" name="showTaggedValues" value="0" />
+						<StringArrayProperty displayName="Hidden Tagged Value Ids" name="hiddenTaggedValueIds" />
+						<IntegerProperty displayName="Request Set Size Option" name="requestSetSizeOption" value="0" />
+						<IntegerProperty displayName="Parent Connector Header Length" name="parentConnectorHeaderLength" value="40" />
+						<IntegerProperty displayName="Parent Connector Line Length" name="parentConnectorLineLength" value="10" />
+						<BooleanProperty displayName="Connect To Point" name="connectToPoint" value="true" />
+						<DoubleProperty displayName="Parent Connector DTheta" name="parentConnectorDTheta" value="0.0" />
+						<IntegerProperty displayName="Connection Point Type" name="connectionPointType" value="2" />
+						<BooleanProperty displayName="Cover Connector" name="coverConnector" value="false" />
+						<BooleanProperty displayName="Request Default Size" name="requestDefaultSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size" name="requestFitSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size From Center" name="requestFitSizeFromCenter" value="false" />
+						<ModelRefProperty displayName="Parent Frame" name="parentFrame">
+							<ModelRef id="baa9257298b69c0f" />
+						</ModelRefProperty>
+					</DiagramElementProperties>
+					<ElementFont color="Cr:0,0,0,255" name="Dialog" size="11" style="0" />
+					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
+						<Stroke />
+					</Line>
+					<Caption height="15" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="false" width="8" x="299" y="142" />
+					<FillColor color="Cr:122,207,245,255" style="1" transparency="0" type="1" />
+				</Shape>
+				<Shape height="14" id="ACTS215A4A000005" model="ACTM215A4A000005" name="" shapeType="Activation" width="8" x="1218" y="564" zorder="29">
+					<DiagramElementProperties>
+						<IntegerProperty displayName="ZOrder" name="zOrder" value="29" />
+						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
+							<ModelRef id="ACTM215A4A000005" />
+						</ModelRefProperty>
+						<ModelRefProperty displayName="Style" name="style" />
+						<IntegerProperty displayName="X" name="x" value="1218" />
+						<IntegerProperty displayName="Y" name="y" value="564" />
+						<IntegerProperty displayName="Width" name="width" value="8" />
+						<IntegerProperty displayName="Height" name="height" value="14" />
+						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
+						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
+						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
+						<BooleanProperty displayName="Selectable" name="selectable" value="true" />
+						<BooleanProperty displayName="Request Reset Caption" name="requestResetCaption" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Size" name="requestResetCaptionSize" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Fit Width" name="requestResetCaptionFitWidth" value="false" />
+						<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+						<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+						<StringArrayProperty displayName="Layer Ids" name="layerIds" />
+						<IntegerProperty displayName="Model Element Name Alignment" name="modelElementNameAlignment" value="4" />
+						<IntegerProperty displayName="Presentation Option" name="presentationOption" value="0" />
+						<IntegerProperty displayName="Primitive Shape Type" name="primitiveShapeType" value="0" />
+						<StringProperty displayName="Custom Text" name="customText" />
+						<IntegerProperty displayName="Show Stereotype Icon Name" name="showStereotypeIconName" value="0" />
+						<IntegerProperty displayName="Show Allocated From" name="showAllocatedFrom" value="0" />
+						<IntegerProperty displayName="Show Allocated To" name="showAllocatedTo" value="0" />
+						<StringProperty displayName="Display Image Path" name="displayImagePath" />
+						<StringProperty displayName="Display Stereotype Icon Stereotype Id" name="displayStereotypeIconStereotypeId" />
+						<StringArrayProperty displayName="Hidden Stereotype Ids" name="hiddenStereotypeIds" />
+						<BooleanProperty displayName="Override Appearance With Stereotype Icon" name="overrideAppearanceWithStereotypeIcon" value="true" />
+						<IntegerProperty displayName="Show Tagged Values" name="showTaggedValues" value="0" />
+						<StringArrayProperty displayName="Hidden Tagged Value Ids" name="hiddenTaggedValueIds" />
+						<IntegerProperty displayName="Request Set Size Option" name="requestSetSizeOption" value="0" />
+						<IntegerProperty displayName="Parent Connector Header Length" name="parentConnectorHeaderLength" value="40" />
+						<IntegerProperty displayName="Parent Connector Line Length" name="parentConnectorLineLength" value="10" />
+						<BooleanProperty displayName="Connect To Point" name="connectToPoint" value="true" />
+						<DoubleProperty displayName="Parent Connector DTheta" name="parentConnectorDTheta" value="0.0" />
+						<IntegerProperty displayName="Connection Point Type" name="connectionPointType" value="2" />
+						<BooleanProperty displayName="Cover Connector" name="coverConnector" value="false" />
+						<BooleanProperty displayName="Request Default Size" name="requestDefaultSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size" name="requestFitSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size From Center" name="requestFitSizeFromCenter" value="false" />
+						<ModelRefProperty displayName="Parent Frame" name="parentFrame">
+							<ModelRef id="baa9257298b69c0f" />
+						</ModelRefProperty>
+					</DiagramElementProperties>
+					<ElementFont color="Cr:0,0,0,255" name="Dialog" size="11" style="0" />
+					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
+						<Stroke />
+					</Line>
+					<Caption height="15" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="false" width="8" x="299" y="142" />
+					<FillColor color="Cr:122,207,245,255" style="1" transparency="0" type="1" />
+				</Shape>
+				<Shape height="14" id="ACTS215A4A000006" model="ACTM215A4A000006" name="" shapeType="Activation" width="8" x="1218" y="608" zorder="30">
+					<DiagramElementProperties>
+						<IntegerProperty displayName="ZOrder" name="zOrder" value="30" />
+						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
+							<ModelRef id="ACTM215A4A000006" />
+						</ModelRefProperty>
+						<ModelRefProperty displayName="Style" name="style" />
+						<IntegerProperty displayName="X" name="x" value="1218" />
+						<IntegerProperty displayName="Y" name="y" value="608" />
+						<IntegerProperty displayName="Width" name="width" value="8" />
+						<IntegerProperty displayName="Height" name="height" value="14" />
+						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
+						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
+						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
+						<BooleanProperty displayName="Selectable" name="selectable" value="true" />
+						<BooleanProperty displayName="Request Reset Caption" name="requestResetCaption" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Size" name="requestResetCaptionSize" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Fit Width" name="requestResetCaptionFitWidth" value="false" />
+						<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+						<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+						<StringArrayProperty displayName="Layer Ids" name="layerIds" />
+						<IntegerProperty displayName="Model Element Name Alignment" name="modelElementNameAlignment" value="4" />
+						<IntegerProperty displayName="Presentation Option" name="presentationOption" value="0" />
+						<IntegerProperty displayName="Primitive Shape Type" name="primitiveShapeType" value="0" />
+						<StringProperty displayName="Custom Text" name="customText" />
+						<IntegerProperty displayName="Show Stereotype Icon Name" name="showStereotypeIconName" value="0" />
+						<IntegerProperty displayName="Show Allocated From" name="showAllocatedFrom" value="0" />
+						<IntegerProperty displayName="Show Allocated To" name="showAllocatedTo" value="0" />
+						<StringProperty displayName="Display Image Path" name="displayImagePath" />
+						<StringProperty displayName="Display Stereotype Icon Stereotype Id" name="displayStereotypeIconStereotypeId" />
+						<StringArrayProperty displayName="Hidden Stereotype Ids" name="hiddenStereotypeIds" />
+						<BooleanProperty displayName="Override Appearance With Stereotype Icon" name="overrideAppearanceWithStereotypeIcon" value="true" />
+						<IntegerProperty displayName="Show Tagged Values" name="showTaggedValues" value="0" />
+						<StringArrayProperty displayName="Hidden Tagged Value Ids" name="hiddenTaggedValueIds" />
+						<IntegerProperty displayName="Request Set Size Option" name="requestSetSizeOption" value="0" />
+						<IntegerProperty displayName="Parent Connector Header Length" name="parentConnectorHeaderLength" value="40" />
+						<IntegerProperty displayName="Parent Connector Line Length" name="parentConnectorLineLength" value="10" />
+						<BooleanProperty displayName="Connect To Point" name="connectToPoint" value="true" />
+						<DoubleProperty displayName="Parent Connector DTheta" name="parentConnectorDTheta" value="0.0" />
+						<IntegerProperty displayName="Connection Point Type" name="connectionPointType" value="2" />
+						<BooleanProperty displayName="Cover Connector" name="coverConnector" value="false" />
+						<BooleanProperty displayName="Request Default Size" name="requestDefaultSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size" name="requestFitSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size From Center" name="requestFitSizeFromCenter" value="false" />
+						<ModelRefProperty displayName="Parent Frame" name="parentFrame">
+							<ModelRef id="baa9257298b69c0f" />
+						</ModelRefProperty>
+					</DiagramElementProperties>
+					<ElementFont color="Cr:0,0,0,255" name="Dialog" size="11" style="0" />
+					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
+						<Stroke />
+					</Line>
+					<Caption height="15" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="false" width="8" x="299" y="142" />
+					<FillColor color="Cr:122,207,245,255" style="1" transparency="0" type="1" />
+				</Shape>
+				<Shape height="14" id="ACTS215A4A000007" model="ACTM215A4A000007" name="" shapeType="Activation" width="8" x="1218" y="652" zorder="31">
+					<DiagramElementProperties>
+						<IntegerProperty displayName="ZOrder" name="zOrder" value="31" />
+						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
+							<ModelRef id="ACTM215A4A000007" />
+						</ModelRefProperty>
+						<ModelRefProperty displayName="Style" name="style" />
+						<IntegerProperty displayName="X" name="x" value="1218" />
+						<IntegerProperty displayName="Y" name="y" value="652" />
+						<IntegerProperty displayName="Width" name="width" value="8" />
+						<IntegerProperty displayName="Height" name="height" value="14" />
+						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
+						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
+						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
+						<BooleanProperty displayName="Selectable" name="selectable" value="true" />
+						<BooleanProperty displayName="Request Reset Caption" name="requestResetCaption" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Size" name="requestResetCaptionSize" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Fit Width" name="requestResetCaptionFitWidth" value="false" />
+						<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+						<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+						<StringArrayProperty displayName="Layer Ids" name="layerIds" />
+						<IntegerProperty displayName="Model Element Name Alignment" name="modelElementNameAlignment" value="4" />
+						<IntegerProperty displayName="Presentation Option" name="presentationOption" value="0" />
+						<IntegerProperty displayName="Primitive Shape Type" name="primitiveShapeType" value="0" />
+						<StringProperty displayName="Custom Text" name="customText" />
+						<IntegerProperty displayName="Show Stereotype Icon Name" name="showStereotypeIconName" value="0" />
+						<IntegerProperty displayName="Show Allocated From" name="showAllocatedFrom" value="0" />
+						<IntegerProperty displayName="Show Allocated To" name="showAllocatedTo" value="0" />
+						<StringProperty displayName="Display Image Path" name="displayImagePath" />
+						<StringProperty displayName="Display Stereotype Icon Stereotype Id" name="displayStereotypeIconStereotypeId" />
+						<StringArrayProperty displayName="Hidden Stereotype Ids" name="hiddenStereotypeIds" />
+						<BooleanProperty displayName="Override Appearance With Stereotype Icon" name="overrideAppearanceWithStereotypeIcon" value="true" />
+						<IntegerProperty displayName="Show Tagged Values" name="showTaggedValues" value="0" />
+						<StringArrayProperty displayName="Hidden Tagged Value Ids" name="hiddenTaggedValueIds" />
+						<IntegerProperty displayName="Request Set Size Option" name="requestSetSizeOption" value="0" />
+						<IntegerProperty displayName="Parent Connector Header Length" name="parentConnectorHeaderLength" value="40" />
+						<IntegerProperty displayName="Parent Connector Line Length" name="parentConnectorLineLength" value="10" />
+						<BooleanProperty displayName="Connect To Point" name="connectToPoint" value="true" />
+						<DoubleProperty displayName="Parent Connector DTheta" name="parentConnectorDTheta" value="0.0" />
+						<IntegerProperty displayName="Connection Point Type" name="connectionPointType" value="2" />
+						<BooleanProperty displayName="Cover Connector" name="coverConnector" value="false" />
+						<BooleanProperty displayName="Request Default Size" name="requestDefaultSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size" name="requestFitSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size From Center" name="requestFitSizeFromCenter" value="false" />
+						<ModelRefProperty displayName="Parent Frame" name="parentFrame">
+							<ModelRef id="baa9257298b69c0f" />
+						</ModelRefProperty>
+					</DiagramElementProperties>
+					<ElementFont color="Cr:0,0,0,255" name="Dialog" size="11" style="0" />
+					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
+						<Stroke />
+					</Line>
+					<Caption height="15" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="false" width="8" x="299" y="142" />
+					<FillColor color="Cr:122,207,245,255" style="1" transparency="0" type="1" />
+				</Shape>
+				<Shape height="14" id="ACTS215A4A000008" model="ACTM215A4A000008" name="" shapeType="Activation" width="8" x="1218" y="696" zorder="32">
+					<DiagramElementProperties>
+						<IntegerProperty displayName="ZOrder" name="zOrder" value="32" />
+						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
+							<ModelRef id="ACTM215A4A000008" />
+						</ModelRefProperty>
+						<ModelRefProperty displayName="Style" name="style" />
+						<IntegerProperty displayName="X" name="x" value="1218" />
+						<IntegerProperty displayName="Y" name="y" value="696" />
+						<IntegerProperty displayName="Width" name="width" value="8" />
+						<IntegerProperty displayName="Height" name="height" value="14" />
+						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
+						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
+						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
+						<BooleanProperty displayName="Selectable" name="selectable" value="true" />
+						<BooleanProperty displayName="Request Reset Caption" name="requestResetCaption" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Size" name="requestResetCaptionSize" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Fit Width" name="requestResetCaptionFitWidth" value="false" />
+						<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+						<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+						<StringArrayProperty displayName="Layer Ids" name="layerIds" />
+						<IntegerProperty displayName="Model Element Name Alignment" name="modelElementNameAlignment" value="4" />
+						<IntegerProperty displayName="Presentation Option" name="presentationOption" value="0" />
+						<IntegerProperty displayName="Primitive Shape Type" name="primitiveShapeType" value="0" />
+						<StringProperty displayName="Custom Text" name="customText" />
+						<IntegerProperty displayName="Show Stereotype Icon Name" name="showStereotypeIconName" value="0" />
+						<IntegerProperty displayName="Show Allocated From" name="showAllocatedFrom" value="0" />
+						<IntegerProperty displayName="Show Allocated To" name="showAllocatedTo" value="0" />
+						<StringProperty displayName="Display Image Path" name="displayImagePath" />
+						<StringProperty displayName="Display Stereotype Icon Stereotype Id" name="displayStereotypeIconStereotypeId" />
+						<StringArrayProperty displayName="Hidden Stereotype Ids" name="hiddenStereotypeIds" />
+						<BooleanProperty displayName="Override Appearance With Stereotype Icon" name="overrideAppearanceWithStereotypeIcon" value="true" />
+						<IntegerProperty displayName="Show Tagged Values" name="showTaggedValues" value="0" />
+						<StringArrayProperty displayName="Hidden Tagged Value Ids" name="hiddenTaggedValueIds" />
+						<IntegerProperty displayName="Request Set Size Option" name="requestSetSizeOption" value="0" />
+						<IntegerProperty displayName="Parent Connector Header Length" name="parentConnectorHeaderLength" value="40" />
+						<IntegerProperty displayName="Parent Connector Line Length" name="parentConnectorLineLength" value="10" />
+						<BooleanProperty displayName="Connect To Point" name="connectToPoint" value="true" />
+						<DoubleProperty displayName="Parent Connector DTheta" name="parentConnectorDTheta" value="0.0" />
+						<IntegerProperty displayName="Connection Point Type" name="connectionPointType" value="2" />
+						<BooleanProperty displayName="Cover Connector" name="coverConnector" value="false" />
+						<BooleanProperty displayName="Request Default Size" name="requestDefaultSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size" name="requestFitSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size From Center" name="requestFitSizeFromCenter" value="false" />
+						<ModelRefProperty displayName="Parent Frame" name="parentFrame">
+							<ModelRef id="baa9257298b69c0f" />
+						</ModelRefProperty>
+					</DiagramElementProperties>
+					<ElementFont color="Cr:0,0,0,255" name="Dialog" size="11" style="0" />
+					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
+						<Stroke />
+					</Line>
+					<Caption height="15" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="false" width="8" x="299" y="142" />
+					<FillColor color="Cr:122,207,245,255" style="1" transparency="0" type="1" />
+				</Shape>
+				<Shape height="44" id="ACTS215A4A000009" model="ACTM215A4A000009" name="" shapeType="Activation" width="8" x="678" y="212" zorder="33">
+					<DiagramElementProperties>
+						<IntegerProperty displayName="ZOrder" name="zOrder" value="33" />
+						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
+							<ModelRef id="ACTM215A4A000009" />
+						</ModelRefProperty>
+						<ModelRefProperty displayName="Style" name="style" />
+						<IntegerProperty displayName="X" name="x" value="678" />
+						<IntegerProperty displayName="Y" name="y" value="212" />
+						<IntegerProperty displayName="Width" name="width" value="8" />
+						<IntegerProperty displayName="Height" name="height" value="44" />
+						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
+						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
+						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
+						<BooleanProperty displayName="Selectable" name="selectable" value="true" />
+						<BooleanProperty displayName="Request Reset Caption" name="requestResetCaption" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Size" name="requestResetCaptionSize" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Fit Width" name="requestResetCaptionFitWidth" value="false" />
+						<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+						<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+						<StringArrayProperty displayName="Layer Ids" name="layerIds" />
+						<IntegerProperty displayName="Model Element Name Alignment" name="modelElementNameAlignment" value="4" />
+						<IntegerProperty displayName="Presentation Option" name="presentationOption" value="0" />
+						<IntegerProperty displayName="Primitive Shape Type" name="primitiveShapeType" value="0" />
+						<StringProperty displayName="Custom Text" name="customText" />
+						<IntegerProperty displayName="Show Stereotype Icon Name" name="showStereotypeIconName" value="0" />
+						<IntegerProperty displayName="Show Allocated From" name="showAllocatedFrom" value="0" />
+						<IntegerProperty displayName="Show Allocated To" name="showAllocatedTo" value="0" />
+						<StringProperty displayName="Display Image Path" name="displayImagePath" />
+						<StringProperty displayName="Display Stereotype Icon Stereotype Id" name="displayStereotypeIconStereotypeId" />
+						<StringArrayProperty displayName="Hidden Stereotype Ids" name="hiddenStereotypeIds" />
+						<BooleanProperty displayName="Override Appearance With Stereotype Icon" name="overrideAppearanceWithStereotypeIcon" value="true" />
+						<IntegerProperty displayName="Show Tagged Values" name="showTaggedValues" value="0" />
+						<StringArrayProperty displayName="Hidden Tagged Value Ids" name="hiddenTaggedValueIds" />
+						<IntegerProperty displayName="Request Set Size Option" name="requestSetSizeOption" value="0" />
+						<IntegerProperty displayName="Parent Connector Header Length" name="parentConnectorHeaderLength" value="40" />
+						<IntegerProperty displayName="Parent Connector Line Length" name="parentConnectorLineLength" value="10" />
+						<BooleanProperty displayName="Connect To Point" name="connectToPoint" value="true" />
+						<DoubleProperty displayName="Parent Connector DTheta" name="parentConnectorDTheta" value="0.0" />
+						<IntegerProperty displayName="Connection Point Type" name="connectionPointType" value="2" />
+						<BooleanProperty displayName="Cover Connector" name="coverConnector" value="false" />
+						<BooleanProperty displayName="Request Default Size" name="requestDefaultSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size" name="requestFitSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size From Center" name="requestFitSizeFromCenter" value="false" />
+						<ModelRefProperty displayName="Parent Frame" name="parentFrame">
+							<ModelRef id="baa9257298b69c0f" />
+						</ModelRefProperty>
+					</DiagramElementProperties>
+					<ElementFont color="Cr:0,0,0,255" name="Dialog" size="11" style="0" />
+					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
+						<Stroke />
+					</Line>
+					<Caption height="15" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="false" width="8" x="299" y="142" />
+					<FillColor color="Cr:122,207,245,255" style="1" transparency="0" type="1" />
+				</Shape>
+				<Shape height="14" id="ACTS215A4A000010" model="ACTM215A4A000010" name="" shapeType="Activation" width="8" x="678" y="300" zorder="34">
+					<DiagramElementProperties>
+						<IntegerProperty displayName="ZOrder" name="zOrder" value="34" />
+						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
+							<ModelRef id="ACTM215A4A000010" />
+						</ModelRefProperty>
+						<ModelRefProperty displayName="Style" name="style" />
+						<IntegerProperty displayName="X" name="x" value="678" />
+						<IntegerProperty displayName="Y" name="y" value="300" />
+						<IntegerProperty displayName="Width" name="width" value="8" />
+						<IntegerProperty displayName="Height" name="height" value="14" />
+						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
+						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
+						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
+						<BooleanProperty displayName="Selectable" name="selectable" value="true" />
+						<BooleanProperty displayName="Request Reset Caption" name="requestResetCaption" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Size" name="requestResetCaptionSize" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Fit Width" name="requestResetCaptionFitWidth" value="false" />
+						<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+						<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+						<StringArrayProperty displayName="Layer Ids" name="layerIds" />
+						<IntegerProperty displayName="Model Element Name Alignment" name="modelElementNameAlignment" value="4" />
+						<IntegerProperty displayName="Presentation Option" name="presentationOption" value="0" />
+						<IntegerProperty displayName="Primitive Shape Type" name="primitiveShapeType" value="0" />
+						<StringProperty displayName="Custom Text" name="customText" />
+						<IntegerProperty displayName="Show Stereotype Icon Name" name="showStereotypeIconName" value="0" />
+						<IntegerProperty displayName="Show Allocated From" name="showAllocatedFrom" value="0" />
+						<IntegerProperty displayName="Show Allocated To" name="showAllocatedTo" value="0" />
+						<StringProperty displayName="Display Image Path" name="displayImagePath" />
+						<StringProperty displayName="Display Stereotype Icon Stereotype Id" name="displayStereotypeIconStereotypeId" />
+						<StringArrayProperty displayName="Hidden Stereotype Ids" name="hiddenStereotypeIds" />
+						<BooleanProperty displayName="Override Appearance With Stereotype Icon" name="overrideAppearanceWithStereotypeIcon" value="true" />
+						<IntegerProperty displayName="Show Tagged Values" name="showTaggedValues" value="0" />
+						<StringArrayProperty displayName="Hidden Tagged Value Ids" name="hiddenTaggedValueIds" />
+						<IntegerProperty displayName="Request Set Size Option" name="requestSetSizeOption" value="0" />
+						<IntegerProperty displayName="Parent Connector Header Length" name="parentConnectorHeaderLength" value="40" />
+						<IntegerProperty displayName="Parent Connector Line Length" name="parentConnectorLineLength" value="10" />
+						<BooleanProperty displayName="Connect To Point" name="connectToPoint" value="true" />
+						<DoubleProperty displayName="Parent Connector DTheta" name="parentConnectorDTheta" value="0.0" />
+						<IntegerProperty displayName="Connection Point Type" name="connectionPointType" value="2" />
+						<BooleanProperty displayName="Cover Connector" name="coverConnector" value="false" />
+						<BooleanProperty displayName="Request Default Size" name="requestDefaultSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size" name="requestFitSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size From Center" name="requestFitSizeFromCenter" value="false" />
+						<ModelRefProperty displayName="Parent Frame" name="parentFrame">
+							<ModelRef id="baa9257298b69c0f" />
+						</ModelRefProperty>
+					</DiagramElementProperties>
+					<ElementFont color="Cr:0,0,0,255" name="Dialog" size="11" style="0" />
+					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
+						<Stroke />
+					</Line>
+					<Caption height="15" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="false" width="8" x="299" y="142" />
+					<FillColor color="Cr:122,207,245,255" style="1" transparency="0" type="1" />
+				</Shape>
+				<Shape height="14" id="ACTS215A4A000011" model="ACTM215A4A000011" name="" shapeType="Activation" width="8" x="678" y="344" zorder="35">
+					<DiagramElementProperties>
+						<IntegerProperty displayName="ZOrder" name="zOrder" value="35" />
+						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
+							<ModelRef id="ACTM215A4A000011" />
+						</ModelRefProperty>
+						<ModelRefProperty displayName="Style" name="style" />
+						<IntegerProperty displayName="X" name="x" value="678" />
+						<IntegerProperty displayName="Y" name="y" value="344" />
+						<IntegerProperty displayName="Width" name="width" value="8" />
+						<IntegerProperty displayName="Height" name="height" value="14" />
+						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
+						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
+						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
+						<BooleanProperty displayName="Selectable" name="selectable" value="true" />
+						<BooleanProperty displayName="Request Reset Caption" name="requestResetCaption" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Size" name="requestResetCaptionSize" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Fit Width" name="requestResetCaptionFitWidth" value="false" />
+						<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+						<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+						<StringArrayProperty displayName="Layer Ids" name="layerIds" />
+						<IntegerProperty displayName="Model Element Name Alignment" name="modelElementNameAlignment" value="4" />
+						<IntegerProperty displayName="Presentation Option" name="presentationOption" value="0" />
+						<IntegerProperty displayName="Primitive Shape Type" name="primitiveShapeType" value="0" />
+						<StringProperty displayName="Custom Text" name="customText" />
+						<IntegerProperty displayName="Show Stereotype Icon Name" name="showStereotypeIconName" value="0" />
+						<IntegerProperty displayName="Show Allocated From" name="showAllocatedFrom" value="0" />
+						<IntegerProperty displayName="Show Allocated To" name="showAllocatedTo" value="0" />
+						<StringProperty displayName="Display Image Path" name="displayImagePath" />
+						<StringProperty displayName="Display Stereotype Icon Stereotype Id" name="displayStereotypeIconStereotypeId" />
+						<StringArrayProperty displayName="Hidden Stereotype Ids" name="hiddenStereotypeIds" />
+						<BooleanProperty displayName="Override Appearance With Stereotype Icon" name="overrideAppearanceWithStereotypeIcon" value="true" />
+						<IntegerProperty displayName="Show Tagged Values" name="showTaggedValues" value="0" />
+						<StringArrayProperty displayName="Hidden Tagged Value Ids" name="hiddenTaggedValueIds" />
+						<IntegerProperty displayName="Request Set Size Option" name="requestSetSizeOption" value="0" />
+						<IntegerProperty displayName="Parent Connector Header Length" name="parentConnectorHeaderLength" value="40" />
+						<IntegerProperty displayName="Parent Connector Line Length" name="parentConnectorLineLength" value="10" />
+						<BooleanProperty displayName="Connect To Point" name="connectToPoint" value="true" />
+						<DoubleProperty displayName="Parent Connector DTheta" name="parentConnectorDTheta" value="0.0" />
+						<IntegerProperty displayName="Connection Point Type" name="connectionPointType" value="2" />
+						<BooleanProperty displayName="Cover Connector" name="coverConnector" value="false" />
+						<BooleanProperty displayName="Request Default Size" name="requestDefaultSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size" name="requestFitSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size From Center" name="requestFitSizeFromCenter" value="false" />
+						<ModelRefProperty displayName="Parent Frame" name="parentFrame">
+							<ModelRef id="baa9257298b69c0f" />
+						</ModelRefProperty>
+					</DiagramElementProperties>
+					<ElementFont color="Cr:0,0,0,255" name="Dialog" size="11" style="0" />
+					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
+						<Stroke />
+					</Line>
+					<Caption height="15" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="false" width="8" x="299" y="142" />
+					<FillColor color="Cr:122,207,245,255" style="1" transparency="0" type="1" />
+				</Shape>
+				<Shape height="14" id="ACTS215A4A000012" model="ACTM215A4A000012" name="" shapeType="Activation" width="8" x="678" y="388" zorder="36">
+					<DiagramElementProperties>
+						<IntegerProperty displayName="ZOrder" name="zOrder" value="36" />
+						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
+							<ModelRef id="ACTM215A4A000012" />
+						</ModelRefProperty>
+						<ModelRefProperty displayName="Style" name="style" />
+						<IntegerProperty displayName="X" name="x" value="678" />
+						<IntegerProperty displayName="Y" name="y" value="388" />
+						<IntegerProperty displayName="Width" name="width" value="8" />
+						<IntegerProperty displayName="Height" name="height" value="14" />
+						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
+						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
+						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
+						<BooleanProperty displayName="Selectable" name="selectable" value="true" />
+						<BooleanProperty displayName="Request Reset Caption" name="requestResetCaption" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Size" name="requestResetCaptionSize" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Fit Width" name="requestResetCaptionFitWidth" value="false" />
+						<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+						<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+						<StringArrayProperty displayName="Layer Ids" name="layerIds" />
+						<IntegerProperty displayName="Model Element Name Alignment" name="modelElementNameAlignment" value="4" />
+						<IntegerProperty displayName="Presentation Option" name="presentationOption" value="0" />
+						<IntegerProperty displayName="Primitive Shape Type" name="primitiveShapeType" value="0" />
+						<StringProperty displayName="Custom Text" name="customText" />
+						<IntegerProperty displayName="Show Stereotype Icon Name" name="showStereotypeIconName" value="0" />
+						<IntegerProperty displayName="Show Allocated From" name="showAllocatedFrom" value="0" />
+						<IntegerProperty displayName="Show Allocated To" name="showAllocatedTo" value="0" />
+						<StringProperty displayName="Display Image Path" name="displayImagePath" />
+						<StringProperty displayName="Display Stereotype Icon Stereotype Id" name="displayStereotypeIconStereotypeId" />
+						<StringArrayProperty displayName="Hidden Stereotype Ids" name="hiddenStereotypeIds" />
+						<BooleanProperty displayName="Override Appearance With Stereotype Icon" name="overrideAppearanceWithStereotypeIcon" value="true" />
+						<IntegerProperty displayName="Show Tagged Values" name="showTaggedValues" value="0" />
+						<StringArrayProperty displayName="Hidden Tagged Value Ids" name="hiddenTaggedValueIds" />
+						<IntegerProperty displayName="Request Set Size Option" name="requestSetSizeOption" value="0" />
+						<IntegerProperty displayName="Parent Connector Header Length" name="parentConnectorHeaderLength" value="40" />
+						<IntegerProperty displayName="Parent Connector Line Length" name="parentConnectorLineLength" value="10" />
+						<BooleanProperty displayName="Connect To Point" name="connectToPoint" value="true" />
+						<DoubleProperty displayName="Parent Connector DTheta" name="parentConnectorDTheta" value="0.0" />
+						<IntegerProperty displayName="Connection Point Type" name="connectionPointType" value="2" />
+						<BooleanProperty displayName="Cover Connector" name="coverConnector" value="false" />
+						<BooleanProperty displayName="Request Default Size" name="requestDefaultSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size" name="requestFitSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size From Center" name="requestFitSizeFromCenter" value="false" />
+						<ModelRefProperty displayName="Parent Frame" name="parentFrame">
+							<ModelRef id="baa9257298b69c0f" />
+						</ModelRefProperty>
+					</DiagramElementProperties>
+					<ElementFont color="Cr:0,0,0,255" name="Dialog" size="11" style="0" />
+					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
+						<Stroke />
+					</Line>
+					<Caption height="15" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="false" width="8" x="299" y="142" />
+					<FillColor color="Cr:122,207,245,255" style="1" transparency="0" type="1" />
+				</Shape>
+				<Shape height="44" id="ACTS215A4A000013" model="ACTM215A4A000013" name="" shapeType="Activation" width="8" x="948" y="476" zorder="37">
+					<DiagramElementProperties>
+						<IntegerProperty displayName="ZOrder" name="zOrder" value="37" />
+						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
+							<ModelRef id="ACTM215A4A000013" />
+						</ModelRefProperty>
+						<ModelRefProperty displayName="Style" name="style" />
+						<IntegerProperty displayName="X" name="x" value="948" />
+						<IntegerProperty displayName="Y" name="y" value="476" />
+						<IntegerProperty displayName="Width" name="width" value="8" />
+						<IntegerProperty displayName="Height" name="height" value="44" />
+						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
+						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
+						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
+						<BooleanProperty displayName="Selectable" name="selectable" value="true" />
+						<BooleanProperty displayName="Request Reset Caption" name="requestResetCaption" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Size" name="requestResetCaptionSize" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Fit Width" name="requestResetCaptionFitWidth" value="false" />
+						<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+						<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+						<StringArrayProperty displayName="Layer Ids" name="layerIds" />
+						<IntegerProperty displayName="Model Element Name Alignment" name="modelElementNameAlignment" value="4" />
+						<IntegerProperty displayName="Presentation Option" name="presentationOption" value="0" />
+						<IntegerProperty displayName="Primitive Shape Type" name="primitiveShapeType" value="0" />
+						<StringProperty displayName="Custom Text" name="customText" />
+						<IntegerProperty displayName="Show Stereotype Icon Name" name="showStereotypeIconName" value="0" />
+						<IntegerProperty displayName="Show Allocated From" name="showAllocatedFrom" value="0" />
+						<IntegerProperty displayName="Show Allocated To" name="showAllocatedTo" value="0" />
+						<StringProperty displayName="Display Image Path" name="displayImagePath" />
+						<StringProperty displayName="Display Stereotype Icon Stereotype Id" name="displayStereotypeIconStereotypeId" />
+						<StringArrayProperty displayName="Hidden Stereotype Ids" name="hiddenStereotypeIds" />
+						<BooleanProperty displayName="Override Appearance With Stereotype Icon" name="overrideAppearanceWithStereotypeIcon" value="true" />
+						<IntegerProperty displayName="Show Tagged Values" name="showTaggedValues" value="0" />
+						<StringArrayProperty displayName="Hidden Tagged Value Ids" name="hiddenTaggedValueIds" />
+						<IntegerProperty displayName="Request Set Size Option" name="requestSetSizeOption" value="0" />
+						<IntegerProperty displayName="Parent Connector Header Length" name="parentConnectorHeaderLength" value="40" />
+						<IntegerProperty displayName="Parent Connector Line Length" name="parentConnectorLineLength" value="10" />
+						<BooleanProperty displayName="Connect To Point" name="connectToPoint" value="true" />
+						<DoubleProperty displayName="Parent Connector DTheta" name="parentConnectorDTheta" value="0.0" />
+						<IntegerProperty displayName="Connection Point Type" name="connectionPointType" value="2" />
+						<BooleanProperty displayName="Cover Connector" name="coverConnector" value="false" />
+						<BooleanProperty displayName="Request Default Size" name="requestDefaultSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size" name="requestFitSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size From Center" name="requestFitSizeFromCenter" value="false" />
+						<ModelRefProperty displayName="Parent Frame" name="parentFrame">
+							<ModelRef id="baa9257298b69c0f" />
+						</ModelRefProperty>
+					</DiagramElementProperties>
+					<ElementFont color="Cr:0,0,0,255" name="Dialog" size="11" style="0" />
+					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
+						<Stroke />
+					</Line>
+					<Caption height="15" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="false" width="8" x="299" y="142" />
+					<FillColor color="Cr:122,207,245,255" style="1" transparency="0" type="1" />
+				</Shape>
+				<Shape height="284" id="ACTS215A4A000014" model="ACTM215A4A000014" name="" shapeType="Activation" width="8" x="1488" y="598" zorder="38">
+					<DiagramElementProperties>
+						<IntegerProperty displayName="ZOrder" name="zOrder" value="38" />
+						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
+							<ModelRef id="ACTM215A4A000014" />
+						</ModelRefProperty>
+						<ModelRefProperty displayName="Style" name="style" />
+						<IntegerProperty displayName="X" name="x" value="1488" />
+						<IntegerProperty displayName="Y" name="y" value="598" />
+						<IntegerProperty displayName="Width" name="width" value="8" />
+						<IntegerProperty displayName="Height" name="height" value="284" />
+						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
+						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
+						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
+						<BooleanProperty displayName="Selectable" name="selectable" value="true" />
+						<BooleanProperty displayName="Request Reset Caption" name="requestResetCaption" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Size" name="requestResetCaptionSize" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Fit Width" name="requestResetCaptionFitWidth" value="false" />
+						<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+						<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+						<StringArrayProperty displayName="Layer Ids" name="layerIds" />
+						<IntegerProperty displayName="Model Element Name Alignment" name="modelElementNameAlignment" value="4" />
+						<IntegerProperty displayName="Presentation Option" name="presentationOption" value="0" />
+						<IntegerProperty displayName="Primitive Shape Type" name="primitiveShapeType" value="0" />
+						<StringProperty displayName="Custom Text" name="customText" />
+						<IntegerProperty displayName="Show Stereotype Icon Name" name="showStereotypeIconName" value="0" />
+						<IntegerProperty displayName="Show Allocated From" name="showAllocatedFrom" value="0" />
+						<IntegerProperty displayName="Show Allocated To" name="showAllocatedTo" value="0" />
+						<StringProperty displayName="Display Image Path" name="displayImagePath" />
+						<StringProperty displayName="Display Stereotype Icon Stereotype Id" name="displayStereotypeIconStereotypeId" />
+						<StringArrayProperty displayName="Hidden Stereotype Ids" name="hiddenStereotypeIds" />
+						<BooleanProperty displayName="Override Appearance With Stereotype Icon" name="overrideAppearanceWithStereotypeIcon" value="true" />
+						<IntegerProperty displayName="Show Tagged Values" name="showTaggedValues" value="0" />
+						<StringArrayProperty displayName="Hidden Tagged Value Ids" name="hiddenTaggedValueIds" />
+						<IntegerProperty displayName="Request Set Size Option" name="requestSetSizeOption" value="0" />
+						<IntegerProperty displayName="Parent Connector Header Length" name="parentConnectorHeaderLength" value="40" />
+						<IntegerProperty displayName="Parent Connector Line Length" name="parentConnectorLineLength" value="10" />
+						<BooleanProperty displayName="Connect To Point" name="connectToPoint" value="true" />
+						<DoubleProperty displayName="Parent Connector DTheta" name="parentConnectorDTheta" value="0.0" />
+						<IntegerProperty displayName="Connection Point Type" name="connectionPointType" value="2" />
+						<BooleanProperty displayName="Cover Connector" name="coverConnector" value="false" />
+						<BooleanProperty displayName="Request Default Size" name="requestDefaultSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size" name="requestFitSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size From Center" name="requestFitSizeFromCenter" value="false" />
+						<ModelRefProperty displayName="Parent Frame" name="parentFrame">
+							<ModelRef id="baa9257298b69c0f" />
+						</ModelRefProperty>
+					</DiagramElementProperties>
+					<ElementFont color="Cr:0,0,0,255" name="Dialog" size="11" style="0" />
+					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
+						<Stroke />
+					</Line>
+					<Caption height="15" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="false" width="8" x="299" y="142" />
+					<FillColor color="Cr:122,207,245,255" style="1" transparency="0" type="1" />
+				</Shape>
+				<Shape height="132" id="ACTS215A4A000015" model="ACTM215A4A000015" name="" shapeType="Activation" width="8" x="1758" y="740" zorder="39">
+					<DiagramElementProperties>
+						<IntegerProperty displayName="ZOrder" name="zOrder" value="39" />
+						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
+							<ModelRef id="ACTM215A4A000015" />
+						</ModelRefProperty>
+						<ModelRefProperty displayName="Style" name="style" />
+						<IntegerProperty displayName="X" name="x" value="1758" />
+						<IntegerProperty displayName="Y" name="y" value="740" />
+						<IntegerProperty displayName="Width" name="width" value="8" />
+						<IntegerProperty displayName="Height" name="height" value="132" />
+						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
+						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
+						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
+						<BooleanProperty displayName="Selectable" name="selectable" value="true" />
+						<BooleanProperty displayName="Request Reset Caption" name="requestResetCaption" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Size" name="requestResetCaptionSize" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Fit Width" name="requestResetCaptionFitWidth" value="false" />
+						<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+						<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+						<StringArrayProperty displayName="Layer Ids" name="layerIds" />
+						<IntegerProperty displayName="Model Element Name Alignment" name="modelElementNameAlignment" value="4" />
+						<IntegerProperty displayName="Presentation Option" name="presentationOption" value="0" />
+						<IntegerProperty displayName="Primitive Shape Type" name="primitiveShapeType" value="0" />
+						<StringProperty displayName="Custom Text" name="customText" />
+						<IntegerProperty displayName="Show Stereotype Icon Name" name="showStereotypeIconName" value="0" />
+						<IntegerProperty displayName="Show Allocated From" name="showAllocatedFrom" value="0" />
+						<IntegerProperty displayName="Show Allocated To" name="showAllocatedTo" value="0" />
+						<StringProperty displayName="Display Image Path" name="displayImagePath" />
+						<StringProperty displayName="Display Stereotype Icon Stereotype Id" name="displayStereotypeIconStereotypeId" />
+						<StringArrayProperty displayName="Hidden Stereotype Ids" name="hiddenStereotypeIds" />
+						<BooleanProperty displayName="Override Appearance With Stereotype Icon" name="overrideAppearanceWithStereotypeIcon" value="true" />
+						<IntegerProperty displayName="Show Tagged Values" name="showTaggedValues" value="0" />
+						<StringArrayProperty displayName="Hidden Tagged Value Ids" name="hiddenTaggedValueIds" />
+						<IntegerProperty displayName="Request Set Size Option" name="requestSetSizeOption" value="0" />
+						<IntegerProperty displayName="Parent Connector Header Length" name="parentConnectorHeaderLength" value="40" />
+						<IntegerProperty displayName="Parent Connector Line Length" name="parentConnectorLineLength" value="10" />
+						<BooleanProperty displayName="Connect To Point" name="connectToPoint" value="true" />
+						<DoubleProperty displayName="Parent Connector DTheta" name="parentConnectorDTheta" value="0.0" />
+						<IntegerProperty displayName="Connection Point Type" name="connectionPointType" value="2" />
+						<BooleanProperty displayName="Cover Connector" name="coverConnector" value="false" />
+						<BooleanProperty displayName="Request Default Size" name="requestDefaultSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size" name="requestFitSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size From Center" name="requestFitSizeFromCenter" value="false" />
+						<ModelRefProperty displayName="Parent Frame" name="parentFrame">
+							<ModelRef id="baa9257298b69c0f" />
+						</ModelRefProperty>
+					</DiagramElementProperties>
+					<ElementFont color="Cr:0,0,0,255" name="Dialog" size="11" style="0" />
+					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
+						<Stroke />
+					</Line>
+					<Caption height="15" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="false" width="8" x="299" y="142" />
+					<FillColor color="Cr:122,207,245,255" style="1" transparency="0" type="1" />
+				</Shape>
+				<Shape height="44" id="ACTS215A4A000016" model="ACTM215A4A000016" name="" shapeType="Activation" width="8" x="2028" y="784" zorder="40">
+					<DiagramElementProperties>
+						<IntegerProperty displayName="ZOrder" name="zOrder" value="40" />
+						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
+							<ModelRef id="ACTM215A4A000016" />
+						</ModelRefProperty>
+						<ModelRefProperty displayName="Style" name="style" />
+						<IntegerProperty displayName="X" name="x" value="2028" />
+						<IntegerProperty displayName="Y" name="y" value="784" />
+						<IntegerProperty displayName="Width" name="width" value="8" />
+						<IntegerProperty displayName="Height" name="height" value="44" />
+						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
+						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
+						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
+						<BooleanProperty displayName="Selectable" name="selectable" value="true" />
+						<BooleanProperty displayName="Request Reset Caption" name="requestResetCaption" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Size" name="requestResetCaptionSize" value="false" />
+						<BooleanProperty displayName="Request Reset Caption Fit Width" name="requestResetCaptionFitWidth" value="false" />
+						<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+						<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+						<StringArrayProperty displayName="Layer Ids" name="layerIds" />
+						<IntegerProperty displayName="Model Element Name Alignment" name="modelElementNameAlignment" value="4" />
+						<IntegerProperty displayName="Presentation Option" name="presentationOption" value="0" />
+						<IntegerProperty displayName="Primitive Shape Type" name="primitiveShapeType" value="0" />
+						<StringProperty displayName="Custom Text" name="customText" />
+						<IntegerProperty displayName="Show Stereotype Icon Name" name="showStereotypeIconName" value="0" />
+						<IntegerProperty displayName="Show Allocated From" name="showAllocatedFrom" value="0" />
+						<IntegerProperty displayName="Show Allocated To" name="showAllocatedTo" value="0" />
+						<StringProperty displayName="Display Image Path" name="displayImagePath" />
+						<StringProperty displayName="Display Stereotype Icon Stereotype Id" name="displayStereotypeIconStereotypeId" />
+						<StringArrayProperty displayName="Hidden Stereotype Ids" name="hiddenStereotypeIds" />
+						<BooleanProperty displayName="Override Appearance With Stereotype Icon" name="overrideAppearanceWithStereotypeIcon" value="true" />
+						<IntegerProperty displayName="Show Tagged Values" name="showTaggedValues" value="0" />
+						<StringArrayProperty displayName="Hidden Tagged Value Ids" name="hiddenTaggedValueIds" />
+						<IntegerProperty displayName="Request Set Size Option" name="requestSetSizeOption" value="0" />
+						<IntegerProperty displayName="Parent Connector Header Length" name="parentConnectorHeaderLength" value="40" />
+						<IntegerProperty displayName="Parent Connector Line Length" name="parentConnectorLineLength" value="10" />
+						<BooleanProperty displayName="Connect To Point" name="connectToPoint" value="true" />
+						<DoubleProperty displayName="Parent Connector DTheta" name="parentConnectorDTheta" value="0.0" />
+						<IntegerProperty displayName="Connection Point Type" name="connectionPointType" value="2" />
+						<BooleanProperty displayName="Cover Connector" name="coverConnector" value="false" />
+						<BooleanProperty displayName="Request Default Size" name="requestDefaultSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size" name="requestFitSize" value="false" />
+						<BooleanProperty displayName="Request Fit Size From Center" name="requestFitSizeFromCenter" value="false" />
+						<ModelRefProperty displayName="Parent Frame" name="parentFrame">
+							<ModelRef id="baa9257298b69c0f" />
+						</ModelRefProperty>
+					</DiagramElementProperties>
+					<ElementFont color="Cr:0,0,0,255" name="Dialog" size="11" style="0" />
+					<Line cap="0" color="Cr:0,0,0,255" transparency="0" weight="1.0">
+						<Stroke />
+					</Line>
+					<Caption height="15" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="false" width="8" x="299" y="142" />
+					<FillColor color="Cr:122,207,245,255" style="1" transparency="0" type="1" />
+				</Shape>
 			</Shapes>
 			<Connectors>
 				<Connector connectorType="Message" from="a4592041b38e3875" id="69262d90b409d0ad" model="ff611a8d6414e4f1" name="1: runDue()" shapeType="Message" to="976a06d7e0526a94" zorder="101">
@@ -51028,8 +52812,8 @@
 					</Line>
 					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="96" x="229" y="63" />
 					<Points>
-						<Point x="142" y="80" />
-						<Point x="412" y="80" />
+						<Point x="146" y="80" />
+						<Point x="408" y="80" />
 					</Points>
 				</Connector>
 				<Connector connectorType="Message" from="976a06d7e0526a94" id="b6a87bf0cef1614b" model="4b71253a9f8dd743" name="1.1: claimDueJobs(now)" shapeType="Message" to="8a8c8e48bb452f59" zorder="102">
@@ -51059,8 +52843,8 @@
 					</Line>
 					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="136" x="749" y="107" />
 					<Points>
-						<Point x="412" y="124" />
-						<Point x="1222" y="124" />
+						<Point x="416" y="124" />
+						<Point x="1218" y="124" />
 					</Points>
 				</Connector>
 				<Connector connectorType="Message" from="976a06d7e0526a94" id="6ccf8893a8383d42" model="0b54a24b459da63d" name="1.2: leaseScheduledJob(jobId)" shapeType="Message" to="8a8c8e48bb452f59" zorder="103">
@@ -51090,8 +52874,8 @@
 					</Line>
 					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="179" x="727" y="151" />
 					<Points>
-						<Point x="412" y="168" />
-						<Point x="1222" y="168" />
+						<Point x="416" y="168" />
+						<Point x="1218" y="168" />
 					</Points>
 				</Connector>
 				<Connector connectorType="Message" from="976a06d7e0526a94" id="4e2647bd200d2dd0" model="eb9a071a9977124f" name="1.3: lockShift(shiftId)" shapeType="Message" to="cb3ef9b8d4d18ecc" zorder="104">
@@ -51121,8 +52905,8 @@
 					</Line>
 					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="142" x="476" y="195" />
 					<Points>
-						<Point x="412" y="212" />
-						<Point x="682" y="212" />
+						<Point x="416" y="212" />
+						<Point x="678" y="212" />
 					</Points>
 				</Connector>
 				<Connector connectorType="Message" from="cb3ef9b8d4d18ecc" id="097adc8df17113ef" model="2863fd05e937b0b0" name="shift (version still valid)" shapeType="Message" to="976a06d7e0526a94" zorder="105">
@@ -51155,8 +52939,8 @@
 					</Line>
 					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="187" x="453" y="239" />
 					<Points>
-						<Point x="682" y="256" />
-						<Point x="412" y="256" />
+						<Point x="678" y="256" />
+						<Point x="416" y="256" />
 					</Points>
 				</Connector>
 				<Connector connectorType="Message" from="976a06d7e0526a94" id="f218061283cb608c" model="9d5042328defa857" name="1.4: findTopicIdsInShift(shiftId)" shapeType="Message" to="cb3ef9b8d4d18ecc" zorder="106">
@@ -51186,8 +52970,8 @@
 					</Line>
 					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="204" x="445" y="283" />
 					<Points>
-						<Point x="412" y="300" />
-						<Point x="682" y="300" />
+						<Point x="416" y="300" />
+						<Point x="678" y="300" />
 					</Points>
 				</Connector>
 				<Connector connectorType="Message" from="976a06d7e0526a94" id="8e0cf05304f6f6e7" model="b5d65367e4eb0c8e" name="1.5: rejectPendingRegistrationsInShift(shiftId)" shapeType="Message" to="cb3ef9b8d4d18ecc" zorder="107">
@@ -51217,8 +53001,8 @@
 					</Line>
 					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="291" x="401" y="327" />
 					<Points>
-						<Point x="412" y="344" />
-						<Point x="682" y="344" />
+						<Point x="416" y="344" />
+						<Point x="678" y="344" />
 					</Points>
 				</Connector>
 				<Connector connectorType="Message" from="976a06d7e0526a94" id="19f49b682a5444a6" model="ac8aa6b846fe366b" name="1.6: closeShift(shiftId, nextVersion)" shapeType="Message" to="cb3ef9b8d4d18ecc" zorder="108">
@@ -51248,8 +53032,8 @@
 					</Line>
 					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="229" x="432" y="371" />
 					<Points>
-						<Point x="412" y="388" />
-						<Point x="682" y="388" />
+						<Point x="416" y="388" />
+						<Point x="678" y="388" />
 					</Points>
 				</Connector>
 				<Connector connectorType="Message" from="976a06d7e0526a94" id="283cfc4055394bef" model="729b122124abc13f" name="1.7: cancelPendingJobs(shiftId)" shapeType="Message" to="8a8c8e48bb452f59" zorder="109">
@@ -51279,8 +53063,8 @@
 					</Line>
 					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="192" x="721" y="415" />
 					<Points>
-						<Point x="412" y="432" />
-						<Point x="1222" y="432" />
+						<Point x="416" y="432" />
+						<Point x="1218" y="432" />
 					</Points>
 				</Connector>
 				<Connector connectorType="Message" from="976a06d7e0526a94" id="77a081c505ddebec" model="59d07a060220519f" name="1.8: exportApprovedTopicsAndGroups(shift, approved)" shapeType="Message" to="b3a1af566280b5bb" zorder="110">
@@ -51310,8 +53094,8 @@
 					</Line>
 					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="316" x="524" y="459" />
 					<Points>
-						<Point x="412" y="476" />
-						<Point x="952" y="476" />
+						<Point x="416" y="476" />
+						<Point x="948" y="476" />
 					</Points>
 				</Connector>
 				<Connector connectorType="Message" from="b3a1af566280b5bb" id="3515572907b790f4" model="f24c361f4b521b85" name="taskId (saved in the shift-closing transaction)" shapeType="Message" to="976a06d7e0526a94" zorder="111">
@@ -51344,8 +53128,8 @@
 					</Line>
 					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="218" x="573" y="503" />
 					<Points>
-						<Point x="952" y="520" />
-						<Point x="412" y="520" />
+						<Point x="948" y="520" />
+						<Point x="416" y="520" />
 					</Points>
 				</Connector>
 				<Connector connectorType="Message" from="976a06d7e0526a94" id="9a5ad7cd85be68da" model="671e884683996c25" name="1.9: updateJobStatus(jobId, COMPLETED) [after commit]" shapeType="Message" to="8a8c8e48bb452f59" zorder="112">
@@ -51375,8 +53159,8 @@
 					</Line>
 					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="316" x="659" y="547" />
 					<Points>
-						<Point x="412" y="564" />
-						<Point x="1222" y="564" />
+						<Point x="416" y="564" />
+						<Point x="1218" y="564" />
 					</Points>
 				</Connector>
 				<Connector connectorType="Message" from="2a6e5a6126c39072" id="de4595b05af3751d" model="3be6072063a120f1" name="2: recoverFacultyTasks(now)" shapeType="Message" to="8a8c8e48bb452f59" zorder="113">
@@ -51406,8 +53190,8 @@
 					</Line>
 					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="168" x="1273" y="591" />
 					<Points>
-						<Point x="1492" y="608" />
-						<Point x="1222" y="608" />
+						<Point x="1488" y="608" />
+						<Point x="1226" y="608" />
 					</Points>
 				</Connector>
 				<Connector connectorType="Message" from="2a6e5a6126c39072" id="beee3760cf5cea82" model="d1ac6081d5a2a556" name="3: claimPendingFacultyTasks(now)" shapeType="Message" to="8a8c8e48bb452f59" zorder="114">
@@ -51437,8 +53221,8 @@
 					</Line>
 					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="199" x="1257" y="635" />
 					<Points>
-						<Point x="1492" y="652" />
-						<Point x="1222" y="652" />
+						<Point x="1488" y="652" />
+						<Point x="1226" y="652" />
 					</Points>
 				</Connector>
 				<Connector connectorType="Message" from="2a6e5a6126c39072" id="36a4a1f32352270a" model="ccb393176094731e" name="4: leaseFacultyTask(taskId, now, lease)" shapeType="Message" to="8a8c8e48bb452f59" zorder="115">
@@ -51468,8 +53252,8 @@
 					</Line>
 					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="242" x="1236" y="679" />
 					<Points>
-						<Point x="1492" y="696" />
-						<Point x="1222" y="696" />
+						<Point x="1488" y="696" />
+						<Point x="1226" y="696" />
 					</Points>
 				</Connector>
 				<Connector connectorType="Message" from="2a6e5a6126c39072" id="1a8c3515c57a7db9" model="62d2d7a1b1fe44a3" name="5: sync(idempotencyKey, approvedPayload)" shapeType="Message" to="4c79d70bdcf5df9b" zorder="116">
@@ -51499,8 +53283,8 @@
 					</Line>
 					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="248" x="1503" y="723" />
 					<Points>
-						<Point x="1492" y="740" />
-						<Point x="1762" y="740" />
+						<Point x="1496" y="740" />
+						<Point x="1758" y="740" />
 					</Points>
 				</Connector>
 				<Connector connectorType="Message" from="4c79d70bdcf5df9b" id="a4bc7491439c4e9b" model="3d56af0ac5ca56ff" name="5.1: REST/HTTPS (payload, key)" shapeType="Message" to="3e6ce3d5b952874a" zorder="117">
@@ -51530,8 +53314,8 @@
 					</Line>
 					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="189" x="1802" y="767" />
 					<Points>
-						<Point x="1762" y="784" />
-						<Point x="2032" y="784" />
+						<Point x="1766" y="784" />
+						<Point x="2028" y="784" />
 					</Points>
 				</Connector>
 				<Connector connectorType="Message" from="3e6ce3d5b952874a" id="06262521de524e7b" model="6eee3c74ae14be87" name="syncResult" shapeType="Message" to="4c79d70bdcf5df9b" zorder="118">
@@ -51564,8 +53348,8 @@
 					</Line>
 					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="94" x="1850" y="811" />
 					<Points>
-						<Point x="2032" y="828" />
-						<Point x="1762" y="828" />
+						<Point x="2028" y="828" />
+						<Point x="1766" y="828" />
 					</Points>
 				</Connector>
 				<Connector connectorType="Message" from="4c79d70bdcf5df9b" id="4e93bc6d7ac435d6" model="eac33c821b8edffd" name="syncResult or retryable error" shapeType="Message" to="2a6e5a6126c39072" zorder="119">
@@ -51598,8 +53382,8 @@
 					</Line>
 					<Caption height="16" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="174" x="1540" y="855" />
 					<Points>
-						<Point x="1762" y="872" />
-						<Point x="1492" y="872" />
+						<Point x="1758" y="872" />
+						<Point x="1496" y="872" />
 					</Points>
 				</Connector>
 			</Connectors>

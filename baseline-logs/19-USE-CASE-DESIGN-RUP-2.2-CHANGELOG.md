@@ -366,3 +366,14 @@ Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi
 | `docs/ucd-2.14/xml/2.14.xml` | `ea32290b37641e72775e7bd4ce3a562198b01c171f2c4e8d5d84fac2dcc858da` |
 | `docs/ucd-2.15/xml/2.15.xml` | `fec75cdc6d8b9f8ee8c61226d578251862469d09540afec5c384835777e0ff84` |
 | `docs/ucd-2.19/xml/2.19.xml` | `05ccc2d93c84d97277b0a2bfe2cd2dac98b413dcd741d62cdb176cb9462c1fa3` |
+
+### 14.3. Bổ sung thanh kích hoạt cho Hình 2.15.4a (23/12/2026 UTC+7, Vũ Việt Dũng)
+
+- **Lý do:** bình luận của Nguyễn Mạnh Cường trên Google Docs; đây là hình tuần tự duy nhất của UC 2.13, 2.14, 2.15, 2.19 chưa có thanh kích hoạt.
+- **Thay đổi:** thêm 17 thanh kích hoạt vào `2.15.xml`, gắn 19 thông điệp vào thanh tương ứng và xuất lại `docs/ucd-2.15/png/Hinh_2_15_4a.png`. Tên, thứ tự thông điệp giữ nguyên. Mã băm dưới đây thay cho dòng `2.15.xml` ở 14.2.
+- **Ảnh hưởng vận hành:** không (chỉ sơ đồ).
+- **Kiểm chứng:** XML đọc được, không trùng id; các sơ đồ khác trong tệp không đổi. Chưa mở thử bằng Visual Paradigm.
+
+| Tệp | SHA-256 |
+| --- | --- |
+| `docs/ucd-2.15/xml/2.15.xml` | `91ced051353f4fa61b437ee5f0c0110c7f29a5b755a1e773aac165d140c7baf3` |
