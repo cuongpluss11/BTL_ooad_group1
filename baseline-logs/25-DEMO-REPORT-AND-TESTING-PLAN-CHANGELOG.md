@@ -38,3 +38,7 @@ Ngày 22/12/2026 19:42 (UTC+7). Phạm vi gồm khởi tạo bản chính thức
 | --- | --- | --- |
 | `Báo cáo cài đặt thử nghiệm hệ thống ` (Google Docs v1.0 — `.docx` nguồn nạp lên Drive) | `1TZM7L-LdjEonzBKXBgqOdwP929rjgChhEjdHdlKEw_I` | `8ed6f5c2f9d446284482907158eeccca3a9d4a68b4079edb6d2e8dc7ed98cdbc` |
 | `Báo cáo cài đặt thử nghiệm hệ thống ` (`.docx` xuất ngược kiểm chứng từ Google Docs) | `1TZM7L-LdjEonzBKXBgqOdwP929rjgChhEjdHdlKEw_I` | `5437256b120b5ea69ae53ce3cb0aceac0100f4708786c186359455418e7cd1e5` |
+
+## 22/12/2026 · Kiểm chứng bản bảo vệ
+
+Bổ sung ma trận 19 UC lõi và biên bản E2E vào [kế hoạch kiểm thử](../nckh-demo/TESTING-PLAN.md). Bản 044969c đạt 20/20 nhóm trên stack QA riêng với ClamAV thật, mã thoát 0. Độ trễ SSE đo tại DS-07 là 0,306 giây.

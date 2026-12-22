@@ -55,6 +55,32 @@ docker compose -p nckh-qa down -v
 
 ---
 
+### 2.1. Ma trận truy vết 19 ca sử dụng lõi
+
+Mã UC theo [mô hình ca sử dụng](../baseline-logs/02-USE-CASE-MODEL-28-UCS.md). Mã thiết kế theo bộ 19 ca sử dụng chi tiết. Mỗi liên kết trỏ tới đoạn thực thi trong `check-demo.py`; các UC dùng chung kịch bản được phân biệt bằng hậu điều kiện riêng. Kết quả thực chạy được ghi tại mục 4.
+
+| UC | Thiết kế | Tác nhân và ca sử dụng | Đoạn kiểm thử E2E | Điều kiện và kết quả cần quan sát |
+|---|---|---|---|---|
+| 3.1 | 2.1 | Người dùng · Đăng nhập | [DS-01](scripts/check-demo.py#L133) | Đăng nhập đúng nhận vai trò. Sai 5 lần nhận 401, DB ghi khóa 29–30 phút và Admin nhận cảnh báo. |
+| 3.2 | 2.2 | Người dùng · Tra cứu đề tài | [Khởi tạo trước DS-01](scripts/check-demo.py#L125) | Khách tìm NCKH-004 với cỡ trang 1, nhận đúng topic-report. Trang kế tiếp rỗng. |
+| 3.5 | 2.3 | SV · Quản lý hồ sơ | [DS-02](scripts/check-demo.py#L160) | Cập nhật hồ sơ có tệp, đối chiếu dữ liệu học vụ sau đồng bộ và phản hồi khi bộ quét chặn tệp. |
+| 3.6 | 2.4 | SV · Đăng ký đề tài | [DS-04](scripts/check-demo.py#L230) | Kiểm tra điều kiện đăng ký và gửi lại cùng khóa idempotency. SV đã trúng tuyển đăng ký đề tài khác nhận 409. |
+| 3.7 | 2.5 | SV · Nộp báo cáo | [extension: assigned reports](scripts/check-demo.py#L339) | Nộp lại cùng khóa trả cùng ID. Hai lần nộp hai bên hạn cho trạng thái ON_TIME và LATE. Người ngoài nhóm bị chặn. |
+| 3.8 | 2.16 | SV · Đặt lịch hẹn | [reports and appointments](scripts/check-demo.py#L459) | Đọc khung giờ GV, đặt lịch nhận PENDING. đặt trùng nhận 409. |
+| 3.10 | 2.6 | SV · Khiếu nại điểm | [DS-06](scripts/check-demo.py#L504) | Trong cửa sổ hợp lệ, đơn có mã và trạng thái PENDING. Mở đơn thứ hai cùng đề tài nhận 409. |
+| 3.11 | 2.7 | GV · Đề xuất đề tài | [DS-03](scripts/check-demo.py#L202) | Thiếu tiêu chí nhận 400. đề xuất hợp lệ có tệp nhận 201 và PENDING_APPROVAL. |
+| 3.12 | 2.8 | GV · Phê duyệt sinh viên | [DS-04](scripts/check-demo.py#L292) | 20 yêu cầu tranh suất cuối. Kiểm tra kết quả duyệt và chỉ một thành viên hoạt động trong DB. |
+| 3.13 | 2.17 | GV · Quản lý đề tài hướng dẫn | [DS-03](scripts/check-demo.py#L220) | Sau duyệt, sửa tiêu chí được lưu. Sửa tên và chỉ tiêu nhận 409, dữ liệu công khai giữ chỉ tiêu ban đầu. |
+| 3.15 | 2.9 | GV · Theo dõi báo cáo | [reports and appointments](scripts/check-demo.py#L439) | GV đánh giá báo cáo. SV đọc lại danh sách và thấy điểm quá trình 8,5. |
+| 3.17 | 2.18 | GV · Quản lý lịch hẹn | [reports and appointments](scripts/check-demo.py#L471) | GV khác xác nhận nhận 403. GV phụ trách xác nhận thành CONFIRMED. Từ chối lịch hết giờ được lưu REJECTED. |
+| 3.18 | 2.10 | HĐ khoa · Phê duyệt đề tài | [DS-03](scripts/check-demo.py#L213) | GV tự duyệt nhận 403. HĐ từ chối với lý do trống nhận 422. Khi duyệt, đề tài APPROVED và khóa trường lõi. |
+| 3.19 | 2.11 | HĐ khoa · Đánh giá đề tài | [DS-05](scripts/check-demo.py#L491) | Ghi điểm làm tăng phiên bản. Gửi phiên bản cũ nhận 409. đủ thành viên thì hoàn tất và điểm trung bình bằng 8,5. |
+| 3.20 | 2.12 | HĐ phúc khảo · Phúc khảo | [DS-06](scripts/check-demo.py#L515) | Người ngoài HĐ nhận 403. Hai phiếu đưa đơn từ UNDER_REVIEW sang RESOLVED. DB giữ điểm vòng đầu. |
+| 3.21 | 2.13 | Trưởng khoa · Lên lịch trình đợt | [current period](scripts/check-demo.py#L617) | Công bố đợt mới, khách đọc đúng ID đợt hiện hành. Thành viên cũ vẫn truy cập được đề tài cũ. Mốc đảo thứ tự và thông báo toàn khoa cần bằng chứng riêng. |
+| 3.22 | 2.14 | Trưởng khoa · Phân công hội đồng | [DS-06](scripts/check-demo.py#L510) | Đề cử hd01 bị từ chối (422). Phân công hd02 và hd03 được 201, đúng loại APPEAL và ID đơn. Ca này chỉ xác nhận phân công phúc khảo. Nghiệm thu và tự phân công cần bằng chứng riêng. |
+| 3.24 | 2.19 | Admin · Quản lý người dùng | [DS-09](scripts/check-demo.py#L589) | Khóa tài khoản làm phiên cũ nhận 401. Chặn khóa Admin cuối (409). Mở khóa trả ACTIVE. |
+| 3.28 | 2.15 | Admin · Quản lý ca đăng ký | [DS-08](scripts/check-demo.py#L547) | Đóng ca đang mở tạo tác vụ PENDING. API công khai báo CLOSED. Thử lại đồng bộ giữ nguyên khóa idempotency. |
+
 ## 3. Kế hoạch kiểm thử theo 05 cấp độ
 
 ### Cấp độ 1: Kiểm thử đơn vị, hợp đồng API và kiểm tra tĩnh
@@ -182,3 +208,37 @@ Sau mỗi đợt chạy kiểm thử trên máy kiểm thử mục tiêu, nhóm 
 2. **Báo cáo E2E `check-demo.py`:** Log đầy đủ `20/20` dòng `PASS ...` kèm giá trị độ trễ SSE thực đo (`DS-07`) và ảnh chụp màn hình giao diện các vai trò chính.
 3. **Báo cáo bảo mật & phục hồi:** Đầu ra xác nhận `SQLSTATE 45000` trên `audit_logs`, ảnh Mailpit cảnh báo bảo mật/nhắc hạn, log `Startup Recovery B3` và kết quả kiểm tra `TLSv1.3`.
 4. **Báo cáo đo tải `k6`:** Tóm tắt `http_reqs`, `http_req_duration` (`avg`, `med`, `p90`, `p95`, `p99`), `http_req_failed`, `checks`, cùng thống kê `docker stats` (CPU/RAM) tại hai mốc `150 CCU` và `500 CCU`.
+
+### 4.1. Biên bản E2E ngày 22/12/2026 (UTC+7)
+
+Backend và script kiểm thử dùng cùng [commit 044969c](https://github.com/cuongpluss11/BTL_ooad_group1/commit/044969c43645af5abd371def24dfca63e5df20fa). Dự án Compose `nckh-qa-defense-044969c` dùng volume mới, MySQL 8.0, ClamAV thật, Mailpit và WireMock tại các cổng QA ở mục 2.
+
+Lần gọi đầu dừng ở GET danh mục khi backend chưa sẵn sàng. Sau khi `/actuator/health` trả `UP`, chạy `python -X utf8 scripts/check-demo.py --project nckh-qa-defense-044969c` từ thư mục `nckh-demo`. Script kết thúc với mã 0 và 20/20 nhóm PASS. Độ trễ SSE ở DS-07 là 0,306 giây cho lần gửi thử. Các assertion dẫn ở mục 2.1 đều chạy qua. Biên bản này ghi kết quả E2E qua API, chưa đánh giá giao diện trình duyệt và SLA dưới tải.
+
+<details>
+<summary>Đầu ra của lần chạy hoàn tất (20 dòng)</summary>
+
+```text
+PASS DS-01: common 401, five attempts, 30-minute lock and alert
+PASS DS-02: read-only academic sync and scanner blocking
+PASS DS-03: proposal, role and ownership, core fields locked with NS-05 whitelist
+PASS extension: eligibility, required exception, historical snapshot, CV scope and applicant link
+PASS DS-04: idempotency, ownership, 20 approvals, one active membership
+PASS extension: assigned reports, authorized uploads, on-time and late submissions, idempotency and audit
+PASS workspace: group materials and announcements, chat attachments, previews and SSE
+PASS reports and appointments: repeat uploads, object authorization, calendar conflict
+PASS DS-05: @Version conflict, 100% panel, scores hidden before publication
+PASS DS-06: window, same-topic guard, independent panel and original result preserved
+PASS DS-07: SSE in 0.306s, Mailpit, revoke
+PASS DS-08: public manual and scheduled close status, 503 retry, 422 intervention, stable idempotency key
+PASS DS-09: revoke persisted session and SSE, keep one active admin
+PASS DS-10: masked audit, immutable triggers, 30 business tables
+PASS current period: publishing switches the calendar while enrolled members can still open the previous workspace
+PASS UC 3.4 & 3.27: anonymous and authenticated error reports, admin take/resolve/reject
+PASS NFR 6: dynamic system_configs listing, validation, update and audit
+PASS UC 3.23: Dean period summary, report export, and transition to SUMMARIZED
+PASS UC 3.9 & 3.26: evaluation results RBAC gating and targeted role notifications
+PASS Startup Recovery B3: interrupted IN_PROGRESS scheduled job recovered to COMPLETED
+```
+
+</details>
