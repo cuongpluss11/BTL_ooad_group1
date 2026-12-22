@@ -19,7 +19,7 @@ Tài liệu này mô tả chi tiết kế hoạch kiểm thử cho bản cài đ
   - Hiệu năng & chịu tải (ở `100-150 CCU`: 95% xem danh sách `< 1.5s`, tìm kiếm `< 2.0s`, SSE `< 1.0s`, tải tệp `<= 50 MB` `< 10s`; chịu tải đỉnh hướng tới `500 CCU`, thông lượng `>= 100` đăng ký/xét duyệt/phút và `>= 250` tra cứu/phút).
 
 ### 1.2. Tiêu chí đạt (Exit Criteria)
-1. **100% kiểm thử đơn vị & hợp đồng (`32/32` `@Test`)** và **kiểm tra cú pháp JavaScript (`39/39` tệp)** đạt 0 lỗi.
+1. **100% kiểm thử đơn vị & hợp đồng (`34/34` `@Test`)** và **kiểm tra cú pháp JavaScript (`39/39` tệp)** đạt 0 lỗi.
 2. **100% kịch bản E2E tự động (`20/20` mục trong `scripts/check-demo.py`)** đạt trên stack Docker QA sạch (MySQL 8.0 + ClamAV thật + Mailpit + WireMock).
 3. **0 lỗi nghiêm trọng** về rò rỉ dữ liệu nhạy cảm, vượt quyền RBAC, ghi đè điểm hoặc vượt chỉ tiêu khi chạy đồng thời.
 4. **Kiểm tải `k6` đạt toàn bộ ngưỡng SLA** (`http_req_failed < 1%`, `p(95) < 500 ms`, `p(99) < 1200 ms`, `checks > 99%` ở tải chuẩn 100-150 CCU) và ghi nhận đầy đủ ngưỡng giới hạn tại tải đỉnh 300-500 CCU.
@@ -65,7 +65,7 @@ Mã UC theo [mô hình ca sử dụng](../baseline-logs/02-USE-CASE-MODEL-28-UCS
 | 3.2 | 2.2 | Người dùng · Tra cứu đề tài | [Khởi tạo trước DS-01](scripts/check-demo.py#L125) | Khách tìm NCKH-004 với cỡ trang 1, nhận đúng topic-report. Trang kế tiếp rỗng. |
 | 3.5 | 2.3 | SV · Quản lý hồ sơ | [DS-02](scripts/check-demo.py#L160) | Cập nhật hồ sơ có tệp, đối chiếu dữ liệu học vụ sau đồng bộ và phản hồi khi bộ quét chặn tệp. |
 | 3.6 | 2.4 | SV · Đăng ký đề tài | [DS-04](scripts/check-demo.py#L230) | Kiểm tra điều kiện đăng ký và gửi lại cùng khóa idempotency. SV đã trúng tuyển đăng ký đề tài khác nhận 409. |
-| 3.7 | 2.5 | SV · Nộp báo cáo | [extension: assigned reports](scripts/check-demo.py#L339) | Nộp lại cùng khóa trả cùng ID. Hai lần nộp hai bên hạn cho trạng thái ON_TIME và LATE. Người ngoài nhóm bị chặn. |
+| 3.7 | 2.5 | SV · Nộp báo cáo | [reports and appointments](scripts/check-demo.py#L439) | Lấy ngữ cảnh nộp (`GET .../context`), nộp lặp cùng khóa idempotency trả `201`/`200` cùng ID, tạo nhiều phiên bản (`version_no = {1, 2}`); nhánh `ON_TIME`/`LATE` và chặn ngoài nhóm kiểm thêm tại [assigned reports](scripts/check-demo.py#L339). |
 | 3.8 | 2.16 | SV · Đặt lịch hẹn | [reports and appointments](scripts/check-demo.py#L459) | Đọc khung giờ GV, đặt lịch nhận PENDING. đặt trùng nhận 409. |
 | 3.10 | 2.6 | SV · Khiếu nại điểm | [DS-06](scripts/check-demo.py#L504) | Trong cửa sổ hợp lệ, đơn có mã và trạng thái PENDING. Mở đơn thứ hai cùng đề tài nhận 409. |
 | 3.11 | 2.7 | GV · Đề xuất đề tài | [DS-03](scripts/check-demo.py#L202) | Thiếu tiêu chí nhận 400. đề xuất hợp lệ có tệp nhận 201 và PENDING_APPROVAL. |
@@ -76,10 +76,10 @@ Mã UC theo [mô hình ca sử dụng](../baseline-logs/02-USE-CASE-MODEL-28-UCS
 | 3.18 | 2.10 | HĐ khoa · Phê duyệt đề tài | [DS-03](scripts/check-demo.py#L213) | GV tự duyệt nhận 403. HĐ từ chối với lý do trống nhận 422. Khi duyệt, đề tài APPROVED và khóa trường lõi. |
 | 3.19 | 2.11 | HĐ khoa · Đánh giá đề tài | [DS-05](scripts/check-demo.py#L491) | Ghi điểm làm tăng phiên bản. Gửi phiên bản cũ nhận 409. đủ thành viên thì hoàn tất và điểm trung bình bằng 8,5. |
 | 3.20 | 2.12 | HĐ phúc khảo · Phúc khảo | [DS-06](scripts/check-demo.py#L515) | Người ngoài HĐ nhận 403. Hai phiếu đưa đơn từ UNDER_REVIEW sang RESOLVED. DB giữ điểm vòng đầu. |
-| 3.21 | 2.13 | Trưởng khoa · Lên lịch trình đợt | [current period](scripts/check-demo.py#L617) | Công bố đợt mới, khách đọc đúng ID đợt hiện hành. Thành viên cũ vẫn truy cập được đề tài cũ. Mốc đảo thứ tự và thông báo toàn khoa cần bằng chứng riêng. |
-| 3.22 | 2.14 | Trưởng khoa · Phân công hội đồng | [DS-06](scripts/check-demo.py#L510) | Đề cử hd01 bị từ chối (422). Phân công hd02 và hd03 được 201, đúng loại APPEAL và ID đơn. Ca này chỉ xác nhận phân công phúc khảo. Nghiệm thu và tự phân công cần bằng chứng riêng. |
-| 3.24 | 2.19 | Admin · Quản lý người dùng | [DS-09](scripts/check-demo.py#L589) | Khóa tài khoản làm phiên cũ nhận 401. Chặn khóa Admin cuối (409). Mở khóa trả ACTIVE. |
-| 3.28 | 2.15 | Admin · Quản lý ca đăng ký | [DS-08](scripts/check-demo.py#L547) | Đóng ca đang mở tạo tác vụ PENDING. API công khai báo CLOSED. Thử lại đồng bộ giữ nguyên khóa idempotency. |
+| 3.21 | 2.13 | Trưởng khoa · Lên lịch trình đợt | [current period](scripts/check-demo.py#L648) | Mốc đảo thứ tự nhận `422`. Công bố đợt mới trả `201`, khách đọc đúng ID đợt hiện hành, SV và GV đều nhận thông báo toàn khoa, sinh đủ `>= 5` tác vụ nền `PENDING`, và thành viên cũ vẫn truy cập được đề tài cũ. |
+| 3.22 | 2.14 | Trưởng khoa · Phân công hội đồng | [DS-06](scripts/check-demo.py#L510) | Phúc khảo (`APPEAL`): từ chối thành viên vòng đầu (`hd01`), GVHD (`gv02`) và tự phân công (`dean01`) với `422`; phân công `hd02`, `hd03` trả `201`. Nghiệm thu (`DEFENSE`, [L523](scripts/check-demo.py#L523)): chặn GVHD (`gv01`) và tự phân công (`dean01`) với `422`; phân công `hd01`, `hd02` trả `201` và chuyển đề tài sang `UNDER_EVALUATION`. |
+| 3.24 | 2.19 | Admin · Quản lý người dùng | [DS-09](scripts/check-demo.py#L610) | Khóa tài khoản làm phiên cũ nhận 401. Chặn khóa Admin cuối (409). Mở khóa trả ACTIVE. |
+| 3.28 | 2.15 | Admin · Quản lý ca đăng ký | [DS-08](scripts/check-demo.py#L557) | Đóng ca đang mở trả `202` tạo tác vụ `PENDING`, API công khai báo `CLOSED`, thử lại đồng bộ giữ nguyên khóa idempotency. Hủy ca sắp mở chặn lý do trống (`400`), chuyển `CANCELLED`, hủy hết tác vụ `PENDING` và ghi `SHIFT_CANCELLED`. |
 
 ## 3. Kế hoạch kiểm thử theo 05 cấp độ
 
@@ -92,7 +92,7 @@ Xác minh logic miền, chuyển trạng thái, quy tắc bảo mật, bộ qué
 | `DomainRulesAndStateTest` | 04 | Khóa tài khoản 5 lần/5 phút, khóa trường cốt lõi đề tài & whitelist sửa thông tin, gắn nhãn báo cáo đúng/trễ hạn, `AuditLog.copyWithMaskedScores()`, các phép chuyển trạng thái lớp miền. |
 | `UseCaseApiContractTest` | 05 | Mã trả về `201` vs replay `200` (`Idempotency-Key`), nộp báo cáo multipart, đóng ca trả `202` kèm task đồng bộ, xuất báo cáo đợt với header tải tệp, ẩn `finalDefenseScore` trước ngày công bố. |
 | `UseCase28GapClosureTest` | 09 | Khép kín 09 UC bổ sung: `UC 3.9` chặn Admin/ẩn điểm, `UC 3.14` ẩn trường học vụ riêng tư, `UC 3.19` & `3.20` chặn GVHD tự chấm/phúc khảo đề tài mình, `UC 3.23` xuất CSV/JSON + audit, `UC 3.24` thông báo khóa/mở TK, `UC 3.26` gửi theo nhóm vai trò, `UC 3.27` gửi email phản hồi báo cáo ẩn danh, `UC 3.28` thông báo cả SV và GV khi tạo ca. |
-| `FileValidationAndScannerTest` | 03 | Chặn đuôi thực thi (`.exe`, `.bat`, `.sh`, `.vbs`, `.cmd`, `.msi`), từ chối tệp PDF giả mạo magic bytes, phát hiện mẫu `EICAR` và cho qua tệp sạch. |
+| `FileValidationAndScannerTest` | 05 | Chặn đuôi thực thi (`.exe`, `.bat`, `.sh`, `.vbs`, `.cmd`, `.msi`), từ chối tệp PDF giả mạo magic bytes, phát hiện mẫu `EICAR`, từ chối fail-closed `503` kèm dọn tệp tạm khi ClamAV không phản hồi, và đối soát `AttachmentReconciliationService` đánh dấu `UNAVAILABLE` + ghi audit cho tệp thiếu/sai checksum. |
 | `AuditLogSecurityTest` | 02 | `AuditEventSanitizer` lọc khóa nhạy cảm đệ quy, `ScoreMaskingFilter` che điểm/nhận xét trên bản sao mà không làm biến đổi nguồn. |
 | `ScheduledJobHandlerTest` | 02 | Tác vụ lệch `scheduleVersion` chuyển sang `SKIPPED`; tác vụ khớp phiên bản chuyển `COMPLETED`. |
 | `WorkingDayCalendarTest` | 02 | Tính cửa sổ 07 ngày làm việc bỏ qua cuối tuần, ngày lễ dương lịch và âm lịch đọc từ `SystemConfig`. |
@@ -206,7 +206,7 @@ docker run --rm --network "$NET" \
 
 Sau mỗi đợt chạy kiểm thử trên máy kiểm thử mục tiêu, nhóm xuất và lưu các tệp kết quả sau để điền trực tiếp vào **Mục 4 (Kết quả kiểm thử hệ thống)** của tài liệu chính thức *Báo cáo cài đặt thử nghiệm hệ thống*:
 
-1. **Báo cáo JUnit 5 & JS:** Ảnh chụp / đầu ra tóm tắt `mvn -B test` (`Tests run: 32, Failures: 0, Errors: 0`) và kết quả `node --check` (`39/39` tệp).
+1. **Báo cáo JUnit 5 & JS:** Ảnh chụp / đầu ra tóm tắt `mvn -B test` (`Tests run: 34, Failures: 0, Errors: 0`) và kết quả `node --check` (`39/39` tệp).
 2. **Báo cáo E2E `check-demo.py`:** Log đầy đủ `20/20` dòng `PASS ...` kèm giá trị độ trễ SSE thực đo (`DS-07`) và ảnh chụp màn hình giao diện các vai trò chính.
 3. **Báo cáo bảo mật & phục hồi:** Đầu ra xác nhận `SQLSTATE 45000` trên `audit_logs`, ảnh Mailpit cảnh báo bảo mật/nhắc hạn, log `Startup Recovery B3` và kết quả kiểm tra `TLSv1.3`.
 4. **Báo cáo đo tải `k6`:** Tóm tắt `http_reqs`, `http_req_duration` (`avg`, `med`, `p90`, `p95`, `p99`), `http_req_failed`, `checks`, cùng thống kê `docker stats` (CPU/RAM) tại hai mốc `150 CCU` và `500 CCU`.

@@ -44,3 +44,16 @@ Ngày 22/12/2026 19:42 (UTC+7). Phạm vi gồm khởi tạo bản chính thức
 Lần chạy tiếp theo trên `0325ff8` đạt 32/32 test Maven, 39/39 tệp JS và 20/20 nhóm E2E. Đã kiểm tra thêm giao diện Chrome ở hai kích thước, năm tài khoản, đổi ngôn ngữ và gửi/thu hồi thông báo giữa hai phiên. [Biên bản và ảnh](../nckh-demo/evidence/level2-0325ff8/RESULTS.md).
 
 Bổ sung ma trận 19 UC lõi và biên bản E2E vào [kế hoạch kiểm thử](../nckh-demo/TESTING-PLAN.md). Bản 044969c đạt 20/20 nhóm trên stack QA riêng với ClamAV thật, mã thoát 0. Độ trễ SSE đo tại DS-07 là 0,306 giây.
+
+## 22/12/2026 21:25 (UTC+7) · Khép kín khoảng trống kiểm thử Cấp độ 1–2 đối chiếu Thiết kế chi tiết
+
+- **Cấp độ 1 (`FileValidationAndScannerTest.java`):** Bổ sung 02 ca `@Test` (`32 → 34` ca JUnit 5 trên `11` lớp test):
+  1. `rejectsUploadFailClosedWith503AndDeletesTempFileWhenScannerUnavailable`: xác nhận `FileSecurityAndStorageSystem` từ chối fail-closed `HTTP 503`, gửi cảnh báo `MalwareAlert.scannerUnavailable`, không lưu metadata và dọn sạch tệp tạm khi ClamAV không phản hồi.
+  2. `reconciliationMarksMissingAndCorruptedFilesUnavailableWithAudit`: xác nhận `AttachmentReconciliationService.verifyChecksums()` đánh dấu `UNAVAILABLE` và ghi `ATTACHMENT_INTEGRITY_FAILED` (`MISSING_FILE`, `CHECKSUM_MISMATCH`) trong khi giữ nguyên tệp hợp lệ.
+  - Kết quả chạy thực tế `mvn -B test`: **`Tests run: 34, Failures: 0, Errors: 0, Skipped: 0`**.
+- **Cấp độ 2 (`scripts/check-demo.py`):** Bổ sung kiểm chứng khép kín 19/19 UC lõi và thực thi trên stack QA sạch `nckh-qa-verify` (MySQL 8.0, ClamAV thật, Mailpit, WireMock):
+  - `UC 2.13` (`current period`): xác nhận thông báo toàn khoa `"Đã công bố đợt nghiên cứu"` tới SV & GV và sinh đủ `>= 5` `scheduled_jobs` `PENDING`.
+  - `UC 2.14` (`DS-06`): bổ sung phân công hội đồng nghiệm thu `DEFENSE` (chuyển đề tài sang `UNDER_EVALUATION`) và chặn GVHD (`gv01`/`gv02`) cùng tự phân công (`dean01`) với `422` trên cả `DEFENSE` và `APPEAL`.
+  - `UC 2.15` (`DS-08`): bổ sung kịch bản hủy ca `DS08-cancel` (chặn lý do trống `400`, chuyển `CANCELLED`, hủy `scheduled_jobs` `PENDING`, ghi audit `SHIFT_CANCELLED`).
+  - Kết quả chạy thực tế `python -X utf8 scripts/check-demo.py --project nckh-qa-verify`: **mã thoát `0`, đạt `20/20` nhóm trong `53` giây, độ trễ SSE tại `DS-07` là `0,364` giây** (`< 1,0` giây); đã dọn sạch stack bằng `docker compose -p nckh-qa-verify down -v`.
+- **Đồng bộ tài liệu:** Cập nhật liên kết truy vết `UC 3.7 (2.5)` cùng các dòng `UC 3.21`, `3.22`, `3.28` và tổng `34/34` `@Test` trong [`nckh-demo/TESTING-PLAN.md`](../nckh-demo/TESTING-PLAN.md); đồng bộ mã trạng thái `201`/`204` và phản hồi `ProgressReportDTO`/`AppointmentDTO` trong [`docs/anh-xa-api-thiet-ke-va-demo.md`](../docs/anh-xa-api-thiet-ke-va-demo.md).
