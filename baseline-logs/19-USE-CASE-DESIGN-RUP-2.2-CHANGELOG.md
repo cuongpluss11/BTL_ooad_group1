@@ -399,3 +399,18 @@ Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi
 - **Ảnh hưởng vận hành:** không (chỉ sơ đồ).
 - **Kiểm chứng:** không trùng id, không thêm tham chiếu treo, mọi phản thân có số; xuất bằng Visual Paradigm CE 18.1 và xem ảnh.
 - **Còn lại:** các nhánh 403 ở 2.9.5a.1, 2.9.5a.3, 2.18.5a.1–5a.3 chưa vẽ bước ghi log từ chối.
+
+### 12.20. Sửa lỗi tìm thấy khi kiểm lại 52 hình ở UC 2.5, 2.9, 2.18 (22/12/2026 UTC+7)
+
+- **Thay đổi:**
+  - 2.5.5a, 2.5.5a.3: khóa đề tài (`findTopicByIdForUpdate`) trước khi kiểm tra thành viên, khớp mã nguồn và Hình 2.5.3a.
+  - 2.9.5a.3: đặt lại ba điều kiện về đúng nhánh 403, 409 và thành công.
+  - 2.9.1a: thêm ghi audit log khi gửi nhắc hạn. 2.18.1a: thêm ghi audit log cho xác nhận, từ chối, hủy; lớp 2.18.1b thêm `IAuditLogSystem`.
+  - 2.9.3b thêm `getReportsBySupervisor`; 2.18.3b thêm `getPendingAppointments`.
+  - 2.9.2b: bỏ `recordImmutableLog` và phụ thuộc `ReportTrackingManager` → `IAuditLogSystem`; `recordRejectedLog` trả về `void`; ghi đủ tên gói cho `ApiExceptionHandler`, `SecurityIntrusionRecorder`.
+  - 2.18.5a: thêm đường sống `IAuditLogSystem`. 2.18.5a.1: nhãn không còn cắt ngang mũi tên. 2.18.5a.3: thêm điều kiện lịch đã quá giờ (409).
+  - 2.18.1a, 2.18.1b, 2.18.5a.1, 2.18.5b: `scheduledAt` của `Appointment` đổi thành `startTime`, `endTime`, khớp UC 2.16 và mã nguồn. 2.18.5b: `existsConfirmedOverlap` dùng `DateTime`; ghi đủ tên gói cho `IAuditLogSystem`.
+- **Tệp:** `docs/ucd-{2.5,2.9,2.18}/xml/*.xml` và 13 ảnh trong `png-xml/`; thay hình trên Google Docs. Ba XML trên Drive cần tải lại.
+- **Ảnh hưởng vận hành:** không (chỉ sơ đồ).
+- **Kiểm chứng:** không trùng id, không thêm tham chiếu treo, mọi thông điệp có thao tác tương ứng ở biểu đồ lớp; xuất bằng Visual Paradigm CE 18.1 và xem cả 13 ảnh.
+- **Còn lại:** một số tài liệu (như baseline log 10, 10d) vẫn ghi `scheduledAt`.
