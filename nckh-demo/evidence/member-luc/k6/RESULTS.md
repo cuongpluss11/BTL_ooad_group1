@@ -12,7 +12,7 @@ Dùng nguyên script k6 ở Cell 2 của [tài liệu kịch bản](../../../../
 | [2](https://github.com/cuongpluss11/BTL_ooad_group1/actions/runs/51126857152) | 148.787 | 1.096,0 | 0,000% | 100% | 215 | 501 | 471 | 435 | 667 | 0 |
 | [3](https://github.com/cuongpluss11/BTL_ooad_group1/actions/runs/51131712433) | 222.899 | 1.644,1 | 0,000% | 100% | 113 | 288 | 267 | 240 | 437 | 0 |
 
-Cả ba lượt đạt mọi ngưỡng trong script (lỗi dưới 3%, checks trên 97%). [Lượt 4](https://github.com/cuongpluss11/BTL_ooad_group1/actions/runs/51135565339) chạy lại để xác nhận phần giao diện cũng đạt: 164.955 yêu cầu, lỗi 0%, P95 432 ms.
+Cả ba lượt đạt mọi ngưỡng trong script (lỗi dưới 3%, checks trên 97%). Ba lượt chạy lại cũng đạt với lỗi 0%: [lượt 4](https://github.com/cuongpluss11/BTL_ooad_group1/actions/runs/51135565339) P95 432 ms, [lượt 5](https://github.com/cuongpluss11/BTL_ooad_group1/actions/runs/51139874040) 419 ms, [lượt 6](https://github.com/cuongpluss11/BTL_ooad_group1/actions/runs/51146958985) 468 ms.
 
 ## Diễn biến lượt 2, lượt chậm nhất
 
@@ -35,4 +35,4 @@ Khi tải giảm về dưới 40 người dùng, P95 trở lại 7 ms.
 
 ## Tệp thô
 
-`spike_500_summary.json`, `spike_500_raw.csv.gz` và `docker-stats.txt` nằm trong artifact `member-luc` của từng lượt chạy. Cần đăng nhập GitHub để tải.
+[`spike_500_summary.json`](spike_500_summary.json), [`spike_500_raw.csv.gz`](spike_500_raw.csv.gz) và [`docker-stats.txt`](docker-stats.txt) là của lượt 4 (164.955 yêu cầu, P95 432 ms). Tệp thô của các lượt khác nằm trong artifact `member-luc`, cần đăng nhập GitHub để tải.
