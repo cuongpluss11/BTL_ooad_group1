@@ -13077,9 +13077,9 @@
 								</Model>
 							</ToEnd>
 						</Model>
-						<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="S255000000000139" modelType="Message" name="HTTP 200 OK (SubmissionContextDTO)">
+						<Model composite="false" considerDefaultProperties="false" displayModelType="Message" id="S255000000000139" modelType="Message" name="HTTP 200 OK (ReportContextDTO)">
 							<ModelProperties>
-								<StringProperty displayName="Name" name="name" value="HTTP 200 OK (SubmissionContextDTO)" />
+								<StringProperty displayName="Name" name="name" value="HTTP 200 OK (ReportContextDTO)" />
 								<StringProperty displayName="Model Type" name="modelType" value="Message" />
 								<ModelRefProperty displayName="End Relationship From Meta Model Element" name="endRelationshipFromMetaModelElement">
 									<ModelRef id="S255000000000053" />
@@ -76241,7 +76241,7 @@
 					<Points>
 						<Point x="1429" y="326" /><Point x="1101" y="326" /></Points>
 				</Connector>
-				<Connector connectorStyle="Follow Diagram" from="S255000000000285" height="28" id="S255000000000367" model="S255000000000139" name="HTTP 200 OK (SubmissionContextDTO)" shapeType="Message" to="S255000000000281" width="496" x="611" y="348" zorder="8">
+				<Connector connectorStyle="Follow Diagram" from="S255000000000285" height="28" id="S255000000000367" model="S255000000000139" name="HTTP 200 OK (ReportContextDTO)" shapeType="Message" to="S255000000000281" width="496" x="611" y="348" zorder="8">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="8" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">

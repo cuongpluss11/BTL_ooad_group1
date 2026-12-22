@@ -372,3 +372,14 @@ Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi
 - **Tệp:** `docs/ucd-{2.5,2.9,2.16,2.18}/xml/*.xml` và 25 ảnh trong `png-xml/` (2.9.4a, 2.18.5a đổi XML nhưng ảnh xuất ra y nguyên).
 - **Ảnh hưởng vận hành:** không (chỉ sơ đồ).
 - **Kiểm chứng:** so tên connector trước/sau theo từng UC, khớp 161/167/176/158; đã mở xem các ảnh xuất lại.
+
+### 12.18. Sửa nội dung sai so với mã nguồn ở UC 2.5, 2.9, 2.18 (22/12/2026 UTC+7)
+
+- **Thay đổi:**
+  - 2.9.5a.1: kiểm quyền trước khi gọi `retrieveAttachment`; thêm khung `alt` ngoài (403 / được phép), khung trong (200 / 404). Thêm 2 thông điệp `error403Forbidden`, `HTTP 403 Forbidden`.
+  - 2.18.5a.1: lịch quá giờ trả `HTTP 409 Conflict` (trước ghi 422).
+  - 2.9.4a, 2.9.5a: `GET /tracking` không nhận `topicId`, nên truyền `null` vào `getReportsBySupervisor` (2.9.5a cả `findReportsByTopic`). Chữ ký hàm không đổi.
+  - 2.5.5a.1: `ReportContextDTO` thay cho `SubmissionContextDTO`.
+- **Tệp:** `docs/ucd-{2.5,2.9,2.18}/xml/*.xml` và 5 ảnh trong `png-xml/`.
+- **Ảnh hưởng vận hành:** không (chỉ sơ đồ).
+- **Kiểm chứng:** đối chiếu `ReportTrackingManager`, `AppointmentCoordinator`, `ProgressReportApiController`; kiểm thành viên khung trong XML, không trùng id; đã xem 5 ảnh.
