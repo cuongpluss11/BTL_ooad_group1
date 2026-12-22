@@ -383,3 +383,19 @@ Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi
 - **Tệp:** `docs/ucd-{2.5,2.9,2.18}/xml/*.xml` và 5 ảnh trong `png-xml/`.
 - **Ảnh hưởng vận hành:** không (chỉ sơ đồ).
 - **Kiểm chứng:** đối chiếu `ReportTrackingManager`, `AppointmentCoordinator`, `ProgressReportApiController`; kiểm thành viên khung trong XML, không trùng id; đã xem 5 ảnh.
+
+### 12.19. Đánh số mũi tên phản thân, thu gọn hình và bổ sung nhánh còn thiếu ở UC 2.5, 2.9, 2.16, 2.18 (22/12/2026 UTC+7)
+
+- **Thay đổi:**
+  - Mọi mũi tên phản thân có số thứ tự; số các thông điệp đứng sau trong cùng nhánh dời theo.
+  - Dàn lại sơ đồ tuần tự: rút khoảng cách dọc và ngang; đường sống và thanh kích hoạt kết thúc ngay sau thông điệp cuối; nhãn thông điệp nằm trong một khoảng giữa hai đường sống.
+  - 2.5.3a: thêm `verifyStudentMembershipInTopic` (403). Lớp 2.5.3b thêm thao tác này.
+  - 2.9.2a: từ chối tải tệp được ghi log qua `ApiExceptionHandler` → `SecurityIntrusionRecorder` → `recordRejectedLog`, thay cho `recordImmutableLog`. Lớp 2.9.2b thêm hai lớp và thao tác tương ứng.
+  - 2.9.5a.2: thêm nhánh 409. 2.9.5a.3: thêm nhánh 403, 409 và ghi audit log.
+  - 2.9.1b: kiểu điểm của `recordProcessEvaluation` đổi `BigDecimal` thành `float` cho khớp các hình khác (mã nguồn dùng `BigDecimal`).
+  - 2.18.1a: tách nhánh hủy lịch, gọi `cancelAppointment`. Lớp 2.18.1b thêm thao tác này.
+  - 2.18.5a.1–5a.3: thêm ghi audit log; 5a.2, 5a.3 thêm nhánh 403; `existsConfirmedOverlap` đủ bốn tham số. Lớp 2.18.5b thêm `IAuditLogSystem` và sửa chữ ký.
+- **Tệp:** `docs/ucd-{2.5,2.9,2.16,2.18}/xml/*.xml` và 37 ảnh trong `png-xml/`; thay hình trên Google Docs. Bốn XML trên Drive cần tải lại.
+- **Ảnh hưởng vận hành:** không (chỉ sơ đồ).
+- **Kiểm chứng:** không trùng id, không thêm tham chiếu treo, mọi phản thân có số; xuất bằng Visual Paradigm CE 18.1 và xem ảnh.
+- **Còn lại:** các nhánh 403 ở 2.9.5a.1, 2.9.5a.3, 2.18.5a.1–5a.3 chưa vẽ bước ghi log từ chối.
