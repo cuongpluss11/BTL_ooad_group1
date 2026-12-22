@@ -82,9 +82,9 @@ export function renderTopicDetail({ arg, login, data: detail }) {
     (detail.max_quota != null && detail.current_approved_students >= detail.max_quota);
   const fullQuotaBanner = fullQuota
     ? '<div class="eligibility-warning" role="status"><strong>' +
-      h(t("Cảnh báo hết chỉ tiêu")) +
+      h(t("Đề tài đã đủ chỉ tiêu")) +
       "</strong><p>" +
-      h(t("Đề tài đã đủ số lượng sinh viên đăng ký và tạm ngừng nhận thêm hồ sơ mới.")) +
+      h(t("Đề tài đã nhận đủ sinh viên, tạm ngừng nhận đăng ký mới.")) +
       "</p></div>"
     : "";
   return (

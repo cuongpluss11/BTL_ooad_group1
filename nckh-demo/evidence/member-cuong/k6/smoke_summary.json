@@ -1,0 +1,343 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {
+            "setup": {
+                "name": "setup",
+                "path": "::setup",
+                "id": "5c0f8025f7e0b6654089e5b00e950f1a",
+                "groups": {},
+                "checks": {
+                        "setup login 24020052 200": {
+                            "name": "setup login 24020052 200",
+                            "path": "::setup::setup login 24020052 200",
+                            "id": "eae6c7163d7b689516d484e815440e6d",
+                            "passes": 1,
+                            "fails": 0
+                        },
+                        "setup login 24020196 200": {
+                            "path": "::setup::setup login 24020196 200",
+                            "id": "c1b0b17a735331fcc372b729c9fd1adb",
+                            "passes": 1,
+                            "fails": 0,
+                            "name": "setup login 24020196 200"
+                        },
+                        "setup login 24020214 200": {
+                            "name": "setup login 24020214 200",
+                            "path": "::setup::setup login 24020214 200",
+                            "id": "e6d048effbe731902e282b68f744def8",
+                            "passes": 1,
+                            "fails": 0
+                        },
+                        "setup login 24020097 200": {
+                            "id": "d19696cb3956ac34cb3af15eef66213f",
+                            "passes": 1,
+                            "fails": 0,
+                            "name": "setup login 24020097 200",
+                            "path": "::setup::setup login 24020097 200"
+                        },
+                        "setup login 24020025 200": {
+                            "name": "setup login 24020025 200",
+                            "path": "::setup::setup login 24020025 200",
+                            "id": "65de2bc10ee016995c61d26ab0cddc07",
+                            "passes": 1,
+                            "fails": 0
+                        }
+                    }
+            },
+            "list_and_period": {
+                "name": "list_and_period",
+                "path": "::list_and_period",
+                "id": "746865e715d704fb56e88a5076e2236e",
+                "groups": {},
+                "checks": {
+                        "GET /topics 200": {
+                            "name": "GET /topics 200",
+                            "path": "::list_and_period::GET /topics 200",
+                            "id": "313f717fdd53378af8ad859c69637dab",
+                            "passes": 37,
+                            "fails": 0
+                        },
+                        "GET /periods/current 200": {
+                            "id": "10434b00a5e99fd3d55f6e290868744a",
+                            "passes": 37,
+                            "fails": 0,
+                            "name": "GET /periods/current 200",
+                            "path": "::list_and_period::GET /periods/current 200"
+                        }
+                    }
+            },
+            "multi_criteria_search": {
+                "checks": {
+                    "GET /topics?keyword 200": {
+                        "name": "GET /topics?keyword 200",
+                        "path": "::multi_criteria_search::GET /topics?keyword 200",
+                        "id": "fe098677ee765794545e39abd494d10f",
+                        "passes": 37,
+                        "fails": 0
+                    },
+                    "GET /topics/{id} 200": {
+                        "name": "GET /topics/{id} 200",
+                        "path": "::multi_criteria_search::GET /topics/{id} 200",
+                        "id": "be3040d3d311c121db1282f46981d70c",
+                        "passes": 37,
+                        "fails": 0
+                    }
+                },
+                "name": "multi_criteria_search",
+                "path": "::multi_criteria_search",
+                "id": "030cfa26994947b27c6580cc75c6bcff",
+                "groups": {}
+            },
+            "authenticated_student_flow": {
+                "id": "c837152cd1e1f4a0dc30ebbdc5366cc5",
+                "groups": {},
+                "checks": {
+                        "GET /profile 200": {
+                            "path": "::authenticated_student_flow::GET /profile 200",
+                            "id": "d137b5363ca6e58c92c18bd96fe53680",
+                            "passes": 37,
+                            "fails": 0,
+                            "name": "GET /profile 200"
+                        },
+                        "GET /registrations 200": {
+                            "name": "GET /registrations 200",
+                            "path": "::authenticated_student_flow::GET /registrations 200",
+                            "id": "b711fef4bb13253e49a15f5473cf98e8",
+                            "passes": 37,
+                            "fails": 0
+                        },
+                        "GET /notifications 200": {
+                            "id": "f6e90825ebc24361f416de5f8b27b4d2",
+                            "passes": 37,
+                            "fails": 0,
+                            "name": "GET /notifications 200",
+                            "path": "::authenticated_student_flow::GET /notifications 200"
+                        },
+                        "GET /registrations/eligibility 200": {
+                            "fails": 0,
+                            "name": "GET /registrations/eligibility 200",
+                            "path": "::authenticated_student_flow::GET /registrations/eligibility 200",
+                            "id": "cbda9be00983c63a15b66806ae42df24",
+                            "passes": 37
+                        }
+                    },
+                "name": "authenticated_student_flow",
+                "path": "::authenticated_student_flow"
+            }
+        },
+        "checks": {}
+    },
+    "metrics": {
+        "data_sent": {
+            "count": 24703,
+            "rate": 611.5498496461681
+        },
+        "http_req_blocked": {
+            "avg": 10.56910825732899,
+            "min": 0.000305,
+            "med": 0.000704,
+            "p(90)": 0.0010244000000000004,
+            "p(95)": 0.0011788999999999997,
+            "p(99)": 319.416209,
+            "max": 370.783909
+        },
+        "vus_max": {
+            "max": 10,
+            "value": 10,
+            "min": 10
+        },
+        "nckh_search_duration": {
+            "med": 483.840513,
+            "p(90)": 535.8426116,
+            "p(95)": 541.7515894,
+            "p(99)": 716.4274767600001,
+            "max": 810.548148,
+            "avg": 496.20711959459476,
+            "min": 453.655199,
+            "thresholds": {
+                "p(95)<2000": false
+            }
+        },
+        "http_reqs": {
+            "count": 307,
+            "rate": 7.60012159824206
+        },
+        "vus": {
+            "max": 9,
+            "value": 2,
+            "min": 0
+        },
+        "http_req_tls_handshaking": {
+            "max": 165.36667,
+            "avg": 5.225646302931596,
+            "min": 0,
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 160.36906338
+        },
+        "checks": {
+            "passes": 301,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        },
+        "http_req_receiving": {
+            "min": 0.056237,
+            "med": 0.16562,
+            "p(90)": 1.545391000000003,
+            "p(95)": 3.7150404999999997,
+            "p(99)": 11.438773779999991,
+            "max": 28.151904,
+            "avg": 0.7875113387622154
+        },
+        "nckh_auth_read_duration": {
+            "p(95)": 553.7281235999999,
+            "p(99)": 563.18974344,
+            "max": 563.859657,
+            "avg": 501.7535867567567,
+            "min": 466.721875,
+            "med": 499.4536,
+            "p(90)": 542.6256736
+        },
+        "iteration_duration": {
+            "min": 4303.394658,
+            "med": 4443.316541,
+            "p(90)": 4831.9871034,
+            "p(95)": 4885.4322832,
+            "p(99)": 5358.40585248,
+            "max": 5552.560218,
+            "avg": 4540.701674432433
+        },
+        "iterations": {
+            "count": 37,
+            "rate": 0.9159755672148411
+        },
+        "http_req_sending": {
+            "p(99)": 0.26918131999999995,
+            "max": 0.680605,
+            "avg": 0.11861643973941362,
+            "min": 0.054415,
+            "med": 0.110021,
+            "p(90)": 0.16686960000000003,
+            "p(95)": 0.1916638
+        },
+        "data_received": {
+            "count": 490074,
+            "rate": 12132.31919262827
+        },
+        "nckh_search_requests": {
+            "count": 111,
+            "rate": 2.747926701644523
+        },
+        "http_req_waiting": {
+            "p(95)": 559.9584729,
+            "p(99)": 734.0989685799999,
+            "max": 858.553918,
+            "avg": 497.2111664820846,
+            "min": 453.400452,
+            "med": 486.303355,
+            "p(90)": 538.3357004000001
+        },
+        "nckh_biz_tx_requests": {
+            "count": 37,
+            "rate": 0.9159755672148411
+        },
+        "nckh_list_duration": {
+            "p(99)": 619.4850885599999,
+            "max": 738.541629,
+            "avg": 491.8863993783786,
+            "min": 454.116961,
+            "med": 483.694099,
+            "p(90)": 536.7106458,
+            "p(95)": 549.8864684,
+            "thresholds": {
+                "p(95)<1500": false
+            }
+        },
+        "http_req_duration": {
+            "p(95)": 563.3013957,
+            "p(99)": 734.3526871799997,
+            "max": 865.947215,
+            "avg": 498.11729426058633,
+            "min": 453.655199,
+            "med": 486.802101,
+            "p(90)": 539.4295504
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 498.11729426058633,
+            "min": 453.655199,
+            "med": 486.802101,
+            "p(90)": 539.4295504,
+            "p(95)": 563.3013957,
+            "p(99)": 734.3526871799997,
+            "max": 865.947215
+        },
+        "nckh_error_rate": {
+            "passes": 0,
+            "fails": 296,
+            "value": 0
+        },
+        "group_duration": {
+            "p(90)": 2003.190673,
+            "p(95)": 2030.1340555,
+            "p(99)": 2262.0100069000005,
+            "max": 2309.168509,
+            "avg": 1346.6364611981985,
+            "min": 909.976831,
+            "med": 1030.100241
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 307,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_req_connecting": {
+            "min": 0,
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 158.23229622,
+            "max": 159.614981,
+            "avg": 5.157916771986971
+        }
+    },
+    "setup_data": {
+        "sessions": [
+            {
+                "session": "_MxkpuSJIIML2loKggox1BY0saVZmh7zvrwcczJQg7c",
+                "username": "24020052",
+                "xsrf": "7057abe5-da8d-4a95-9bb2-05834339c84e"
+            },
+            {
+                "session": "e9FyYjhuJqpdF02yLxyTzzmddCwHhs0oiytDtNuVlqI",
+                "username": "24020196",
+                "xsrf": "3ea313db-fab1-48dd-bda2-dcc357b1a899"
+            },
+            {
+                "session": "H4v2ofn-i8_422K_Qkogzw_yW2HysAqINVMkWqz974w",
+                "username": "24020214",
+                "xsrf": "903f325a-c2e6-4483-a2c1-923bc6e84c58"
+            },
+            {
+                "session": "VNZHyrPzPAc4si2CBbkS62KvCSsXEvnsN9kayD8IUp4",
+                "username": "24020097",
+                "xsrf": "23bca12f-8c1a-4180-8013-007b416ab26f"
+            },
+            {
+                "username": "24020025",
+                "xsrf": "c6999bc0-de0c-4d73-80c7-a37f7324d2c2",
+                "session": "Wzk7JmyAwlPWeP2WLv5Pw7n1RfnkFA-5agaFKMS2cZU"
+            }
+        ],
+        "sampleTopicId": "topic-slot"
+    }
+}

@@ -1,0 +1,4 @@
+﻿{"case": "503", "http": 200, "warning": "Chưa thể lấy dữ liệu học vụ từ Trường.", "unchanged": true, "pass": true}
+{"case": "404", "http": 200, "warning": "Không tìm thấy hồ sơ học vụ tại Trường.", "unchanged": true, "pass": true}
+{"case": "delay_5000ms", "http": 200, "warning": "Chưa thể lấy dữ liệu học vụ từ Trường.", "unchanged": true, "pass": true}
+{"case": "missing_fields", "http": 200, "warning": "Chưa thể lấy dữ liệu học vụ từ Trường.", "unchanged": true, "pass": true}

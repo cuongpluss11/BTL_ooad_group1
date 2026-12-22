@@ -29,7 +29,7 @@ export function renderGuestLanding(onSignedIn) {
     '<section class="guest-sign-in" aria-labelledby="guest-sign-in-heading"><h2 id="guest-sign-in-heading">' +
     h(t("Đăng nhập")) +
     '</h2><p class="subtle">' +
-    h(t("Sử dụng tài khoản demo của hệ thống.")) +
+    h(t("Đăng nhập bằng tài khoản được cấp.")) +
     "</p>" +
     renderSignInForm(onSignedIn) +
     '</section></div></div><footer class="guest-footer"><span>' +

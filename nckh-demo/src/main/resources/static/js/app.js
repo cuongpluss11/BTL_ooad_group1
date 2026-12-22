@@ -469,7 +469,7 @@ async function render({ retainFormFields = false } = {}) {
   if (!can(roles)) {
     main.innerHTML =
       page(t("Quyền truy cập")) +
-      empty(t("Hãy đăng nhập với vai trò phù hợp để sử dụng chức năng này.")) +
+      empty(t("Đăng nhập bằng tài khoản có vai trò phù hợp để sử dụng chức năng này.")) +
       (!state.actor ? action(t("Đăng nhập"), login, "") : "");
     return;
   }

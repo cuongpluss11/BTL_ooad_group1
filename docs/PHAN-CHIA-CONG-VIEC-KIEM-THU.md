@@ -67,7 +67,11 @@ NCKH_PORT=8182 NCKH_MAILPIT_PORT=8122 NCKH_UNIVERSITY_PORT=8192 NCKH_FACULTY_POR
   docker compose -p nckh-qa-luc up -d --build
 
 # Mở tunnel riêng trên chính máy mình để chạy Kaggle k6 song song
+# Cách 1 (mặc định): Cloudflare Quick Tunnel
 cloudflared tunnel --url http://localhost:8182
+
+# Cách 2 (dự phòng khi trycloudflare.com trả NXDOMAIN, không cần cài thêm trên Windows/macOS/Linux):
+ssh -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -R 80:127.0.0.1:8182 serveo.net
 
 # Dọn sạch sau khi thu đủ bằng chứng
 docker compose -p nckh-qa-luc down -v
@@ -99,7 +103,20 @@ docker compose -p nckh-qa-luc down -v
 - Lưu đầu ra log/SQL/HTTP/Mailpit nguyên bản và giá trị đo so với SLA vào `evidence/member-<ten>/NFR-RESULTS.md`.
 
 ### 5.3. Kiểm tải trên Kaggle Notebook (`LT-01`–`LT-05`)
-- Dùng trực tiếp 05 Cell trong [Mục 5.3 của `KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md`](KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md#53-mã-nguồn-kaggle-notebook-copy-paste-chạy-tuần-tự-05-cell) trên tài khoản Kaggle của riêng từng thành viên, trỏ `BASE_URL` về URL `cloudflared` của chính máy mình.
+- Dùng trực tiếp 05 Cell trong [Mục 5.3 của `KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md`](KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md#53-mã-nguồn-kaggle-notebook-copy-paste-chạy-tuần-tự-05-cell) trên tài khoản Kaggle của riêng từng thành viên, trỏ `BASE_URL` về URL tunnel của chính máy mình.
+- **Nếu `trycloudflare.com` lỗi DNS (`NXDOMAIN` / `Name or service not known`)** như đã gặp thực tế ngày 22/12/2026, chuyển sang đường hầm SSH tích hợp sẵn trong hệ điều hành (không cần cài thêm công cụ):
+  - **Ưu tiên dùng `serveo.net`** (chịu tải cao, đã kiểm chứng đạt `150 VUs` với `< 0,5%` lỗi):
+    ```bash
+    ssh -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -R 80:127.0.0.1:<CONG_CUA_BAN> serveo.net
+    ```
+    *Lưu ý quan trọng:* đường hầm `serveo.net` ẩn danh tự ngắt sau **10 phút**. Khi chạy trực tiếp trên giao diện web Kaggle (không mất thời gian `QUEUED`), 10 phút đủ cho từng bài (`smoke`, `standard_150`, `peak_500`, `spike_500`). Nếu chạy qua Kaggle CLI (hay phải đợi `QUEUED` 3 đến 5 phút) hoặc muốn giữ URL không hết hạn, thêm khóa SSH công khai tại `https://console.serveo.net/ssh/keys` (miễn phí).
+  - **Dự phòng khi mạng chặn cổng 22 (`pinggy.io`, đi qua cổng 443, hạn 60 phút không cần tài khoản):**
+    ```bash
+    ssh -p 443 -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -R0:127.0.0.1:<CONG_CUA_BAN> a.pinggy.io
+    ```
+    *Lưu ý:* gói miễn phí Pinggy phù hợp cho `LT-01` (`smoke`) hoặc `LT-05` (`upload_50mb`); ở mức tải cao (`≥ 150 VUs`) Pinggy miễn phí có thể reset khoảng 10 đến 15% kết nối TCP nên không dùng để đánh giá tỉ lệ lỗi `LT-02`/`LT-03`/`LT-04`.
+  - **Không dùng `localhost.run` miễn phí để đo SLA** vì dịch vụ này tự chèn trễ nhân tạo khi bận (`delayed 0.8s+`, khiến độ trễ đo bị đội lên nhiều giây).
+- Cài nhị phân `k6` vào `/tmp/bin/k6` thay vì `/kaggle/working/bin/k6` để `kaggle kernels output` không tải thừa tệp 61 MB; nén `*_raw.csv` sang `*_raw.csv.gz` ngay trong Cell 3 vì tệp CSV `standard_150`/`peak_500` vượt ngưỡng 100 MB của GitHub.
 - Khi kéo `500 VUs` (`LT-03`, `LT-04`), có thể bật `compose.mock-clamav.yml` nếu máy dưới 16 GB RAM; riêng `LT-05` (`upload_50mb`) dùng `clamav` thật.
 - Lưu `<profile>_summary.json`, `<profile>_raw.csv` (hoặc bản nén `.csv.gz` nếu tệp lớn) và `docker-stats.txt` vào `evidence/member-<ten>/k6/`.
 - Không dùng sai mật khẩu trong `k6` để tránh tự kích hoạt khóa tài khoản 30 phút (`NFR-05`).

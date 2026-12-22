@@ -1,0 +1,261 @@
+2026-12-22T23:57:48.209604+07:00
+nckh-qa-cuong-backend-1 1.00% 626.7MiB / 7.4GiB 131MB / 139MB
+nckh-qa-cuong-mysql-1 3.28% 499.5MiB / 7.4GiB 68.2MB / 108MB
+2026-12-22T23:57:55.153417+07:00
+nckh-qa-cuong-backend-1 0.99% 626.7MiB / 7.4GiB 131MB / 139MB
+nckh-qa-cuong-mysql-1 9.39% 499.3MiB / 7.4GiB 68.2MB / 108MB
+2026-12-22T23:58:01.282233+07:00
+nckh-qa-cuong-backend-1 1.06% 626.7MiB / 7.4GiB 131MB / 139MB
+nckh-qa-cuong-mysql-1 2.77% 499.2MiB / 7.4GiB 68.2MB / 108MB
+2026-12-22T23:58:07.394987+07:00
+nckh-qa-cuong-backend-1 0.96% 626.7MiB / 7.4GiB 131MB / 139MB
+nckh-qa-cuong-mysql-1 2.40% 499.9MiB / 7.4GiB 68.2MB / 108MB
+2026-12-22T23:58:14.577019+07:00
+nckh-qa-cuong-backend-1 1.06% 626.7MiB / 7.4GiB 131MB / 139MB
+nckh-qa-cuong-mysql-1 2.33% 500MiB / 7.4GiB 68.3MB / 108MB
+2026-12-22T23:58:21.679900+07:00
+nckh-qa-cuong-backend-1 1.02% 626.7MiB / 7.4GiB 131MB / 139MB
+nckh-qa-cuong-mysql-1 2.95% 499.2MiB / 7.4GiB 68.3MB / 108MB
+2026-12-22T23:58:27.804396+07:00
+nckh-qa-cuong-backend-1 0.87% 626.7MiB / 7.4GiB 131MB / 139MB
+nckh-qa-cuong-mysql-1 9.43% 499.1MiB / 7.4GiB 68.3MB / 108MB
+2026-12-22T23:58:34.939129+07:00
+nckh-qa-cuong-backend-1 0.82% 626.7MiB / 7.4GiB 131MB / 139MB
+nckh-qa-cuong-mysql-1 1.93% 499.1MiB / 7.4GiB 68.4MB / 108MB
+2026-12-22T23:58:42.032827+07:00
+nckh-qa-cuong-backend-1 0.73% 626.7MiB / 7.4GiB 131MB / 139MB
+nckh-qa-cuong-mysql-1 2.05% 499.4MiB / 7.4GiB 68.4MB / 108MB
+2026-12-22T23:58:49.130194+07:00
+nckh-qa-cuong-backend-1 0.83% 626.7MiB / 7.4GiB 131MB / 139MB
+nckh-qa-cuong-mysql-1 2.31% 499.1MiB / 7.4GiB 68.4MB / 108MB
+2026-12-22T23:58:56.219267+07:00
+nckh-qa-cuong-backend-1 0.90% 626.7MiB / 7.4GiB 131MB / 139MB
+nckh-qa-cuong-mysql-1 2.55% 499.2MiB / 7.4GiB 68.5MB / 108MB
+2026-12-22T23:59:03.327606+07:00
+nckh-qa-cuong-backend-1 0.88% 626.7MiB / 7.4GiB 131MB / 139MB
+nckh-qa-cuong-mysql-1 9.24% 499.4MiB / 7.4GiB 68.5MB / 108MB
+2026-12-22T23:59:10.434837+07:00
+nckh-qa-cuong-backend-1 0.78% 626.7MiB / 7.4GiB 131MB / 139MB
+nckh-qa-cuong-mysql-1 2.17% 499.5MiB / 7.4GiB 68.5MB / 108MB
+2026-12-22T23:59:17.238796+07:00
+nckh-qa-cuong-backend-1 0.85% 626.7MiB / 7.4GiB 131MB / 139MB
+nckh-qa-cuong-mysql-1 9.82% 499.4MiB / 7.4GiB 68.5MB / 108MB
+2026-12-22T23:59:24.360741+07:00
+nckh-qa-cuong-backend-1 0.80% 626.7MiB / 7.4GiB 131MB / 139MB
+nckh-qa-cuong-mysql-1 2.23% 500MiB / 7.4GiB 68.6MB / 108MB
+2026-12-22T23:59:31.465326+07:00
+nckh-qa-cuong-backend-1 3.93% 626.7MiB / 7.4GiB 131MB / 139MB
+nckh-qa-cuong-mysql-1 2.00% 499.7MiB / 7.4GiB 68.6MB / 108MB
+2026-12-22T23:59:38.565216+07:00
+nckh-qa-cuong-backend-1 0.84% 626.7MiB / 7.4GiB 131MB / 139MB
+nckh-qa-cuong-mysql-1 2.40% 499.7MiB / 7.4GiB 68.6MB / 108MB
+2026-12-22T23:59:45.257533+07:00
+nckh-qa-cuong-backend-1 5.73% 626.7MiB / 7.4GiB 131MB / 139MB
+nckh-qa-cuong-mysql-1 2.27% 499.8MiB / 7.4GiB 68.7MB / 108MB
+2026-12-22T23:59:52.361117+07:00
+nckh-qa-cuong-backend-1 0.97% 626.7MiB / 7.4GiB 131MB / 139MB
+nckh-qa-cuong-mysql-1 9.18% 499.1MiB / 7.4GiB 68.7MB / 108MB
+2026-12-22T23:59:59.474577+07:00
+nckh-qa-cuong-backend-1 2.74% 626.7MiB / 7.4GiB 131MB / 139MB
+nckh-qa-cuong-mysql-1 2.49% 499.5MiB / 7.4GiB 68.7MB / 109MB
+2026-12-23T00:00:06.310090+07:00
+nckh-qa-cuong-backend-1 2.04% 626.7MiB / 7.4GiB 131MB / 139MB
+nckh-qa-cuong-mysql-1 10.41% 499.4MiB / 7.4GiB 68.8MB / 109MB
+2026-12-23T00:00:13.439333+07:00
+nckh-qa-cuong-backend-1 2.78% 626.7MiB / 7.4GiB 131MB / 139MB
+nckh-qa-cuong-mysql-1 2.31% 499.6MiB / 7.4GiB 68.8MB / 109MB
+2026-12-23T00:00:20.548700+07:00
+nckh-qa-cuong-backend-1 0.99% 626.7MiB / 7.4GiB 132MB / 139MB
+nckh-qa-cuong-mysql-1 2.82% 499.5MiB / 7.4GiB 68.8MB / 109MB
+2026-12-23T00:00:27.302854+07:00
+nckh-qa-cuong-backend-1 1.06% 626.7MiB / 7.4GiB 132MB / 139MB
+nckh-qa-cuong-mysql-1 2.58% 499.1MiB / 7.4GiB 68.9MB / 109MB
+2026-12-23T00:00:33.417374+07:00
+nckh-qa-cuong-backend-1 1.09% 626.7MiB / 7.4GiB 132MB / 139MB
+nckh-qa-cuong-mysql-1 2.43% 499.3MiB / 7.4GiB 68.9MB / 109MB
+2026-12-23T00:00:40.526394+07:00
+nckh-qa-cuong-backend-1 1.30% 626.7MiB / 7.4GiB 132MB / 140MB
+nckh-qa-cuong-mysql-1 3.18% 499.9MiB / 7.4GiB 68.9MB / 109MB
+2026-12-23T00:00:47.350467+07:00
+nckh-qa-cuong-backend-1 0.87% 626.7MiB / 7.4GiB 132MB / 140MB
+nckh-qa-cuong-mysql-1 11.57% 499.8MiB / 7.4GiB 68.9MB / 109MB
+2026-12-23T00:00:54.509843+07:00
+nckh-qa-cuong-backend-1 0.99% 626.7MiB / 7.4GiB 132MB / 140MB
+nckh-qa-cuong-mysql-1 2.21% 499.5MiB / 7.4GiB 69MB / 109MB
+2026-12-23T00:01:01.622351+07:00
+nckh-qa-cuong-backend-1 0.90% 626.7MiB / 7.4GiB 132MB / 140MB
+nckh-qa-cuong-mysql-1 2.43% 499.4MiB / 7.4GiB 69MB / 109MB
+2026-12-23T00:01:08.728780+07:00
+nckh-qa-cuong-backend-1 1.13% 626.7MiB / 7.4GiB 132MB / 140MB
+nckh-qa-cuong-mysql-1 2.92% 499.8MiB / 7.4GiB 69MB / 109MB
+2026-12-23T00:01:15.352924+07:00
+nckh-qa-cuong-backend-1 1.25% 626.7MiB / 7.4GiB 132MB / 140MB
+nckh-qa-cuong-mysql-1 2.53% 498.6MiB / 7.4GiB 69.1MB / 109MB
+2026-12-23T00:01:22.453798+07:00
+nckh-qa-cuong-backend-1 0.96% 626.7MiB / 7.4GiB 132MB / 140MB
+nckh-qa-cuong-mysql-1 2.23% 499MiB / 7.4GiB 69.1MB / 109MB
+2026-12-23T00:01:29.572536+07:00
+nckh-qa-cuong-backend-1 0.98% 626.7MiB / 7.4GiB 132MB / 140MB
+nckh-qa-cuong-mysql-1 2.32% 499.6MiB / 7.4GiB 69.1MB / 109MB
+2026-12-23T00:01:36.388506+07:00
+nckh-qa-cuong-backend-1 0.99% 626.7MiB / 7.4GiB 132MB / 140MB
+nckh-qa-cuong-mysql-1 2.46% 499.5MiB / 7.4GiB 69.2MB / 109MB
+2026-12-23T00:01:43.500195+07:00
+nckh-qa-cuong-backend-1 0.76% 626.7MiB / 7.4GiB 132MB / 140MB
+nckh-qa-cuong-mysql-1 2.10% 499.5MiB / 7.4GiB 69.2MB / 109MB
+2026-12-23T00:01:49.669612+07:00
+nckh-qa-cuong-backend-1 0.85% 626.7MiB / 7.4GiB 132MB / 140MB
+nckh-qa-cuong-mysql-1 2.26% 499.5MiB / 7.4GiB 69.2MB / 109MB
+2026-12-23T00:01:56.369263+07:00
+nckh-qa-cuong-backend-1 1.06% 626.7MiB / 7.4GiB 132MB / 140MB
+nckh-qa-cuong-mysql-1 8.96% 499.6MiB / 7.4GiB 69.2MB / 109MB
+2026-12-23T00:02:03.477312+07:00
+nckh-qa-cuong-backend-1 0.91% 626.7MiB / 7.4GiB 132MB / 140MB
+nckh-qa-cuong-mysql-1 2.65% 500.1MiB / 7.4GiB 69.3MB / 109MB
+2026-12-23T00:02:09.583927+07:00
+nckh-qa-cuong-backend-1 1.04% 626.7MiB / 7.4GiB 132MB / 140MB
+nckh-qa-cuong-mysql-1 2.93% 499.9MiB / 7.4GiB 69.3MB / 109MB
+2026-12-23T00:02:16.400869+07:00
+nckh-qa-cuong-backend-1 0.89% 626.7MiB / 7.4GiB 132MB / 140MB
+nckh-qa-cuong-mysql-1 3.21% 499.5MiB / 7.4GiB 69.3MB / 109MB
+2026-12-23T00:02:23.534567+07:00
+nckh-qa-cuong-backend-1 0.71% 626.7MiB / 7.4GiB 132MB / 140MB
+nckh-qa-cuong-mysql-1 2.16% 499MiB / 7.4GiB 69.4MB / 109MB
+2026-12-23T00:02:30.646704+07:00
+nckh-qa-cuong-backend-1 1.13% 626.7MiB / 7.4GiB 132MB / 140MB
+nckh-qa-cuong-mysql-1 2.43% 499.1MiB / 7.4GiB 69.4MB / 109MB
+2026-12-23T00:02:37.411902+07:00
+nckh-qa-cuong-backend-1 0.80% 626.7MiB / 7.4GiB 132MB / 140MB
+nckh-qa-cuong-mysql-1 9.50% 500.2MiB / 7.4GiB 69.4MB / 109MB
+2026-12-23T00:02:44.528319+07:00
+nckh-qa-cuong-backend-1 1.30% 626.7MiB / 7.4GiB 132MB / 140MB
+nckh-qa-cuong-mysql-1 3.18% 499.6MiB / 7.4GiB 69.5MB / 109MB
+2026-12-23T00:02:51.645584+07:00
+nckh-qa-cuong-backend-1 1.43% 626.7MiB / 7.4GiB 132MB / 140MB
+nckh-qa-cuong-mysql-1 3.22% 499.5MiB / 7.4GiB 69.5MB / 109MB
+2026-12-23T00:02:57.976044+07:00
+nckh-qa-cuong-backend-1 1.17% 626.7MiB / 7.4GiB 132MB / 140MB
+nckh-qa-cuong-mysql-1 10.13% 499.7MiB / 7.4GiB 69.5MB / 109MB
+2026-12-23T00:03:05.138879+07:00
+nckh-qa-cuong-backend-1 1.03% 626.7MiB / 7.4GiB 132MB / 140MB
+nckh-qa-cuong-mysql-1 2.78% 499.8MiB / 7.4GiB 69.6MB / 109MB
+2026-12-23T00:03:11.233717+07:00
+nckh-qa-cuong-backend-1 1.19% 626.7MiB / 7.4GiB 132MB / 140MB
+nckh-qa-cuong-mysql-1 2.62% 500MiB / 7.4GiB 69.6MB / 109MB
+2026-12-23T00:03:17.441693+07:00
+nckh-qa-cuong-backend-1 14.44% 626.9MiB / 7.4GiB 132MB / 140MB
+nckh-qa-cuong-mysql-1 4.07% 500.1MiB / 7.4GiB 69.6MB / 109MB
+2026-12-23T00:03:23.553565+07:00
+nckh-qa-cuong-backend-1 4.70% 626.9MiB / 7.4GiB 132MB / 140MB
+nckh-qa-cuong-mysql-1 5.37% 499.7MiB / 7.4GiB 69.7MB / 109MB
+2026-12-23T00:03:29.664303+07:00
+nckh-qa-cuong-backend-1 8.94% 635.6MiB / 7.4GiB 133MB / 140MB
+nckh-qa-cuong-mysql-1 11.91% 499.7MiB / 7.4GiB 69.7MB / 110MB
+2026-12-23T00:03:36.470433+07:00
+nckh-qa-cuong-backend-1 6.06% 591.2MiB / 7.4GiB 133MB / 141MB
+nckh-qa-cuong-mysql-1 6.69% 499.3MiB / 7.4GiB 69.8MB / 110MB
+2026-12-23T00:03:42.578389+07:00
+nckh-qa-cuong-backend-1 5.23% 591.1MiB / 7.4GiB 133MB / 141MB
+nckh-qa-cuong-mysql-1 13.22% 499.8MiB / 7.4GiB 70MB / 110MB
+2026-12-23T00:03:48.680704+07:00
+nckh-qa-cuong-backend-1 5.53% 591MiB / 7.4GiB 133MB / 141MB
+nckh-qa-cuong-mysql-1 7.22% 499.8MiB / 7.4GiB 70.2MB / 110MB
+2026-12-23T00:03:55.462438+07:00
+nckh-qa-cuong-backend-1 13.87% 591.2MiB / 7.4GiB 133MB / 141MB
+nckh-qa-cuong-mysql-1 4.00% 499.1MiB / 7.4GiB 70.3MB / 110MB
+2026-12-23T00:04:02.594927+07:00
+nckh-qa-cuong-backend-1 3.72% 591.4MiB / 7.4GiB 134MB / 142MB
+nckh-qa-cuong-mysql-1 4.27% 499.3MiB / 7.4GiB 70.3MB / 110MB
+2026-12-23T00:04:08.708792+07:00
+nckh-qa-cuong-backend-1 11.27% 591.1MiB / 7.4GiB 134MB / 142MB
+nckh-qa-cuong-mysql-1 15.19% 500.3MiB / 7.4GiB 70.6MB / 111MB
+2026-12-23T00:04:15.457781+07:00
+nckh-qa-cuong-backend-1 20.13% 591.4MiB / 7.4GiB 136MB / 144MB
+nckh-qa-cuong-mysql-1 25.00% 500MiB / 7.4GiB 71.2MB / 112MB
+2026-12-23T00:04:22.575807+07:00
+nckh-qa-cuong-backend-1 13.28% 592.6MiB / 7.4GiB 137MB / 145MB
+nckh-qa-cuong-mysql-1 8.28% 499.7MiB / 7.4GiB 71.8MB / 113MB
+2026-12-23T00:04:29.731289+07:00
+nckh-qa-cuong-backend-1 37.52% 592.3MiB / 7.4GiB 139MB / 148MB
+nckh-qa-cuong-mysql-1 27.61% 499.7MiB / 7.4GiB 72.9MB / 115MB
+2026-12-23T00:04:36.508421+07:00
+nckh-qa-cuong-backend-1 20.38% 592.8MiB / 7.4GiB 142MB / 150MB
+nckh-qa-cuong-mysql-1 22.62% 500MiB / 7.4GiB 74.2MB / 117MB
+2026-12-23T00:04:43.623137+07:00
+nckh-qa-cuong-backend-1 28.20% 593.4MiB / 7.4GiB 144MB / 153MB
+nckh-qa-cuong-mysql-1 33.46% 500.2MiB / 7.4GiB 75.5MB / 119MB
+2026-12-23T00:04:50.746138+07:00
+nckh-qa-cuong-backend-1 38.12% 594.7MiB / 7.4GiB 148MB / 157MB
+nckh-qa-cuong-mysql-1 20.05% 499.7MiB / 7.4GiB 77MB / 122MB
+2026-12-23T00:04:57.513538+07:00
+nckh-qa-cuong-backend-1 46.21% 597MiB / 7.4GiB 151MB / 160MB
+nckh-qa-cuong-mysql-1 22.97% 499.8MiB / 7.4GiB 78.3MB / 124MB
+2026-12-23T00:05:04.637989+07:00
+nckh-qa-cuong-backend-1 21.27% 591.7MiB / 7.4GiB 155MB / 164MB
+nckh-qa-cuong-mysql-1 31.96% 500.5MiB / 7.4GiB 80.1MB / 127MB
+2026-12-23T00:05:10.763021+07:00
+nckh-qa-cuong-backend-1 44.66% 592.3MiB / 7.4GiB 158MB / 168MB
+nckh-qa-cuong-mysql-1 45.16% 499.6MiB / 7.4GiB 81.7MB / 130MB
+2026-12-23T00:05:17.526298+07:00
+nckh-qa-cuong-backend-1 58.81% 591.9MiB / 7.4GiB 162MB / 172MB
+nckh-qa-cuong-mysql-1 45.23% 500.2MiB / 7.4GiB 83.4MB / 132MB
+2026-12-23T00:05:24.694603+07:00
+nckh-qa-cuong-backend-1 16.30% 592.4MiB / 7.4GiB 165MB / 175MB
+nckh-qa-cuong-mysql-1 33.51% 500.4MiB / 7.4GiB 84.8MB / 135MB
+2026-12-23T00:05:31.843887+07:00
+nckh-qa-cuong-backend-1 23.16% 592.3MiB / 7.4GiB 168MB / 178MB
+nckh-qa-cuong-mysql-1 24.62% 500.1MiB / 7.4GiB 86.1MB / 137MB
+2026-12-23T00:05:37.959064+07:00
+nckh-qa-cuong-backend-1 29.16% 592.7MiB / 7.4GiB 170MB / 180MB
+nckh-qa-cuong-mysql-1 41.04% 500MiB / 7.4GiB 87.1MB / 139MB
+2026-12-23T00:05:44.063161+07:00
+nckh-qa-cuong-backend-1 49.08% 589.8MiB / 7.4GiB 173MB / 184MB
+nckh-qa-cuong-mysql-1 22.78% 499.9MiB / 7.4GiB 88.3MB / 141MB
+2026-12-23T00:05:51.187920+07:00
+nckh-qa-cuong-backend-1 15.13% 590.3MiB / 7.4GiB 176MB / 186MB
+nckh-qa-cuong-mysql-1 17.64% 500.4MiB / 7.4GiB 89.7MB / 143MB
+2026-12-23T00:05:57.555656+07:00
+nckh-qa-cuong-backend-1 18.09% 586.9MiB / 7.4GiB 179MB / 189MB
+nckh-qa-cuong-mysql-1 28.44% 500.2MiB / 7.4GiB 91MB / 145MB
+2026-12-23T00:06:04.698216+07:00
+nckh-qa-cuong-backend-1 24.54% 589.5MiB / 7.4GiB 182MB / 193MB
+nckh-qa-cuong-mysql-1 34.23% 499.8MiB / 7.4GiB 92.6MB / 148MB
+2026-12-23T00:06:11.847316+07:00
+nckh-qa-cuong-backend-1 40.55% 589.5MiB / 7.4GiB 188MB / 199MB
+nckh-qa-cuong-mysql-1 48.64% 500.7MiB / 7.4GiB 94.9MB / 152MB
+2026-12-23T00:06:18.964046+07:00
+nckh-qa-cuong-backend-1 15.04% 589.3MiB / 7.4GiB 193MB / 204MB
+nckh-qa-cuong-mysql-1 17.20% 500.9MiB / 7.4GiB 97.4MB / 156MB
+2026-12-23T00:06:25.576275+07:00
+nckh-qa-cuong-backend-1 34.74% 589.3MiB / 7.4GiB 198MB / 209MB
+nckh-qa-cuong-mysql-1 39.34% 500.1MiB / 7.4GiB 99.4MB / 159MB
+2026-12-23T00:06:32.691182+07:00
+nckh-qa-cuong-backend-1 37.60% 617.8MiB / 7.4GiB 201MB / 213MB
+nckh-qa-cuong-mysql-1 31.36% 500.2MiB / 7.4GiB 102MB / 163MB
+2026-12-23T00:06:39.818501+07:00
+nckh-qa-cuong-backend-1 26.58% 618MiB / 7.4GiB 205MB / 217MB
+nckh-qa-cuong-mysql-1 28.86% 500.3MiB / 7.4GiB 103MB / 166MB
+2026-12-23T00:06:46.596880+07:00
+nckh-qa-cuong-backend-1 0.83% 592.1MiB / 7.4GiB 207MB / 219MB
+nckh-qa-cuong-mysql-1 3.40% 500.6MiB / 7.4GiB 104MB / 167MB
+2026-12-23T00:06:52.704837+07:00
+nckh-qa-cuong-backend-1 0.87% 592MiB / 7.4GiB 207MB / 219MB
+nckh-qa-cuong-mysql-1 3.36% 500.7MiB / 7.4GiB 104MB / 167MB
+2026-12-23T00:06:58.815411+07:00
+nckh-qa-cuong-backend-1 16.13% 591.7MiB / 7.4GiB 208MB / 220MB
+nckh-qa-cuong-mysql-1 26.26% 500.6MiB / 7.4GiB 105MB / 168MB
+2026-12-23T00:07:05.643000+07:00
+nckh-qa-cuong-backend-1 0.71% 592MiB / 7.4GiB 208MB / 221MB
+nckh-qa-cuong-mysql-1 3.60% 500.5MiB / 7.4GiB 105MB / 168MB
+2026-12-23T00:07:12.746553+07:00
+nckh-qa-cuong-backend-1 0.79% 592MiB / 7.4GiB 208MB / 221MB
+nckh-qa-cuong-mysql-1 2.61% 500.6MiB / 7.4GiB 105MB / 168MB
+2026-12-23T00:07:18.999175+07:00
+nckh-qa-cuong-backend-1 0.63% 592MiB / 7.4GiB 208MB / 221MB
+nckh-qa-cuong-mysql-1 2.27% 500.5MiB / 7.4GiB 105MB / 168MB
+2026-12-23T00:07:25.655641+07:00
+nckh-qa-cuong-backend-1 0.86% 592MiB / 7.4GiB 209MB / 221MB
+nckh-qa-cuong-mysql-1 2.72% 500.5MiB / 7.4GiB 105MB / 168MB
+2026-12-23T00:07:31.771845+07:00
+nckh-qa-cuong-backend-1 0.73% 592MiB / 7.4GiB 209MB / 221MB
+nckh-qa-cuong-mysql-1 3.21% 500.8MiB / 7.4GiB 105MB / 168MB
