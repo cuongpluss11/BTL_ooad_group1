@@ -337,3 +337,11 @@ Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi
 - **Tệp:** `docs/ucd-2.5/xml/2.5.xml` (chỉ đổi tọa độ của biểu đồ `Hinh_2_5_2b`), `docs/ucd-2.5/png-xml/Hinh_2_5_2b.png`; thay hình trên Google Docs. Bản `2.5.xml` trên Drive cần tải lại.
 - **Ảnh hưởng:** không đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`.
 - **Kiểm chứng:** xuất lại bằng Visual Paradigm CE 18.1 và xem ảnh, không có đường cắt nhau hay nhãn đè hộp.
+
+## 12.14. Tách Hình 2.5.5a bằng khung `ref` (22/12/2026 UTC+7)
+
+- **Lý do:** biểu đồ tuần tự tích hợp đầy đủ của UC 2.5 quá dày (53 thông điệp) nên khó đọc trên trang A4.
+- **Thay đổi:** `Hinh_2_5_5a` thành biểu đồ tổng quan (12 thông điệp, giữ khung `alt`); thêm `Hinh_2_5_5a_1` mở biểu mẫu (11), `Hinh_2_5_5a_2` từ chối sinh viên không thuộc đề tài (5), `Hinh_2_5_5a_3` kiểm tra điều kiện nộp (10), `Hinh_2_5_5a_4` tải tệp và lưu báo cáo (15). Giữ nguyên số thứ tự thông điệp. VOPC `Hinh_2_5_5b` không đổi. Mục này thay quy ước ở Mục 10 rằng UC 2.5 giữ một biểu đồ tuần tự; số sơ đồ của UC 2.5 tăng 4.
+- **Tệp:** `docs/ucd-2.5/xml/2.5.xml`, `docs/ucd-2.5/png-xml/Hinh_2_5_5a*.png`; thêm hình và chú thích trên Google Docs. Bản `2.5.xml` trên Drive cần tải lại.
+- **Ảnh hưởng:** không đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`.
+- **Kiểm chứng:** tập tên thông điệp của 5 biểu đồ khớp 53/53 với biểu đồ cũ; không trùng ID, không có tham chiếu hỏng; xuất bằng Visual Paradigm CE 18.1 và xem cả 5 ảnh.
