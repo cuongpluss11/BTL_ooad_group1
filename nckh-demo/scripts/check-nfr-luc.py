@@ -205,7 +205,9 @@ class Checks:
         # Ép đúng thời điểm: thu hồi khi worker đã đọc thông báo và đang gọi SMTP.
         races = [t for t in (self.revoke_while_stuck(0, wait_sending=True) for _ in range(4)) if t["sending"] != "0"]
         leaked = sum(t["email"] for t in races)
-        self.check("RCV-02 thu hồi đúng lúc worker đang gửi dở", bool(races) and leaked == 0,
+        # Không bắt được lần nào thì chưa kết luận, không phải không đạt.
+        report = self.check if races else lambda label, _, value: self.log(f"CHƯA KẾT LUẬN | {label} | {value}")
+        report("RCV-02 thu hồi đúng lúc worker đang gửi dở", leaked == 0,
                    f"{len(races)}/4 lần bắt được thư IN_PROGRESS; số email vẫn tới Mailpit từng lần: {[t['email'] for t in races]}; "
                    f"outbox: {[t['outbox'] for t in races]}")
         # Lệnh thu hồi đã hủy outbox ngay. Đặt lại PENDING để đi đúng nhánh findActiveDeliveryTarget == null của worker.

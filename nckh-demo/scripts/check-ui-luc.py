@@ -275,12 +275,13 @@ class Run:
                 ok, seen = reply.status == 200 and "application/pdf" in reply.headers["content-type"], f"iframe nhận HTTP {reply.status} {reply.headers['content-type']}"
             elif name.endswith(".png"):
                 button.click()
-                other.wait_for_function("() => document.querySelector('dialog img.chat-image-preview')?.naturalWidth > 0")
+                other.wait_for_function("() => document.querySelector('dialog[open] img.chat-image-preview')?.naturalWidth > 0")
                 size = other.evaluate("() => document.querySelector('dialog img').naturalWidth")
                 ok, seen = size == VIEWPORTS["desktop"][0], f"ảnh rộng {size} px"
             else:
                 button.click()
-                seen = other.locator("dialog .chat-document-preview").inner_text()
+                # Hộp thoại đã đóng giữ nội dung tệp trước, nên chỉ đọc hộp thoại đang mở.
+                seen = other.locator("dialog[open] .chat-document-preview").inner_text()
                 ok = text in seen
             self.check(f"UI-09 xem trước {name}", ok, " ".join(seen.split()))
             other.wait_for_timeout(400)
