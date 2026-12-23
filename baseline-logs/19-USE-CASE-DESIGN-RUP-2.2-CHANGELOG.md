@@ -374,3 +374,20 @@ Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi
   - **Drive ID (`Thiết kế ca sử dụng`):** `11wkUXLVZCW2ka23a7oKK1Vd3Z_msNLZx`
   - **SHA-256 (xác minh tải ngược):** `72138de7602b4202a07564edf01ad442f6439aa78e5953197cb76d251c937093`
 - **Ảnh hưởng và kiểm chứng:** Không sửa đổi mã nguồn, cấu hình hay migration của `nckh-demo`; không ghi đè trực tiếp lên Google Docs. Kiểm chứng tự động trên `ucd_final_fixes.xml`: `16` sơ đồ, `2.415` định danh, `0` ID trùng lặp, `0` tham chiếu lỗi (`broken = 0`), `0` nhãn tiếng Việt, `0` mũi tên reply vi phạm, `0` phản hồi `void`, tỷ lệ `Hinh_2_16_5a` cải thiện từ `7.35` xuống `3.30`.
+
+## 17. Rà soát lần cuối sau cập nhật ảnh (`13/16` ảnh mới, `0` comment mở) và đồng bộ tên toàn bộ `221` hình + `Bảng A.1` (23/12/2026 22:46 UTC+7)
+
+- **Phạm vi kiểm chứng:** Đọc lại bản mới nhất của Google Docs [`Thiết kế ca sử dụng`](https://docs.google.com/document/d/17ODy79qojWRnjP3bBUn1PxpvN8N0qIOhVNzEf0ZT_UU/edit?tab=t.0) (`223` ảnh, `42` bảng, `38/38` bình luận đã giải quyết — `0` bình luận mở, `Lịch sử sửa đổi` đã hoàn thiện `35` dòng kèm nhãn `Bản chính thức`), tải và kiểm tra trực quan toàn bộ `13` ảnh vừa được thay mới (`2.1.4a`, `2.1.5a`, `2.4.2b`, `2.6.5a`, `2.10.4b`, `2.10.5b`, `2.11.2a`, `2.11.5a`, `2.11.5a.2`, `2.11.5b`, `2.12.5a.2`, `2.12.5b`, `2.16.5a`).
+- **Thay đổi đã áp dụng trực tiếp lên Google Docs (`17ODy79qojWRnjP3bBUn1PxpvN8N0qIOhVNzEf0ZT_UU`, tab `t.0`, chế độ an toàn theo vị trí, bảo toàn `223/223` ảnh):**
+  1. **Đồng bộ cách đặt tên toàn bộ `221` chú thích hình (`218` lượt sửa `mutate sed`):**
+     - Chuyển toàn bộ `214` dấu gạch ngang dài `–` và `1` lỗi khoảng trắng kép `-  ` (`Hình 2.10.5b`) về dấu gạch nối chuẩn ` - `.
+     - Gỡ toàn bộ phần mở ngoặc ở chú thích (`(khung ref)`, `(Unified VOPC)`, `(requestSearchTopic)`, `(viewTopicDetail)`, `(requestDownloadAttachment)`, `(openProfileForm)`, `(submitProfileUpdate)`, `(Approve)`, `(Reject)`, `(downloadDefenseReport)`, `(submitDefenseScore)`, `(downloadEvidence)`, `(submitAppealResolution)`).
+     - Thống nhất toàn bộ cụm `Biểu đồ tuần tự tổng quan - ` → `Biểu đồ tuần tự - ` và `Khung nhìn các lớp tham gia hợp nhất - ` → `Khung nhìn các lớp tham gia - ` (giữ nguyên `Hình 3.1` và `Hình 3.2`).
+     - Sửa lỗi chính tả `Hình 2.17.5b`: `Tích hợp đầy đi` → `Tích hợp đầy đủ`.
+  2. **Đồng bộ toàn bộ `221` dòng `Bảng A.1` (`Phụ lục A. Danh mục hình ảnh`):** Cập nhật trực tiếp bằng `mutate update-table --auto-fit-tables=false` để khớp `221/221` 1-1 với chú thích thân tài liệu (`0` dấu `–`, `0` dấu ngoặc tròn `()`).
+  3. **Đồng bộ văn bản Mục `2.11.5`:** Bổ sung cụm *"giảng viên hướng dẫn tự chấm đề tài của mình"* vào mục *Luồng thay thế và ngoại lệ* để khớp 1-1 với `Hình 2.11.5a.2` và `CouncilEvaluationManager.java`.
+- **Tồn đọng cuối trên ảnh (để người dùng chọn thay nốt từ `ucd_final_fixes.xml`):**
+  - **Còn 3/16 ảnh từ `ucd_final_fixes.xml` chưa thay:** `Hình 2.12.5a.1` (**quan trọng**, vẫn gọi `retrieveAttachment(fileId)` trước khung `alt` kiểm quyền), `Hình 2.11.5a.1` (thanh kích hoạt `IFileSecurityAndStorageSystem` thò trên `alt` và có mũi tên exception ở nhánh chưa cấp quyền), `Hình 2.12.5a` (đường actor đè dấu `[`).
+  - **`Hình 2.11.5a` mới thay bị lỗi hiển thị từ chỉnh tay:** hộp `: CouncilEvaluationManager` mất nền xanh/viền và ngắt chữ `r` xuống dòng, nhãn `ref` gõ lỗi chính tả `HInh 2.11.5a.1 - downloadDefenseRepor` (thiếu `t`) và `Hin h 2.11.5a.2` — nên thay lại đúng bản `Hinh_2_11_5a` sạch trong `ucd_final_fixes.xml`.
+  - **`Hình 2.5.5a` (Hoàng Xuân Lực):** vẫn còn đè chữ giữa `2.1.2.1.2` và `2.1.2.1.3` (cần xuất lại từ `.vpp` của Lực).
+- **Ảnh hưởng và kiểm chứng:** Không sửa đổi mã nguồn `nckh-demo`. Kiểm chứng lại AST bản chính thức Google Docs sau chỉnh sửa: bảo toàn `223/223` ảnh, `0` bình luận mở, `221/221` chú thích hình sạch (`0` dấu `–`, `0` dấu `()`, `0` khoảng trắng kép, `100%` Arial 13 pt in nghiêng căn giữa), `221/221` dòng `Bảng A.1` khớp tuyệt đối 1-1 với thân tài liệu (`0` sai lệch), `0` font ngoài Arial, `0` cỡ chữ lệch.
