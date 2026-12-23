@@ -127,3 +127,9 @@ Bổ sung ma trận 19 UC lõi và biên bản E2E vào [kế hoạch kiểm th�
   - **Pha 1 (ai xong trước gộp thẳng vào `main`, 0 tệp dùng chung):** cấp riêng nhánh `test/<ten>`, bộ cổng Docker (`8181`–`8185`), Cloudflare Quick Tunnel độc lập trên từng máy, thư mục bằng chứng độc quyền `nckh-demo/evidence/member-<ten>/` (`UI-RESULTS.md`, `NFR-RESULTS.md`, `COPY-REVIEW.md`, `screenshots/`, `k6/`), và tên script/lớp JUnit mới tách biệt (`check-nfr-<ten>.py`); không sửa chung `messages-en.js`, `static/js/**`, `check-demo.py`, `TESTING-PLAN.md`, `baseline-logs/25-...md` để bất kỳ ai xong trước đều merge ngay vào `main` mà đạt 0% merge conflict.
   - **Pha 2 (tổng hợp sau khi các PR đã vào `main`):** Cường áp trọn bộ `COPY-REVIEW.md` vào `static/js/**` + `messages-en.js`, chạy `node --check` + `mvn -B test`, cập nhật 01 lần vào `TESTING-PLAN.md`, `baseline-logs/25-...md` và báo cáo chính thức; Duy Anh chạy Cell 4 tổng hợp `evidence/member-*/k6/` vào `evidence/kaggle-k6-summary/`.
 - Không thay đổi mã nguồn Java/JS, cấu hình Docker hay migration SQL; kiểm tra `git diff --check` đạt sạch.
+
+## 24/12/2026 02:24 (UTC+7) · Báo cáo tổng hợp kết quả kiểm thử
+
+- Thêm [`docs/BAO-CAO-TONG-HOP-KET-QUA-KIEM-THU.md`](../docs/BAO-CAO-TONG-HOP-KET-QUA-KIEM-THU.md): gom kết quả Cấp độ 1 đến 5, `UI-01` đến `UI-18`, 15 ca `BG`/`FI`/`RCV`, `LT-01` đến `LT-05` và lượt đo trên nhánh `test/nfr-luc`, để viết Mục 4 của báo cáo chính thức.
+- Kiểm chứng: đối chiếu số k6 với các tệp `*_summary.json`, chạy `node --check` đạt 40/40 tệp. Không chạy lại các bài kiểm thử khác.
+- Không đổi mã nguồn, cấu hình hay `TESTING-PLAN.md`. Chưa cập nhật Google Docs.
