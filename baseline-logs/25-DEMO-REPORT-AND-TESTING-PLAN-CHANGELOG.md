@@ -127,3 +127,21 @@ Bổ sung ma trận 19 UC lõi và biên bản E2E vào [kế hoạch kiểm th�
   - **Pha 1 (ai xong trước gộp thẳng vào `main`, 0 tệp dùng chung):** cấp riêng nhánh `test/<ten>`, bộ cổng Docker (`8181`–`8185`), Cloudflare Quick Tunnel độc lập trên từng máy, thư mục bằng chứng độc quyền `nckh-demo/evidence/member-<ten>/` (`UI-RESULTS.md`, `NFR-RESULTS.md`, `COPY-REVIEW.md`, `screenshots/`, `k6/`), và tên script/lớp JUnit mới tách biệt (`check-nfr-<ten>.py`); không sửa chung `messages-en.js`, `static/js/**`, `check-demo.py`, `TESTING-PLAN.md`, `baseline-logs/25-...md` để bất kỳ ai xong trước đều merge ngay vào `main` mà đạt 0% merge conflict.
   - **Pha 2 (tổng hợp sau khi các PR đã vào `main`):** Cường áp trọn bộ `COPY-REVIEW.md` vào `static/js/**` + `messages-en.js`, chạy `node --check` + `mvn -B test`, cập nhật 01 lần vào `TESTING-PLAN.md`, `baseline-logs/25-...md` và báo cáo chính thức; Duy Anh chạy Cell 4 tổng hợp `evidence/member-*/k6/` vào `evidence/kaggle-k6-summary/`.
 - Không thay đổi mã nguồn Java/JS, cấu hình Docker hay migration SQL; kiểm tra `git diff --check` đạt sạch.
+
+## 24/12/2026 (UTC+7) · Hoàn thiện báo cáo demo `v1.2`: nguồn GitHub, kết quả 28 ca sử dụng, kết quả kiểm thử và ánh xạ thiết kế
+
+- **Yêu cầu của người dùng:** báo cáo dẫn nguồn GitHub, trình bày kết quả cài đặt từng ca sử dụng, báo cáo kiểm thử và ánh xạ tài liệu thiết kế. Không đưa ảnh giao diện vào báo cáo, mỗi ca chỉ dẫn liên kết tới tệp mô tả trên GitHub.
+- **Sửa trực tiếp trên Google Doc** `Báo cáo cài đặt thử nghiệm hệ thống` (giữ nguyên liên kết):
+  - Mục 2: thêm Bảng 2.1 các nguồn trên GitHub, Hình 2.1 sơ đồ triển khai; cập nhật kiểm kê theo `main` tại `46f9182`.
+  - Mục 3: Bảng 3.1 đến 3.6 ghi kết quả của 28 ca theo vai trò, tên ca dẫn tới `docs/bao-cao-ca-su-dung/UC-3.XX-*.md`; Bảng 3.7 ghi hạn chế đã biết.
+  - Mục 4: Bảng 4.1 đến 4.9 theo `docs/BAO-CAO-KIEM-THU.md` và `docs/BAO-CAO-PHI-CHUC-NANG.md`; Hình 4.1 vẽ từ `nckh-demo/evidence/member-luc/k6/spike_500_raw.csv.gz`.
+  - Mục 5: ánh xạ tầng kiến trúc, 28 ca sử dụng, 06 hệ thống con, lược đồ dữ liệu và API.
+  - Gỡ hai ảnh giao diện của bản `v1.1`; bỏ trang trắng sau bìa; đưa chữ trong bảng về cỡ 13.
+- **Kiểm chứng:** 76 vị trí liên kết tới 54 địa chỉ trong kho, mọi tệp đích có trên `main`, đủ 28 tệp mô tả và đúng số hiệu ca. Bản PDF 39 trang đã xem lại toàn bộ. Mục lục cần bấm làm mới trong Google Docs vì API không cập nhật được.
+- Không thay đổi mã nguồn của `nckh-demo`.
+
+| Tệp | Drive ID hoặc đường dẫn | SHA-256 |
+| --- | --- | --- |
+| `Báo cáo cài đặt thử nghiệm hệ thống ` (`.pdf` xuất kiểm chứng bản `v1.2`) | `1TZM7L-LdjEonzBKXBgqOdwP929rjgChhEjdHdlKEw_I` | `796333ba6b021a8adb0dd78fac42836433484658bcd91530bc80302b0e0e9125` |
+| Hình 2.1 | `docs/bao-cao-demo/hinh/hinh-2-1-trien-khai-docker.png` | `4bca1954b3eee166b7734fef8e729c4f3cf6c6be2312a92e1d0836892e041780` |
+| Hình 4.1 | `docs/bao-cao-demo/hinh/hinh-4-1-kiem-tai-500.png` | `0d4a202e68a239362dd953169ea13eeb082b17fbe6e39da0a2f58eefe108c108` |
