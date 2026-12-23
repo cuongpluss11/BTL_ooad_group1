@@ -55924,9 +55924,9 @@
 								</Model>
 							</ChildModels>
 						</Model>
-						<Model composite="true" considerDefaultProperties="false" displayModelType="Operation" id="NWFX000000000427" modelType="Operation" name="revokeDbSessionsInTx">
+						<Model composite="true" considerDefaultProperties="false" displayModelType="Operation" id="NWFX000000000427" modelType="Operation" name="revokeByAccountId">
 							<ModelProperties>
-								<StringProperty displayName="Name" name="name" value="revokeDbSessionsInTx" />
+								<StringProperty displayName="Name" name="name" value="revokeByAccountId" />
 								<StringProperty displayName="Model Type" name="modelType" value="Operation" />
 								<ModelsProperty displayName="Comments" name="comments" />
 								<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
@@ -56038,9 +56038,9 @@
 								</Model>
 							</ChildModels>
 						</Model>
-						<Model composite="true" considerDefaultProperties="false" displayModelType="Operation" id="NWFX000000000430" modelType="Operation" name="notifyCloseSseConnections">
+						<Model composite="true" considerDefaultProperties="false" displayModelType="Operation" id="NWFX000000000430" modelType="Operation" name="revokeDbSessionsInTx">
 							<ModelProperties>
-								<StringProperty displayName="Name" name="name" value="notifyCloseSseConnections" />
+								<StringProperty displayName="Name" name="name" value="revokeDbSessionsInTx" />
 								<StringProperty displayName="Model Type" name="modelType" value="Operation" />
 								<ModelsProperty displayName="Comments" name="comments" />
 								<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
@@ -56152,6 +56152,120 @@
 								</Model>
 							</ChildModels>
 						</Model>
+						<Model composite="true" considerDefaultProperties="false" displayModelType="Operation" id="NWFX000000000433" modelType="Operation" name="notifyCloseSseConnections">
+							<ModelProperties>
+								<StringProperty displayName="Name" name="name" value="notifyCloseSseConnections" />
+								<StringProperty displayName="Model Type" name="modelType" value="Operation" />
+								<ModelsProperty displayName="Comments" name="comments" />
+								<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
+								<ModelsProperty displayName="Voices" name="voices" />
+								<ModelsProperty displayName="References" name="references" />
+								<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+								<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+								<StringProperty displayName="Transit From" name="transitFrom" />
+								<StringProperty displayName="Transit To" name="transitTo" />
+								<ModelRefProperty displayName="Pm Status" name="pmStatus" />
+								<ModelRefProperty displayName="Pm Difficulty" name="pmDifficulty" />
+								<ModelRefProperty displayName="Pm Priority" name="pmPriority" />
+								<ModelRefProperty displayName="Pm Version" name="pmVersion" />
+								<ModelRefProperty displayName="Pm Iteration" name="pmIteration" />
+								<ModelRefProperty displayName="Pm Phase" name="pmPhase" />
+								<ModelRefProperty displayName="Pm Discipline" name="pmDiscipline" />
+								<StringProperty displayName="Pm Author" name="pmAuthor" value="Admin" />
+								<StringProperty displayName="Pm Create Date Time" name="pmCreateDateTime" value="1796835856371" />
+								<StringProperty displayName="Pm Last Modified" name="pmLastModified" value="1796835858859" />
+								<StringProperty displayName="Id" name="userID" />
+								<IntegerProperty displayName="User IDLast Numeric Value" name="userIDLastNumericValue" value="0" />
+								<IntegerProperty displayName="Backlog Activity Id" name="backlogActivityId" value="0" />
+								<ModelsProperty displayName="Generic Values" name="genericValues" />
+								<ModelsProperty displayName="Raised Exceptions" name="raisedExceptions" />
+								<BooleanProperty displayName="Static" name="static" value="false" />
+								<BooleanProperty displayName="Leaf" name="leaf" value="false" />
+								<StringProperty displayName="Visibility" name="visibility" value="public" />
+								<ModelRefsProperty displayName="Stereotypes" name="stereotypes" />
+								<ModelProperty displayName="Tagged Values" name="taggedValues" />
+								<ModelRefsProperty displayName="Sync Mapping Models" name="syncMappingModels" />
+								<ModelRefsProperty displayName="Analysis Item Models" name="analysisItemModels" />
+								<StringArrayProperty displayName="Analysis Item Diagram Ids" name="analysisItemDiagramIds" />
+								<IntegerProperty displayName="Quality Score" name="qualityScore" value="-1" />
+								<StringProperty displayName="Quality Reason" name="qualityReason" />
+								<StringArrayProperty displayName="Instant Reverse Sequence Diagram Ids" name="instantReverseSequenceDiagramIds" />
+								<StringProperty displayName="Body Condition" name="bodyCondition" />
+								<StringProperty displayName="Lower" name="lower" />
+								<ModelProperty displayName="Action Script Code Detail" name="actionScriptCodeDetail" />
+								<StringProperty displayName="Upper" name="upper" />
+								<StringArrayProperty displayName="Preconditions" name="preconditions" />
+								<StringArrayProperty displayName="Postconditions" name="postconditions" />
+								<ModelProperty displayName="Template Type Bind Info" name="templateTypeBindInfo" />
+								<ModelsProperty displayName="Template Parameters" name="templateParameters" />
+								<StringProperty displayName="Type Modifier" name="typeModifier" value="" />
+								<StringProperty displayName="Connect To Code Model" name="connectToCodeModel" value="None" />
+								<BooleanProperty displayName="Visible" name="visible" value="true" />
+								<BooleanProperty displayName="Ordered" name="ordered" value="false" />
+								<BooleanProperty displayName="Unique" name="unique" value="true" />
+								<ModelRefProperty displayName="Classifier" name="classifier" />
+								<HTMLProperty displayName="Return Type Description" name="returnTypeDocumentation" plainTextValue="" />
+								<TextModelProperty displayName="Return Type" name="returnType">
+									<StringValue value="void" /></TextModelProperty>
+								<StringProperty displayName="Scope" name="scope" value="instance" />
+								<ModelProperty displayName="Orm Detail" name="ormDetail" />
+								<ModelProperty displayName="Java Detail" name="javaDetail" />
+								<ModelProperty displayName="Ejb Code Detail" name="ejbCodeDetail" />
+								<ModelProperty displayName="Dotnet Code Detail" name="dotnetCodeDetail" />
+								<ModelProperty displayName="Cpp Detail" name="cppDetail" />
+								<BooleanProperty displayName="Query" name="query" value="false" />
+								<BooleanProperty displayName="Abstract" name="abstract" value="false" />
+							</ModelProperties>
+							<ChildModels>
+								<Model composite="true" considerDefaultProperties="false" displayModelType="Parameter" id="NWFX000000000435" modelType="Parameter" name="accountId">
+									<ModelProperties>
+										<StringProperty displayName="Name" name="name" value="accountId" />
+										<StringProperty displayName="Model Type" name="modelType" value="Parameter" />
+										<ModelsProperty displayName="Comments" name="comments" />
+										<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
+										<ModelsProperty displayName="Voices" name="voices" />
+										<ModelsProperty displayName="References" name="references" />
+										<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+										<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+										<StringProperty displayName="Transit From" name="transitFrom" />
+										<StringProperty displayName="Transit To" name="transitTo" />
+										<ModelRefProperty displayName="Pm Status" name="pmStatus" />
+										<ModelRefProperty displayName="Pm Difficulty" name="pmDifficulty" />
+										<ModelRefProperty displayName="Pm Priority" name="pmPriority" />
+										<ModelRefProperty displayName="Pm Version" name="pmVersion" />
+										<ModelRefProperty displayName="Pm Iteration" name="pmIteration" />
+										<ModelRefProperty displayName="Pm Phase" name="pmPhase" />
+										<ModelRefProperty displayName="Pm Discipline" name="pmDiscipline" />
+										<StringProperty displayName="Pm Author" name="pmAuthor" value="Admin" />
+										<StringProperty displayName="Pm Create Date Time" name="pmCreateDateTime" value="1796835856406" />
+										<StringProperty displayName="Pm Last Modified" name="pmLastModified" value="1796835858859" />
+										<StringProperty displayName="Id" name="userID" />
+										<IntegerProperty displayName="User IDLast Numeric Value" name="userIDLastNumericValue" value="0" />
+										<IntegerProperty displayName="Backlog Activity Id" name="backlogActivityId" value="0" />
+										<ModelsProperty displayName="Generic Values" name="genericValues" />
+										<ModelProperty displayName="Multiplicity Detail" name="multiplicityDetail" />
+										<StringProperty displayName="Multiplicity" name="multiplicity" value="Unspecified" />
+										<ModelRefsProperty displayName="Stereotypes" name="stereotypes" />
+										<ModelProperty displayName="Tagged Values" name="taggedValues" />
+										<ModelRefsProperty displayName="Sync Mapping Models" name="syncMappingModels" />
+										<ModelRefsProperty displayName="Analysis Item Models" name="analysisItemModels" />
+										<StringArrayProperty displayName="Analysis Item Diagram Ids" name="analysisItemDiagramIds" />
+										<IntegerProperty displayName="Quality Score" name="qualityScore" value="-1" />
+										<StringProperty displayName="Quality Reason" name="qualityReason" />
+										<ModelProperty displayName="Template Type Bind Info" name="templateTypeBindInfo" />
+										<ModelRefProperty displayName="Operation" name="operation" />
+										<StringProperty displayName="Type Modifier" name="typeModifier" value="" />
+										<TextModelProperty displayName="Type" name="type">
+											<StringValue value="String" /></TextModelProperty>
+										<StringProperty displayName="Direction" name="direction" value="inout" />
+										<TextModelProperty displayName="Default Value" name="defaultValue" />
+										<ModelProperty displayName="Java Detail" name="javaDetail" />
+										<ModelProperty displayName="Dotnet Code Detail" name="dotnetCodeDetail" />
+										<ModelProperty displayName="Cpp Detail" name="cppDetail" />
+									</ModelProperties>
+								</Model>
+							</ChildModels>
+						</Model>
 						</ChildModels>
 					<ToEndRelationships>
 						<RelationshipRef from="CCLS0000000000BZ" id="ASSC0000000000Cu" to="CCLS0000000000Bd" />
@@ -56213,7 +56327,7 @@
 							<DiagramElementRef displayShapeType="Class" id="CSHP0000000000Bg" model="CCLS0000000000Bf" shapeType="Class" name="LoginAttemptTracker" />
 						</DiagramElementRefProperty>
 					</ModelProperties>
-					<ChildModels><Model composite="true" considerDefaultProperties="false" displayModelType="Operation" id="NWFX000000000433" modelType="Operation" name="isBlocked">
+					<ChildModels><Model composite="true" considerDefaultProperties="false" displayModelType="Operation" id="NWFX000000000436" modelType="Operation" name="isBlocked">
 							<ModelProperties>
 								<StringProperty displayName="Name" name="name" value="isBlocked" />
 								<StringProperty displayName="Model Type" name="modelType" value="Operation" />
@@ -56278,7 +56392,7 @@
 								<BooleanProperty displayName="Abstract" name="abstract" value="false" />
 							</ModelProperties>
 							<ChildModels>
-								<Model composite="true" considerDefaultProperties="false" displayModelType="Parameter" id="NWFX000000000435" modelType="Parameter" name="username">
+								<Model composite="true" considerDefaultProperties="false" displayModelType="Parameter" id="NWFX000000000438" modelType="Parameter" name="username">
 									<ModelProperties>
 										<StringProperty displayName="Name" name="name" value="username" />
 										<StringProperty displayName="Model Type" name="modelType" value="Parameter" />
@@ -56325,7 +56439,7 @@
 										<ModelProperty displayName="Cpp Detail" name="cppDetail" />
 									</ModelProperties>
 								</Model>
-							<Model composite="true" considerDefaultProperties="false" displayModelType="Parameter" id="NWFX000000000436" modelType="Parameter" name="ip">
+							<Model composite="true" considerDefaultProperties="false" displayModelType="Parameter" id="NWFX000000000439" modelType="Parameter" name="ip">
 									<ModelProperties>
 										<StringProperty displayName="Name" name="name" value="ip" />
 										<StringProperty displayName="Model Type" name="modelType" value="Parameter" />
@@ -56374,7 +56488,7 @@
 								</Model>
 							</ChildModels>
 						</Model>
-						<Model composite="true" considerDefaultProperties="false" displayModelType="Operation" id="NWFX000000000437" modelType="Operation" name="recordIpUsernameFailure">
+						<Model composite="true" considerDefaultProperties="false" displayModelType="Operation" id="NWFX000000000440" modelType="Operation" name="recordIpUsernameFailure">
 							<ModelProperties>
 								<StringProperty displayName="Name" name="name" value="recordIpUsernameFailure" />
 								<StringProperty displayName="Model Type" name="modelType" value="Operation" />
@@ -56439,7 +56553,7 @@
 								<BooleanProperty displayName="Abstract" name="abstract" value="false" />
 							</ModelProperties>
 							<ChildModels>
-								<Model composite="true" considerDefaultProperties="false" displayModelType="Parameter" id="NWFX000000000439" modelType="Parameter" name="username">
+								<Model composite="true" considerDefaultProperties="false" displayModelType="Parameter" id="NWFX000000000442" modelType="Parameter" name="username">
 									<ModelProperties>
 										<StringProperty displayName="Name" name="name" value="username" />
 										<StringProperty displayName="Model Type" name="modelType" value="Parameter" />
@@ -56486,7 +56600,7 @@
 										<ModelProperty displayName="Cpp Detail" name="cppDetail" />
 									</ModelProperties>
 								</Model>
-							<Model composite="true" considerDefaultProperties="false" displayModelType="Parameter" id="NWFX000000000440" modelType="Parameter" name="ip">
+							<Model composite="true" considerDefaultProperties="false" displayModelType="Parameter" id="NWFX000000000443" modelType="Parameter" name="ip">
 									<ModelProperties>
 										<StringProperty displayName="Name" name="name" value="ip" />
 										<StringProperty displayName="Model Type" name="modelType" value="Parameter" />
@@ -56535,7 +56649,7 @@
 								</Model>
 							</ChildModels>
 						</Model>
-						<Model composite="true" considerDefaultProperties="false" displayModelType="Operation" id="NWFX000000000441" modelType="Operation" name="resetOnSuccess">
+						<Model composite="true" considerDefaultProperties="false" displayModelType="Operation" id="NWFX000000000444" modelType="Operation" name="resetOnSuccess">
 							<ModelProperties>
 								<StringProperty displayName="Name" name="name" value="resetOnSuccess" />
 								<StringProperty displayName="Model Type" name="modelType" value="Operation" />
@@ -56600,7 +56714,7 @@
 								<BooleanProperty displayName="Abstract" name="abstract" value="false" />
 							</ModelProperties>
 							<ChildModels>
-								<Model composite="true" considerDefaultProperties="false" displayModelType="Parameter" id="NWFX000000000443" modelType="Parameter" name="username">
+								<Model composite="true" considerDefaultProperties="false" displayModelType="Parameter" id="NWFX000000000446" modelType="Parameter" name="username">
 									<ModelProperties>
 										<StringProperty displayName="Name" name="name" value="username" />
 										<StringProperty displayName="Model Type" name="modelType" value="Parameter" />
@@ -56647,7 +56761,7 @@
 										<ModelProperty displayName="Cpp Detail" name="cppDetail" />
 									</ModelProperties>
 								</Model>
-							<Model composite="true" considerDefaultProperties="false" displayModelType="Parameter" id="NWFX000000000444" modelType="Parameter" name="ip">
+							<Model composite="true" considerDefaultProperties="false" displayModelType="Parameter" id="NWFX000000000447" modelType="Parameter" name="ip">
 									<ModelProperties>
 										<StringProperty displayName="Name" name="name" value="ip" />
 										<StringProperty displayName="Model Type" name="modelType" value="Parameter" />
@@ -71114,7 +71228,7 @@
 						</DiagramElementRefProperty>
 					</ModelProperties>
 					<ChildModels>
-						<Model composite="true" considerDefaultProperties="false" displayModelType="Operation" id="NWFX000000000445" modelType="Operation" name="record">
+						<Model composite="true" considerDefaultProperties="false" displayModelType="Operation" id="NWFX000000000448" modelType="Operation" name="record">
 							<ModelProperties>
 								<StringProperty displayName="Name" name="name" value="record" />
 								<StringProperty displayName="Model Type" name="modelType" value="Operation" />
@@ -71179,7 +71293,7 @@
 								<BooleanProperty displayName="Abstract" name="abstract" value="false" />
 							</ModelProperties>
 							<ChildModels>
-								<Model composite="true" considerDefaultProperties="false" displayModelType="Parameter" id="NWFX000000000447" modelType="Parameter" name="request">
+								<Model composite="true" considerDefaultProperties="false" displayModelType="Parameter" id="NWFX000000000450" modelType="Parameter" name="request">
 									<ModelProperties>
 										<StringProperty displayName="Name" name="name" value="request" />
 										<StringProperty displayName="Model Type" name="modelType" value="Parameter" />
@@ -71226,7 +71340,7 @@
 										<ModelProperty displayName="Cpp Detail" name="cppDetail" />
 									</ModelProperties>
 								</Model>
-							<Model composite="true" considerDefaultProperties="false" displayModelType="Parameter" id="NWFX000000000448" modelType="Parameter" name="action">
+							<Model composite="true" considerDefaultProperties="false" displayModelType="Parameter" id="NWFX000000000451" modelType="Parameter" name="action">
 									<ModelProperties>
 										<StringProperty displayName="Name" name="name" value="action" />
 										<StringProperty displayName="Model Type" name="modelType" value="Parameter" />
@@ -71273,7 +71387,7 @@
 										<ModelProperty displayName="Cpp Detail" name="cppDetail" />
 									</ModelProperties>
 								</Model>
-							<Model composite="true" considerDefaultProperties="false" displayModelType="Parameter" id="NWFX000000000449" modelType="Parameter" name="reason">
+							<Model composite="true" considerDefaultProperties="false" displayModelType="Parameter" id="NWFX000000000452" modelType="Parameter" name="reason">
 									<ModelProperties>
 										<StringProperty displayName="Name" name="name" value="reason" />
 										<StringProperty displayName="Model Type" name="modelType" value="Parameter" />
@@ -80012,7 +80126,7 @@
 					</Line>
 					<Caption height="20" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="102" x="760" y="18" />
 					<Points><Point x="250" y="60" /><Point x="250" y="28" /><Point x="1545" y="28" /><Point x="1545" y="115" /></Points></Connector>
-				<Connector connectorStyle="Follow Diagram" from="CSHP0000000000Ba" height="253" id="CCON0000000000Ct" model="ASSC0000000000Cu" shapeType="Association" to="CSHP0000000000Be" width="29" x="1580" y="152" zorder="64">
+				<Connector connectorStyle="Follow Diagram" from="CSHP0000000000Ba" height="261" id="CCON0000000000Ct" model="ASSC0000000000Cu" shapeType="Association" to="CSHP0000000000Be" width="29" x="1580" y="152" zorder="64">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="64" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -80022,7 +80136,7 @@
 						<IntegerProperty displayName="X" name="x" value="1580" />
 						<IntegerProperty displayName="Y" name="y" value="152" />
 						<IntegerProperty displayName="Width" name="width" value="29" />
-						<IntegerProperty displayName="Height" name="height" value="253" />
+						<IntegerProperty displayName="Height" name="height" value="261" />
 						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
 						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
 						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
@@ -80100,7 +80214,7 @@
 						<Stroke />
 					</Line>
 					<Caption height="0" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="20" x="984" y="254" />
-					<Points><Point x="1580" y="152" /><Point x="1608" y="152" /><Point x="1608" y="404" /><Point x="1580" y="404" /></Points></Connector>
+					<Points><Point x="1580" y="152" /><Point x="1608" y="152" /><Point x="1608" y="412" /><Point x="1580" y="412" /></Points></Connector>
 				<Connector connectorStyle="Follow Diagram" from="CSHP0000000000BE" height="132" id="CCON0000000000Cz" model="ASSC0000000000D0" shapeType="Association" to="CSHP0000000000Bc" width="106" x="1130" y="131" zorder="66">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="66" />
@@ -80190,7 +80304,7 @@
 					</Line>
 					<Caption height="0" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="20" x="791" y="200" />
 					<Points><Point x="1130" y="131" /><Point x="1196" y="131" /><Point x="1196" y="262" /><Point x="1235" y="262" /></Points></Connector>
-				<Connector connectorStyle="Follow Diagram" from="CSHP0000000000BE" height="250" id="CCON0000000000D5" model="ASSC0000000000D6" shapeType="Association" to="CSHP0000000000Be" width="106" x="1130" y="155" zorder="68">
+				<Connector connectorStyle="Follow Diagram" from="CSHP0000000000BE" height="258" id="CCON0000000000D5" model="ASSC0000000000D6" shapeType="Association" to="CSHP0000000000Be" width="106" x="1130" y="155" zorder="68">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="68" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -80200,7 +80314,7 @@
 						<IntegerProperty displayName="X" name="x" value="1130" />
 						<IntegerProperty displayName="Y" name="y" value="155" />
 						<IntegerProperty displayName="Width" name="width" value="106" />
-						<IntegerProperty displayName="Height" name="height" value="250" />
+						<IntegerProperty displayName="Height" name="height" value="258" />
 						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
 						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
 						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
@@ -80278,8 +80392,8 @@
 						<Stroke />
 					</Line>
 					<Caption height="0" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="20" x="1008" y="218" />
-					<Points><Point x="1130" y="155" /><Point x="1182" y="155" /><Point x="1182" y="404" /><Point x="1235" y="404" /></Points></Connector>
-				<Connector connectorStyle="Follow Diagram" from="CSHP0000000000BE" height="384" id="CCON0000000000DB" model="ASSC0000000000DC" shapeType="Association" to="CSHP0000000000Bg" width="106" x="1130" y="179" zorder="70">
+					<Points><Point x="1130" y="155" /><Point x="1182" y="155" /><Point x="1182" y="412" /><Point x="1235" y="412" /></Points></Connector>
+				<Connector connectorStyle="Follow Diagram" from="CSHP0000000000BE" height="400" id="CCON0000000000DB" model="ASSC0000000000DC" shapeType="Association" to="CSHP0000000000Bg" width="106" x="1130" y="179" zorder="70">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="70" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -80289,7 +80403,7 @@
 						<IntegerProperty displayName="X" name="x" value="1130" />
 						<IntegerProperty displayName="Y" name="y" value="179" />
 						<IntegerProperty displayName="Width" name="width" value="106" />
-						<IntegerProperty displayName="Height" name="height" value="384" />
+						<IntegerProperty displayName="Height" name="height" value="400" />
 						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
 						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
 						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
@@ -80367,8 +80481,8 @@
 						<Stroke />
 					</Line>
 					<Caption height="0" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="20" x="966" y="249" />
-					<Points><Point x="1130" y="179" /><Point x="1168" y="179" /><Point x="1168" y="562" /><Point x="1235" y="562" /></Points></Connector>
-			<Connector connectorStyle="Follow Diagram" from="JTlQ.kWAP700005" height="1288" id="CCON0000P700013" model="CDEP0000P700012" shapeType="Dependency" to="pTlQ.kWAP700011" width="893" x="515" y="725" zorder="62">
+					<Points><Point x="1130" y="179" /><Point x="1168" y="179" /><Point x="1168" y="578" /><Point x="1235" y="578" /></Points></Connector>
+			<Connector connectorStyle="Follow Diagram" from="JTlQ.kWAP700005" height="1272" id="CCON0000P700013" model="CDEP0000P700012" shapeType="Dependency" to="pTlQ.kWAP700011" width="893" x="515" y="741" zorder="62">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="62" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -80376,9 +80490,9 @@
 						</ModelRefProperty>
 						<ModelRefProperty displayName="Style" name="style" />
 						<IntegerProperty displayName="X" name="x" value="515" />
-						<IntegerProperty displayName="Y" name="y" value="725" />
+						<IntegerProperty displayName="Y" name="y" value="741" />
 						<IntegerProperty displayName="Width" name="width" value="893" />
-						<IntegerProperty displayName="Height" name="height" value="1288" />
+						<IntegerProperty displayName="Height" name="height" value="1272" />
 						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
 						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
 						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
@@ -80418,7 +80532,7 @@
 						<Stroke />
 					</Line>
 					<Caption height="20" internalHeight="-2147483648" internalWidth="-2147483648" side="None" visible="true" width="0" x="588" y="62" />
-					<Points><Point x="515" y="2012" /><Point x="1407" y="2012" /><Point x="1407" y="725" /></Points></Connector>
+					<Points><Point x="515" y="2012" /><Point x="1407" y="2012" /><Point x="1407" y="741" /></Points></Connector>
 				</Connectors>
 			<Shapes>
 				<Shape height="2007" id="PSHP00000000009W" model="CPKG00000000009V" name="Application::Web API (11 Controllers)" shapeType="Package" width="520" x="20" y="60" zorder="2">
@@ -80529,7 +80643,7 @@
 					<Caption height="28" internalHeight="-2147483648" internalWidth="-2147483648" side="FreeMove" visible="true" width="277" x="0" y="20" />
 					<FillColor color="Cr:122,207,245,255" style="1" transparency="100" type="1" />
 				</Shape>
-				<Shape height="691" id="PSHP00000000009a" model="CPKG00000000009Z" name="Middleware::Security Framework" shapeType="Package" width="420" x="1210" y="60" zorder="2">
+				<Shape height="707" id="PSHP00000000009a" model="CPKG00000000009Z" name="Middleware::Security Framework" shapeType="Package" width="420" x="1210" y="60" zorder="2">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="2" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -80539,7 +80653,7 @@
 						<IntegerProperty displayName="X" name="x" value="1210" />
 						<IntegerProperty displayName="Y" name="y" value="60" />
 						<IntegerProperty displayName="Width" name="width" value="420" />
-						<IntegerProperty displayName="Height" name="height" value="691" />
+						<IntegerProperty displayName="Height" name="height" value="707" />
 						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
 						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
 						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
@@ -82983,7 +83097,7 @@
 					<FillColor color="Cr:122,207,245,255" style="1" transparency="0" type="1" />
 					<CompartmentFont value="none" />
 				</Shape>
-				<Shape height="138" id="CSHP0000000000Be" model="CCLS0000000000Bd" name="SessionTokenStore" shapeType="Class" width="345" x="1235" y="335" zorder="56">
+				<Shape height="154" id="CSHP0000000000Be" model="CCLS0000000000Bd" name="SessionTokenStore" shapeType="Class" width="345" x="1235" y="335" zorder="56">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="56" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -82993,7 +83107,7 @@
 						<IntegerProperty displayName="X" name="x" value="1235" />
 						<IntegerProperty displayName="Y" name="y" value="335" />
 						<IntegerProperty displayName="Width" name="width" value="345" />
-						<IntegerProperty displayName="Height" name="height" value="138" />
+						<IntegerProperty displayName="Height" name="height" value="154" />
 						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
 						<ColorProperty displayName="Foreground" name="foreground" value="Cr:0,0,0,255" />
 						<StringProperty displayName="Creator Diagram Type" name="creatorDiagramType" />
@@ -83083,7 +83197,7 @@
 					<FillColor color="Cr:122,207,245,255" style="1" transparency="0" type="1" />
 					<CompartmentFont value="none" />
 				</Shape>
-				<Shape height="106" id="CSHP0000000000Bg" model="CCLS0000000000Bf" name="LoginAttemptTracker" shapeType="Class" width="345" x="1235" y="509" zorder="58">
+				<Shape height="106" id="CSHP0000000000Bg" model="CCLS0000000000Bf" name="LoginAttemptTracker" shapeType="Class" width="345" x="1235" y="525" zorder="58">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="58" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -83091,7 +83205,7 @@
 						</ModelRefProperty>
 						<ModelRefProperty displayName="Style" name="style" />
 						<IntegerProperty displayName="X" name="x" value="1235" />
-						<IntegerProperty displayName="Y" name="y" value="509" />
+						<IntegerProperty displayName="Y" name="y" value="525" />
 						<IntegerProperty displayName="Width" name="width" value="345" />
 						<IntegerProperty displayName="Height" name="height" value="106" />
 						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
@@ -83283,7 +83397,7 @@
 					<FillColor color="Cr:122,207,245,255" style="1" transparency="0" type="1" />
 					<CompartmentFont value="none" />
 				</Shape>
-				<Shape height="74" id="pTlQ.kWAP700011" model="a385bd79P700006" name="SecurityIntrusionRecorder" shapeType="Class" width="345" x="1235" y="651" zorder="24">
+				<Shape height="74" id="pTlQ.kWAP700011" model="a385bd79P700006" name="SecurityIntrusionRecorder" shapeType="Class" width="345" x="1235" y="667" zorder="24">
 					<DiagramElementProperties>
 						<IntegerProperty displayName="ZOrder" name="zOrder" value="24" />
 						<ModelRefProperty displayName="Meta Model Element" name="metaModelElement">
@@ -83291,7 +83405,7 @@
 						</ModelRefProperty>
 						<ModelRefProperty displayName="Style" name="style" />
 						<IntegerProperty displayName="X" name="x" value="1235" />
-						<IntegerProperty displayName="Y" name="y" value="651" />
+						<IntegerProperty displayName="Y" name="y" value="667" />
 						<IntegerProperty displayName="Width" name="width" value="345" />
 						<IntegerProperty displayName="Height" name="height" value="74" />
 						<ColorProperty displayName="Background" name="background" value="Cr:122,207,245,255" />
