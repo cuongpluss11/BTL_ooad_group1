@@ -683,3 +683,18 @@ Thêm `nckh-demo/.env.example` để sao chép thành `.env` khi chạy demo. M�
   - `check-ui-lam.py` (`nckh-qa-lam`, cổng `8184`, ClamAV thật): **`UI-07`, `UI-08`, `UI-15` đạt 100%** (CV `6 MB` và `52 MB` trên 03 form Báo cáo, Khiếu nại điểm, Tài liệu HD đều bị chặn ngay tại `api.js` với thông báo tiếng Việt `5 MB`/`50 MB`, `0` `ERR_CONNECTION_RESET`, `0` `"Failed to fetch"`, `0` ngoại lệ JS, `0` lỗi `500`).
   - `check-nfr-lam.py`: **`BG-04`, `FI-04`, `RCV-04` đạt 100%** (`FI-04` đúng `8` email cảnh báo Mailpit; `RCV-04` `RTO = 11,073 s`).
   - `check-load-lam.py` (`LT-05`, ClamAV thật): hết sạch lỗi `503 SCANNER_UNAVAILABLE` (`0,000%` lỗi ở cả 3 mức): `upload_50mb` CV `4,5 MB` (`267` lượt, `P95 = 1.507,5 ms`, exit `0`), `upload_10mb` (`5/5` `201`, Upload `P95 = 1.864,8 ms`, Download `P95 = 219,3 ms`, exit `0`), `upload_45mb` (`5/5` `201`, Upload TB `6.082,9 ms`, `P95 = 11.079,4 ms`, Download `P95 = 2.119,4 ms`, exit `99` — vượt ngưỡng `10 s` đúng `1,08 s` trên Docker cục bộ). Đỉnh CPU giảm mạnh (`backend` `938,69%` → `204,92%`, `mysql` `308,79%` → `125,55%`, `clamav` `285,20%` → `191,90%`).
+
+## 23/12/2026 23:19 (UTC+7) — Tối ưu buffer `256 KB` ở `LocalFileStorageAdapter`, `LT-05` đạt `3/3` hồ sơ SLA (nhánh `test/lam`)
+
+- **Tác giả:** Nguyễn Tuấn Lâm (`24020196`).
+- **Thay đổi & tệp chính:**
+  - `nckh-demo/src/main/java/vn/edu/vnu/uet/nckh/subsystem/filesecurity/LocalFileStorageAdapter.java`: bọc `BufferedOutputStream` (`256 KB`) và nâng mảng đệm đọc/băm `SHA-256` từ `32 KB` lên `256 KB` trong `writeTempWithDigest`. Giữ nguyên kích thước tệp kiểm thử `45 MB` và cấu hình `application.yml` (`50MB`).
+  - Cập nhật báo cáo và dữ liệu đo mới trong `nckh-demo/evidence/member-lam/k6/` (`RESULTS.md`, `lt-05-raw.json`, `docker-stats.txt`, `upload_*_summary.json`, `upload_*_raw.csv.gz`).
+- **Ảnh hưởng vận hành:** Không đổi schema/migration Flyway, image Docker, cổng hay chữ ký API REST.
+- **Kiểm chứng:**
+  - `mvn -B test` (container Maven 3.9.9 / JDK 21 cài `libarchive-tools`): **48/48 PASS** (`0` lỗi, `0` thất bại, `0` bỏ qua).
+  - `check-load-lam.py --iters-45 10` (`nckh-qa-lam`, cổng `8184`, ClamAV thật): **Đạt `3/3` hồ sơ (`exit_code = 0`, `0,000%` lỗi, `100,00%` checks)**:
+    - `upload_50mb` (CV `4,5 MB`, `10 VUs / 75s`): `301` lượt (`1.355 MB`), Upload TB `453,1 ms`, **P95 = `1.226,2 ms`**, Max `2.024,9 ms` (`exit_code = 0`).
+    - `upload_10mb` (PDF `10 MB`, `5/5`): Upload TB `465,8 ms`, **P95 = `1.181,0 ms`**, Download **P95 = `136,9 ms`** (`exit_code = 0`).
+    - `upload_45mb` (PDF `45 MB`, `10/10`): Upload TB `2.572,4 ms`, **P95 = `5.033,5 ms`**, Max `6.061,2 ms`, Download **P95 = `470,5 ms`** (`exit_code = 0`).
+  - Đỉnh CPU: `backend` `204,18%`, `mysql` `119,71%`, `clamav` `135,97%`; `0` dòng `ERROR`, `0` lỗi `Hikari`; stack QA đã dọn sạch.
