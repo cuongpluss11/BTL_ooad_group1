@@ -32,11 +32,11 @@ export function renderAppointmentManagement({ data: rows }) {
     const current = await get("/appointments/schedule-note");
     const slots = (current.slots ?? []).map((s) => ({ startTime: s.start_time, endTime: s.end_time }));
 
-    modal(t("Lịch làm việc chung"), () =>
+    modal(t("Cập nhật lịch rảnh"), () =>
       form(
         textarea(t("Ghi chú lịch rảnh"), "note", current.general_schedule_note ?? "", false) +
           '<div class="slot-section"><p class="slot-heading">' +
-          h(t("Khung giờ rảnh theo ngày, giờ")) +
+          h(t("Khung giờ rảnh")) +
           "</p>" +
           '<div id="slot-list" class="slot-list"></div>' +
           '<div class="slot-picker-grid">' +
@@ -67,7 +67,7 @@ export function renderAppointmentManagement({ data: rows }) {
     const listEl = dialog.querySelector("#slot-list");
     const renderSlots = () => {
       if (!slots.length) {
-        listEl.innerHTML = '<p class="subtle slot-empty">' + h(t("Chưa có khung giờ rảnh theo ngày.")) + "</p>";
+        listEl.innerHTML = '<p class="subtle slot-empty">' + h(t("Chưa có khung giờ rảnh.")) + "</p>";
         return;
       }
       listEl.innerHTML = slots

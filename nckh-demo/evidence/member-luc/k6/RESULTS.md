@@ -2,7 +2,7 @@
 
 ## Bối cảnh
 
-Dùng nguyên script k6 ở Cell 2 của [tài liệu kịch bản](../../../../docs/KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md) và k6 v0.54.0. Khác bảng phân công, hệ thống và k6 chạy trên cùng một máy ảo GitHub Actions (4 vCPU, 16 GB RAM), không qua Kaggle và đường hầm. Số đo không gồm độ trễ Internet, k6 dùng chung CPU với hệ thống, nên không so trực tiếp được với `LT-01`, `LT-02` đo qua đường hầm.
+Dùng nguyên script k6 ở Cell 2 của [tài liệu kịch bản](https://github.com/cuongpluss11/BTL_ooad_group1/blob/1bb987f861cea46170cd112f475256fc49f5fa2b/docs/KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md) và k6 v0.54.0. Khác bảng phân công, hệ thống và k6 chạy trên cùng một máy ảo GitHub Actions (4 vCPU, 16 GB RAM), không qua Kaggle và đường hầm. Số đo không gồm độ trễ Internet, k6 dùng chung CPU với hệ thống, nên không so trực tiếp được với `LT-01`, `LT-02` đo qua đường hầm.
 
 ## Kết quả ba lượt
 

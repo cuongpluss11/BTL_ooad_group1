@@ -60,7 +60,7 @@ class FacultySyncRecoveryHandler {
                         null,
                         admins,
                         "Lỗi đồng bộ Hệ thống Khoa",
-                        "Tác vụ " + task + " cần xử lý thủ công.",
+                        "Chưa gửi được danh sách sang Khoa (mã " + task + "). Mở mục Ca đăng ký để gửi lại.",
                         "BOTH",
                         "#shifts");
         }

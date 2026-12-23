@@ -1,4 +1,4 @@
-"""LT-05 upload_50mb (Nguyễn Tuấn Lâm): đo tải CV 4.5 MB (đúng Cell 2 k6) và PDF 10 MB / 45 MB nội mạng Docker với ClamAV thật.
+"""LT-05 upload_50mb (Nguyễn Tuấn Lâm): đo tải CV 4.5 MB (script nckh-sla-k6.js) và PDF 10 MB / 45 MB nội mạng Docker với ClamAV thật.
 
     python -X utf8 scripts/check-load-lam.py --project nckh-qa-lam --out evidence/member-lam/k6
 """
@@ -15,7 +15,7 @@ from collections import defaultdict
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-GUIDE = REPO / "docs" / "KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md"
+SLA_SCRIPT = REPO / "nckh-demo" / "scripts" / "nckh-sla-k6.js"
 
 REPORT_UPLOAD_JS = r"""
 import http from "k6/http";
@@ -182,8 +182,8 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     network = f"{args.project}_default"
 
-    # Ghi nguyên văn Cell 2 cho bài CV 4.5 MB
-    cell2 = re.search(r"%%writefile [^\n]*nckh-sla-k6\.js\n(.*?)\n```", GUIDE.read_text(encoding="utf-8"), re.S).group(1)
+    # Script chung cho bài CV 4.5 MB
+    cell2 = SLA_SCRIPT.read_text(encoding="utf-8")
     cell2_path = out_dir / "nckh-sla-k6.js"
     cell2_path.write_text(cell2, encoding="utf-8")
     report_js_path = out_dir / "nckh-report-upload-k6.js"

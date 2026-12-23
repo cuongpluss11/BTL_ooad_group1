@@ -13,7 +13,11 @@ export function renderReportSubmissionAction(topicId) {
       const labels = { PERIODIC: t("Định kỳ"), FINAL: t("Tổng kết") };
       modal(t("Nộp báo cáo nghiên cứu"), () =>
         form(
-          select(t("Loại báo cáo"), "reportType", context.reportTypes.map((type) => [type, labels[type] ?? type])) +
+          select(
+            t("Loại báo cáo"),
+            "reportType",
+            context.reportTypes.map((type) => [type, labels[type] ?? type])
+          ) +
             textarea(t("Ghi chú"), "note", "", false) +
             upload(t("Tệp báo cáo · tối đa 50 MB")),
           t("Nộp báo cáo"),

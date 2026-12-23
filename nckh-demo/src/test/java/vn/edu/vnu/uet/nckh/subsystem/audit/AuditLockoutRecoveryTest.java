@@ -81,7 +81,8 @@ class AuditLockoutRecoveryTest {
         var tx = mock(PlatformTransactionManager.class);
         when(tx.getTransaction(any())).thenReturn(new SimpleTransactionStatus());
         when(users.findAccountForLogin("24020025")).thenReturn(lockedAccount);
-        Authentication authenticated = UsernamePasswordAuthenticationToken.authenticated("24020025", "Demo@123456", List.of());
+        Authentication authenticated =
+                UsernamePasswordAuthenticationToken.authenticated("24020025", "Demo@123456", List.of());
         when(provider.authenticate(any())).thenReturn(authenticated);
 
         Constructor<AuthenticationManager> ctor = AuthenticationManager.class.getDeclaredConstructor(
@@ -99,8 +100,8 @@ class AuditLockoutRecoveryTest {
 
         // At 29m59s: valid password is still blocked
         Clock beforeExpiry = Clock.fixed(lockStart.plusSeconds(29 * 60 + 59), VIETNAM);
-        AuthenticationManager authBefore = ctor.newInstance(
-                users, admin, sessions, tracker, attempts, provider, audit, notify, beforeExpiry, tx);
+        AuthenticationManager authBefore =
+                ctor.newInstance(users, admin, sessions, tracker, attempts, provider, audit, notify, beforeExpiry, tx);
         assertThat(authBefore.login("24020025", "Demo@123456", "10.0.0.5")).isNull();
         verify(audit).rejected("sv05", "10.0.0.5", "LOGIN_BLOCKED", "Account", "sv05", Map.of());
         verify(sessions, never()).create(any());
@@ -109,8 +110,8 @@ class AuditLockoutRecoveryTest {
         when(sessions.create("sv05")).thenReturn("raw-token-sv05");
         when(users.roles("sv05")).thenReturn(List.of("STUDENT"));
         Clock afterExpiry = Clock.fixed(lockStart.plusSeconds(30 * 60 + 1), VIETNAM);
-        AuthenticationManager authAfter = ctor.newInstance(
-                users, admin, sessions, tracker, attempts, provider, audit, notify, afterExpiry, tx);
+        AuthenticationManager authAfter =
+                ctor.newInstance(users, admin, sessions, tracker, attempts, provider, audit, notify, afterExpiry, tx);
         var outcome = authAfter.login("24020025", "Demo@123456", "10.0.0.5");
 
         assertThat(outcome).isNotNull();
@@ -130,13 +131,8 @@ class AuditLockoutRecoveryTest {
         system.record(null, "PERIOD_PHASE_CHANGED", "ResearchPeriod", "period-1", Map.of("status", "DEFENSE_PHASE"));
 
         var captor = ArgumentCaptor.forClass(AuditEvent.class);
-        verify(admin).insertAuditLog(
-                any(),
-                eq(ActorTypeEnum.SYSTEM),
-                isNull(),
-                isNull(),
-                captor.capture(),
-                eq("SUCCESS"));
+        verify(admin)
+                .insertAuditLog(any(), eq(ActorTypeEnum.SYSTEM), isNull(), isNull(), captor.capture(), eq("SUCCESS"));
         assertThat(captor.getValue().actorId()).isNull();
         assertThat(captor.getValue().action()).isEqualTo("PERIOD_PHASE_CHANGED");
         assertThat(captor.getValue().newData().get("status")).isEqualTo("DEFENSE_PHASE");
@@ -149,11 +145,9 @@ class AuditLockoutRecoveryTest {
                 .isEqualTo(Propagation.REQUIRES_NEW);
         var rejected = AuditLogSystem.class.getDeclaredMethod(
                 "rejected", String.class, String.class, String.class, String.class, String.class, Map.class);
-        assertThat(rejected.getAnnotation(Transactional.class).propagation())
-                .isEqualTo(Propagation.REQUIRES_NEW);
+        assertThat(rejected.getAnnotation(Transactional.class).propagation()).isEqualTo(Propagation.REQUIRES_NEW);
         var evalMethod = SecurityAlertEvaluator.class.getDeclaredMethod("evaluate", AuditEvent.class);
-        assertThat(evalMethod.getAnnotation(Transactional.class).propagation())
-                .isEqualTo(Propagation.REQUIRES_NEW);
+        assertThat(evalMethod.getAnnotation(Transactional.class).propagation()).isEqualTo(Propagation.REQUIRES_NEW);
 
         var admin = mock(AdminDB.class);
         var users = mock(UserDB.class);
@@ -170,8 +164,9 @@ class AuditLockoutRecoveryTest {
                 Map.of("path", "/api/v1/admin/audit", "method", "GET", "reason", "Access denied"));
         system.recordRejectedLog(deniedEvent);
 
-        verify(admin).insertAuditLog(
-                any(), eq(ActorTypeEnum.USER), isNull(), isNull(), any(AuditEvent.class), eq("REJECTED"));
+        verify(admin)
+                .insertAuditLog(
+                        any(), eq(ActorTypeEnum.USER), isNull(), isNull(), any(AuditEvent.class), eq("REJECTED"));
         verify(events).publishEvent(deniedEvent);
 
         var notify = mock(INotificationSystem.class);
@@ -182,13 +177,14 @@ class AuditLockoutRecoveryTest {
 
         when(admin.countRecentAccessDenials("sv01", since)).thenReturn(1);
         evaluator.evaluate(deniedEvent);
-        verify(notify).sendLinked(
-                isNull(),
-                eq(List.of("admin01", "admin02")),
-                eq("Cảnh báo truy cập bị từ chối"),
-                any(String.class),
-                eq("WEB"),
-                eq("#audit"));
+        verify(notify)
+                .sendLinked(
+                        isNull(),
+                        eq(List.of("admin01", "admin02")),
+                        eq("Cảnh báo truy cập bị từ chối"),
+                        any(String.class),
+                        eq("WEB"),
+                        eq("#audit"));
 
         // Second denial within 1 minute does not spam duplicate alert
         when(admin.countRecentAccessDenials("sv01", since)).thenReturn(2);

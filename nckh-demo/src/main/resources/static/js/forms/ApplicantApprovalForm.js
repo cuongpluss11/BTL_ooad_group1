@@ -55,7 +55,7 @@ export function renderApplicantApproval({ arg, data: rows }) {
     if (row.status === "APPROVED")
       return action(
         t("Hủy phân công"),
-        () => reasonAction(t("Hủy phân công sinh viên"), (reason) => post(path(row, "unassign"), reason)),
+        () => reasonAction(t("Hủy phân công sinh viên khỏi đề tài"), (reason) => post(path(row, "unassign"), reason)),
         "danger small"
       );
     return "";
@@ -70,7 +70,7 @@ export function renderApplicantApproval({ arg, data: rows }) {
       renderAdmissionCriteria(record) +
       (warnings.length ? "<ul>" + warnings.map((item) => "<li>" + h(t(item)) + "</li>").join("") + "</ul>" : "") +
       "<h4>" +
-      h(t("Nguyện vọng đăng ký ngoại lệ")) +
+      h(t("Lý do đăng ký ngoại lệ")) +
       '</h4><p class="workspace-text">' +
       h(row.exception_reason) +
       "</p></section>"

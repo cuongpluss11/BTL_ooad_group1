@@ -51,9 +51,7 @@ class TopicCatalogApiController {
 
     @GetMapping("/{id}/files/{file}")
     ResponseEntity<?> download(
-            @PathVariable String id,
-            @PathVariable String file,
-            @RequestParam(defaultValue = "false") boolean preview) {
+            @PathVariable String id, @PathVariable String file, @RequestParam(defaultValue = "false") boolean preview) {
         return HttpFiles.attachment(topics.file(id, file), preview);
     }
 

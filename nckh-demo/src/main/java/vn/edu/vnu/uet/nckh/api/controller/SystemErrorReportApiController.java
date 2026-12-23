@@ -74,9 +74,7 @@ class SystemErrorReportApiController {
     @GetMapping("/admin/error-reports/{id}/files/{file}")
     @PreAuthorize("hasRole('ADMIN')")
     ResponseEntity<?> attachment(
-            @PathVariable String id,
-            @PathVariable String file,
-            @RequestParam(defaultValue = "false") boolean preview) {
+            @PathVariable String id, @PathVariable String file, @RequestParam(defaultValue = "false") boolean preview) {
         return HttpFiles.attachment(reports.attachment(id, file), preview);
     }
 }

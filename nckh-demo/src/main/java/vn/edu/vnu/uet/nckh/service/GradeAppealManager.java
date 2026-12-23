@@ -84,14 +84,13 @@ public class GradeAppealManager {
         require(
                 windowFor(student, topic).eligible(),
                 HttpStatus.CONFLICT,
-                "Chưa đến hoặc đã hết cửa sổ phúc khảo, hoặc đề tài đang có đơn mở.");
+                "Ngoài thời hạn khiếu nại hoặc đề tài đang có đơn chờ xử lý.");
         require(evidence != null, HttpStatus.BAD_REQUEST, "Hãy đính kèm minh chứng.");
         String reason = text(input.reason(), 8000, "Lý do", HttpStatus.UNPROCESSABLE_ENTITY);
         String appeal = id();
         String file =
                 files.store(student, "APPEAL", appeal, IFileSecurityAndStorageSystem.Purpose.APPEAL_EVIDENCE, evidence);
-        db.insertGradeAppeal(
-                appeal, topicId, student, reason, file, topic.get("final_defense_score"));
+        db.insertGradeAppeal(appeal, topicId, student, reason, file, topic.get("final_defense_score"));
         topics.updateTopicStatus(topicId, TopicStatusEnum.UNDER_APPEAL.name());
         notify.sendLinked(
                 student,

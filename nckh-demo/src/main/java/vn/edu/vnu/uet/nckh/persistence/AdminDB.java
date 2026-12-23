@@ -107,7 +107,8 @@ public class AdminDB extends SqlStore {
     }
 
     public int recoverFacultyTasks(LocalDateTime now) {
-        return run("UPDATE faculty_sync_tasks SET status='PENDING' WHERE status='IN_PROGRESS' AND next_retry_at<=?", now);
+        return run(
+                "UPDATE faculty_sync_tasks SET status='PENDING' WHERE status='IN_PROGRESS' AND next_retry_at<=?", now);
     }
 
     public List<Map<String, Object>> claimPendingFacultyTasks(LocalDateTime now) {

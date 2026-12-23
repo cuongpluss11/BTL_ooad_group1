@@ -17,7 +17,8 @@ import org.springframework.web.client.RestClient;
 class FacultyFaultInjectionTest {
     private final Clock clock = Clock.fixed(Instant.parse("2026-12-24T00:00:00Z"), ZoneOffset.UTC);
     private final RestClient.Builder builder = RestClient.builder();
-    private final MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
+    private final MockRestServiceServer server =
+            MockRestServiceServer.bindTo(builder).build();
     private final FacultyApiClient client = new FacultyApiClient(builder.build(), "http://faculty.test", clock);
 
     @Test

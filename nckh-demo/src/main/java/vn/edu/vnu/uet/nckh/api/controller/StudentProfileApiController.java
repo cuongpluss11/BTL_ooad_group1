@@ -31,8 +31,7 @@ class StudentProfileApiController {
     }
 
     record ProfileSyncResponse(
-            @JsonUnwrapped StudentProfileDTO profile,
-            @JsonInclude(JsonInclude.Include.NON_NULL) String warning) {}
+            @JsonUnwrapped StudentProfileDTO profile, @JsonInclude(JsonInclude.Include.NON_NULL) String warning) {}
 
     @PostMapping("/sync")
     ProfileSyncResponse sync(@AuthenticationPrincipal PrincipalAccount actor) {

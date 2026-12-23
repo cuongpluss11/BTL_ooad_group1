@@ -44,8 +44,8 @@ class EvaluationApiController {
             @PathVariable String action,
             @RequestBody(required = false) Reason reason) {
         require(Set.of("approve", "reject").contains(action), HttpStatus.NOT_FOUND, "Thao tác không tồn tại.");
-        return TopicDetailDTO.from(
-                evaluations.decide(actor.id(), topic, action.equals("approve"), reason == null ? null : reason.reason()));
+        return TopicDetailDTO.from(evaluations.decide(
+                actor.id(), topic, action.equals("approve"), reason == null ? null : reason.reason()));
     }
 
     @GetMapping("/assigned")

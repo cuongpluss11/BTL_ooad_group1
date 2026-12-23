@@ -25,6 +25,12 @@ import {
   attachmentLinks
 } from "../ui.js";
 
+const configDescriptions = {
+  auth_failed_window_minutes: "Khoảng thời gian tính số lần đăng nhập sai (phút)",
+  auth_max_failed_attempts: "Số lần đăng nhập sai trước khi khóa",
+  auth_lockout_minutes: "Thời gian khóa đăng nhập (phút)"
+};
+
 export async function renderSystemConfig() {
   const rows = await get("/admin/configs");
   const edit = (row) =>
@@ -49,14 +55,14 @@ export async function renderSystemConfig() {
       "small"
     );
   return (
-    page(t("Cấu hình hệ thống"), t("Quản lý các tham số động của hệ thống (lưu lịch sử kiểm toán khi thay đổi).")) +
+    page(t("Cấu hình hệ thống"), t("Điều chỉnh cấu hình vận hành. Mọi thay đổi đều được ghi nhật ký.")) +
     table(
       [t("Khóa tham số"), t("Kiểu dữ liệu"), t("Giá trị hiện hành"), t("Mô tả"), t("Thao tác")],
       rows.map((row) => [
         "<code>" + h(row.config_key) + "</code>",
         h(row.data_type),
         "<strong>" + h(row.config_value) + "</strong>",
-        h(row.description ?? "—"),
+        h(t(configDescriptions[row.config_key] ?? row.description ?? "—")),
         edit(row)
       ])
     )
@@ -81,8 +87,7 @@ export async function renderErrorReport() {
     await done(t("Đã gửi báo cáo lỗi đến quản trị viên."));
   });
   return (
-    page(t("Báo cáo lỗi hệ thống"), t("Gửi phản ánh sự cố kỹ thuật (hỗ trợ cả người dùng chưa đăng nhập).")) +
-    panel(submitForm)
+    page(t("Báo cáo lỗi hệ thống"), t("Gửi phản ánh sự cố kỹ thuật, kể cả khi chưa đăng nhập.")) + panel(submitForm)
   );
 }
 

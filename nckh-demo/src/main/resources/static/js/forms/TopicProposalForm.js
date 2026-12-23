@@ -33,7 +33,7 @@ export function renderTopicFields(periodOptions, row = {}) {
     field(t("Tên đề tài"), "title", { value: row.title, max: 255 }) +
     '<div class="form-grid">' +
     field(t("Lĩnh vực"), "researchArea", { value: row.research_area, max: 150 }) +
-    field(t("Chỉ tiêu"), "maxQuota", { type: "number", min: 1, max: 5, value: row.max_quota ?? 1 }) +
+    field(t("Số sinh viên tối đa"), "maxQuota", { type: "number", min: 1, max: 5, value: row.max_quota ?? 1 }) +
     "</div>" +
     textarea(t("Mô tả và mục tiêu"), "description", row.description_and_objectives) +
     textarea(t("Tiêu chí tuyển chọn"), "selectionCriteria", row.selection_criteria, false) +
@@ -71,7 +71,7 @@ export function renderAdmissionFields(row, required = false) {
     description(
       t(
         required
-          ? "Chọn ít nhất một năm học. Sinh viên chưa đủ điều kiện vẫn có thể gửi nguyện vọng ngoại lệ."
+          ? "Chọn ít nhất một năm học. Sinh viên chưa đủ điều kiện vẫn có thể nộp đơn ngoại lệ."
           : "Bỏ trống để không giới hạn. Sinh viên chưa đủ điều kiện vẫn có thể nộp đơn ngoại lệ."
       )
     ) +

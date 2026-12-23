@@ -17,7 +17,7 @@ from collections import defaultdict
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-GUIDE = REPO / "docs" / "KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md"
+SLA_SCRIPT = REPO / "nckh-demo" / "scripts" / "nckh-sla-k6.js"
 
 
 def percentile(values, p):
@@ -37,8 +37,8 @@ def watch_containers(project, target, stop):
 def main(args):
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    # Lấy nguyên văn Cell 2 để số đo so được với các hồ sơ khác của nhóm.
-    code = re.search(r"%%writefile [^\n]*nckh-sla-k6\.js\n(.*?)\n```", GUIDE.read_text(encoding="utf-8"), re.S).group(1)
+    # Dùng chung một script để số đo so được với các hồ sơ khác của nhóm.
+    code = SLA_SCRIPT.read_text(encoding="utf-8")
     script = out / "nckh-sla-k6.js"
     script.write_text(code, encoding="utf-8")
     raw, summary = out / "spike_500_raw.csv", out / "spike_500_summary.json"

@@ -99,7 +99,7 @@ export async function renderPeriodReport({ arg = "" } = {}) {
   ];
   const exportForm = form(
     '<fieldset class="study-year-options"><legend>' +
-      h(t("Chỉ tiêu thống kê xuất báo cáo")) +
+      h(t("Số liệu đưa vào báo cáo")) +
       "</legend>" +
       metricOptions
         .map(
@@ -109,7 +109,7 @@ export async function renderPeriodReport({ arg = "" } = {}) {
         .join("") +
       "</fieldset>" +
       select(
-        t("Định dạng xuất file"),
+        t("Định dạng tệp"),
         "format",
         [
           ["csv", "CSV (Excel)"],
@@ -122,14 +122,14 @@ export async function renderPeriodReport({ arg = "" } = {}) {
       const fd = new FormData(element);
       const metrics = fd.getAll("metrics");
       if (!metrics.length) {
-        toast(t("Vui lòng chọn ít nhất một chỉ tiêu thống kê."), true);
+        toast(t("Chọn ít nhất một số liệu để xuất."), true);
         return;
       }
       const params = new URLSearchParams();
       params.set("format", fd.get("format") || "csv");
       metrics.forEach((m) => params.append("metrics", m));
       window.location.href = fileLink("/periods/" + url(selectedId) + "/report?" + params.toString());
-      toast(t("Đang tải xuống báo cáo đợt NCKH."));
+      toast(t("Đang tải xuống báo cáo tổng hợp đợt."));
     },
     "filter"
   );
@@ -139,7 +139,7 @@ export async function renderPeriodReport({ arg = "" } = {}) {
         () =>
           confirmAction(
             t("Chốt tổng hợp đợt nghiên cứu"),
-            t("Chuyển đợt sang trạng thái Đã tổng hợp (SUMMARIZED)? Thao tác này không thể hoàn tác."),
+            t("Chốt tổng kết đợt nghiên cứu? Sau khi chốt sẽ không thể hoàn tác."),
             async () => {
               await post("/periods/" + url(selectedId) + "/summarize");
               await done(t("Đã tổng hợp đợt nghiên cứu."));
@@ -150,7 +150,7 @@ export async function renderPeriodReport({ arg = "" } = {}) {
       )
     : "";
   return (
-    page(t("Tổng hợp đợt NCKH"), t("Xem số liệu tổng hợp, biểu đồ, xuất báo cáo và chốt kết thúc đợt nghiên cứu."), finalizeBtn) +
+    page(t("Tổng hợp đợt NCKH"), t("Xem số liệu, xuất báo cáo và chốt đợt nghiên cứu."), finalizeBtn) +
     panel(picker) +
     panel(
       '<div class="section-bar"><div><h2>' +

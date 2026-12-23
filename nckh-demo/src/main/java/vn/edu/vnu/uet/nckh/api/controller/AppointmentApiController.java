@@ -65,7 +65,8 @@ class AppointmentApiController {
     ResponseEntity<CreatedResource<AppointmentDTO>> book(
             @AuthenticationPrincipal PrincipalAccount actor, @RequestBody AppointmentInput input) {
         var appointment = AppointmentDTO.from(appointments.book(actor.id(), input));
-        return ResponseEntity.status(HttpStatus.CREATED).body(new CreatedResource<>(appointment.appointmentId(), appointment));
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(new CreatedResource<>(appointment.appointmentId(), appointment));
     }
 
     @PostMapping("/{id}/{action}")
@@ -83,6 +84,7 @@ class AppointmentApiController {
                 action.equals("cancel") || actor.has("LECTURER"),
                 HttpStatus.FORBIDDEN,
                 "Bạn không có quyền xử lý yêu cầu.");
-        return AppointmentDTO.from(appointments.decide(actor.id(), id, action, reason == null ? null : reason.reason()));
+        return AppointmentDTO.from(
+                appointments.decide(actor.id(), id, action, reason == null ? null : reason.reason()));
     }
 }

@@ -1761,8 +1761,6 @@ tách rõ 2 hộp `Client Side` (`Presentation: HTML/CSS/JavaScript`) và `Serve
 
 ### 5.1. Kịch bản minh họa liên thông 4 tài liệu: Tự động đóng ca đăng ký và đồng bộ Khoa
 
-Phần trình bày 15 phút dành cho một người, tập trung vào kết quả đã hoàn thành trong từng tài liệu và các bảng, hình minh họa. [Kịch bản bảo vệ 15 phút](KICH-BAN-BAO-VE-KIEN-TRUC-15-PHUT.md)
-
 Khi giảng viên yêu cầu chứng minh 4 tài liệu khớp nhau, có thể trình bày một kịch bản xuyên suốt:
 
 1. **Ở IDE (Phần tử thiết kế):** Quản trị viên thao tác trên `RegistrationShiftManagementForm` (`Presentation`) -&gt; `RegistrationShiftManager` (`Application::Admin Activities`) gọi `IBackgroundJobSchedulerSystem.scheduleShiftJobs(shift)` (`ExternalSystemInterfaces`) và `IAuditLogSystem.recordImmutableLog(event)`. Khi ca kết thúc, `BackgroundJobSchedulerSystem` gọi `IFacultyManagementSystem.exportApprovedTopicsAndGroups(shift, topics)` để lưu `FacultySyncTask`.

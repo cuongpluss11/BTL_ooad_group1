@@ -13,14 +13,17 @@ Bài tập lớn môn **Phân tích và Thiết kế Hướng đối tượng (O
 
 - **[`nckh-demo/README.md`](nckh-demo/README.md)**: Tài liệu cài đặt thử nghiệm ứng dụng, cấu trúc mã nguồn, môi trường thực thi (Docker Compose, MySQL 8.0, ClamAV, Mailpit, WireMock), và bảng ánh xạ từ Thiết kế sang Cài đặt (phân biệt rõ **19 ca sử dụng cốt lõi** đã thiết kế chi tiết và **trọn bộ 28 ca sử dụng**).
 - **[`nckh-demo/TESTING-PLAN.md`](nckh-demo/TESTING-PLAN.md)**: **Kế hoạch và kết quả kiểm thử chi tiết** cho 05 cấp độ (Đơn vị & hợp đồng API, E2E 19/28 UC, Đồng thời/giao dịch/phục hồi, Bảo mật/RBAC/ClamAV/TLS 1.3, Chịu tải Grafana `k6` và 15 ca NFR tiến trình nền/tiêm lỗi/phục hồi).
-- **[`docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md`](docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md)**: **Phân công kiểm thử cho 05 thành viên** (UI chuyên sâu `UI-01`–`UI-18`, NFR nền/tiêm lỗi/phục hồi `BG`/`FI`/`RCV`, kiểm tải Kaggle `k6` `LT-01`–`LT-05` và rà soát câu chữ AI trên giao diện).
+- **[`docs/bao-cao-ca-su-dung/`](docs/bao-cao-ca-su-dung/README.md)**: Báo cáo 28 ca sử dụng đã cài đặt, mỗi ca một tệp gồm mô tả và ảnh giao diện.
+- **[`docs/BAO-CAO-PHI-CHUC-NANG.md`](docs/BAO-CAO-PHI-CHUC-NANG.md)**: Cách cài đặt và kết quả đo của các yêu cầu phi chức năng.
+- **[`docs/BAO-CAO-KIEM-THU.md`](docs/BAO-CAO-KIEM-THU.md)**: Kết quả kiểm thử của cả nhóm và các lỗi còn mở.
+- **[`docs/HUONG-DAN-KIEM-TAI-K6.md`](docs/HUONG-DAN-KIEM-TAI-K6.md)**, **[`docs/HUONG-DAN-VE-UML.md`](docs/HUONG-DAN-VE-UML.md)**: Cách chạy lại kiểm tải và quy chuẩn vẽ sơ đồ.
 
 ## Cấu trúc kho lưu trữ
 
 | Thư mục / Tệp | Nội dung chính |
 | :--- | :--- |
-| [`nckh-demo/`](nckh-demo/) | Mã nguồn ứng dụng thử nghiệm (Java 21, Spring Boot 3.3.13, MySQL 8.0, Flyway `V1`-`V15`, ClamAV, Vanilla JS/SSE), bộ kiểm thử JUnit 5 (`34` ca `@Test`), `04` kịch bản tự động (`check-demo.py`, `check-level3.py`, `check-level4.py`, `load-test.js`) và thư mục bằng chứng [`evidence/`](nckh-demo/evidence/). |
-| [`docs/`](docs/) | Tài liệu bảo vệ kiến trúc, bảng ánh xạ API thiết kế với demo ([`anh-xa-api-thiet-ke-va-demo.md`](docs/anh-xa-api-thiet-ke-va-demo.md)), báo cáo kiểm chứng và các dự án/ảnh sơ đồ Visual Paradigm. |
+| [`nckh-demo/`](nckh-demo/) | Mã nguồn ứng dụng thử nghiệm (Java 21, Spring Boot 3.3.13, MySQL 8.0, Flyway `V1`-`V15`, ClamAV, Vanilla JS/SSE), bộ kiểm thử JUnit 5 (56 ca), các kịch bản tự động trong [`scripts/`](nckh-demo/scripts/) và thư mục bằng chứng [`evidence/`](nckh-demo/evidence/). |
+| [`docs/`](docs/) | Báo cáo ca sử dụng, phi chức năng và kiểm thử, tài liệu bảo vệ kiến trúc, bảng ánh xạ API thiết kế với demo ([`anh-xa-api-thiet-ke-va-demo.md`](docs/anh-xa-api-thiet-ke-va-demo.md)), các dự án/ảnh sơ đồ Visual Paradigm. |
 | [`baseline-logs/`](baseline-logs/) | Nhật ký chuẩn hóa dữ liệu qua các pha Phân tích, Thiết kế kiến trúc, Thiết kế chi tiết và Cài đặt thử nghiệm (bắt đầu từ [`00-INDEX-AND-KNOWN-CONFLICTS.md`](baseline-logs/00-INDEX-AND-KNOWN-CONFLICTS.md)). |
 | [`.agents/rules/`](.agents/rules/) | Bộ quy tắc làm việc hợp nhất của nhóm (chuẩn trình bày tài liệu, đối chiếu XML, văn phong kỹ thuật và ghi nhật ký GitHub). |
 | [`AGENTS.md`](AGENTS.md) | Quy định ghi nhận lịch sử thay đổi vào `baseline-logs/`. |

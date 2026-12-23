@@ -17,7 +17,8 @@ import org.springframework.core.io.FileSystemResource;
 import vn.edu.vnu.uet.nckh.subsystem.interfaces.IFileSecurityAndStorageSystem.Download;
 
 class AttachmentPreviewTest {
-    @TempDir Path directory;
+    @TempDir
+    Path directory;
 
     @ParameterizedTest
     @ValueSource(strings = {"application/pdf", "image/jpeg", "image/png"})
@@ -27,7 +28,10 @@ class AttachmentPreviewTest {
         assertSame(file.resource(), response.getBody());
         assertEquals(type, response.getHeaders().getContentType().toString());
         assertTrue(response.getHeaders().getContentDisposition().isInline());
-        assertTrue(HttpFiles.attachment(file, false).getHeaders().getContentDisposition().isAttachment());
+        assertTrue(HttpFiles.attachment(file, false)
+                .getHeaders()
+                .getContentDisposition()
+                .isAttachment());
     }
 
     @ParameterizedTest
@@ -44,7 +48,9 @@ class AttachmentPreviewTest {
                     .getBytes(StandardCharsets.UTF_8));
         }
         var response = HttpFiles.attachment(new Download("file", type, new FileSystemResource(path)), true);
-        assertEquals("text/plain;charset=UTF-8", response.getHeaders().getContentType().toString());
+        assertEquals(
+                "text/plain;charset=UTF-8",
+                response.getHeaders().getContentType().toString());
         assertTrue(((String) response.getBody()).contains(expected));
     }
 
@@ -52,8 +58,11 @@ class AttachmentPreviewTest {
     void listsRarEntriesWithoutExtractingThem() throws Exception {
         // A RAR4 archive with one stored file named bao-cao.txt.
         var path = directory.resolve("rar");
-        Files.write(path, Base64.getDecoder().decode(
-                "UmFyIRoHAM+QcwAADQAAAAAAAADGWXQAgCsABQAAAAUAAAACgonR9wAAAAAUMAsAIAAAAGJhby1jYW8udHh0SGVsbG8EsHsAAAcA"));
+        Files.write(
+                path,
+                Base64.getDecoder()
+                        .decode(
+                                "UmFyIRoHAM+QcwAADQAAAAAAAADGWXQAgCsABQAAAAUAAAACgonR9wAAAAAUMAsAIAAAAGJhby1jYW8udHh0SGVsbG8EsHsAAAcA"));
         var file = new Download("submission.rar", "application/vnd.rar", new FileSystemResource(path));
         assertEquals("bao-cao.txt", HttpFiles.attachment(file, true).getBody());
         assertFalse(Files.exists(directory.resolve("bao-cao.txt")));

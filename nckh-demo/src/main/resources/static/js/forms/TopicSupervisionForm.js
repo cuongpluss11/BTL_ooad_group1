@@ -32,12 +32,12 @@ import {
 export function renderTopicSupervision({ data: [rows, periods] }) {
   const propose = renderTopicProposalAction(periods);
   const edit = (row) =>
-    action(row.is_core_locked ? t("Cập nhật bổ sung") : t("Cập nhật"), () =>
+    action(row.is_core_locked ? t("Sửa thông tin bổ sung") : t("Cập nhật"), () =>
       modal(row.title, () => {
         const fields = row.is_core_locked
           ? description(
               t(
-                "Đề tài đã được phê duyệt. Các trường cốt lõi đã khóa; bạn có thể cập nhật tiêu chí, sản phẩm và tài liệu hướng dẫn."
+                "Đề tài đã duyệt nên không sửa được tên, lĩnh vực, mô tả, mục tiêu và số sinh viên tối đa. Bạn vẫn sửa được tiêu chí, sản phẩm và tài liệu hướng dẫn."
               )
             ) +
             textarea(t("Tiêu chí tuyển chọn"), "selectionCriteria", row.selection_criteria, false) +
@@ -65,7 +65,10 @@ export function renderTopicSupervision({ data: [rows, periods] }) {
               .map(
                 (file) =>
                   '<div class="entry">' +
-                  attachmentLinks(file.original_file_name, "/workspaces/" + url(row.topic_id) + "/files/" + url(file.file_id)) +
+                  attachmentLinks(
+                    file.original_file_name,
+                    "/workspaces/" + url(row.topic_id) + "/files/" + url(file.file_id)
+                  ) +
                   " " +
                   action(
                     t("Xóa"),
@@ -102,11 +105,12 @@ export function renderTopicSupervision({ data: [rows, periods] }) {
       h(row.period_name) +
       '</p><p class="card-supervisor">' +
       icon("group") +
-      h(row.current_approved_students) +
-      "/" +
-      h(row.max_quota) +
-      " " +
-      h(t("sinh viên")) +
+      h(
+        t("Đã duyệt {approved}/{capacity} sinh viên", {
+          approved: row.current_approved_students,
+          capacity: row.max_quota
+        })
+      ) +
       '</p></div><div class="card-bottom">' +
       inline(row.status === "REJECTED" ? "" : edit(row), guidance(row)) +
       "</div></article>"

@@ -103,8 +103,7 @@ class AuditLogSystem implements IAuditLogSystem {
         if (auth != null
                 && auth.getPrincipal() instanceof PrincipalAccount actor
                 && !actor.roles().contains("ADMIN")) {
-            throw new ResponseStatusException(
-                    HttpStatus.FORBIDDEN, "Chỉ Quản trị viên được tra cứu nhật ký hệ thống.");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Chỉ Quản trị viên được tra cứu nhật ký hệ thống.");
         }
         return db.findAuditLogs(filter).stream()
                 .map(row -> {

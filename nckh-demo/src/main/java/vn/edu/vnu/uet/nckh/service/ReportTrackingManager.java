@@ -101,7 +101,7 @@ public class ReportTrackingManager {
                 require(
                         topicId.equals(saved.get("target_resource_id")),
                         HttpStatus.CONFLICT,
-                        "Idempotency-Key đã dùng cho đề tài khác.");
+                        "Yêu cầu này đã được gửi cho đề tài khác. Tải lại trang rồi thử lại.");
                 return new SubmissionReceipt(str(saved, "response_id"), false);
             }
         }

@@ -2,7 +2,7 @@
 
 ## Bối cảnh
 
-Dùng nguyên script k6 ở Cell 2 của [tài liệu kịch bản](../../../../docs/KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md) và k6 v0.54.0. Tải tăng 0 → 150 → 350 → 500 rồi giảm về 0 trong 4 phút.
+Dùng nguyên script k6 ở Cell 2 của [tài liệu kịch bản](https://github.com/cuongpluss11/BTL_ooad_group1/blob/1bb987f861cea46170cd112f475256fc49f5fa2b/docs/KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md) và k6 v0.54.0. Tải tăng 0 → 150 → 350 → 500 rồi giảm về 0 trong 4 phút.
 
 Khác bảng phân công, k6 chạy trong mạng Docker nội bộ, không qua Kaggle và đường hầm. Hệ thống và k6 dùng chung một máy (Docker Desktop, 16 CPU logic, 7,4 GiB RAM), ClamAV ở chế độ giả lập, mã ứng dụng `0571df6`. Số đo không gồm độ trễ Internet, nên không so trực tiếp được với `LT-01`, `LT-02` đo qua đường hầm.
 

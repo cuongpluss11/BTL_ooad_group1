@@ -23,7 +23,11 @@ export function renderTopicApproval({ data: rows }) {
           h(row.description_and_objectives) +
           "</p>" +
           (row.selection_criteria
-            ? "<h3>" + h(t("Tiêu chí tuyển chọn")) + '</h3><p class="workspace-text">' + h(row.selection_criteria) + "</p>"
+            ? "<h3>" +
+              h(t("Tiêu chí tuyển chọn")) +
+              '</h3><p class="workspace-text">' +
+              h(row.selection_criteria) +
+              "</p>"
             : "") +
           renderAdmissionCriteria(row) +
           (row.expected_products
@@ -53,7 +57,9 @@ export function renderTopicApproval({ data: rows }) {
             () =>
               confirmAction(
                 t("Phê duyệt đề tài"),
-                t("Đề tài được công bố và các trường cốt lõi của giảng viên sẽ khóa."),
+                t(
+                  "Sau khi duyệt, đề tài sẽ được công bố. Giảng viên sẽ không thể sửa tên, lĩnh vực, mô tả, mục tiêu và số sinh viên tối đa."
+                ),
                 () => post(path(row, "approve")),
                 t("Phê duyệt")
               ),

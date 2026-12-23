@@ -67,14 +67,4 @@ public record ResearchPeriod(
                 status,
                 scheduleVersion + 1);
     }
-
-    public PeriodStatusEnum resolveStatusAt(LocalDateTime now) {
-        if (status == PeriodStatusEnum.DRAFT || status == PeriodStatusEnum.SUMMARIZED) return status;
-        if (!now.isBefore(resultPublishDate)) return PeriodStatusEnum.RESULTS_PUBLISHED;
-        if (!now.isBefore(reportDeadline)) return PeriodStatusEnum.DEFENSE_PHASE;
-        if (!now.isBefore(registrationEndDate)) return PeriodStatusEnum.IN_EXECUTION;
-        if (!now.isBefore(registrationStartDate)) return PeriodStatusEnum.REGISTRATION_OPEN;
-        if (!now.isBefore(proposalStartDate)) return PeriodStatusEnum.PROPOSAL_OPEN;
-        return PeriodStatusEnum.PUBLISHED;
-    }
 }

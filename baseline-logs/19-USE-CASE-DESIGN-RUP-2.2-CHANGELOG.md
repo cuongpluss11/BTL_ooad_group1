@@ -1,6 +1,6 @@
 # Baseline Log 19 — Rà soát Thiết kế ca sử dụng RUP v2.1–v2.2
 
-Ghi nhận ngày **11/12/2026 (UTC+7)** cho 19 ca sử dụng của Assignment 03. [Bản Word 2.2 trên Drive](https://drive.google.com/file/d/1uJPJ43jUUlScFhgXwlkoBKHbDirBMTQS/view) · [Bộ XML Visual Paradigm](https://drive.google.com/drive/folders/1DSHUnOBKddT4zFrD_WGCaUdXkB_mBpnL) · [Phân công và bàn giao](../docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md)
+Ghi nhận ngày **11/12/2026 (UTC+7)** cho 19 ca sử dụng của Assignment 03. [Bản Word 2.2 trên Drive](https://drive.google.com/file/d/1uJPJ43jUUlScFhgXwlkoBKHbDirBMTQS/view) · [Bộ XML Visual Paradigm](https://drive.google.com/drive/folders/1DSHUnOBKddT4zFrD_WGCaUdXkB_mBpnL) · [Phân công và bàn giao](https://github.com/cuongpluss11/BTL_ooad_group1/blob/1bb987f861cea46170cd112f475256fc49f5fa2b/docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md)
 
 ## 1. Khôi phục các bước tích hợp trong v2.1
 
@@ -174,7 +174,7 @@ Các sửa đổi trực tiếp trên hình ở đợt đối chiếu gồm tên
 - **Tổng số sơ đồ toàn dự án:** Tăng từ `188` lên **`216` sơ đồ** (`186 + 28 = 214` sơ đồ trong 19 UC + `2` sơ đồ Phần 3), phân bổ lại cho 05 thành viên: Nguyễn Mạnh Cường `36` (`+4`), Nguyễn Tuấn Lâm `41` (`+3`), Hoàng Xuân Lực `48` (`+8`), Vũ Việt Dũng `45` (`+7`), Tạ Duy Anh `46` (`+6`).
 - **Tệp tài liệu đã cập nhật cùng đợt:**
   - **Bản mẫu Word RUP 2.3:** `Thiết kế ca sử dụng (Bản mẫu RUP - 19 UC).docx` (Drive ID: `1uJPJ43jUUlScFhgXwlkoBKHbDirBMTQS`, SHA-256 xác minh sau tải ngược: `4d9e239e4f05c2d15b34ec6055be5e3508c39b6179b0ea8c5a03518b6cf54c50`) — bổ sung dòng lịch sử sửa đổi `2.3`, quy ước tách khung `ref` & hợp nhất VOPC tại Mục 1.3, 11 đoạn hướng dẫn chi tiết theo từng thành viên tại bước tích hợp đầy đủ, đổi tiêu đề `Hình 2.X.ka` (Tổng quan khung `ref`) & `Hình 2.X.kb` (Unified VOPC), và chèn đủ `28` vị trí chỗ giữ chỗ + chú thích `Hình 2.X.ka.1..m`.
-  - **Hồ sơ phân công nhóm:** [`docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md`](../docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md) — cập nhật tổng số `216` sơ đồ, bảng phân công 05 thành viên, quy tắc khung `ref` + Reply/Self-Call + Unified VOPC ở Mục 3.3–3.5, danh sách mã hình con chi tiết của từng thành viên ở Mục 4.1–4.5 và Checklist nghiệm thu Mục 6.
+  - **Hồ sơ phân công nhóm:** [`docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md`](https://github.com/cuongpluss11/BTL_ooad_group1/blob/1bb987f861cea46170cd112f475256fc49f5fa2b/docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md) — cập nhật tổng số `216` sơ đồ, bảng phân công 05 thành viên, quy tắc khung `ref` + Reply/Self-Call + Unified VOPC ở Mục 3.3–3.5, danh sách mã hình con chi tiết của từng thành viên ở Mục 4.1–4.5 và Checklist nghiệm thu Mục 6.
 - **Ảnh hưởng và kiểm chứng bảo toàn chức năng:** Không sửa đổi mã nguồn, cấu hình, migration hay phụ thuộc của `nckh-demo`; các bước tích hợp trước (`1..(k-1)`) của toàn bộ 19 UC được giữ nguyên 100%. Kiểm chứng tự động trên cả 11 tệp XML đã tách:
   - **Bảo toàn 100% chức năng thiết kế:** Tập đa phần tử `(nguồn, đích, loại hành động, số thứ tự, tên thông điệp)` hợp nhất của `Overview + tất cả biểu đồ con` khớp tuyệt đối **628/628 thông điệp** so với biểu đồ nguyên khối ban đầu (`miss_msg = 0`, `extra_msg = 0` trên cả 11 UC).
   - **Toàn vẹn XML Visual Paradigm:** `0` ID định nghĩa trùng lặp (`dups = 0`), `0` tham chiếu lỗi (`broken = 0`), `28/28` khung `ref` (`InteractionOccurrence`) trỏ đúng tên biểu đồ con tồn tại trong cùng tệp XML, `earlier_ok = True`.
@@ -208,7 +208,7 @@ Các sửa đổi trực tiếp trên hình ở đợt đối chiếu gồm tên
 - **Cập nhật đồng bộ tài liệu (tổng `216 → 217` sơ đồ; 12 UC tách `ref` với 29 biểu đồ con; Nguyễn Mạnh Cường `37` sơ đồ):**
   - `2.4.xml` (Drive ID `1qtaP1NIR7_PsORcHAFFDln_MSNVedW2J`): SHA-256 xác minh tải ngược `14a01d2f29a37d1e71fa4a0237680389115ea8a7f343914857d51c982a0a3b1c`.
   - Bản mẫu Word RUP 2.3 (`Thiết kế ca sử dụng (Bản mẫu RUP - 19 UC).docx`, Drive ID `1uJPJ43jUUlScFhgXwlkoBKHbDirBMTQS`): bổ sung hướng dẫn & chỗ giữ chỗ `Hình 2.4.5a.1`, cập nhật Mục 1.3 (12 UC / 29 biểu đồ con, lưu ý xuất PNG 200%–300% hoặc SVG); SHA-256 xác minh tải ngược `546e1d6e9a308e7c36593b0954a3d363170da2113bc5dc0f5300202bec46384c`.
-  - Hồ sơ phân công [`docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md`](../docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md): cập nhật `217` sơ đồ và mục `4.1` của Nguyễn Mạnh Cường.
+  - Hồ sơ phân công [`docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md`](https://github.com/cuongpluss11/BTL_ooad_group1/blob/1bb987f861cea46170cd112f475256fc49f5fa2b/docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md): cập nhật `217` sơ đồ và mục `4.1` của Nguyễn Mạnh Cường.
 - **Kết quả kiểm chứng `2.4.xml`:** `11` sơ đồ, `1/1` khung `ref` hợp lệ, bảo toàn tuyệt đối **`34/34` thông điệp** (`15` Overview + `19` biểu đồ con, `miss_msg = 0`, `extra_msg = 0`), `dups = 0`, `broken = 0`, `bad_rep = 0`, `miss_cls = 0`, `miss_op = 0`, `miss_lnk = 0`, `earlier_ok = True`; không ảnh hưởng mã nguồn `nckh-demo`.
 
 ## 12. Chỉnh bốn XML UC 2.5, 2.9, 2.16, 2.18 để xuất hình chèn Google Docs (19/12/2026 UTC+7, Hoàng Xuân Lực)

@@ -88,6 +88,7 @@ class TopicRegistrationApiController {
                 Set.of("approve", "reject", "unassign").contains(action),
                 HttpStatus.NOT_FOUND,
                 "Thao tác không tồn tại.");
-        return RegistrationDTO.from(registrations.decide(actor.id(), id, action, reason == null ? null : reason.reason()));
+        return RegistrationDTO.from(
+                registrations.decide(actor.id(), id, action, reason == null ? null : reason.reason()));
     }
 }

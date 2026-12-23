@@ -78,13 +78,13 @@ public class RegistrationShiftManager {
                         && !input.openTime().isBefore(time(period, "registration_start_date"))
                         && !input.closeTime().isAfter(time(period, "registration_end_date")),
                 HttpStatus.BAD_REQUEST,
-                "Mốc giờ của ca phải nằm trong cửa sổ đăng ký của đợt đã công bố.");
+                "Giờ mở và đóng ca phải nằm trong thời gian đăng ký của đợt đã công bố.");
         int min = input.minStudentQuota() == null ? 1 : input.minStudentQuota();
         require(min >= 1 && min <= 5, HttpStatus.BAD_REQUEST, "Chỉ tiêu tối thiểu từ 1 đến 5.");
         require(
                 !db.existsOverlappingShift(periodId, input.openTime(), input.closeTime()),
                 HttpStatus.CONFLICT,
-                "Lịch ca đăng ký bị chồng lấn.");
+                "Ca đăng ký bị trùng giờ với ca khác.");
         String shift = id();
         db.insertShift(
                 shift, periodId, text(input.shiftName(), 150, "Tên ca"), input.openTime(), input.closeTime(), min);

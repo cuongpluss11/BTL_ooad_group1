@@ -54,7 +54,7 @@ with sync_playwright() as pw:
     gv.goto(base + "/#supervision")
     for code, locked in [("NCKH-003", False), ("NCKH-001", True)]:
         card = gv.locator(".supervision-card").filter(has_text=code)
-        card.get_by_role("button", name="Cập nhật bổ sung" if locked else "Cập nhật", exact=True).click()
+        card.get_by_role("button", name="Sửa thông tin bổ sung" if locked else "Cập nhật", exact=True).click()
         dialog = gv.locator("dialog[open]")
         for name in ("title", "description", "maxQuota"):
             field = dialog.locator("[name=" + name + "]")
