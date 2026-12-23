@@ -1,0 +1,36 @@
+## run 1 02:08:28
+UI-10 pending editable; approved core locked
+UI-11 applicant required; 0 writes
+UI-11 unassign required; 0 writes
+UI-11 appointment required; 0 writes
+UI-11 topic required; 0 writes
+UI-11 lock required; 0 writes
+UI-11 error required; 0 writes
+UI-11 shift required; 0 writes
+UI-13 {"seconds": 0.11767869989853352, "revocation_message": true, "auth_me": 401}
+page errors and HTTP 5xx []
+exit 0
+## run 2 02:08:39
+UI-10 pending editable; approved core locked
+UI-11 applicant required; 0 writes
+UI-11 unassign required; 0 writes
+UI-11 appointment required; 0 writes
+UI-11 topic required; 0 writes
+UI-11 lock required; 0 writes
+UI-11 error required; 0 writes
+UI-11 shift required; 0 writes
+UI-13 {"seconds": 0.13758779992349446, "revocation_message": true, "auth_me": 401}
+page errors and HTTP 5xx []
+exit 0
+## run 3 02:08:50
+UI-10 pending editable; approved core locked
+UI-11 applicant required; 0 writes
+UI-11 unassign required; 0 writes
+UI-11 appointment required; 0 writes
+UI-11 topic required; 0 writes
+UI-11 lock required; 0 writes
+UI-11 error required; 0 writes
+UI-11 shift required; 0 writes
+UI-13 {"seconds": 0.13187789998482913, "revocation_message": true, "auth_me": 401}
+page errors and HTTP 5xx []
+exit 0
