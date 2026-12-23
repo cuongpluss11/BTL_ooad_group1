@@ -4488,9 +4488,9 @@
 														<ModelRefsProperty displayName="Redefined Properties" name="redefinedProperties" />
 													</ModelProperties>
 												</Model>
-												<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="ATTR000000000082" modelType="Attribute" name="memberId">
+												<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="ATTR000000000082" modelType="Attribute" name="councilMemberId">
 													<ModelProperties>
-														<StringProperty displayName="Name" name="name" value="memberId" />
+														<StringProperty displayName="Name" name="name" value="councilMemberId" />
 														<StringProperty displayName="Model Type" name="modelType" value="Attribute" />
 														<ModelsProperty displayName="Comments" name="comments" />
 														<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
@@ -4557,9 +4557,9 @@
 														<ModelRefsProperty displayName="Redefined Properties" name="redefinedProperties" />
 													</ModelProperties>
 												</Model>
-												<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="ATTR000000000083" modelType="Attribute" name="round">
+												<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="ATTR000000000083" modelType="Attribute" name="councilType">
 													<ModelProperties>
-														<StringProperty displayName="Name" name="name" value="round" />
+														<StringProperty displayName="Name" name="name" value="councilType" />
 														<StringProperty displayName="Model Type" name="modelType" value="Attribute" />
 														<ModelsProperty displayName="Comments" name="comments" />
 														<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
@@ -4597,7 +4597,7 @@
 														<TextModelProperty displayName="Initial Value" name="initialValue" />
 														<StringProperty displayName="Type Modifier" name="typeModifier" value="" />
 														<TextModelProperty displayName="Type" name="type">
-															<StringValue value="EvaluationRoundEnum" />
+															<StringValue value="CouncilTypeEnum" />
 														</TextModelProperty>
 														<BooleanProperty displayName="Allow Empty Name" name="allowEmptyName" value="false" />
 														<BooleanProperty displayName="Has Setter" name="hasSetter" value="false" />
@@ -11791,9 +11791,9 @@
 														<ModelRefsProperty displayName="Redefined Properties" name="redefinedProperties" />
 													</ModelProperties>
 												</Model>
-												<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="ATTR00000000000V" modelType="Attribute" name="memberId">
+												<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="ATTR00000000000V" modelType="Attribute" name="councilMemberId">
 													<ModelProperties>
-														<StringProperty displayName="Name" name="name" value="memberId" />
+														<StringProperty displayName="Name" name="name" value="councilMemberId" />
 														<StringProperty displayName="Model Type" name="modelType" value="Attribute" />
 														<ModelsProperty displayName="Comments" name="comments" />
 														<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
@@ -11860,9 +11860,9 @@
 														<ModelRefsProperty displayName="Redefined Properties" name="redefinedProperties" />
 													</ModelProperties>
 												</Model>
-												<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="ATTR00000000000W" modelType="Attribute" name="round">
+												<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="ATTR00000000000W" modelType="Attribute" name="councilType">
 													<ModelProperties>
-														<StringProperty displayName="Name" name="name" value="round" />
+														<StringProperty displayName="Name" name="name" value="councilType" />
 														<StringProperty displayName="Model Type" name="modelType" value="Attribute" />
 														<ModelsProperty displayName="Comments" name="comments" />
 														<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
@@ -11900,7 +11900,7 @@
 														<TextModelProperty displayName="Initial Value" name="initialValue" />
 														<StringProperty displayName="Type Modifier" name="typeModifier" value="" />
 														<TextModelProperty displayName="Type" name="type">
-															<StringValue value="EvaluationRoundEnum" />
+															<StringValue value="CouncilTypeEnum" />
 														</TextModelProperty>
 														<BooleanProperty displayName="Allow Empty Name" name="allowEmptyName" value="false" />
 														<BooleanProperty displayName="Has Setter" name="hasSetter" value="false" />

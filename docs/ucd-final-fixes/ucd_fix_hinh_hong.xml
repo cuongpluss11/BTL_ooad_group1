@@ -6808,9 +6808,9 @@
 														<ModelRefsProperty displayName="Redefined Properties" name="redefinedProperties" />
 													</ModelProperties>
 												</Model>
-												<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="V22_ATTR00000000000c" modelType="Attribute" name="maxStudents">
+												<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="V22_ATTR00000000000c" modelType="Attribute" name="maxQuota">
 													<ModelProperties>
-														<StringProperty displayName="Name" name="name" value="maxStudents" />
+														<StringProperty displayName="Name" name="name" value="maxQuota" />
 														<StringProperty displayName="Model Type" name="modelType" value="Attribute" />
 														<ModelsProperty displayName="Comments" name="comments" />
 														<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
@@ -18458,9 +18458,9 @@
 														<ModelRefsProperty displayName="Redefined Properties" name="redefinedProperties" />
 													</ModelProperties>
 												</Model>
-												<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="V28_ATTR00000000000Y" modelType="Attribute" name="maxStudents">
+												<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="V28_ATTR00000000000Y" modelType="Attribute" name="maxQuota">
 													<ModelProperties>
-														<StringProperty displayName="Name" name="name" value="maxStudents" />
+														<StringProperty displayName="Name" name="name" value="maxQuota" />
 														<StringProperty displayName="Model Type" name="modelType" value="Attribute" />
 														<ModelsProperty displayName="Comments" name="comments" />
 														<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
@@ -18527,9 +18527,9 @@
 														<ModelRefsProperty displayName="Redefined Properties" name="redefinedProperties" />
 													</ModelProperties>
 												</Model>
-												<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="V28_ATTR00000000000Z" modelType="Attribute" name="approvedCount">
+												<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="V28_ATTR00000000000Z" modelType="Attribute" name="currentApprovedStudents">
 													<ModelProperties>
-														<StringProperty displayName="Name" name="name" value="approvedCount" />
+														<StringProperty displayName="Name" name="name" value="currentApprovedStudents" />
 														<StringProperty displayName="Model Type" name="modelType" value="Attribute" />
 														<ModelsProperty displayName="Comments" name="comments" />
 														<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
@@ -18927,9 +18927,9 @@
 														<ModelRefsProperty displayName="Redefined Properties" name="redefinedProperties" />
 													</ModelProperties>
 												</Model>
-												<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="V28_ATTR00000000000e" modelType="Attribute" name="rejectionReason">
+												<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="V28_ATTR00000000000e" modelType="Attribute" name="rejectionOrCancelReason">
 													<ModelProperties>
-														<StringProperty displayName="Name" name="name" value="rejectionReason" />
+														<StringProperty displayName="Name" name="name" value="rejectionOrCancelReason" />
 														<StringProperty displayName="Model Type" name="modelType" value="Attribute" />
 														<ModelsProperty displayName="Comments" name="comments" />
 														<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />

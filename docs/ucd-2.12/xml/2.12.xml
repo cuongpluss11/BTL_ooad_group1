@@ -4852,9 +4852,9 @@
 														<ModelRefsProperty displayName="Redefined Properties" name="redefinedProperties" />
 													</ModelProperties>
 												</Model>
-												<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="ATTR00000000009f" modelType="Attribute" name="resolvedScore">
+												<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="ATTR00000000009f" modelType="Attribute" name="newAppealScore">
 													<ModelProperties>
-														<StringProperty displayName="Name" name="name" value="resolvedScore" />
+														<StringProperty displayName="Name" name="name" value="newAppealScore" />
 														<StringProperty displayName="Model Type" name="modelType" value="Attribute" />
 														<ModelsProperty displayName="Comments" name="comments" />
 														<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
@@ -4921,9 +4921,9 @@
 														<ModelRefsProperty displayName="Redefined Properties" name="redefinedProperties" />
 													</ModelProperties>
 												</Model>
-												<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="ATTR00000000009g" modelType="Attribute" name="resolutionComment">
+												<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="ATTR00000000009g" modelType="Attribute" name="councilResolutionComment">
 													<ModelProperties>
-														<StringProperty displayName="Name" name="name" value="resolutionComment" />
+														<StringProperty displayName="Name" name="name" value="councilResolutionComment" />
 														<StringProperty displayName="Model Type" name="modelType" value="Attribute" />
 														<ModelsProperty displayName="Comments" name="comments" />
 														<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
@@ -5055,9 +5055,9 @@
 												</DiagramElementRefProperty>
 											</ModelProperties>
 											<ChildModels>
-												<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="ATTR00000000009i" modelType="Attribute" name="recordId">
+												<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="ATTR00000000009i" modelType="Attribute" name="evaluationId">
 													<ModelProperties>
-														<StringProperty displayName="Name" name="name" value="recordId" />
+														<StringProperty displayName="Name" name="name" value="evaluationId" />
 														<StringProperty displayName="Model Type" name="modelType" value="Attribute" />
 														<ModelsProperty displayName="Comments" name="comments" />
 														<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
@@ -5124,9 +5124,9 @@
 														<ModelRefsProperty displayName="Redefined Properties" name="redefinedProperties" />
 													</ModelProperties>
 												</Model>
-												<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="ATTR00000000009j" modelType="Attribute" name="round">
+												<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="ATTR00000000009j" modelType="Attribute" name="evaluationRound">
 													<ModelProperties>
-														<StringProperty displayName="Name" name="name" value="round" />
+														<StringProperty displayName="Name" name="name" value="evaluationRound" />
 														<StringProperty displayName="Model Type" name="modelType" value="Attribute" />
 														<ModelsProperty displayName="Comments" name="comments" />
 														<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
@@ -10521,9 +10521,9 @@
 														<ModelRefsProperty displayName="Redefined Properties" name="redefinedProperties" />
 													</ModelProperties>
 												</Model>
-												<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="ATTR00000000000c" modelType="Attribute" name="resolutionComment">
+												<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="ATTR00000000000c" modelType="Attribute" name="councilResolutionComment">
 													<ModelProperties>
-														<StringProperty displayName="Name" name="name" value="resolutionComment" />
+														<StringProperty displayName="Name" name="name" value="councilResolutionComment" />
 														<StringProperty displayName="Model Type" name="modelType" value="Attribute" />
 														<ModelsProperty displayName="Comments" name="comments" />
 														<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
@@ -10590,9 +10590,9 @@
 														<ModelRefsProperty displayName="Redefined Properties" name="redefinedProperties" />
 													</ModelProperties>
 												</Model>
-												<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="ATTR00000000000d" modelType="Attribute" name="resolvedScore">
+												<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="ATTR00000000000d" modelType="Attribute" name="newAppealScore">
 													<ModelProperties>
-														<StringProperty displayName="Name" name="name" value="resolvedScore" />
+														<StringProperty displayName="Name" name="name" value="newAppealScore" />
 														<StringProperty displayName="Model Type" name="modelType" value="Attribute" />
 														<ModelsProperty displayName="Comments" name="comments" />
 														<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
@@ -10886,9 +10886,9 @@
 												</DiagramElementRefProperty>
 											</ModelProperties>
 											<ChildModels>
-												<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="ATTR00000000000f" modelType="Attribute" name="recordId">
+												<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="ATTR00000000000f" modelType="Attribute" name="evaluationId">
 													<ModelProperties>
-														<StringProperty displayName="Name" name="name" value="recordId" />
+														<StringProperty displayName="Name" name="name" value="evaluationId" />
 														<StringProperty displayName="Model Type" name="modelType" value="Attribute" />
 														<ModelsProperty displayName="Comments" name="comments" />
 														<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
@@ -10955,9 +10955,9 @@
 														<ModelRefsProperty displayName="Redefined Properties" name="redefinedProperties" />
 													</ModelProperties>
 												</Model>
-												<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="ATTR00000000000g" modelType="Attribute" name="round">
+												<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="ATTR00000000000g" modelType="Attribute" name="evaluationRound">
 													<ModelProperties>
-														<StringProperty displayName="Name" name="name" value="round" />
+														<StringProperty displayName="Name" name="name" value="evaluationRound" />
 														<StringProperty displayName="Model Type" name="modelType" value="Attribute" />
 														<ModelsProperty displayName="Comments" name="comments" />
 														<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
