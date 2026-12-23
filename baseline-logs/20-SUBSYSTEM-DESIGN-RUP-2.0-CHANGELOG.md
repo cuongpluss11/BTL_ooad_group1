@@ -230,3 +230,18 @@ Ghi nhận ngày **11/12/2026 (UTC+7)** cho 06 hệ thống con của Assignment
 | `2.4.xml` | `14m46VauM-zWDB6SB_-CyOccj9VdRYh4f` | `b5b714ea72e550dd5a859554602d671ec497d9698683a53cb7725c493de2d6a8` |
 | `2.5.xml` | `1yX7bM87LyiRKeeEdkY-GDveeTZc5el4T` | `21dc81023304821ef623ee6b6c03ecf6e61f375b41de2eab4eaeec494063e265` |
 | `2.6.xml` | `1RLDHSPGh33NAINn9LPilwgbdi4A3hGZJ` | `f8cfe2c8c04007f9d8d0a34635daa7bafe7e8ed07487980170aeb9027537063a` |
+
+## 12. Xuất lại và thay ảnh `Hình 2.4.1` trên Google Docs (23/12/2026 UTC+7)
+
+- **Lý do:** Ảnh cũ của `Hình 2.4.1` lẫn nội dung của biểu đồ khác: đường sống đầu tiên là `: OutboxRepository` thay cho `: FileClient (Application Managers)`, và có thông điệp `enqueueOutboxEvent(...)`, `outboxEvent`. Hai tên này không có trong `2.4.xml`, nên lỗi nằm ở ảnh xuất ra, nhiều khả năng do nhập nhiều tệp XML vào cùng một dự án Visual Paradigm.
+- **Thay đổi:**
+  - Nhập riêng `2.4.xml` vào một dự án trống và xuất lại `Hinh_2_4_1`.
+  - Thu hẹp bề ngang từ 2.635 px còn 2.098 px, ngắt dòng các nhãn dài và điều kiện đầu tiên của khung `alt`, bỏ viền xám quanh nhãn. Không thêm, bớt hay đổi thông điệp, đường sống hoặc số thứ tự.
+  - Thay ảnh tại `Hình 2.4.1` trên bản chính thức Google Docs; chữ và chú thích giữ nguyên.
+- **Tệp:** `docs/ssd-2.4/xml/2.4.xml` (chỉ đổi `Hinh_2_4_1`), `docs/ssd-2.4/png-xml/Hinh_2_4_1.png`.
+- **Ảnh hưởng:** Không đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`. `2.4.xml` trên Drive (`14m46VauM-zWDB6SB_-CyOccj9VdRYh4f`) **chưa** thay; cần tải bản mới lên.
+- **Kiểm chứng:** Tên thông điệp và hai đầu nối của cả 05 biểu đồ khớp bản XML trước; `Hinh_2_4_2`–`Hinh_2_4_5` không đổi. Đọc lại Google Docs: vẫn 40 ảnh, phần nội dung ngoài ảnh này không đổi.
+
+| Tệp | SHA-256 (bản mới, chưa tải lên Drive) |
+| --- | --- |
+| `2.4.xml` | `94f5355b64e263404214b52d510d4fbfd7ba097e1d42bac507e73297c80608ea` |
