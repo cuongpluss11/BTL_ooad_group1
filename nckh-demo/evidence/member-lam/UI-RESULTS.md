@@ -1,0 +1,20 @@
+# Kiểm thử giao diện của Lâm · 23/12/2026
+
+Đo bằng Playwright Chrome `1440×900` ([`check-ui-lam.py`](../../scripts/check-ui-lam.py)) trên stack `nckh-qa-lam` sạch (cổng `8184`, ClamAV thật), mã ứng dụng `origin/main` `8f7eb03`. Dữ liệu thô lưu tại [`ui-raw.json`](ui-raw.json), ảnh chụp lưu trong [`screenshots/`](screenshots/).
+
+| Ca | Kết quả đo | Đánh giá |
+| :--- | :--- | :--- |
+| `UI-07`, trường học vụ chỉ đọc | Các nhãn `Mã sinh viên`, `Lớp`, `Khóa`, `GPA`, `CPA` chỉ hiển thị trong `<dl class="details">`. Biểu mẫu chỉ cho nhập `phoneNumber`, `skills`, `researchInterests`, `experiences`, `file`. | Đạt. |
+| `UI-07`, đồng bộ học vụ | Lưu thông tin tự khai rồi bấm **Đồng bộ từ Nhà trường**: hiện toast `"Đã đồng bộ thông tin học vụ."`, `GPA` cập nhật `3.72`, `CPA` cập nhật `3.61`, giữ nguyên `skills` (`Java, Spring Boot, SQL`) và `experiences` (`Kinh nghiem tu khai UI-07`). Ảnh: [`UI-07-profile-sync.png`](screenshots/UI-07-profile-sync.png). | Đạt. |
+| `UI-07`, xem trước CV | Tải CV `.pdf` hợp lệ rồi bấm **Xem trước CV**: hộp thoại mở `iframe.cv-preview` trỏ `/api/v1/profile/cv/.../preview`, trả HTTP `200` (`application/pdf`), hiển thị trực tiếp nội dung tệp PDF. Ảnh: [`UI-07-cv-preview.png`](screenshots/UI-07-cv-preview.png). | Đạt. |
+| `UI-08`, đề tài `FULL_QUOTA` | Trên `24020214` (chưa thuộc đề tài nào), mở `NCKH-001` (`1 / 1`): hiện cảnh báo `"Đề tài đã đủ chỉ tiêu"` và `"Đề tài đã nhận đủ sinh viên, tạm ngừng nhận đăng ký mới."`, không còn nút **Đăng ký đề tài** hay **Đăng ký ngoại lệ**. Ảnh: [`UI-08-full-quota.png`](screenshots/UI-08-full-quota.png). | Đạt. |
+| `UI-08`, chống bấm đúp | Mở `NCKH-002` (`topic-other`), kích hoạt 2 click liên tiếp vào **Gửi đăng ký**: nút chuyển `disabled = true` ngay sau click đầu, chỉ gửi `01` yêu cầu `POST /api/v1/registrations/topics/topic-other` kèm `Idempotency-Key` (`a4929cdf-8298-4835-8b0b-8f5a71f69840`). Trang **Đăng ký của tôi** có đúng `1` bản ghi `NCKH-002`. Ảnh: [`UI-08-registrations-single.png`](screenshots/UI-08-registrations-single.png). | Đạt. |
+| `UI-15`, chặn `.exe` và `.sh` trên 04 form | Cả 04 luồng (Hồ sơ SV, Nộp báo cáo, Khiếu nại điểm, Tài liệu hướng dẫn) đều từ chối HTTP `422`, hiển thị `"Định dạng tệp thực thi bị cấm tải lên."` và mở lại nút gửi (`submit_re_enabled = true`). | Đạt. |
+| `UI-15`, CV quá cỡ (`6 MB > 5 MB`) | Hồ sơ SV (`PUT /api/v1/profile`) từ chối HTTP `422`, hiển thị `"Dung lượng tệp phải lớn hơn 0 và không vượt quá 5 MB."`, nút gửi mở lại. Ảnh: [`UI-15-profile-error.png`](screenshots/UI-15-profile-error.png). | Đạt. |
+| `UI-15`, tệp quá cỡ (`52 MB > 50 MB`) trên 03 form | Nộp báo cáo, Khiếu nại điểm và Tài liệu hướng dẫn đều từ chối tải lên và mở lại nút gửi (`submit_re_enabled = true`), nhưng trình duyệt nhận `net::ERR_CONNECTION_RESET` và giao diện hiển thị `"Failed to fetch"` thay vì thông báo tiếng Việt nêu giới hạn `50 MB`. Ảnh: [`UI-15-report-error.png`](screenshots/UI-15-report-error.png), [`UI-15-appeal-error.png`](screenshots/UI-15-appeal-error.png), [`UI-15-guidance-error.png`](screenshots/UI-15-guidance-error.png). | Không đạt. Xem Lỗi 1. |
+| Console & Network | `0` ngoại lệ JavaScript (`page_errors = []`), `0` phản hồi HTTP `5xx` (`http_500 = []`). Có `4` phản hồi `401` của `/api/v1/auth/me` khi mở trang lúc chưa đăng nhập, `9` phản hồi `422` do kiểm thử tệp sai/quá cỡ trong `UI-15`, và `3` lỗi `net::ERR_CONNECTION_RESET` khi gửi `oversized_52mb.pdf`. | Ghi nhận Lỗi 1 và Lỗi 2. |
+
+## Lỗi, chưa sửa mã
+
+1. Tải tệp `52 MB` (vượt `spring.servlet.multipart.max-file-size: 50MB` và `max-request-size: 51MB` trong `application.yml`) làm Tomcat ngắt kết nối (`net::ERR_CONNECTION_RESET`) ở cả 03 form Nộp báo cáo, Khiếu nại điểm và Tài liệu hướng dẫn. Do giao diện chưa kiểm tra `file.size` trước khi gọi `fetch()`, người dùng thấy chuỗi tiếng Anh `"Failed to fetch"` thay vì thông báo tiếng Việt nêu rõ giới hạn `50 MB`. (Trong khi tệp CV `6 MB` nhỏ hơn ngưỡng Tomcat nên trả `422` kèm thông báo tiếng Việt đúng.)
+2. Console ghi nhận `4` lỗi đỏ `401` từ `/api/v1/auth/me` khi chưa đăng nhập (cùng nguyên nhân đã ghi ở báo cáo UI của Lực).
