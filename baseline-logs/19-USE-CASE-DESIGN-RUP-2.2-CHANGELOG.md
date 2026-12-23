@@ -300,6 +300,132 @@ Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi
 - Bổ sung luồng xem danh sách vào chữ: Luồng chính mục 2.9.5 và 2.18.5, đoạn mô tả 2.9.4 và 2.18.4.
 - Kiểm chứng: đọc lại Docs thấy đủ 48 hình đúng tên tệp và bốn câu đã đổi; chưa xem trực quan trang đã dàn.
 
+### 12.10. Chuyển chữ trong hình sang tiếng Anh, sửa nhãn lời gọi phản thân (19/12/2026 UTC+7, Hoàng Xuân Lực)
+
+- Ghi chú, điều kiện khung `alt`/`opt` và tên khung `ref` trong bốn XML chuyển từ tiếng Việt sang tiếng Anh. Một số ghi chú rút gọn để không đè nhãn. Phần documentation không hiện trên hình giữ nguyên tiếng Việt.
+- Nhãn dài của lời gọi phản thân được đặt đủ bề rộng để không đè lên mũi tên vòng.
+- 23 hình xuất lại và thay trên Google Docs. Chữ trong Docs không đổi.
+- Kiểm chứng: quét XML không còn chữ Việt ở ghi chú, điều kiện, tên khung; kiểm tra lại VOPC và tuần tự đạt; xem mẫu các hình xuất ra.
+
+| Tệp | SHA-256 |
+| --- | --- |
+| `2.5.xml` | `a374e2101a842bd95645787e3f5febd4ae2d78655a14372fbe1c055ada0fe7a5` |
+| `2.9.xml` | `064904f1dc45e0bd968e8e5b31e3a80735e64cfec78b017f72929fc3f08db945` |
+| `2.16.xml` | `3cca15a9fc97f39b5d60fbee3e79cceeb2b80cd98ab24a8e276b14f6686a52b6` |
+| `2.18.xml` | `9578722d978a0b7d2b0feeb654c5d4bfa68a7b4d51b01cba6f380668a645c34a` |
+
+## 12.11. Bổ sung lớp còn thiếu vào Hình 3.1 (20/12/2026 UTC+7)
+
+- **Lý do:** bình luận trên Mục 3.1 của tài liệu Thiết kế ca sử dụng (thiếu `StaffProfile`, `ApiExceptionHandler`, `SecurityIntrusionRecorder`, chưa có lớp Form); trưởng nhóm đồng ý sửa.
+- **Thay đổi:** thêm 19 lớp `*Form` vào gói `Presentation`, `ApiExceptionHandler` vào `Application::Web API`, `SecurityIntrusionRecorder` vào `Middleware::Security Framework`, `StaffProfile` vào `Business Services::Domain`. Số lớp/giao diện 53 → 75. Mục này thay quyết định gom lớp Form ở Mục 9. 9 liên kết và các thao tác giao diện giữ nguyên; thao tác vẫn nằm trong mô hình, chỉ ẩn trên hình.
+- **Tệp:** `docs/mo-hinh-3.1/3.1.xml`, `docs/mo-hinh-3.1/Hinh_3_1.png`; thay Hình 3.1 trên Google Docs. SHA-256 XML: `37936ec6ccda31b615bd8a92641027a3f7b9aed43964333f17e23cad67b779c6`. Tệp `3.1.xml` trên Drive chưa được thay.
+- **Ảnh hưởng:** không đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`. `SecurityIntrusionRecorder` dùng `IAuditLogSystem`, nhưng `3.2.xml` chưa có phụ thuộc từ `Security Framework` sang `ExternalSystemInterfaces`.
+- **Kiểm chứng trên XML:** không mất lớp cũ, mọi lớp đều có hình, không có tham chiếu hỏng; xuất ảnh bằng Visual Paradigm CE 18.1 và xem lại, không có nhãn đè hộp.
+
+## 12.12. Thu gọn bố cục Hình 2.5.1b (22/12/2026 UTC+7)
+
+- **Lý do:** hình rộng khoảng 2.160 px nên chữ rất nhỏ khi đặt lên trang A4.
+- **Thay đổi:** xếp `ProgressReport` ngay dưới `ReportTrackingManager`, chuyển ba giao diện hệ thống con xuống dưới; bề ngang còn khoảng 945 px. Lớp, thao tác, thuộc tính và quan hệ giữ nguyên.
+- **Tệp:** `docs/ucd-2.5/xml/2.5.xml` (chỉ đổi tọa độ của biểu đồ `Hinh_2_5_1b`), `docs/ucd-2.5/png-xml/Hinh_2_5_1b.png`; thay hình trên Google Docs. Bản `2.5.xml` trên Drive cần tải lại.
+- **Ảnh hưởng:** không đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`.
+- **Kiểm chứng:** xuất lại bằng Visual Paradigm CE 18.1 và xem ảnh, không có đường cắt nhau hay nhãn đè hộp.
+
+## 12.13. Thu gọn bố cục Hình 2.5.2b (22/12/2026 UTC+7)
+
+- **Lý do:** hình rộng khoảng 2.000 px nên chữ rất nhỏ khi đặt lên trang A4.
+- **Thay đổi:** xếp luồng chính theo chiều dọc, đặt hai giao diện hệ thống con ở hàng cuối; bề ngang còn khoảng 990 px. Lớp, thao tác và quan hệ giữ nguyên.
+- **Tệp:** `docs/ucd-2.5/xml/2.5.xml` (chỉ đổi tọa độ của biểu đồ `Hinh_2_5_2b`), `docs/ucd-2.5/png-xml/Hinh_2_5_2b.png`; thay hình trên Google Docs. Bản `2.5.xml` trên Drive cần tải lại.
+- **Ảnh hưởng:** không đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`.
+- **Kiểm chứng:** xuất lại bằng Visual Paradigm CE 18.1 và xem ảnh, không có đường cắt nhau hay nhãn đè hộp.
+
+## 12.14. Tách Hình 2.5.5a bằng khung `ref` (22/12/2026 UTC+7)
+
+- **Lý do:** biểu đồ tuần tự tích hợp đầy đủ của UC 2.5 quá dày (53 thông điệp) nên khó đọc trên trang A4.
+- **Thay đổi:** `Hinh_2_5_5a` thành biểu đồ tổng quan (12 thông điệp, giữ khung `alt`); thêm `Hinh_2_5_5a_1` mở biểu mẫu (11), `Hinh_2_5_5a_2` từ chối sinh viên không thuộc đề tài (5), `Hinh_2_5_5a_3` kiểm tra điều kiện nộp (10), `Hinh_2_5_5a_4` tải tệp và lưu báo cáo (15). Giữ nguyên số thứ tự thông điệp. VOPC `Hinh_2_5_5b` không đổi. Mục này thay quy ước ở Mục 10 rằng UC 2.5 giữ một biểu đồ tuần tự; số sơ đồ của UC 2.5 tăng 4.
+- **Tệp:** `docs/ucd-2.5/xml/2.5.xml`, `docs/ucd-2.5/png-xml/Hinh_2_5_5a*.png`; thêm hình và chú thích trên Google Docs. Bản `2.5.xml` trên Drive cần tải lại.
+- **Ảnh hưởng:** không đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`.
+- **Kiểm chứng:** tập tên thông điệp của 5 biểu đồ khớp 53/53 với biểu đồ cũ; không trùng ID, không có tham chiếu hỏng; xuất bằng Visual Paradigm CE 18.1 và xem cả 5 ảnh.
+
+## 12.15. Tách riêng đường quan hệ ở Hình 2.5.3b (22/12/2026 UTC+7)
+
+- **Lý do:** các quan hệ xuất phát chung một đoạn nên nhìn như một đường tách thành nhiều mũi tên.
+- **Thay đổi:** mỗi quan hệ có điểm đi và đường riêng; bố cục thu gọn. Lớp, thao tác và quan hệ giữ nguyên.
+- **Tệp:** `docs/ucd-2.5/xml/2.5.xml` (chỉ đổi tọa độ của `Hinh_2_5_3b`), `docs/ucd-2.5/png-xml/Hinh_2_5_3b.png`; thay hình trên Google Docs. Bản `2.5.xml` trên Drive cần tải lại.
+- **Ảnh hưởng:** không đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`.
+- **Kiểm chứng:** xuất bằng Visual Paradigm CE 18.1 và xem ảnh; không còn đoạn đường chồng nhau.
+
+## 12.16. Tách đường quan hệ ở Hình 2.5.5b, 2.16.2b, 2.16.5b (22/12/2026 UTC+7)
+
+- **Lý do:** một số quan hệ đi chung một đoạn nên nhìn như một đường tách thành nhiều mũi tên; vài nhãn che đường quan hệ.
+- **Thay đổi:** đổi tọa độ đường quan hệ để không còn đoạn chồng nhau; đưa nhãn `exception handled by` (2.5.5b, 2.16.5b) và `reportFile` (2.5.5b) lên trên đường. Lớp, thao tác và quan hệ giữ nguyên.
+- **Tệp:** `docs/ucd-2.5/xml/2.5.xml`, `docs/ucd-2.16/xml/2.16.xml` và ba ảnh trong `png-xml/`; thay hình trên Google Docs. Hai XML trên Drive cần tải lại.
+- **Ảnh hưởng:** không đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`.
+- **Kiểm chứng:** dò tọa độ trong XML của UC 2.5, 2.9, 2.16, 2.18 không còn đoạn đường chồng nhau; xuất bằng Visual Paradigm CE 18.1 và xem cả ba ảnh.
+
+### 12.17. Sửa lỗi trình bày ở UC 2.5, 2.9, 2.16, 2.18 (22/12/2026 UTC+7)
+
+- **Thay đổi:**
+  - Chuyển thông điệp trả về `lecturerScheduleView` từ Hình 2.16.5a.2 sang cuối Hình 2.16.5a.1 (bị đặt nhầm khi tách hình). Số thông điệp của 2.16.5a.1 tăng 1, của 2.16.5a.2 giảm 1; tổng số thông điệp mỗi UC không đổi.
+  - Khung `alt` lồng nhau ở 2.16.5a.2 và 2.18.5a.1–5a.3 được thụt vào so với khung ngoài.
+  - Nhãn thông điệp được đặt vào giữa hai đường sống ở hai đầu mũi tên.
+  - Hình 2.9.5b: giãn lớp `ResearchTopic` sang phải, đặt lại bản số để không đè viền.
+- **Tệp:** `docs/ucd-{2.5,2.9,2.16,2.18}/xml/*.xml` và 25 ảnh trong `png-xml/` (2.9.4a, 2.18.5a đổi XML nhưng ảnh xuất ra y nguyên).
+- **Ảnh hưởng vận hành:** không (chỉ sơ đồ).
+- **Kiểm chứng:** so tên connector trước/sau theo từng UC, khớp 161/167/176/158; đã mở xem các ảnh xuất lại.
+
+### 12.18. Sửa nội dung sai so với mã nguồn ở UC 2.5, 2.9, 2.18 (22/12/2026 UTC+7)
+
+- **Thay đổi:**
+  - 2.9.5a.1: kiểm quyền trước khi gọi `retrieveAttachment`; thêm khung `alt` ngoài (403 / được phép), khung trong (200 / 404). Thêm 2 thông điệp `error403Forbidden`, `HTTP 403 Forbidden`.
+  - 2.18.5a.1: lịch quá giờ trả `HTTP 409 Conflict` (trước ghi 422).
+  - 2.9.4a, 2.9.5a: `GET /tracking` không nhận `topicId`, nên truyền `null` vào `getReportsBySupervisor` (2.9.5a cả `findReportsByTopic`). Chữ ký hàm không đổi.
+  - 2.5.5a.1: `ReportContextDTO` thay cho `SubmissionContextDTO`.
+- **Tệp:** `docs/ucd-{2.5,2.9,2.18}/xml/*.xml` và 5 ảnh trong `png-xml/`.
+- **Ảnh hưởng vận hành:** không (chỉ sơ đồ).
+- **Kiểm chứng:** đối chiếu `ReportTrackingManager`, `AppointmentCoordinator`, `ProgressReportApiController`; kiểm thành viên khung trong XML, không trùng id; đã xem 5 ảnh.
+
+### 12.19. Đánh số mũi tên phản thân, thu gọn hình và bổ sung nhánh còn thiếu ở UC 2.5, 2.9, 2.16, 2.18 (22/12/2026 UTC+7)
+
+- **Thay đổi:**
+  - Mọi mũi tên phản thân có số thứ tự; số các thông điệp đứng sau trong cùng nhánh dời theo.
+  - Dàn lại sơ đồ tuần tự: rút khoảng cách dọc và ngang; đường sống và thanh kích hoạt kết thúc ngay sau thông điệp cuối; nhãn thông điệp nằm trong một khoảng giữa hai đường sống.
+  - 2.5.3a: thêm `verifyStudentMembershipInTopic` (403). Lớp 2.5.3b thêm thao tác này.
+  - 2.9.2a: từ chối tải tệp được ghi log qua `ApiExceptionHandler` → `SecurityIntrusionRecorder` → `recordRejectedLog`, thay cho `recordImmutableLog`. Lớp 2.9.2b thêm hai lớp và thao tác tương ứng.
+  - 2.9.5a.2: thêm nhánh 409. 2.9.5a.3: thêm nhánh 403, 409 và ghi audit log.
+  - 2.9.1b: kiểu điểm của `recordProcessEvaluation` đổi `BigDecimal` thành `float` cho khớp các hình khác (mã nguồn dùng `BigDecimal`).
+  - 2.18.1a: tách nhánh hủy lịch, gọi `cancelAppointment`. Lớp 2.18.1b thêm thao tác này.
+  - 2.18.5a.1–5a.3: thêm ghi audit log; 5a.2, 5a.3 thêm nhánh 403; `existsConfirmedOverlap` đủ bốn tham số. Lớp 2.18.5b thêm `IAuditLogSystem` và sửa chữ ký.
+- **Tệp:** `docs/ucd-{2.5,2.9,2.16,2.18}/xml/*.xml` và 37 ảnh trong `png-xml/`; thay hình trên Google Docs. Bốn XML trên Drive cần tải lại.
+- **Ảnh hưởng vận hành:** không (chỉ sơ đồ).
+- **Kiểm chứng:** không trùng id, không thêm tham chiếu treo, mọi phản thân có số; xuất bằng Visual Paradigm CE 18.1 và xem ảnh.
+- **Còn lại:** các nhánh 403 ở 2.9.5a.1, 2.9.5a.3, 2.18.5a.1–5a.3 chưa vẽ bước ghi log từ chối.
+
+### 12.20. Sửa lỗi tìm thấy khi kiểm lại 52 hình ở UC 2.5, 2.9, 2.18 (22/12/2026 UTC+7)
+
+- **Thay đổi:**
+  - 2.5.5a, 2.5.5a.3: khóa đề tài (`findTopicByIdForUpdate`) trước khi kiểm tra thành viên, khớp mã nguồn và Hình 2.5.3a.
+  - 2.9.5a.3: đặt lại ba điều kiện về đúng nhánh 403, 409 và thành công.
+  - 2.9.1a: thêm ghi audit log khi gửi nhắc hạn. 2.18.1a: thêm ghi audit log cho xác nhận, từ chối, hủy; lớp 2.18.1b thêm `IAuditLogSystem`.
+  - 2.9.3b thêm `getReportsBySupervisor`; 2.18.3b thêm `getPendingAppointments`.
+  - 2.9.2b: bỏ `recordImmutableLog` và phụ thuộc `ReportTrackingManager` → `IAuditLogSystem`; `recordRejectedLog` trả về `void`; ghi đủ tên gói cho `ApiExceptionHandler`, `SecurityIntrusionRecorder`.
+  - 2.18.5a: thêm đường sống `IAuditLogSystem`. 2.18.5a.1: nhãn không còn cắt ngang mũi tên. 2.18.5a.3: thêm điều kiện lịch đã quá giờ (409).
+  - 2.18.1a, 2.18.1b, 2.18.5a.1, 2.18.5b: `scheduledAt` của `Appointment` đổi thành `startTime`, `endTime`, khớp UC 2.16 và mã nguồn. 2.18.5b: `existsConfirmedOverlap` dùng `DateTime`; ghi đủ tên gói cho `IAuditLogSystem`.
+- **Tệp:** `docs/ucd-{2.5,2.9,2.18}/xml/*.xml` và 13 ảnh trong `png-xml/`; thay hình trên Google Docs. Ba XML trên Drive cần tải lại.
+- **Ảnh hưởng vận hành:** không (chỉ sơ đồ).
+- **Kiểm chứng:** không trùng id, không thêm tham chiếu treo, mọi thông điệp có thao tác tương ứng ở biểu đồ lớp; xuất bằng Visual Paradigm CE 18.1 và xem cả 13 ảnh.
+- **Còn lại:** một số tài liệu (như baseline log 10, 10d) vẫn ghi `scheduledAt`.
+
+### 12.21. Khóa tài khoản hai bên trước khi kiểm tra trùng lịch ở UC 2.18 (23/12/2026 UTC+7)
+
+- **Lý do:** Mục 6.1(7) của Thiết kế lớp và `AppointmentCoordinator.lockParticipants` khóa tài khoản sinh viên và giảng viên theo thứ tự ID trước khi kiểm tra trùng lịch; `Hình 2.18.5a.1` còn thiếu bước này.
+- **Thay đổi:**
+  - `Hình 2.18.5a.1`: thêm `UserDB` với hai lời gọi `findByIdForUpdate(...)` trước `existsConfirmedOverlap(...)`, đánh lại số; đường sống không còn bị khung `alt` che.
+  - `Hình 2.18.5b`: thêm lớp `UserDB` và phụ thuộc từ `AppointmentCoordinator`.
+  - Google Docs: thay 02 ảnh; sửa dòng giao dịch của bảng cơ chế UC 2.18 và bước 3 của Mục `2.18.5`.
+- **Tệp:** `docs/ucd-2.18/`. XML trên Drive **chưa** thay (SHA-256 bản mới `c3427acc85f07c0e25cfc26e6bc1ff1731343022350b0dd76105d85ecdb29b8c`).
+- **Ảnh hưởng vận hành:** không (chỉ sơ đồ). Mã nguồn khóa tài khoản trước rồi mới khóa lịch hẹn; hình khóa lịch hẹn trước.
+- **Kiểm chứng:** so XML trước và sau, `0` ID trùng, `0` tham chiếu treo mới; đọc lại Google Docs, số đoạn và số ảnh không đổi.
+
 ## 13. Bổ sung tệp Visual Paradigm, ảnh sơ đồ và XML UC 2.1, 2.2, 2.7, 2.17 (20/12/2026 22:50 UTC+7, Nguyễn Tuấn Lâm)
 
 - **Phạm vi thay đổi:** Đưa bộ sản phẩm thiết kế ca sử dụng vào thư mục `docs/tuanlam/` và đẩy lên nhánh `lam` (tổng cộng 48 tệp hợp lệ; các tệp sao lưu tự động `*.vpp.bak_*` được `.gitignore` loại trừ):
