@@ -33,6 +33,7 @@
 | **[24-DATABASE-DESIGN-OFFICIAL-CHANGELOG.md](24-DATABASE-DESIGN-OFFICIAL-CHANGELOG.md)** | Bản chính thức Google Docs `Thiết kế cơ sở dữ liệu ` (`1TqlqRe...`) & `erd.xml` đồng bộ (`6fcf3c4c...`) | Tra cứu lịch sử khởi tạo bản chính thức thuần RUP (27 bảng, 05 khung chờ ERD) và 04 điểm đồng bộ `erd.xml` với `cd.xml` và `V1+V3` (22/12/2026). |
 | **[25-DEMO-REPORT-AND-TESTING-PLAN-CHANGELOG.md](25-DEMO-REPORT-AND-TESTING-PLAN-CHANGELOG.md)** | Bản chính thức Google Docs `Báo cáo cài đặt thử nghiệm hệ thống` (`1TZM7L...`), `README.md`, `nckh-demo/README.md` & `nckh-demo/TESTING-PLAN.md` | Tra cứu khởi tạo báo cáo cài đặt thử nghiệm, cập nhật README GitHub (19 UC lõi vs 28 UC, `V1`–`V15`/30 bảng) và Kế hoạch kiểm thử chi tiết 05 cấp độ (22/12/2026). |
 | **[26-RUNTIME-ARCHITECTURE-XML-MERGE-CHANGELOG.md](26-RUNTIME-ARCHITECTURE-XML-MERGE-CHANGELOG.md)** | `Bai_9_Kien_truc_thuc_thi.xml` (`1m70dL...`, gộp `21` XML từ `Kien-truc-Nhom-1-XML-v2.1.zip`) | Tra cứu tệp Visual Paradigm XML gộp 21 biểu đồ Bài 9 (`RT_2_01`–`RT_2_19`, `RT_3_1_1`, `RT_3_1_2`) kèm Drive ID, `SHA-256` và kết quả kiểm chứng tham chiếu (23/12/2026). |
+| **[27-ARCHITECTURE-REVIEW-FEEDBACK-CHANGELOG.md](27-ARCHITECTURE-REVIEW-FEEDBACK-CHANGELOG.md)** | Google Docs Bài 7, 8, 10 và `docs/kien-truc-theo-nhan-xet/images/` | Tra cứu đối chiếu nhận xét của giảng viên và 15 ảnh kiến trúc đã thay (24/12/2026). |
 
 ### Xác nhận độ phủ kiểm kê nguồn PDF
 - `Report _ Assignment 1\Glossary.pdf`: 9 trang, 2 ảnh bìa → Đọc **100%**.
