@@ -1,0 +1,73 @@
+{
+  "load_150": {
+    "exit_code": 99,
+    "http_reqs": 25352,
+    "http_req_rate": 314.6530873925801,
+    "http_req_failed": 0,
+    "checks_rate": 1,
+    "http_avg_ms": 200.95196507206526,
+    "http_med_ms": 161.567085,
+    "http_p95_ms": 519.5560524499998,
+    "http_p99_ms": null,
+    "http_max_ms": 1727.533501,
+    "upload_p95_ms": null,
+    "upload_max_ms": null,
+    "download_p95_ms": null
+  },
+  "load_500": {
+    "exit_code": 99,
+    "http_reqs": 36407,
+    "http_req_rate": 451.63440381450744,
+    "http_req_failed": 0,
+    "checks_rate": 1,
+    "http_avg_ms": 535.5487496285331,
+    "http_med_ms": 518.628181,
+    "http_p95_ms": 1141.1409828999988,
+    "http_p99_ms": null,
+    "http_max_ms": 2834.393934,
+    "upload_p95_ms": null,
+    "upload_max_ms": null,
+    "download_p95_ms": null
+  },
+  "upload_10mb": {
+    "exit_code": 0,
+    "http_reqs": 17,
+    "http_req_rate": 2.895392887217619,
+    "http_req_failed": 0,
+    "checks_rate": 1,
+    "http_avg_ms": 191.66871429411765,
+    "http_med_ms": 67.093969,
+    "http_p95_ms": 867.9845239999999,
+    "http_p99_ms": 1078.4697848,
+    "http_max_ms": 1131.0911,
+    "upload_p95_ms": 1065.314456,
+    "upload_max_ms": 1131.0911,
+    "download_p95_ms": 120.75524759999999
+  },
+  "upload_45mb": {
+    "exit_code": 0,
+    "http_reqs": 17,
+    "http_req_rate": 0.5251698741737497,
+    "http_req_failed": 0,
+    "checks_rate": 1,
+    "http_avg_ms": 1572.814321294118,
+    "http_med_ms": 129.082609,
+    "http_p95_ms": 6222.701554799998,
+    "http_p99_ms": 8559.37108056,
+    "http_max_ms": 9143.538462,
+    "upload_p95_ms": 8413.329235199999,
+    "upload_max_ms": 9143.538462,
+    "download_p95_ms": 2526.619275
+  },
+  "health_after": {
+    "status": "UP"
+  },
+  "backend_error_lines": 4,
+  "backend_hikari_errors": 0,
+  "backend_500_lines": 0,
+  "peak_cpu_pct": {
+    "nckh-qa-duyanh-backend-1": 234.63,
+    "nckh-qa-duyanh-mysql-1": 134.47,
+    "nckh-qa-duyanh-clamav-1": 130.53
+  }
+}
