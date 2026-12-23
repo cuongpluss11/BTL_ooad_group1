@@ -1,0 +1,102 @@
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O       PIDS
+a3b29c911589   nckh-qa-luc-backend-1   63.21%    329.6MiB / 15.61GiB   2.06%     337kB / 356kB   516kB / 0B      43
+33f20df937b8   nckh-qa-luc-mysql-1     6.19%     390.2MiB / 15.61GiB   2.44%     248kB / 261kB   135kB / 314MB   70
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O       PIDS
+a3b29c911589   nckh-qa-luc-backend-1   71.71%    335.8MiB / 15.61GiB   2.10%     1.2MB / 1.35MB   516kB / 0B      43
+33f20df937b8   nckh-qa-luc-mysql-1     11.78%    391.3MiB / 15.61GiB   2.45%     571kB / 823kB    135kB / 315MB   70
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O       PIDS
+a3b29c911589   nckh-qa-luc-backend-1   98.89%    340.3MiB / 15.61GiB   2.13%     2.97MB / 3.37MB   516kB / 0B      43
+33f20df937b8   nckh-qa-luc-mysql-1     19.14%    392MiB / 15.61GiB     2.45%     1.35MB / 2.2MB    135kB / 319MB   70
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O       PIDS
+a3b29c911589   nckh-qa-luc-backend-1   113.51%   365.5MiB / 15.61GiB   2.29%     5.49MB / 6.28MB   516kB / 0B      50
+33f20df937b8   nckh-qa-luc-mysql-1     27.40%    398.7MiB / 15.61GiB   2.49%     2.48MB / 4.18MB   135kB / 325MB   70
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O       PIDS
+a3b29c911589   nckh-qa-luc-backend-1   228.70%   377.7MiB / 15.61GiB   2.36%     11.8MB / 13.5MB   516kB / 0B      59
+33f20df937b8   nckh-qa-luc-mysql-1     73.33%    399MiB / 15.61GiB     2.50%     4.75MB / 8.17MB   135kB / 337MB   70
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+a3b29c911589   nckh-qa-luc-backend-1   188.39%   420.1MiB / 15.61GiB   2.63%     26.9MB / 30.9MB   516kB / 32.8kB   164
+33f20df937b8   nckh-qa-luc-mysql-1     133.39%   441.2MiB / 15.61GiB   2.76%     11.6MB / 20.4MB   135kB / 360MB    70
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+a3b29c911589   nckh-qa-luc-backend-1   183.71%   463MiB / 15.61GiB     2.90%     39.3MB / 45.5MB   516kB / 32.8kB   213
+33f20df937b8   nckh-qa-luc-mysql-1     129.91%   443.4MiB / 15.61GiB   2.77%     21.4MB / 38.6MB   135kB / 382MB    70
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+a3b29c911589   nckh-qa-luc-backend-1   190.38%   503.9MiB / 15.61GiB   3.15%     60.8MB / 70.3MB   516kB / 32.8kB   235
+33f20df937b8   nckh-qa-luc-mysql-1     130.80%   444.1MiB / 15.61GiB   2.78%     27.7MB / 50.1MB   135kB / 393MB    70
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+a3b29c911589   nckh-qa-luc-backend-1   188.09%   555MiB / 15.61GiB     3.47%     76MB / 88.1MB     516kB / 32.8kB   235
+33f20df937b8   nckh-qa-luc-mysql-1     133.22%   444.8MiB / 15.61GiB   2.78%     35.1MB / 63.7MB   135kB / 404MB    70
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+a3b29c911589   nckh-qa-luc-backend-1   172.52%   558.1MiB / 15.61GiB   3.49%     88.8MB / 103MB    516kB / 32.8kB   235
+33f20df937b8   nckh-qa-luc-mysql-1     139.89%   445.7MiB / 15.61GiB   2.79%     45.7MB / 82.9MB   135kB / 419MB    70
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+a3b29c911589   nckh-qa-luc-backend-1   167.07%   617.1MiB / 15.61GiB   3.86%     112MB / 130MB     516kB / 32.8kB   235
+33f20df937b8   nckh-qa-luc-mysql-1     153.34%   446.2MiB / 15.61GiB   2.79%     52.7MB / 95.5MB   135kB / 429MB    70
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O        PIDS
+a3b29c911589   nckh-qa-luc-backend-1   162.19%   621.8MiB / 15.61GiB   3.89%     131MB / 152MB    516kB / 32.8kB   234
+33f20df937b8   nckh-qa-luc-mysql-1     146.11%   446.4MiB / 15.61GiB   2.79%     61.9MB / 112MB   135kB / 440MB    69
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O        PIDS
+a3b29c911589   nckh-qa-luc-backend-1   124.76%   621.9MiB / 15.61GiB   3.89%     144MB / 168MB    516kB / 32.8kB   234
+33f20df937b8   nckh-qa-luc-mysql-1     133.88%   447.2MiB / 15.61GiB   2.80%     73.1MB / 132MB   135kB / 452MB    69
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O        PIDS
+a3b29c911589   nckh-qa-luc-backend-1   141.10%   622.2MiB / 15.61GiB   3.89%     163MB / 189MB    516kB / 49.2kB   234
+33f20df937b8   nckh-qa-luc-mysql-1     160.07%   447.3MiB / 15.61GiB   2.80%     82.7MB / 149MB   135kB / 462MB    69
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O        PIDS
+a3b29c911589   nckh-qa-luc-backend-1   140.04%   622.3MiB / 15.61GiB   3.89%     188MB / 219MB    516kB / 49.2kB   234
+33f20df937b8   nckh-qa-luc-mysql-1     162.09%   447.6MiB / 15.61GiB   2.80%     90.3MB / 163MB   135kB / 471MB    69
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O        PIDS
+a3b29c911589   nckh-qa-luc-backend-1   136.11%   622.4MiB / 15.61GiB   3.89%     208MB / 242MB   516kB / 49.2kB   234
+33f20df937b8   nckh-qa-luc-mysql-1     148.19%   447.9MiB / 15.61GiB   2.80%     100MB / 180MB   135kB / 482MB    69
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O        PIDS
+a3b29c911589   nckh-qa-luc-backend-1   141.49%   622.4MiB / 15.61GiB   3.89%     228MB / 265MB   516kB / 49.2kB   234
+33f20df937b8   nckh-qa-luc-mysql-1     155.19%   447.8MiB / 15.61GiB   2.80%     110MB / 198MB   135kB / 493MB    69
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O        PIDS
+a3b29c911589   nckh-qa-luc-backend-1   125.09%   624.7MiB / 15.61GiB   3.91%     245MB / 284MB   516kB / 49.2kB   234
+33f20df937b8   nckh-qa-luc-mysql-1     158.15%   448.2MiB / 15.61GiB   2.80%     118MB / 213MB   135kB / 503MB    69
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O        PIDS
+a3b29c911589   nckh-qa-luc-backend-1   133.37%   624.6MiB / 15.61GiB   3.91%     265MB / 308MB   516kB / 49.2kB   234
+33f20df937b8   nckh-qa-luc-mysql-1     160.66%   448.2MiB / 15.61GiB   2.80%     128MB / 231MB   135kB / 513MB    69
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O        PIDS
+a3b29c911589   nckh-qa-luc-backend-1   134.70%   624.9MiB / 15.61GiB   3.91%     286MB / 332MB   516kB / 49.2kB   234
+33f20df937b8   nckh-qa-luc-mysql-1     155.20%   448.4MiB / 15.61GiB   2.81%     138MB / 249MB   135kB / 524MB    69
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O        PIDS
+a3b29c911589   nckh-qa-luc-backend-1   122.07%   625.1MiB / 15.61GiB   3.91%     305MB / 354MB   516kB / 65.5kB   234
+33f20df937b8   nckh-qa-luc-mysql-1     146.50%   448.8MiB / 15.61GiB   2.81%     148MB / 267MB   135kB / 536MB    69
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O        PIDS
+a3b29c911589   nckh-qa-luc-backend-1   123.96%   624.8MiB / 15.61GiB   3.91%     319MB / 371MB   516kB / 65.5kB   234
+33f20df937b8   nckh-qa-luc-mysql-1     155.15%   448.9MiB / 15.61GiB   2.81%     160MB / 288MB   209kB / 548MB    69
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT   MEM %     NET I/O         BLOCK I/O        PIDS
+a3b29c911589   nckh-qa-luc-backend-1   144.32%   625MiB / 15.61GiB   3.91%     345MB / 401MB   516kB / 65.5kB   234
+33f20df937b8   nckh-qa-luc-mysql-1     159.34%   449MiB / 15.61GiB   2.81%     168MB / 302MB   209kB / 557MB    69
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O        PIDS
+a3b29c911589   nckh-qa-luc-backend-1   139.36%   625.1MiB / 15.61GiB   3.91%     366MB / 425MB   516kB / 65.5kB   234
+33f20df937b8   nckh-qa-luc-mysql-1     161.57%   449.1MiB / 15.61GiB   2.81%     178MB / 320MB   209kB / 571MB    69
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O        PIDS
+a3b29c911589   nckh-qa-luc-backend-1   146.62%   624.7MiB / 15.61GiB   3.91%     387MB / 449MB   516kB / 65.5kB   234
+33f20df937b8   nckh-qa-luc-mysql-1     157.06%   449.1MiB / 15.61GiB   2.81%     188MB / 338MB   209kB / 583MB    69
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O        PIDS
+a3b29c911589   nckh-qa-luc-backend-1   139.97%   624.4MiB / 15.61GiB   3.91%     398MB / 463MB   516kB / 65.5kB   234
+33f20df937b8   nckh-qa-luc-mysql-1     159.14%   449.4MiB / 15.61GiB   2.81%     199MB / 358MB   209kB / 596MB    69
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O        PIDS
+a3b29c911589   nckh-qa-luc-backend-1   149.58%   624.2MiB / 15.61GiB   3.91%     424MB / 492MB   516kB / 65.5kB   234
+33f20df937b8   nckh-qa-luc-mysql-1     156.63%   449.2MiB / 15.61GiB   2.81%     207MB / 372MB   209kB / 604MB    69
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O        PIDS
+a3b29c911589   nckh-qa-luc-backend-1   138.53%   624.2MiB / 15.61GiB   3.91%     445MB / 516MB   516kB / 65.5kB   234
+33f20df937b8   nckh-qa-luc-mysql-1     166.55%   449.1MiB / 15.61GiB   2.81%     217MB / 390MB   209kB / 616MB    69
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O        PIDS
+a3b29c911589   nckh-qa-luc-backend-1   117.91%   624.2MiB / 15.61GiB   3.91%     464MB / 538MB   516kB / 81.9kB   234
+33f20df937b8   nckh-qa-luc-mysql-1     157.99%   449.3MiB / 15.61GiB   2.81%     227MB / 407MB   209kB / 631MB    69
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O        PIDS
+a3b29c911589   nckh-qa-luc-backend-1   64.60%    624.2MiB / 15.61GiB   3.91%     477MB / 553MB   516kB / 81.9kB   234
+33f20df937b8   nckh-qa-luc-mysql-1     109.38%   449.3MiB / 15.61GiB   2.81%     235MB / 421MB   209kB / 652MB    69
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O        PIDS
+a3b29c911589   nckh-qa-luc-backend-1   23.61%    624MiB / 15.61GiB     3.90%     481MB / 558MB   516kB / 81.9kB   233
+33f20df937b8   nckh-qa-luc-mysql-1     29.38%    449.3MiB / 15.61GiB   2.81%     238MB / 426MB   209kB / 665MB    69
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O        PIDS
+a3b29c911589   nckh-qa-luc-backend-1   17.55%    624MiB / 15.61GiB     3.90%     483MB / 560MB   516kB / 81.9kB   233
+33f20df937b8   nckh-qa-luc-mysql-1     20.48%    449.4MiB / 15.61GiB   2.81%     239MB / 429MB   209kB / 672MB    69
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O        PIDS
+a3b29c911589   nckh-qa-luc-backend-1   7.22%     624.3MiB / 15.61GiB   3.91%     485MB / 563MB   516kB / 81.9kB   233
+33f20df937b8   nckh-qa-luc-mysql-1     13.50%    449.5MiB / 15.61GiB   2.81%     240MB / 430MB   209kB / 676MB    69
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O        PIDS
+a3b29c911589   nckh-qa-luc-backend-1   1.73%     624.5MiB / 15.61GiB   3.91%     486MB / 563MB   516kB / 81.9kB   233
+33f20df937b8   nckh-qa-luc-mysql-1     5.35%     449.4MiB / 15.61GiB   2.81%     241MB / 431MB   209kB / 678MB    69

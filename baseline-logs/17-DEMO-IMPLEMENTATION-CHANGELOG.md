@@ -541,6 +541,13 @@ Rà soát toàn bộ mã nguồn `nckh-demo` (15 Controller, 15 Manager, 6 `*DB`
   - Bổ sung 11 kiểm thử đơn vị mới (`UseCase28GapClosureTest`: 9 test; `UseCaseApiContractTest`: +2 test). Chạy `mvn -o -B test` đạt **32/32 kiểm thử** (11 lớp test, 0 lỗi, 0 thất bại, 0 bỏ qua).
   - Kiểm tra cú pháp `node --check` đạt **39/39 mô-đun JS**; kiểm tra `messages-en.js` đạt **0 khóa trùng lặp**; `python3 -m py_compile scripts/check-demo.py` đạt; `git diff --check` đạt sạch.
 
+### 4.31. 23/12/2026 (UTC+7) — Kiểm thử phần Hoàng Xuân Lực chạy trên GitHub Actions
+
+- **Thay đổi:** Thêm script cho các ca được giao trong [bảng phân công kiểm thử](../docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md): `BG-01`, `FI-03`, `RCV-02`, `LT-04`, `UI-04`, `UI-05`, `UI-09`, `UI-12`. Thêm 4 kiểm thử đơn vị cho tác vụ nhắc lịch hẹn và workflow chạy tất cả trên máy ảo GitHub.
+- **Tệp chính:** `nckh-demo/scripts/check-nfr-luc.py`, `check-load-luc.py`, `check-ui-luc.py`, `nckh-demo/src/test/java/vn/edu/vnu/uet/nckh/subsystem/scheduler/AppointmentReminderJobTest.java`, `.github/workflows/test-luc.yml`, `nckh-demo/evidence/member-luc/`.
+- **Ảnh hưởng vận hành:** Không đổi mã ứng dụng, image, thư viện của demo hay migration. Playwright và k6 v0.54.0 chỉ cài trên máy ảo. Stack `nckh-qa-luc` dùng cổng 8182, 8122, 8192, 8292.
+- **Kiểm chứng:** `LT-04`, `BG-01`, `FI-03` đạt; `mvn -B test` 38 ca, 0 lỗi. Năm ca còn lại chưa đạt hoàn toàn: `UI-04` tràn ngang 173 px ở 390 px và ngắt chữ nút "Tải tệp" ở 768 px, 390 px; `UI-05` còn lỗi 401 của `/auth/me` trên Console, chưa kiểm Safari thật; `UI-09` thiếu thanh tiến độ; `UI-12` có 1/25 thông báo tới sau 2.397 ms (ngưỡng 1 s); `RCV-02` có 1/27 lần thu hồi vẫn lọt 1 email. Chi tiết trong `nckh-demo/evidence/member-luc/`.
+
 ## 5. Cách cập nhật log khi sửa mã
 
 Mỗi đợt thay đổi mã hoặc cấu hình cần một mục mới trong phần 4, hoặc một dòng bổ sung vào mục đang thực hiện nếu cùng một thay đổi. Ghi ngày theo UTC+7, chức năng hoặc lỗi, tệp chính, ảnh hưởng đến bản build/dữ liệu và kết quả kiểm chứng thực tế. Khi có phụ thuộc, image, cổng hoặc migration mới, cập nhật thêm mục 2 hoặc 3. Có thể ghi mã commit khi đã tạo commit.
