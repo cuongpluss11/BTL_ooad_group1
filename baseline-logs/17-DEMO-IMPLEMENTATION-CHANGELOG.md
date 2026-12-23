@@ -663,3 +663,7 @@ MonthCalendar.js, PeriodScheduleForm.js, ReportAssignmentForm.js, messages-en.js
 ## 23/12/2026 (UTC+7) — Phân nhóm tính năng trong README
 
 Hai README đưa lịch tháng và xem trước tệp vào nhóm tiện ích demo ngoài 28 ca sử dụng. Đã đối chiếu các tiêu đề liên kết và kiểm tra diff. Thay đổi chỉ ở tài liệu.
+
+## 23/12/2026 20:38 (UTC+7) — Cấu hình môi trường cho Docker Compose
+
+Thêm `nckh-demo/.env.example` để sao chép thành `.env` khi chạy demo. Mẫu giữ các cổng và profile mặc định, có chỗ điền mật khẩu MySQL và keystore TLS. Cập nhật `nckh-demo/.gitignore` để giữ cấu hình cục bộ ngoài Git. Đã kiểm tra quy tắc ignore và xác thực cấu hình Compose mặc định cùng cấu hình TLS bằng `config --quiet`.
