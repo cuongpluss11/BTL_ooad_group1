@@ -234,8 +234,8 @@ Ghi nhận ngày **11/12/2026 (UTC+7)** cho 06 hệ thống con của Assignment
 ## Sửa nội dung bản chính thức và gom hình cần xuất lại (24/12/2026 UTC+7)
 
 - **Chữ trên Google Docs `Thiết kế hệ thống con`:** ba Repository nội bộ ủy quyền cho *AdminDB* hoặc *InteractionDB*, bỏ *DBManager*; mỗi người nhận và mỗi kênh có một *OutboxEvent*; ánh xạ RUNNING/DONE sang IN_PROGRESS/COMPLETED; nhánh hết lượt thử ở Hình 2.5.7; nhật ký chỉ thêm và đọc nhờ hai trigger; không cảnh báo mã độc lần hai. Xóa 35 dấu cách thừa và in nghiêng tên lớp, phương thức trong văn xuôi Mục 2.
-- **Hình cần xuất lại:** nằm trong `docs/detail-design-fixes/fix_hinh_cd_ssd_db.xml` (25 biểu đồ dùng chung cho ba tài liệu; 2.432 định danh, không trùng, không tham chiếu hỏng). Tệp mới được kiểm tra cấu trúc và vẽ xem trước, **chưa nhập thử trên Visual Paradigm**.
-- **Hình trong tệp thuộc tài liệu này (22):** 2.2.1, 2.2.2, 2.2.3, 2.2.5, 2.2.6, 2.3.1, 2.3.4, 2.3.5, 2.3.7, 2.3.9, 2.4.4, 2.5.1 đến 2.5.5, 2.5.7, 2.5.8, 2.5.9, 2.6.2, 2.6.4, 2.6.5. Thay *DBManager* bằng *AdminDB* với thao tác `saveFacultySyncTask`, `findFacultySyncTaskForUpdate`, `saveScheduledJob(s)`, `cancelScheduledJobs`, `cancelScheduledJobsAndGetNextVersion`.
+- **Hình cần xuất lại:** nằm trong thư mục `docs/detail-design-fixes/`, gồm `fix_hinh_ssd.xml` (22 biểu đồ hệ thống con) và `fix_hinh_cd_db.xml` (Hình 3.7 Thiết kế lớp, Hình 3.3 và 3.4 Thiết kế cơ sở dữ liệu); hai tệp cũng đã đặt ở thư mục tổng trên Drive, có tổng cộng 2.432 định danh, không trùng, không tham chiếu hỏng. Tệp mới được kiểm tra cấu trúc và vẽ xem trước, **chưa nhập thử trên Visual Paradigm**.
+- **Hình trong tệp thuộc tài liệu này (22):** 2.2.1, 2.2.2, 2.2.3, 2.2.5, 2.2.6, 2.3.1, 2.3.4, 2.3.5, 2.3.7, 2.3.9, 2.4.4, 2.5.1 đến 2.5.5, 2.5.7, 2.5.8, 2.5.9, 2.6.2, 2.6.4, 2.6.5. Thay *DBManager* bằng *AdminDB* với thao tác `saveFacultySyncTask`, `findFacultySyncTaskForUpdate`, `saveScheduledJob(s)`, `cancelScheduledJobs`, `cancelScheduledJobsAndGetNextVersion`. `Hình 2.5.2` dùng `UPCOMING / OPEN` theo Mục 13.
 
 ## 12. Xuất lại và thay ảnh `Hình 2.4.1` trên Google Docs (23/12/2026 UTC+7)
 
