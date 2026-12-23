@@ -137,7 +137,7 @@ Thêm log 17 vào chỉ mục baseline và ghi quy tắc cập nhật trong `AGE
 | Ảnh hưởng vận hành | Thay đổi nằm ở tài nguyên tĩnh Spring Boot. Các route, quyền hiển thị, nhãn Việt/Anh, payload API và cơ chế CSRF/idempotency dùng hợp đồng hiện có. Bản build ứng dụng đóng gói thêm các mô-đun ES, theo quy trình Docker Compose hiện có. |
 | Kiểm chứng | `node --check` đạt trên 35 mô-đun. Node VM so sánh HTML của 32 route và tab với phiên bản trước, kiểm tra giới hạn theo vai trò và các luồng đăng nhập, đăng ký, tải báo cáo, đề xuất, nhập điểm nghiệm thu và thông báo workspace với API mô phỏng. Đối chiếu đủ 19 UC, 21 Form/View và liên kết trong tài liệu. Chrome headless không khởi tạo được trang trong môi trường kiểm tra, nên kết quả đợt này ở mức mô-đun giao diện và API mô phỏng. |
 
-[Báo cáo kỹ thuật kiến trúc NCKH](../docs/BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md) · [Phân chia công việc thiết kế ca sử dụng](../docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md)
+[Báo cáo kỹ thuật kiến trúc NCKH](../docs/BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md) · [Phân chia công việc thiết kế ca sử dụng](https://github.com/cuongpluss11/BTL_ooad_group1/blob/1bb987f861cea46170cd112f475256fc49f5fa2b/docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md)
 
 ### 4.10. 07/12/2026 UTC+7 — Trang khách, dữ liệu nhóm, xem trước CV và trao đổi đề tài
 
@@ -152,11 +152,11 @@ Thêm log 17 vào chỉ mục baseline và ghi quy tắc cập nhật trong `AGE
 | Vận hành | Build lại backend để Flyway áp dụng `V7` và `V8` trên volume hiện có. Khởi động lại `external-mock` trên stack đã chạy để WireMock nạp năm mã sinh viên. Tài khoản sinh viên demo dùng MSSV và mật khẩu demo chung. Tệp CV đã tải và dữ liệu người dùng liên kết qua các ID hiện có. |
 | Kiểm chứng | Maven đạt 11/11 kiểm thử. `node --check` đạt trên 37 mô-đun và Python kiểm tra cú pháp `check-demo.py` thành công. MySQL 8.4 độc lập áp dụng `V1`–`V8`, xác nhận 5 MSSV, 6 đề tài LLM, thành viên mẫu và 28 bảng. Kiểm tra Spring Boot xác nhận năm lượt đăng nhập/đồng bộ, xem trước CV đúng MIME và quyền, chặn người ngoài nhóm, gửi tin hai chiều và tải lịch sử. Chrome kiểm tra trang khách ở 1440 px và 390 px, đăng nhập bằng preset, mở hộp xem CV và nhận tin khi tab chat đang mở. |
 
-[Hướng dẫn chạy và tài khoản demo](../nckh-demo/README.md) · [Báo cáo kỹ thuật](../docs/BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md) · [Phân chia công việc](../docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md)
+[Hướng dẫn chạy và tài khoản demo](../nckh-demo/README.md) · [Báo cáo kỹ thuật](../docs/BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md) · [Phân chia công việc](https://github.com/cuongpluss11/BTL_ooad_group1/blob/1bb987f861cea46170cd112f475256fc49f5fa2b/docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md)
 
 ### 4.11. 07/12/2026 UTC+7 — Tệp chat, thông báo tin nhắn và đề tài mô hình hóa phần mềm
 
-**Mở rộng demo ngoài Assignment 03.** Khi đối soát, dùng bộ 19 UC, 192 sơ đồ, sáu subsystem và 27 bảng cho baseline thiết kế. Các endpoint, DTO, giá trị enum, cột và bảng được liệt kê ở mục 4.10–4.11 có nguồn truy vết ở mã demo, migration và bài kiểm chứng dưới đây. Việc dùng lại subsystem và bảng lõi thể hiện điểm tích hợp của demo. Số bảng của ứng dụng sau `V10` là **28**, gồm 27 bảng baseline và một bảng mở rộng `research_topic_messages`. [Báo cáo kỹ thuật, mục 2.5 và 5.4](../docs/BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md) · [Phân chia công việc](../docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md)
+**Mở rộng demo ngoài Assignment 03.** Khi đối soát, dùng bộ 19 UC, 192 sơ đồ, sáu subsystem và 27 bảng cho baseline thiết kế. Các endpoint, DTO, giá trị enum, cột và bảng được liệt kê ở mục 4.10–4.11 có nguồn truy vết ở mã demo, migration và bài kiểm chứng dưới đây. Việc dùng lại subsystem và bảng lõi thể hiện điểm tích hợp của demo. Số bảng của ứng dụng sau `V10` là **28**, gồm 27 bảng baseline và một bảng mở rộng `research_topic_messages`. [Báo cáo kỹ thuật, mục 2.5 và 5.4](../docs/BAO-CAO-KY-THUAT-KIEN-TRUC-NCKH.md) · [Phân chia công việc](https://github.com/cuongpluss11/BTL_ooad_group1/blob/1bb987f861cea46170cd112f475256fc49f5fa2b/docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md)
 
 | Hạng mục | Thay đổi, ánh xạ và ảnh hưởng vận hành |
 | --- | --- |
@@ -211,7 +211,7 @@ Maven đạt 11/11 kiểm thử. Spring Boot và MySQL kiểm tra tải và xem 
 | `[Mở rộng Demo]` Báo cáo được giao | Giảng viên hướng dẫn tạo mục có tên, yêu cầu và hạn riêng theo UTC+7. Thành viên đang hoạt động nộp tệp cho nhóm tại đề tài đã duyệt thuộc đợt chưa tổng kết. Mỗi lượt nộp có người nộp, thời điểm và trạng thái đúng hạn hoặc nộp trễ. Hai sự kiện `REPORT_ASSIGNMENT_CREATED` và `REPORT_ASSIGNMENT_SUBMITTED` xuất hiện trong nhật ký quản trị. Thông báo liên kết đến tab Báo cáo. |
 | Vận hành và kiểm chứng | Flyway áp dụng đủ `V1`–`V15` trên MySQL 8.4.11 thử nghiệm. JUnit đạt 11/11, 38 mô-đun JavaScript qua kiểm tra cú pháp. Chạy các kịch bản tới `DS-06` với MySQL riêng, API học vụ và trình quét mô phỏng. Kiểm tra dữ liệu cũ của `V14`, 20 yêu cầu duyệt đồng thời, hai giảng viên duyệt cùng sinh viên ở hai đợt, phân quyền tệp báo cáo và nhật ký. Chrome xác nhận biểu mẫu đề xuất bắt buộc GPA và năm học, chặn đăng ký sau duyệt, tạo và tải tệp báo cáo từ hai tài khoản. |
 
-[UC 2.5 và 2.9](../docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md) · [Migration V14](../nckh-demo/src/main/resources/db/migration/V14__cancel_pending_after_topic_approval.sql) · [Migration V15](../nckh-demo/src/main/resources/db/migration/V15__workspace_report_assignments.sql) · [Kiểm chứng tích hợp](../nckh-demo/scripts/check-demo.py)
+[UC 2.5 và 2.9](https://github.com/cuongpluss11/BTL_ooad_group1/blob/1bb987f861cea46170cd112f475256fc49f5fa2b/docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md) · [Migration V14](../nckh-demo/src/main/resources/db/migration/V14__cancel_pending_after_topic_approval.sql) · [Migration V15](../nckh-demo/src/main/resources/db/migration/V15__workspace_report_assignments.sql) · [Kiểm chứng tích hợp](../nckh-demo/scripts/check-demo.py)
 
 ### 4.16. 07/12/2026 UTC+7 — Sơ đồ thiết kế UC 2.5 dựng bằng Visual Paradigm (Hoàng Xuân Lực)
 
@@ -234,7 +234,7 @@ Bổ sung cùng ngày sau khi đối chiếu với mã nguồn (không sửa mã
 
 Các điểm này khác hình mẫu `10a` và bảng chữ ký chuẩn ở Log `10`; phần mô tả trong tài liệu thiết kế cần cập nhật theo.
 
-Tên phương thức giữ theo tài liệu thiết kế; `createWithDeadlineTag` tương ứng `markSubmitted` trong Thiết kế lớp (Log `14`) và mã nguồn. Endpoint, chữ ký ba giao diện hệ thống con và mã trả về trên hình theo thiết kế, khác mã Java hiện tại; VOPC không hiện nhãn `(from ...)` theo cấu hình Visual Paradigm trong [Phân chia công việc, mục 3.1](../docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md).
+Tên phương thức giữ theo tài liệu thiết kế; `createWithDeadlineTag` tương ứng `markSubmitted` trong Thiết kế lớp (Log `14`) và mã nguồn. Endpoint, chữ ký ba giao diện hệ thống con và mã trả về trên hình theo thiết kế, khác mã Java hiện tại; VOPC không hiện nhãn `(from ...)` theo cấu hình Visual Paradigm trong [Phân chia công việc, mục 3.1](https://github.com/cuongpluss11/BTL_ooad_group1/blob/1bb987f861cea46170cd112f475256fc49f5fa2b/docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md).
 
 Kiểm chứng: plugin xuất đủ 10 ảnh và lưu `.vpp`. Đối chiếu tự động trên mã dựng hình cho thấy mọi đường đời có lớp trong VOPC cùng bước và mọi thông điệp gọi thao tác đều có thao tác khớp tên, số tham số trên lớp nhận. Thông điệp HTTP được xem là giao thức nên các thao tác controller tương ứng không xuất hiện dưới dạng lời gọi ở 4a. Lời gọi đi qua `SecurityFilterChain` (kể cả đến `ApiExceptionHandler` ở 2a) ở 2a, 5a không có quan hệ trực tiếp trên VOPC (chỉ ghi `protected by`). 5b gộp cả luồng lấy biểu mẫu đã vẽ ở 4a. Chưa mở `.vpp` bằng giao diện Visual Paradigm. Ảnh có dòng chữ của bản Community.
 
@@ -449,7 +449,7 @@ Kiểm chứng: bốn plugin biên dịch, xuất ảnh và lưu `.vpp`; đã xe
 - **UC 2.5.** Thêm GET ngữ cảnh nộp báo cáo vào `ProgressReportApiController`. `ReportSubmissionForm.js` dùng loại báo cáo và mốc do máy chủ trả về. POST multipart giữ trường `id`, trả 201 khi tạo phiên bản mới và 200 khi phát lại kết quả cùng khóa. Kiểm tra thành viên, quy tắc thời hạn, ghi phiên bản và quét tệp tiếp tục do máy chủ thực thi.
 - **UC 2.15.** `AdminShiftApiController` trả 202 kèm mã và trạng thái xếp hàng của tác vụ. Giữ trường `id` trong JSON và thêm `task_id`, `shift_id`, `status`, `retry_count`. Worker lấy tác vụ đã commit và gửi lại cùng payload và khóa khi cần retry. Xem tiến trình bằng endpoint danh sách tác vụ.
 - **Ảnh hưởng vận hành.** Các client kiểm tra đúng mã HTTP cần cập nhật kỳ vọng 201 cho lần tạo đơn/báo cáo và 202 cho yêu cầu đóng ca. Giữ đường dẫn POST và trường định danh cho client đang dùng. Không cần migration hoặc cấu hình mới.
-- **Kiểm chứng.** Maven trong Docker chạy 14 bài, gồm 3 bài hợp đồng Controller, với 0 lỗi và 0 bài bỏ qua. `scripts/check-demo.py` đạt DS-01 đến DS-10, các ca mở rộng và phục hồi B3 trên stack QA độc lập dùng profile mô phỏng ClamAV của repo. Kiểm tra cú pháp JavaScript và Python đều đạt. [Baseline Log 19 và hình thiết kế 2.2](19-USE-CASE-DESIGN-RUP-2.2-CHANGELOG.md) · [Điểm vào API trong hướng dẫn phân công](../docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md#51-hiện-thực-hóa-và-làm-gọn-mã-theo-từng-uc)
+- **Kiểm chứng.** Maven trong Docker chạy 14 bài, gồm 3 bài hợp đồng Controller, với 0 lỗi và 0 bài bỏ qua. `scripts/check-demo.py` đạt DS-01 đến DS-10, các ca mở rộng và phục hồi B3 trên stack QA độc lập dùng profile mô phỏng ClamAV của repo. Kiểm tra cú pháp JavaScript và Python đều đạt. [Baseline Log 19 và hình thiết kế 2.2](19-USE-CASE-DESIGN-RUP-2.2-CHANGELOG.md) · [Điểm vào API trong hướng dẫn phân công](https://github.com/cuongpluss11/BTL_ooad_group1/blob/1bb987f861cea46170cd112f475256fc49f5fa2b/docs/PHAN-CHIA-CONG-VIEC-THIET-KE-CA-SU-DUNG.md#51-hiện-thực-hóa-và-làm-gọn-mã-theo-từng-uc)
 
 ### 4.26. 11/12/2026 UTC+7 — Đối chiếu 15 ca sử dụng còn lại với bản 2.2
 
@@ -484,7 +484,7 @@ Các truy vấn lấy bản ghi phản hồi dùng khóa định danh và chạy
 - **UC 2.15 và 2.18.** FacultySyncWorker tính thời hạn lease hai phút từ lúc nhận từng tác vụ, với độ chính xác mili-giây. AppointmentCoordinator dùng scheduleAppointmentReminder và cancelAppointmentReminder qua IBackgroundJobSchedulerSystem.
 - **Vận hành.** Bản build dùng lược đồ, cấu hình, cổng và route Web API hiện có.
 - **Kiểm chứng.** Maven đạt 16 bài với 0 lỗi. AcademicProfileMapperTest kiểm tra dữ liệu hợp lệ và trường học vụ rỗng. scripts/check-demo.py đạt 19 kịch bản, gồm DS-01–DS-10 và phục hồi B3, trên MySQL, WireMock, Mailpit và cấu hình ClamAV mô phỏng. DS-02 đối chiếu thêm phản hồi nguồn 404, 503 và phản hồi 200 có dữ liệu không hợp lệ.
-- **Bàn giao.** [Bản phân công hệ thống con](../docs/PHAN-CHIA-CONG-VIEC-THIET-KE-HE-THONG-CON.md) · [Nhật ký Word và XML](20-SUBSYSTEM-DESIGN-RUP-2.0-CHANGELOG.md)
+- **Bàn giao.** [Bản phân công hệ thống con](https://github.com/cuongpluss11/BTL_ooad_group1/blob/1bb987f861cea46170cd112f475256fc49f5fa2b/docs/PHAN-CHIA-CONG-VIEC-THIET-KE-HE-THONG-CON.md) · [Nhật ký Word và XML](20-SUBSYSTEM-DESIGN-RUP-2.0-CHANGELOG.md)
 
 ### 4.28. 12/12/2026 (UTC+7) — Kiểm tra mốc đóng nhận báo cáo sau khi quét tệp
 
@@ -543,7 +543,7 @@ Rà soát toàn bộ mã nguồn `nckh-demo` (15 Controller, 15 Manager, 6 `*DB`
 
 ### 4.31. 23/12/2026 (UTC+7) — Kiểm thử phần Hoàng Xuân Lực chạy trên GitHub Actions
 
-- **Thay đổi:** Thêm script cho các ca được giao trong [bảng phân công kiểm thử](../docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md): `BG-01`, `FI-03`, `RCV-02`, `LT-04`, `UI-04`, `UI-05`, `UI-09`, `UI-12`. Thêm 4 kiểm thử đơn vị cho tác vụ nhắc lịch hẹn và workflow chạy tất cả trên máy ảo GitHub.
+- **Thay đổi:** Thêm script cho các ca được giao trong [bảng phân công kiểm thử](https://github.com/cuongpluss11/BTL_ooad_group1/blob/1bb987f861cea46170cd112f475256fc49f5fa2b/docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md): `BG-01`, `FI-03`, `RCV-02`, `LT-04`, `UI-04`, `UI-05`, `UI-09`, `UI-12`. Thêm 4 kiểm thử đơn vị cho tác vụ nhắc lịch hẹn và workflow chạy tất cả trên máy ảo GitHub.
 - **Tệp chính:** `nckh-demo/scripts/check-nfr-luc.py`, `check-load-luc.py`, `check-ui-luc.py`, `nckh-demo/src/test/java/vn/edu/vnu/uet/nckh/subsystem/scheduler/AppointmentReminderJobTest.java`, `.github/workflows/test-luc.yml`, `nckh-demo/evidence/member-luc/`.
 - **Ảnh hưởng vận hành:** Không đổi mã ứng dụng, image, thư viện của demo hay migration. Playwright và k6 v0.54.0 chỉ cài trên máy ảo. Stack `nckh-qa-luc` dùng cổng 8182, 8122, 8192, 8292.
 - **Kiểm chứng:** `LT-04`, `BG-01`, `FI-03` đạt; `mvn -B test` 38 ca, 0 lỗi. Năm ca còn lại chưa đạt hoàn toàn: `UI-04` tràn ngang 173 px ở 390 px và ngắt chữ nút "Tải tệp" ở 768 px, 390 px; `UI-05` còn lỗi 401 của `/auth/me` trên Console, chưa kiểm Safari thật; `UI-09` thiếu thanh tiến độ; `UI-12` có 1/25 thông báo tới sau 2.397 ms (ngưỡng 1 s); `RCV-02` có 1/27 lần thu hồi vẫn lọt 1 email. Chi tiết trong `nckh-demo/evidence/member-luc/`.
@@ -631,7 +631,7 @@ Mẫu ngắn cho mục tiếp theo
 
 ### 6.5. 18/12/2026 09:00 (UTC+7) — Bổ sung kịch bản kiểm thử tổng hợp (UI, 28 UC, NFR & Kiểm tải Kaggle + `k6`)
 
-- **Tệp mới:** [`docs/KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md`](../docs/KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md).
+- **Tệp mới:** [`docs/KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md`](https://github.com/cuongpluss11/BTL_ooad_group1/blob/1bb987f861cea46170cd112f475256fc49f5fa2b/docs/KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md).
 - **Nội dung chính:**
   - **18 kịch bản kiểm thử Giao diện (`UI-01`–`UI-18`):** bám sát `app.js`, 21 `*Form.js`, 06 `*View.js`, đa vai trò, VI/EN, thu gọn sidebar, responsive 4 khung hình, đa trình duyệt, xem trước CV/chat, SSE real-time và thu hồi phiên.
   - **28 kịch bản kiểm thử Chức năng (`FT-01`–`FT-28`):** phủ đủ 100% 28 UC (`3.1`–`3.28`, gồm 19 UC lõi và 09 UC mở rộng `R-11`), gắn tài khoản mẫu, endpoint thực tế và mã kịch bản tự động `DS-01`–`DS-10`.
@@ -706,3 +706,13 @@ Thêm `nckh-demo/.env.example` để sao chép thành `.env` khi chạy demo. M�
 - **Đạt:** `BG-03`, `RCV-03`, `UI-10`, `UI-13`, FI-01 nhánh timeout và `422`. `LT-03` `peak_500`: 338.747 yêu cầu, 0% lỗi, P95 372 ms, đo trong mạng Docker nội bộ, không qua Kaggle. `mvn -B test`: 56/56.
 - **Sửa kịch bản `FI-01` trong `nckh-demo/TESTING-PLAN.md`:** bản cũ yêu cầu `503` chờ theo `Retry-After`, khác với thiết kế. Bản mới cho `503` lùi theo hàm mũ và thêm nhánh `429` chờ theo `Retry-After`. Đo lại: `503` gửi lại sau 2,06 s, `429` sau 3,05 s, cả bốn nhánh đạt.
 - **Không đạt một phần:** `UI-11` chặn đúng khi thiếu lý do nhưng thông báo lỗi theo ngôn ngữ trình duyệt.
+
+## 24/12/2026 02:36 (UTC+7) — Sửa câu chữ giao diện VI/EN (nhánh `fix/ui-copy-review`)
+
+- Áp dụng 47 đề xuất trong `COPY-REVIEW.md` của Lực, Dũng, Lâm và Duy Anh vào `static/js/**`, `messages-en.js` và thông báo lỗi Java. Phần của Cường đã áp dụng từ trước.
+- Khác đề xuất một chỗ: câu xác nhận duyệt đề tài nêu thêm lĩnh vực và mô tả, vì hệ thống khóa cả hai trường này.
+- Sửa thêm các câu lộ từ nội bộ mà biên bản chưa nêu: "trường cốt lõi", "cửa sổ đăng ký", "tác vụ", `Idempotency-Key`, mô tả cấu hình đăng nhập.
+- Bổ sung nhãn cho 30 loại thao tác trong Nhật ký kiểm toán, trước đây hiện mã thô. Bổ sung bản tiếng Anh cho tiêu đề thông báo và lỗi tải tệp.
+- Sửa nút **Khóa** tài khoản hiện "Cohort" trong bản tiếng Anh.
+- `scripts/check-ui-dung.py`: đổi tên nút theo câu mới. Không đổi API, CSDL hay tiêu đề thông báo.
+- Kiểm chứng trên stack tạm (ClamAV giả lập): `mvn -B test` 56/56, `check-demo.py` 20/20, `node --check` 40/40. Đã mở các trang của 5 vai trò bằng cả hai ngôn ngữ trên Chrome, không có lỗi JavaScript hay 5xx.

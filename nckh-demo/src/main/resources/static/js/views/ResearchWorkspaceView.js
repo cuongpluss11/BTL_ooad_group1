@@ -52,7 +52,7 @@ export function renderMyResearch({ data: groups }) {
       "<h2>" +
         h(t("Chưa tham gia đề tài nào")) +
         "</h2>" +
-        description(t("Mã đề tài sẽ xuất hiện trên thanh điều hướng sau khi giảng viên duyệt đăng ký.")) +
+        description(t("Sau khi giảng viên duyệt đăng ký, đề tài sẽ hiện trong menu.")) +
         inline(btnLink(t("Tra cứu đề tài"), "#topics", ""), btnLink(t("Đăng ký của tôi"), "#registrations"))
     )
   );
@@ -116,7 +116,7 @@ export function renderResearchWorkspace({ arg, secondary, data }) {
     "</div><h1>" +
     h(topic.title) +
     "</h1><p>" +
-    h(t("Giảng viên hướng dẫn ·")) +
+    h(t("Giảng viên hướng dẫn:")) +
     " " +
     h(topic.supervisor_name) +
     "</p></header>";
@@ -144,7 +144,7 @@ export function renderResearchWorkspace({ arg, secondary, data }) {
         '<section><div class="section-bar"><div><h2>' +
         h(t("Báo cáo theo đợt")) +
         '</h2><p class="subtle">' +
-        h(t("Hạn nộp ·")) +
+        h(t("Hạn nộp:")) +
         " " +
         date(topic.report_deadline) +
         "</p></div>" +
@@ -205,7 +205,7 @@ export function renderResearchWorkspace({ arg, secondary, data }) {
                     ? action(
                         t("Hủy phân công"),
                         () =>
-                          reasonAction(t("Hủy phân công sinh viên"), (reason) =>
+                          reasonAction(t("Hủy phân công sinh viên khỏi đề tài"), (reason) =>
                             post("/registrations/" + url(member.registration_id) + "/unassign", reason)
                           ),
                         "danger small"
@@ -230,7 +230,13 @@ export function renderResearchWorkspace({ arg, secondary, data }) {
       : members
           .map(
             (member) =>
-              "<li>" + icon("user") + "<div><strong>" + h(member) + "</strong><small>" + t("Sinh viên") + "</small></div></li>"
+              "<li>" +
+              icon("user") +
+              "<div><strong>" +
+              h(member) +
+              "</strong><small>" +
+              t("Sinh viên") +
+              "</small></div></li>"
           )
           .join("");
     return layout(

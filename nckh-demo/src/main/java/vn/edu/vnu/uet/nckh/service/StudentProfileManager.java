@@ -88,13 +88,13 @@ public class StudentProfileManager {
 
     public IFileSecurityAndStorageSystem.Download cv(String account, String fileId) {
         var profile = get(account);
-        require(fileId.equals(profile.get("cv_file_id")), HttpStatus.NOT_FOUND, "Không tìm thấy CV.");
+        require(fileId.equals(profile.get("cv_file_id")), HttpStatus.NOT_FOUND, "Không tìm thấy tệp CV.");
         return files.load("PROFILE", str(profile, "profile_id"), fileId);
     }
 
     private static List<String> cleanList(List<String> values) {
         if (values == null) return null;
-        require(values.size() <= 30, HttpStatus.BAD_REQUEST, "Tối đa 30 mục.");
+        require(values.size() <= 30, HttpStatus.BAD_REQUEST, "Chỉ nhập tối đa 30 mục cho kỹ năng hoặc hướng nghiên cứu.");
         return values.stream().map(v -> text(v, 150, "Nội dung")).toList();
     }
 }

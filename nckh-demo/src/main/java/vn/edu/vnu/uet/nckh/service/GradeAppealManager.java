@@ -84,7 +84,7 @@ public class GradeAppealManager {
         require(
                 windowFor(student, topic).eligible(),
                 HttpStatus.CONFLICT,
-                "Chưa đến hoặc đã hết cửa sổ phúc khảo, hoặc đề tài đang có đơn mở.");
+                "Ngoài thời hạn khiếu nại hoặc đề tài đang có đơn chờ xử lý.");
         require(evidence != null, HttpStatus.BAD_REQUEST, "Hãy đính kèm minh chứng.");
         String reason = text(input.reason(), 8000, "Lý do", HttpStatus.UNPROCESSABLE_ENTITY);
         String appeal = id();

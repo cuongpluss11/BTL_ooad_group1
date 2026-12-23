@@ -40,7 +40,7 @@ export function renderGradeAppealSubmission({ data: [rows, groups] }) {
                 modal(t("Khiếu nại điểm nghiệm thu"), () => {
                   const times = info([
                     [t("Công bố điểm"), date(window.publishedAt)],
-                    [t("Cửa sổ kết thúc"), date(window.closesAt)]
+                    [t("Hạn gửi đơn"), date(window.closesAt)]
                   ]);
                   return (
                     times +
@@ -59,7 +59,11 @@ export function renderGradeAppealSubmission({ data: [rows, groups] }) {
                             await done(t("Đã gửi đơn khiếu nại.") + code);
                           }
                         )
-                      : description(t("Đề tài chưa đủ điều kiện gửi đơn tại thời điểm này.")))
+                      : description(
+                          t(
+                            "Hiện chưa gửi được đơn khiếu nại cho đề tài này (ngoài hạn 7 ngày làm việc hoặc đang có đơn chờ xử lý)."
+                          )
+                        ))
                   );
                 });
               }
@@ -80,7 +84,8 @@ export function renderGradeAppealSubmission({ data: [rows, groups] }) {
           (row.topic_code ? '<br><small class="subtle">' + h(row.topic_code) + "</small>" : ""),
         h(row.appeal_reason) +
           (row.evidence_file_id
-            ? "<br>" + attachmentLinks(t("Minh chứng"), "/appeals/" + url(row.appeal_id) + "/files/" + url(row.evidence_file_id))
+            ? "<br>" +
+              attachmentLinks(t("Minh chứng"), "/appeals/" + url(row.appeal_id) + "/files/" + url(row.evidence_file_id))
             : ""),
         date(row.created_at),
         badge(row.status),

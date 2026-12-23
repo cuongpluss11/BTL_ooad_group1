@@ -44,10 +44,10 @@ export function renderAppointmentBooking({ arg, data: [rows, groups] }) {
     ? action(
         t("Đặt lịch hẹn"),
         () =>
-          modal(t("Chọn nhóm nghiên cứu"), () =>
+          modal(t("Chọn đề tài"), () =>
             form(
               select(
-                t("Nhóm đề tài"),
+                t("Đề tài"),
                 "topic",
                 groups.map((row) => [row.topic_id, row.title]),
                 { value: selected?.topic_id ?? "" }
@@ -59,7 +59,7 @@ export function renderAppointmentBooking({ arg, data: [rows, groups] }) {
                 const slots = note.slots ?? [];
                 const slotsHtml = slots.length
                   ? '<div class="slot-section"><p class="slot-heading">' +
-                    h(t("Chọn nhanh khung giờ rảnh của giảng viên")) +
+                    h(t("Khung giờ rảnh của giảng viên")) +
                     "</p>" +
                     '<div class="slot-chips">' +
                     slots
@@ -73,12 +73,12 @@ export function renderAppointmentBooking({ arg, data: [rows, groups] }) {
                       )
                       .join("") +
                     "</div></div>"
-                  : description(t("Giảng viên chưa thêm khung giờ cố định, bạn có thể tự chọn ngày và giờ bên dưới."));
+                  : description(t("Giảng viên chưa thêm khung giờ rảnh. Bạn tự chọn ngày giờ bên dưới."));
 
                 modal(
                   t("Đặt lịch với ") + group.supervisor_name,
                   () =>
-                    description(note.general_schedule_note || t("Giảng viên chưa công bố lịch rảnh.")) +
+                    description(note.general_schedule_note || t("Giảng viên chưa ghi chú lịch rảnh.")) +
                     slotsHtml +
                     form(
                       '<div class="form-grid">' +
@@ -128,7 +128,7 @@ export function renderAppointmentBooking({ arg, data: [rows, groups] }) {
       )
     : "";
   return (
-    page(t("Đặt lịch hẹn"), t("Đặt hẹn với giảng viên hướng dẫn của nhóm, theo giờ Việt Nam."), book) +
+    page(t("Đặt lịch hẹn"), t("Đặt lịch gặp giảng viên hướng dẫn. Giờ hiển thị là giờ Việt Nam."), book) +
     renderAppointmentsTable(rows, false)
   );
 }

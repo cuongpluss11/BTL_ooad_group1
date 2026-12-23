@@ -21,11 +21,12 @@ export function renderTopicCard(topic) {
     '</p></div><div class="card-bottom"><span>' +
     h(topic.period_name) +
     "</span><span>" +
-    h(topic.current_approved_students) +
-    "/" +
-    h(topic.max_quota) +
-    " " +
-    h(t("sinh viên")) +
+    h(
+      t("Đã duyệt {approved}/{capacity} sinh viên", {
+        approved: topic.current_approved_students,
+        capacity: topic.max_quota
+      })
+    ) +
     "</span></div></article>"
   );
 }

@@ -66,7 +66,7 @@ public class TopicRegistrationManager {
             require(
                     topicId.equals(saved.get("target_resource_id")),
                     HttpStatus.CONFLICT,
-                    "Khóa yêu cầu đã dùng cho đề tài khác.");
+                    "Yêu cầu này đã được gửi cho đề tài khác. Tải lại trang rồi thử lại.");
             return new RegistrationReceipt(str(saved, "response_id"), RegistrationStatusEnum.PENDING, false);
         }
         String blockedReason = registrationBlock(student, topicId);
@@ -85,7 +85,7 @@ public class TopicRegistrationManager {
         require(
                 !exception || (explanation != null && !explanation.isBlank()),
                 HttpStatus.UNPROCESSABLE_ENTITY,
-                "Tiêu chí đối chiếu yêu cầu lý do đăng ký ngoại lệ.");
+                "Bạn chưa đạt tiêu chí của đề tài. Nhập lý do đăng ký ngoại lệ để gửi.");
         String exceptionReason = exception ? text(explanation, 2000, "Lý do đăng ký ngoại lệ") : null;
         snapshot.put("study_year", result.studyYear());
         snapshot.put("minimum_gpa", topic.get("minimum_gpa"));

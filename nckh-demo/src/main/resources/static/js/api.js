@@ -15,12 +15,20 @@ function uploadLimitMb(path) {
   return 50;
 }
 
+const fileSizeMessage = (limit) => t("Tệp rỗng hoặc vượt quá {limit} MB. Hãy chọn tệp nhỏ hơn.", { limit });
+
+// Giới hạn dung lượng do máy chủ điền sẵn vào câu, nên tách số ra để dịch.
+function serverMessage(message) {
+  const limit = message?.match(/^Tệp rỗng hoặc vượt quá (\d+) MB\./)?.[1];
+  return limit ? fileSizeMessage(limit) : t(message ?? "Yêu cầu chưa được thực hiện.");
+}
+
 export async function api(path, { method = "GET", body, key } = {}) {
   if (body instanceof FormData) {
     const file = body.get("file");
     const maxMb = uploadLimitMb(path);
     if (file instanceof File && file.size > maxMb * 1024 * 1024) {
-      throw new ApiError(422, t(`Dung lượng tệp phải lớn hơn 0 và không vượt quá ${maxMb} MB.`));
+      throw new ApiError(422, fileSizeMessage(maxMb));
     }
   }
   const headers = { Accept: "application/json" };
@@ -41,7 +49,7 @@ export async function api(path, { method = "GET", body, key } = {}) {
   }
   const text = await response.text();
   const data = text && response.headers.get("Content-Type")?.includes("json") ? JSON.parse(text) : null;
-  if (!response.ok) throw new ApiError(response.status, t(data?.message ?? "Yêu cầu chưa được thực hiện."));
+  if (!response.ok) throw new ApiError(response.status, serverMessage(data?.message));
   return data;
 }
 

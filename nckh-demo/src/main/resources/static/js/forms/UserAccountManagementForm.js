@@ -59,7 +59,7 @@ export async function renderUserAccounts({ arg }) {
         )
       ),
       action(
-        lock ? t("Khóa") : t("Mở khóa"),
+        lock ? t("Khóa ").trim() : t("Mở khóa"),
         () =>
           reasonAction((lock ? t("Khóa ") : t("Mở khóa ")) + row.username, (reason) =>
             post(base + (lock ? "/lock" : "/unlock"), reason)
@@ -120,7 +120,37 @@ const auditLabels = {
   PERIOD_SUMMARIZED: "Tổng hợp đợt NCKH",
   PERIOD_REPORT_EXPORTED: "Xuất báo cáo đợt NCKH",
   REPORT_ASSIGNMENT_CREATED: "Tạo mục báo cáo",
-  REPORT_ASSIGNMENT_SUBMITTED: "Nộp tệp báo cáo"
+  REPORT_ASSIGNMENT_SUBMITTED: "Nộp tệp báo cáo",
+  LOGIN_BLOCKED: "Chặn đăng nhập khi đang khóa",
+  ACCOUNT_ROLES_UPDATED: "Đổi vai trò tài khoản",
+  PROFILE_UPDATED: "Cập nhật hồ sơ sinh viên",
+  ACADEMIC_PROFILE_SYNCED: "Đồng bộ học vụ",
+  TOPIC_PROPOSED: "Đề xuất đề tài",
+  TOPIC_UPDATED: "Cập nhật đề tài",
+  TOPIC_REJECTED: "Từ chối đề tài",
+  TOPIC_REGISTERED: "Đăng ký đề tài",
+  TOPIC_GUIDANCE_REMOVED: "Xóa tài liệu hướng dẫn",
+  PERIOD_PUBLISHED: "Công bố đợt nghiên cứu",
+  PERIOD_PHASE_CHANGED: "Chuyển giai đoạn đợt",
+  SHIFT_CREATED: "Tạo ca đăng ký",
+  SHIFT_OPENED: "Mở ca",
+  SHIFT_CANCELLED: "Hủy ca",
+  SHIFT_TOPIC_UPDATED: "Sửa đề tài trong ca",
+  COUNCIL_ASSIGNED: "Phân công hội đồng",
+  APPEAL_SUBMITTED: "Gửi khiếu nại",
+  APPEAL_SCORED: "Chấm phúc khảo",
+  REPORT_SUBMITTED: "Nộp báo cáo",
+  REPORT_EVALUATED: "Chấm báo cáo",
+  REPORT_REMINDER_SENT: "Nhắc nộp báo cáo",
+  RESEARCH_GROUP_MATERIAL_ADDED: "Thêm tài liệu cho nhóm",
+  RESEARCH_GROUP_MATERIAL_REMOVED: "Gỡ tài liệu khỏi nhóm",
+  FILE_UPLOADED: "Tải tệp lên",
+  FILE_MISSING_AFTER_RESTORE: "Phát hiện thiếu tệp",
+  ATTACHMENT_INTEGRITY_FAILED: "Phát hiện tệp bị hỏng",
+  SCANNER_UNAVAILABLE: "Không quét được tệp",
+  FACULTY_SYNC_REQUEUED: "Gửi lại danh sách sang Khoa",
+  SYSTEM_FACULTY_SYNC_RECOVERED: "Khôi phục đồng bộ Khoa",
+  SYSTEM_JOB_FALLBACK_RECOVERY: "Chạy bù việc bị gián đoạn"
 };
 
 export async function renderAccountAudit({ arg = "" } = {}) {

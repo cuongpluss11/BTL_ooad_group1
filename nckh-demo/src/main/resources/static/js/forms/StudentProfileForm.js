@@ -78,7 +78,7 @@ export async function renderStudentProfile() {
     }
   );
   return (
-    page(t("Hồ sơ cá nhân"), t("Thông tin học vụ được cập nhật từ dữ liệu Nhà trường."), sync) +
+    page(t("Hồ sơ cá nhân"), t("Thông tin học vụ đồng bộ từ dữ liệu Nhà trường."), sync) +
     panel(
       info([
         [t("Sinh viên"), h(row.full_name)],

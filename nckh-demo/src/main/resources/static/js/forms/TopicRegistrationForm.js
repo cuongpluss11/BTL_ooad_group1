@@ -68,11 +68,10 @@ export function renderRegistrationAction(detail, topicId, login) {
       }
       const exception = eligibility.warnings.length > 0;
       modal(t("Đăng ký đề tài"), () => {
-        const prompt = description(t("Gửi hồ sơ hiện tại của bạn cho giảng viên hướng dẫn?"));
+        const prompt = description(t("Gửi hồ sơ hiện tại cho giảng viên hướng dẫn?"));
         const reason = exception
-          ? description(
-              t("Hãy chia sẻ nguyện vọng, lý do bạn muốn tham gia và cách bạn dự định đáp ứng yêu cầu của đề tài.")
-            ) + textarea(t("Nguyện vọng đăng ký ngoại lệ"), "exceptionReason", "", true, 2000)
+          ? description(t("Nêu lý do muốn tham gia và mức độ đáp ứng yêu cầu của đề tài.")) +
+            textarea(t("Lý do đăng ký ngoại lệ"), "exceptionReason", "", true, 2000)
           : "";
         return form(
           prompt + renderEligibilityWarning(eligibility) + reason,
@@ -126,7 +125,7 @@ export function renderTopicRegistrations({ arg, data: rows }) {
           (row.rejection_or_cancel_reason ? "<p>" + h(t(row.rejection_or_cancel_reason)) + "</p>" : "") +
           (row.exception_reason
             ? "<details><summary>" +
-              h(t("Nguyện vọng đăng ký ngoại lệ")) +
+              h(t("Lý do đăng ký ngoại lệ")) +
               '</summary><p class="workspace-text">' +
               h(row.exception_reason) +
               "</p></details>"

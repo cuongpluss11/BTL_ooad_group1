@@ -145,7 +145,7 @@ Chạy tự động qua `scripts/check-demo.py` trên stack `nckh-qa` kết hợ
 python3 scripts/check-demo.py --project nckh-qa
 ```
 
-**Kiểm thử giao diện chuyên sâu (`UI-01`–`UI-18`) và rà soát câu chữ giao diện:** Đợt `0325ff8` đã xác minh phần nền trên Chrome headless (`1440×900`, `390×844`, VI/EN, 05 tài khoản vai trò, SSE 2 phiên). Bộ đầy đủ `18` ca UI chuyên sâu (`UI-01`–`UI-18`, gồm responsive 4 kích thước, đa trình duyệt Chrome/Edge/Firefox/Safari, chống nhấn đúp, khóa trường cốt lõi, kiểm soát tệp/cảnh báo, biểu đồ tổng hợp, che điểm `[MASKED]` trên UI) theo [`docs/KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md`](../docs/KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md#2-kịch-bản-kiểm-thử-giao-diện-ui--usability-testing) và hạng mục rà soát câu chữ "quá AI" trên giao diện được phân công cho 05 thành viên tại [`docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md`](../docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md).
+**Kiểm thử giao diện chuyên sâu (`UI-01`–`UI-18`) và rà soát câu chữ:** đã đo xong 18 ca, 10 ca đạt trọn vẹn. Kết quả từng ca ở [Báo cáo kiểm thử, Mục 4](../docs/BAO-CAO-KIEM-THU.md#4-kiểm-thử-giao-diện). Các đề xuất câu chữ trong `COPY-REVIEW.md` đã được áp dụng.
 
 ---
 
@@ -189,7 +189,7 @@ python3 scripts/check-level4.py --project nckh-qa --url https://127.0.0.1:8180
 
 ### Cấp độ 5: Kiểm thử hiệu năng và chịu tải (Grafana `k6` nội mạng & Kaggle Notebook)
 
-Sử dụng kịch bản nội mạng [`scripts/load-test.js`](scripts/load-test.js) kết hợp bộ kịch bản phát tải từ xa trên **Kaggle Notebook** ([`docs/KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md`](../docs/KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md#5-kiểm-tải-nfr-trên-kaggle-notebook-bằng-grafana-k6), gồm 05 hồ sơ `LT-01` đến `LT-05`) để tách máy phát tải khỏi tài nguyên Docker backend. Kịch bản tải chuẩn nội mạng `100 - 150 CCU` đã chạy đạt ngày 06/12/2026 (`0,00%` lỗi, `p(95) = 290,69 ms`, xem Mục 4.5); các hồ sơ Kaggle `LT-01`–`LT-05` (`smoke`, `standard_150`, `peak_500`, `spike_500`, `upload_50mb`) được phân công thực thi trong [`docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md`](../docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md).
+Sử dụng kịch bản nội mạng [`scripts/load-test.js`](scripts/load-test.js) kết hợp bộ kịch bản phát tải từ xa trên **Kaggle Notebook** ([`docs/HUONG-DAN-KIEM-TAI-K6.md`](../docs/HUONG-DAN-KIEM-TAI-K6.md), gồm 05 hồ sơ `LT-01` đến `LT-05`) để tách máy phát tải khỏi tài nguyên Docker backend. Kịch bản tải chuẩn nội mạng `100 - 150 CCU` đã chạy đạt ngày 06/12/2026 (`0,00%` lỗi, `p(95) = 290,69 ms`, xem Mục 4.5); các hồ sơ Kaggle `LT-01`–`LT-05` (`smoke`, `standard_150`, `peak_500`, `spike_500`, `upload_50mb`) đã đo xong, xem [Báo cáo kiểm thử, Mục 6](../docs/BAO-CAO-KIEM-THU.md#6-kiểm-tải).
 
 #### 5.1. Kịch bản tải chuẩn nội mạng (`100 - 150 CCU` — kiểm chứng SLA NFR 5.2)
 - **Đường cong tải:** Ramp lên `50 VUs` (15s) -> duy trì `120 VUs` (30s) -> đỉnh `150 VUs` (20s) -> hạ về `0` (15s).
@@ -221,7 +221,7 @@ docker run --rm --network "$NET" \
 - **Ngưỡng đạt:** `95%` hoàn tất dưới `10 giây` theo Đặc tả bổ sung Mục 5.2.
 
 #### 5.4. Kiểm tải từ xa trên Kaggle Notebook (`LT-01` đến `LT-05`)
-- Mở Cloudflare Quick Tunnel (`cloudflared tunnel --url http://localhost:8080`) trỏ vào stack QA và chạy lần lượt 05 Cell trong [`docs/KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md`](../docs/KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md#53-mã-nguồn-kaggle-notebook-copy-paste-chạy-tuần-tự-05-cell) cho 05 hồ sơ: `LT-01` (`smoke`, 10 VUs / 30s), `LT-02` (`standard_150`, 150 VUs / 3 phút), `LT-03` (`peak_500`, 500 VUs / 4 phút), `LT-04` (`spike_500`, 20 -> 500 VUs đột biến), `LT-05` (`upload_50mb`, 4,5 MB qua tunnel và 10/45 MB nội mạng), xuất `nckh_sla_report.csv`, `nckh_k6_latency_charts.png` và log `docker stats`.
+- Mở Cloudflare Quick Tunnel (`cloudflared tunnel --url http://localhost:8080`) trỏ vào stack QA và chạy lần lượt 05 Cell trong [`docs/HUONG-DAN-KIEM-TAI-K6.md`](../docs/HUONG-DAN-KIEM-TAI-K6.md) cho 05 hồ sơ: `LT-01` (`smoke`, 10 VUs / 30s), `LT-02` (`standard_150`, 150 VUs / 3 phút), `LT-03` (`peak_500`, 500 VUs / 4 phút), `LT-04` (`spike_500`, 20 -> 500 VUs đột biến), `LT-05` (`upload_50mb`, 4,5 MB qua tunnel và 10/45 MB nội mạng), xuất `nckh_sla_report.csv`, `nckh_k6_latency_charts.png` và log `docker stats`.
 
 ---
 
@@ -237,7 +237,7 @@ Bảng dưới đây tổng hợp toàn bộ các đợt kiểm thử đã chạ
 | **Cấp độ 3** | `scripts/check-level3.py` (Đồng thời, `@Version`, lịch hẹn, phục hồi, RTO) | `e238158` (22/12/2026 21:38) | `5/5` PASS (`CONC-01` `1×200/19×409`, `CONC-02` `1×200/1×409`, `CONC-03` `1×200/1×409`, `REC-01` `12,25s`, `REC-02` RTO `7,33s`) | [`evidence/level3-e238158/RESULTS.md`](evidence/level3-e238158/RESULTS.md) |
 | **Cấp độ 4** | `scripts/check-level4.py` với `compose.tls.yml` (RBAC, ClamAV fail-closed, TLS 1.3) | `e238158` (22/12/2026 21:45) | `5/5` PASS (`SEC-01` cảnh báo `2,59s`, `SEC-02` `13/13` chặn vượt quyền, `SEC-03` fail-closed `503`, `SEC-04` ngắt SSE + `SQLSTATE 45000`, `SEC-05` `TLSv1.3`) | [`evidence/level4-e238158/RESULTS.md`](evidence/level4-e238158/RESULTS.md) |
 | **Cấp độ 5 (SLA 150 CCU nội mạng)** | `scripts/load-test.js` (`grafana/k6:latest`, `50->120->150->0` VUs / 80s) | Mốc 06/12/2026 (`nckh-sync-qa`) | `31.857` request (`395,3 req/s`), `0,00%` lỗi, `38.227/38.227` checks PASS, `avg = 113,28 ms`, `p(95) = 290,69 ms`, `p(99) = 383,86 ms`, `max = 676,24 ms` | [Log 17 Mục 4.6](../baseline-logs/17-DEMO-IMPLEMENTATION-CHANGELOG.md#46-06122026--mở-rộng-theo-srscsdl--mở-rộng-demoqa-hoàn-thiện-mục-63--đo-tải-sla-k6) |
-| **Đợt mở rộng (UI `UI-01`–`UI-18`, NFR `BG`/`FI`/`RCV`, Kaggle `LT-01`–`LT-05`, rà văn phong UI)** | Giao 05 thành viên thực hiện song song không xung đột theo quy trình 02 pha | Đang phân công | Chưa nộp biên bản thực đo (xem phân công độc quyền nhánh/cổng/thư mục tại [`docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md`](../docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md)) | `evidence/member-*/`, `evidence/kaggle-k6-summary/` |
+| **Đợt mở rộng (UI `UI-01`–`UI-18`, NFR `BG`/`FI`/`RCV`, `LT-01`–`LT-05`)** | 05 thành viên thực hiện song song | Đã đo | UI 10/18, NFR nền 12/15, kiểm tải 5/5 đạt trọn vẹn ([Báo cáo kiểm thử](../docs/BAO-CAO-KIEM-THU.md)) | `evidence/member-*/` |
 
 ### 4.1. Cấp độ 1: Kiểm thử đơn vị và kiểm tra tĩnh (commit `e238158`)
 
@@ -321,7 +321,7 @@ PASS SEC-04: admin lock immediately closed SSE (session-ended) & revoked HTTP (4
 
 ## 5. Bộ ca kiểm thử phi chức năng chuyên sâu (Tiến trình nền, Tiêm lỗi & Phục hồi) và Phân công nhóm
 
-Mục này mở rộng các kịch bản chuyên sâu cho nhóm yêu cầu phi chức năng khó kiểm chứng bằng thao tác thông thường (hẹn giờ trước 30 phút, hết hạn phiên 30 phút, chuyển giai đoạn tự động, tiêm lỗi dịch vụ ngoài và phục hồi tiến trình nền sau sự cố) để phân công trực tiếp cho đủ **05 thành viên Nhóm 1** khớp với mảng Hệ thống con từng người phụ trách trong [`docs/PHAN-CHIA-CONG-VIEC-THIET-KE-HE-THONG-CON.md`](../docs/PHAN-CHIA-CONG-VIEC-THIET-KE-HE-THONG-CON.md).
+Mục này mở rộng các kịch bản chuyên sâu cho nhóm yêu cầu phi chức năng khó kiểm chứng bằng thao tác thông thường (hẹn giờ trước 30 phút, hết hạn phiên 30 phút, chuyển giai đoạn tự động, tiêm lỗi dịch vụ ngoài và phục hồi tiến trình nền sau sự cố) để phân công trực tiếp cho đủ **05 thành viên Nhóm 1** khớp với mảng Hệ thống con từng người phụ trách.
 
 ### 5.1. Bốn kỹ thuật chuẩn hóa kiểm thử thời gian và tiến trình nền
 
@@ -372,7 +372,7 @@ Không chờ thời gian thực (30 phút hoặc nhiều ngày) và không chỉ
 
 ### 5.3. Tổng hợp phân công 05 thành viên và quy chuẩn bàn giao
 
-Bảng phân công đầy đủ cho đủ **04 mảng công việc** (Kiểm thử UI chuyên sâu `UI-01`–`UI-18`, 15 ca NFR tiến trình nền/tiêm lỗi/phục hồi `BG`/`FI`/`RCV`, Kiểm tải Kaggle `k6` `LT-01`–`LT-05` và Rà soát câu chữ giao diện VI/EN) được quản lý tập trung tại **[`docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md`](../docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md)**. Riêng mảng NFR chuyên sâu, mỗi thành viên phụ trách đúng **03 ca** (01 ca tiến trình nền `BG`, 01 ca tiêm lỗi `FI` và 01 ca phục hồi `RCV`) gắn liền với hệ thống con đã đảm nhiệm:
+Kết quả cả bốn mảng nằm trong [Báo cáo kiểm thử](../docs/BAO-CAO-KIEM-THU.md). Với mảng NFR chuyên sâu, mỗi thành viên phụ trách đúng **03 ca** (01 ca tiến trình nền `BG`, 01 ca tiêm lỗi `FI` và 01 ca phục hồi `RCV`) gắn liền với hệ thống con đã đảm nhiệm:
 
 | Thành viên | MSSV | Hệ thống con phụ trách chính | Danh mục 03 ca kiểm thử được giao | Thư mục nộp độc quyền (`Pha 1`) |
 | :--- | :---: | :--- | :--- | :--- |
