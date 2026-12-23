@@ -5517,6 +5517,75 @@
 								<ModelRefsProperty displayName="Redefined Properties" name="redefinedProperties" />
 							</ModelProperties>
 						</Model>
+						<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="NWFX000000000001" modelType="Attribute" name="availableSlotsJson">
+							<ModelProperties>
+								<StringProperty displayName="Name" name="name" value="availableSlotsJson" />
+								<StringProperty displayName="Model Type" name="modelType" value="Attribute" />
+								<ModelsProperty displayName="Comments" name="comments" />
+								<HTMLProperty displayName="Description" name="documentation" plainTextValue="" />
+								<ModelsProperty displayName="Voices" name="voices" />
+								<ModelsProperty displayName="References" name="references" />
+								<StringArrayProperty displayName="Referenced By Diagram Ids" name="referencedByDiagramIds" />
+								<StringArrayProperty displayName="Referenced By Model Addresses" name="referencedByModelAddresses" />
+								<StringProperty displayName="Transit From" name="transitFrom" />
+								<StringProperty displayName="Transit To" name="transitTo" />
+								<ModelRefProperty displayName="Pm Status" name="pmStatus" />
+								<ModelRefProperty displayName="Pm Difficulty" name="pmDifficulty" />
+								<ModelRefProperty displayName="Pm Priority" name="pmPriority" />
+								<ModelRefProperty displayName="Pm Version" name="pmVersion" />
+								<ModelRefProperty displayName="Pm Iteration" name="pmIteration" />
+								<ModelRefProperty displayName="Pm Phase" name="pmPhase" />
+								<ModelRefProperty displayName="Pm Discipline" name="pmDiscipline" />
+								<StringProperty displayName="Pm Author" name="pmAuthor" value="Admin" />
+								<StringProperty displayName="Pm Create Date Time" name="pmCreateDateTime" value="1796835856467" />
+								<StringProperty displayName="Pm Last Modified" name="pmLastModified" value="1796835858894" />
+								<StringProperty displayName="Id" name="userID" />
+								<IntegerProperty displayName="User IDLast Numeric Value" name="userIDLastNumericValue" value="0" />
+								<IntegerProperty displayName="Backlog Activity Id" name="backlogActivityId" value="0" />
+								<ModelsProperty displayName="Generic Values" name="genericValues" />
+								<ModelRefsProperty displayName="Stereotypes" name="stereotypes" />
+								<ModelProperty displayName="Tagged Values" name="taggedValues" />
+								<ModelRefsProperty displayName="Sync Mapping Models" name="syncMappingModels" />
+								<ModelRefsProperty displayName="Analysis Item Models" name="analysisItemModels" />
+								<StringArrayProperty displayName="Analysis Item Diagram Ids" name="analysisItemDiagramIds" />
+								<IntegerProperty displayName="Quality Score" name="qualityScore" value="-1" />
+								<StringProperty displayName="Quality Reason" name="qualityReason" />
+								<ModelsProperty displayName="Initial Values" name="_initialValues" />
+								<ModelProperty displayName="Template Type Bind Info" name="templateTypeBindInfo" />
+								<StringProperty displayName="Connect To Code Model" name="connectToCodeModel" value="None" />
+								<ModelRefProperty displayName="Classifier" name="classifier" />
+								<TextModelProperty displayName="Initial Value" name="initialValue" />
+								<StringProperty displayName="Type Modifier" name="typeModifier" value="" />
+								<TextModelProperty displayName="Type" name="type">
+									<StringValue value="String" />
+								</TextModelProperty>
+								<BooleanProperty displayName="Allow Empty Name" name="allowEmptyName" value="false" />
+								<BooleanProperty displayName="Has Setter" name="hasSetter" value="false" />
+								<BooleanProperty displayName="Has Getter" name="hasGetter" value="false" />
+								<BooleanProperty displayName="Abstract" name="abstract" value="false" />
+								<BooleanProperty displayName="Derived" name="derived" value="false" />
+								<StringProperty displayName="Visibility" name="visibility" value="private" />
+								<ModelProperty displayName="Multiplicity Detail" name="multiplicityDetail" />
+								<StringProperty displayName="Multiplicity" name="multiplicity" value="Unspecified" />
+								<StringProperty displayName="Scope" name="scope" value="instance" />
+								<ModelProperty displayName="Orm Detail" name="ormDetail" />
+								<ModelProperty displayName="Java Detail" name="javaDetail" />
+								<ModelProperty displayName="Ejb Code Detail" name="ejbCodeDetail" />
+								<ModelProperty displayName="Dotnet Code Detail" name="dotnetCodeDetail" />
+								<ModelProperty displayName="Action Script Code Detail" name="actionScriptCodeDetail" />
+								<ModelProperty displayName="Xs Detail" name="xsDetail" />
+								<ModelProperty displayName="Cpp Detail" name="cppDetail" />
+								<BooleanProperty displayName="Visible" name="visible" value="true" />
+								<StringProperty displayName="Aggregation" name="aggregation" value="None" />
+								<BooleanProperty displayName="Derived Union" name="derivedUnion" value="false" />
+								<BooleanProperty displayName="Read Only" name="readOnly" value="false" />
+								<BooleanProperty displayName="Is ID" name="isID" value="false" />
+								<BooleanProperty displayName="Leaf" name="leaf" value="false" />
+								<ModelRefProperty displayName="Referencing Association End" name="referencingAssociationEnd" />
+								<ModelRefsProperty displayName="Subsetted Properties" name="subsettedProperties" />
+								<ModelRefsProperty displayName="Redefined Properties" name="redefinedProperties" />
+							</ModelProperties>
+						</Model>
 						<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="ATTR00000000001J" modelType="Attribute" name="councilRole">
 							<ModelProperties>
 								<StringProperty displayName="Name" name="name" value="councilRole" />
