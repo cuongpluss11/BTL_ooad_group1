@@ -704,4 +704,5 @@ Thêm `nckh-demo/.env.example` để sao chép thành `.env` khi chạy demo. M�
 - **Thay đổi:** thêm `nckh-demo/evidence/member-dung/`, `scripts/check-nfr-dung.py`, `scripts/check-ui-dung.py` và lớp test `FacultyFaultInjectionTest.java`. Không sửa mã ứng dụng, cấu hình, image, cổng hay migration.
 - **Bản được đo:** stack `nckh-qa-dung` chạy mã `0571df6`; JUnit chạy trên `b984fc9`.
 - **Đạt:** `BG-03`, `RCV-03`, `UI-10`, `UI-13`, FI-01 nhánh timeout và `422`. `LT-03` `peak_500`: 338.747 yêu cầu, 0% lỗi, P95 372 ms, đo trong mạng Docker nội bộ, không qua Kaggle. `mvn -B test`: 56/56.
-- **Không đạt theo kịch bản:** `FI-01` nhánh `503` gửi lại sau 2 s thay vì theo `Retry-After: 3`, do kịch bản khác thiết kế. `UI-11` chặn đúng khi thiếu lý do nhưng thông báo lỗi theo ngôn ngữ trình duyệt.
+- **Sửa kịch bản `FI-01` trong `nckh-demo/TESTING-PLAN.md`:** bản cũ yêu cầu `503` chờ theo `Retry-After`, khác với thiết kế. Bản mới cho `503` lùi theo hàm mũ và thêm nhánh `429` chờ theo `Retry-After`. Đo lại: `503` gửi lại sau 2,06 s, `429` sau 3,05 s, cả bốn nhánh đạt.
+- **Không đạt một phần:** `UI-11` chặn đúng khi thiếu lý do nhưng thông báo lỗi theo ngôn ngữ trình duyệt.

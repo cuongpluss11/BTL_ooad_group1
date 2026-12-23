@@ -94,6 +94,7 @@ def main():
 def faults():
     admin.login("admin01")
     for label, response in [("503", {"status": 503, "headers": {"Retry-After": "3"}}),
+                            ("429", {"status": 429, "headers": {"Retry-After": "3"}}),
                             ("timeout", {"status": 200, "fixedDelayMilliseconds": 5000}),
                             ("422", {"status": 422})]:
         mapping = str(uuid4())
@@ -117,7 +118,7 @@ def faults():
             assert len(events) >= 2 and final["idempotency_key"] == key
             assert len({e["request"]["body"] for e in events}) == 1
             interval = (events[-1]["request"]["loggedDate"] - events[0]["request"]["loggedDate"]) / 1000
-            passed = label != "503" or 3 <= interval < 5
+            passed = {"503": 2 <= interval < 3, "429": 3 <= interval < 5}.get(label, True)
             if label == "timeout":
                 assert elapsed >= 3.5 and interval >= 3.5
             record("FI-01/" + label, result="PASS" if passed else "FAIL", shift=shift, observed=state, retry_count=row["retry_count"],

@@ -11,3 +11,9 @@
 {"case": "FI-01/503", "result": "FAIL", "shift": "569b0fd5-1cae-437c-84ac-78a3e8a557c1", "observed": "PENDING", "retry_count": 1, "fault_observed_s": 1.387985, "request_interval_s": 2.045, "final": "COMPLETED"}
 {"case": "FI-01/timeout", "result": "PASS", "shift": "716acf3e-d8a3-49b6-90a1-f434621bead8", "observed": "PENDING", "retry_count": 1, "fault_observed_s": 5.232124, "request_interval_s": 5.539, "final": "COMPLETED"}
 {"case": "FI-01/422", "result": "PASS", "shift": "bf07d9b8-5c16-435e-86cf-6f6881391e4d", "observed": "FAILED_INTERVENTION_REQUIRED", "retry_count": 1, "fault_observed_s": 1.214682, "request_interval_s": 1.063, "final": "COMPLETED"}
+
+# Lượt 3, 24/12/2026, FI-01 theo kịch bản đã sửa (503 lùi theo hàm mũ, 429 theo Retry-After)
+{"case": "FI-01/503", "result": "PASS", "shift": "65b68313-8113-4edc-8b8b-06380bcd7945", "observed": "PENDING", "retry_count": 1, "fault_observed_s": 1.000749, "request_interval_s": 2.063, "final": "COMPLETED"}
+{"case": "FI-01/429", "result": "PASS", "shift": "d634c7e3-f7cd-4f70-bc7b-984b6f86d222", "observed": "PENDING", "retry_count": 1, "fault_observed_s": 0.965883, "request_interval_s": 3.051, "final": "COMPLETED"}
+{"case": "FI-01/timeout", "result": "PASS", "shift": "c6ee3631-72e7-457e-a2bd-b1645c520f1d", "observed": "PENDING", "retry_count": 1, "fault_observed_s": 4.783445, "request_interval_s": 5.547, "final": "COMPLETED"}
+{"case": "FI-01/422", "result": "PASS", "shift": "f9ad5bf1-1df2-4384-a97c-e888de2d39dd", "observed": "FAILED_INTERVENTION_REQUIRED", "retry_count": 1, "fault_observed_s": 0.713441, "request_interval_s": 1.057, "final": "COMPLETED"}
