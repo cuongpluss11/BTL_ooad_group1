@@ -391,3 +391,30 @@ Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi
   - **`Hình 2.11.5a` mới thay bị lỗi hiển thị từ chỉnh tay:** hộp `: CouncilEvaluationManager` mất nền xanh/viền và ngắt chữ `r` xuống dòng, nhãn `ref` gõ lỗi chính tả `HInh 2.11.5a.1 - downloadDefenseRepor` (thiếu `t`) và `Hin h 2.11.5a.2` — nên thay lại đúng bản `Hinh_2_11_5a` sạch trong `ucd_final_fixes.xml`.
   - **`Hình 2.5.5a` (Hoàng Xuân Lực):** vẫn còn đè chữ giữa `2.1.2.1.2` và `2.1.2.1.3` (cần xuất lại từ `.vpp` của Lực).
 - **Ảnh hưởng và kiểm chứng:** Không sửa đổi mã nguồn `nckh-demo`. Kiểm chứng lại AST bản chính thức Google Docs sau chỉnh sửa: bảo toàn `223/223` ảnh, `0` bình luận mở, `221/221` chú thích hình sạch (`0` dấu `–`, `0` dấu `()`, `0` khoảng trắng kép, `100%` Arial 13 pt in nghiêng căn giữa), `221/221` dòng `Bảng A.1` khớp tuyệt đối 1-1 với thân tài liệu (`0` sai lệch), `0` font ngoài Arial, `0` cỡ chữ lệch.
+
+## 20. Sửa trạng thái đơn phúc khảo ở UC 2.12 và UC 2.14 (23/12/2026 UTC+7)
+
+- **Lý do:** `Hình 4.6` của Thiết kế lớp và `GradeAppealManager` chỉ cho chấm phúc khảo khi đơn ở `UNDER_REVIEW`; đơn chuyển `PENDING → UNDER_REVIEW` khi phân công hội đồng phúc khảo.
+- **Thay đổi:**
+  - `Hình 2.12.3a`: điều kiện `lockedAppeal.status == PENDING` thành `UNDER_REVIEW`; đánh số `1.2` cho `displayOutcome()`.
+  - `Hình 2.14.2a`, `Hình 2.14.4a`: thêm khung `opt [dto.councilType == APPEAL]` với `saveGradeAppeal(underReviewAppeal)` sau `saveAssignments`; tăng số hai thông điệp phía sau.
+  - `Hình 2.14.2b`, `Hình 2.14.4b`: `EvaluationDB` thêm `saveGradeAppeal(appeal : GradeAppeal) : GradeAppeal`; dàn lại vị trí lớp.
+  - Google Docs: thay 05 ảnh và sửa bước 4 của Mục `2.14.4`.
+- **Tệp:** `docs/ucd-2.12/`, `docs/ucd-2.14/`. `2.14.xml` dựa trên bản của nhánh `docs/ucd-dung-admin`.
+- **Ảnh hưởng:** Không đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`. XML trên Drive **chưa** thay.
+- **Kiểm chứng:** So XML trước và sau, chỉ các phần tử trên thay đổi; `0` ID trùng, `0` tham chiếu treo mới. Đọc lại Google Docs: số đoạn và số ảnh không đổi.
+
+| Tệp | SHA-256 (bản mới, chưa tải lên Drive) |
+| --- | --- |
+| `2.12.xml` | `2f091b33a83ec10ad3c4651b359d2fcf8da3596915e824a4d2111736665f2c88` |
+| `2.14.xml` | `e60b130fdd1ed0a88d613fc945972a51ef09622a60dd459ec21daa042de46613` |
+
+## 21. Sửa lỗi nhỏ ở phần chữ UC 2.13 và UC 2.16 (24/12/2026 UTC+7)
+
+- **UC 2.13, bảng cơ chế, dòng Phân tán:** `GET /api/v1/periods` thành `GET /api/v1/periods/current`. Mục `2.13.3` và màn hình `periods` trong `app.js` đều dùng `/periods/current`.
+- **UC 2.16, bảng cơ chế:** thêm dòng "Ghi nhật ký". Bảng 2.16 đã có `IAuditLogSystem` và sơ đồ đã gọi `recordRejectedLog`.
+- **UC 2.16.5:** `Hình 2.16.5a_1`, `Hình 2.16.5a_2` thành `Hình 2.16.5a.1`, `Hình 2.16.5a.2` cho khớp chú thích hình.
+- **Đã kiểm tra, không phải lỗi:** thiếu lý do trả `400` ở UC 2.15 và `422` ở UC 2.18 đều khớp mã nguồn trên `main` (`RegistrationShiftManager.cancel`, `AppointmentCoordinator.decide`).
+- **Ảnh hưởng:** chỉ sửa chữ trên Google Docs, không đổi hình, XML hay `nckh-demo`.
+- **Kiểm chứng:** đọc lại Google Docs, chỉ các chỗ trên thay đổi, số ảnh giữ nguyên.
+- Số mục nối tiếp Mục `18` và `19` của nhánh `claude/project-thread-g2f0vw`.
