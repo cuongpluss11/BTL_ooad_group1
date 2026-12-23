@@ -414,3 +414,14 @@ Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi
 - **Ảnh hưởng vận hành:** không (chỉ sơ đồ).
 - **Kiểm chứng:** không trùng id, không thêm tham chiếu treo, mọi thông điệp có thao tác tương ứng ở biểu đồ lớp; xuất bằng Visual Paradigm CE 18.1 và xem cả 13 ảnh.
 - **Còn lại:** một số tài liệu (như baseline log 10, 10d) vẫn ghi `scheduledAt`.
+
+### 12.21. Khóa tài khoản hai bên trước khi kiểm tra trùng lịch ở UC 2.18 (23/12/2026 UTC+7)
+
+- **Lý do:** Mục 6.1(7) của Thiết kế lớp và `AppointmentCoordinator.lockParticipants` khóa tài khoản sinh viên và giảng viên theo thứ tự ID trước khi kiểm tra trùng lịch; `Hình 2.18.5a.1` còn thiếu bước này.
+- **Thay đổi:**
+  - `Hình 2.18.5a.1`: thêm `UserDB` với hai lời gọi `findByIdForUpdate(...)` trước `existsConfirmedOverlap(...)`, đánh lại số; đường sống không còn bị khung `alt` che.
+  - `Hình 2.18.5b`: thêm lớp `UserDB` và phụ thuộc từ `AppointmentCoordinator`.
+  - Google Docs: thay 02 ảnh; sửa dòng giao dịch của bảng cơ chế UC 2.18 và bước 3 của Mục `2.18.5`.
+- **Tệp:** `docs/ucd-2.18/`. XML trên Drive **chưa** thay (SHA-256 bản mới `c3427acc85f07c0e25cfc26e6bc1ff1731343022350b0dd76105d85ecdb29b8c`).
+- **Ảnh hưởng vận hành:** không (chỉ sơ đồ). Mã nguồn khóa tài khoản trước rồi mới khóa lịch hẹn; hình khóa lịch hẹn trước.
+- **Kiểm chứng:** so XML trước và sau, `0` ID trùng, `0` tham chiếu treo mới; đọc lại Google Docs, số đoạn và số ảnh không đổi.
