@@ -80,9 +80,7 @@ async function openAttachmentPreview(endpoint, button) {
         )
         .join("") +
       (preview.sections.length ? "" : "<p>" + h(t("Tệp không có nội dung chữ để xem trước.")) + "</p>") +
-      (preview.truncated
-        ? '<p class="subtle">' + h(t("Bản xem trước chỉ hiển thị phần nội dung đầu tiên.")) + "</p>"
-        : "") +
+      (preview.truncated ? '<p class="subtle">' + h(t("Bản xem trước chỉ hiện phần đầu của tệp.")) + "</p>" : "") +
       "</div>"
   );
 }

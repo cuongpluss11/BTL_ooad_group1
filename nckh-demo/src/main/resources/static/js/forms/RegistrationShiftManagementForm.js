@@ -45,8 +45,8 @@ export function renderRegistrationShiftManagement({ data: [rows, periods, tasks]
               t("Ca đăng ký · ") + p.period_name,
               () =>
                 info([
-                  [t("Cửa sổ đăng ký bắt đầu"), date(p.registration_start_date)],
-                  [t("Cửa sổ đăng ký kết thúc"), date(p.registration_end_date)]
+                  [t("Bắt đầu đăng ký"), date(p.registration_start_date)],
+                  [t("Hạn đăng ký"), date(p.registration_end_date)]
                 ]) +
                 "<br>" +
                 form(
@@ -113,7 +113,7 @@ export function renderRegistrationShiftManagement({ data: [rows, periods, tasks]
         ? action(t("Đóng ca"), () =>
             confirmAction(
               t("Đóng ca đăng ký"),
-              t("Chốt các nhóm đủ điều kiện và tạo tác vụ đồng bộ sang Khoa?"),
+              t("Đóng ca, chốt các nhóm đủ số sinh viên và gửi danh sách sang Khoa?"),
               () => post(path + "/close"),
               t("Đóng ca")
             )
@@ -127,7 +127,7 @@ export function renderRegistrationShiftManagement({ data: [rows, periods, tasks]
     );
   };
   return (
-    page(t("Ca đăng ký"), t("Tạo ca, điều phối chỉ tiêu và kiểm tra tiến trình đồng bộ Khoa."), create) +
+    page(t("Ca đăng ký"), t("Tạo ca, chỉnh chỉ tiêu và xem tình trạng gửi danh sách sang Khoa."), create) +
     table(
       [t("Ca đăng ký"), t("Lịch mở / đóng (UTC+7)"), t("Đề tài"), t("Trạng thái"), t("Thao tác")],
       rows.map((row) => [
@@ -144,7 +144,7 @@ export function renderRegistrationShiftManagement({ data: [rows, periods, tasks]
     action(t("Tải lại trạng thái"), () => done(t("Đã cập nhật trạng thái."))) +
     "</div>" +
     table(
-      [t("Tác vụ"), t("Trạng thái"), t("Số lần thử lại"), t("Lần tiếp theo"), t("Thao tác")],
+      [t("Mã yêu cầu"), t("Trạng thái"), t("Số lần thử lại"), t("Lần tiếp theo"), t("Thao tác")],
       tasks.map((task) => [
         "<small>" + h(task.idempotency_key) + "</small>",
         badge(task.status),
@@ -153,7 +153,7 @@ export function renderRegistrationShiftManagement({ data: [rows, periods, tasks]
         task.status === "FAILED_INTERVENTION_REQUIRED"
           ? action(t("Thử lại"), async () => {
               await post("/admin/faculty-sync/" + url(task.task_id) + "/retry");
-              await done(t("Đã xếp lại tác vụ."));
+              await done(t("Đã yêu cầu gửi lại sang Khoa."));
             })
           : ""
       ])

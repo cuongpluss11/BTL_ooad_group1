@@ -367,7 +367,7 @@ function startStream() {
     const chat = notification.research_chat_message_id;
     toast(t(chat ? "Bạn vừa nhận một tin nhắn mới." : "Bạn vừa nhận một thông báo mới."), false, {
       href: target,
-      label: t(chat ? "Mở hội thoại" : target.startsWith("#notifications/") ? "Xem nội dung" : "Mở mục liên quan")
+      label: t(chat ? "Mở hội thoại" : target.startsWith("#notifications/") ? "Xem nội dung" : "Xem chi tiết")
     });
   });
   stream.addEventListener("revoked", () => syncSessionPanels(true));

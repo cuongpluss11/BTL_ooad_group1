@@ -79,9 +79,7 @@ export function renderNotificationInbox({ arg, data: rows }) {
   return (
     page(
       t("Hộp thông báo"),
-      state.unread
-        ? t("Thông báo chưa đọc: {count}", { count: state.unread })
-        : t("Bạn đã đọc tất cả thông báo hiện có."),
+      state.unread ? t("Thông báo chưa đọc: {count}", { count: state.unread }) : t("Không có thông báo chưa đọc."),
       selected ? btnLink(t("Hộp thông báo"), "#notifications") : ""
     ) +
     (displayed.length
@@ -92,7 +90,7 @@ export function renderNotificationInbox({ arg, data: rows }) {
               const self = target === "#notifications" || target.startsWith("#notifications/");
               const href = self ? "#notifications/" + url(row.notification_id) : target;
               const openLabel = t(
-                row.research_chat_message_id ? "Mở hội thoại" : self ? "Xem nội dung" : "Mở mục liên quan"
+                row.research_chat_message_id ? "Mở hội thoại" : self ? "Xem nội dung" : "Xem chi tiết"
               );
               const open =
                 self && selected
@@ -169,14 +167,14 @@ export async function renderAnnouncements() {
               channel: values.get("channel"),
               targetRoles: targetRoles.length ? targetRoles : null
             });
-            await done(t("Đã đưa thông báo vào hàng đợi."));
+            await done(t("Đã gửi thông báo."));
           }
         )
       ),
     ""
   );
   return (
-    page(t("Thông báo chung"), t("Soạn, gửi theo nhóm người dùng và thu hồi thông báo trên cổng nghiên cứu."), create) +
+    page(t("Thông báo chung"), t("Gửi thông báo theo nhóm người dùng hoặc thu hồi thông báo đã gửi."), create) +
     table(
       [t("Tiêu đề"), t("Thời gian"), t("Trạng thái"), t("Thao tác")],
       rows.map((row) => [
@@ -192,7 +190,7 @@ export async function renderAnnouncements() {
               () =>
                 confirmAction(
                   t("Thu hồi thông báo"),
-                  t("Gỡ thông báo khỏi hộp thư web?"),
+                  t("Thông báo sẽ biến khỏi hộp thư trên web. Email đã gửi không thu hồi được."),
                   () => post("/notifications/" + url(row.notification_id) + "/revoke"),
                   t("Thu hồi")
                 ),

@@ -76,23 +76,26 @@ function renderResultCard(result, { embedded = false } = {}) {
           : empty(t("Chưa có phiếu chấm nghiệm thu.")))
       : "";
 
-  const appealSection =
-    result.appeals?.length
-      ? "<h3>" +
-        h(t("Kết quả phúc khảo")) +
-        "</h3>" +
-        table(
-          [t("Mã theo dõi"), t("Trạng thái"), t("Điểm trước / sau"), t("Nhận xét phúc khảo")],
-          result.appeals.map((appeal) => [
-            '<code title="' + h(appeal.appeal_id) + '">' + h(String(appeal.appeal_id).slice(0, 8).toUpperCase()) + "</code>",
-            badge(appeal.status),
-            appeal.new_appeal_score == null
-              ? h(appeal.old_score) + " / 10"
-              : h(appeal.old_score) + " → " + h(appeal.new_appeal_score) + " / 10",
-            h(appeal.council_resolution_comment || "—")
-          ])
-        )
-      : "";
+  const appealSection = result.appeals?.length
+    ? "<h3>" +
+      h(t("Kết quả phúc khảo")) +
+      "</h3>" +
+      table(
+        [t("Mã theo dõi"), t("Trạng thái"), t("Điểm trước / sau"), t("Nhận xét phúc khảo")],
+        result.appeals.map((appeal) => [
+          '<code title="' +
+            h(appeal.appeal_id) +
+            '">' +
+            h(String(appeal.appeal_id).slice(0, 8).toUpperCase()) +
+            "</code>",
+          badge(appeal.status),
+          appeal.new_appeal_score == null
+            ? h(appeal.old_score) + " / 10"
+            : h(appeal.old_score) + " → " + h(appeal.new_appeal_score) + " / 10",
+          h(appeal.council_resolution_comment || "—")
+        ])
+      )
+    : "";
 
   const footerLink =
     !embedded && result.topic_id
@@ -102,7 +105,9 @@ function renderResultCard(result, { embedded = false } = {}) {
         "</p>"
       : "";
 
-  return panel(header + info(summaryRows) + publicationBanner + processSection + defenseSection + appealSection + footerLink);
+  return panel(
+    header + info(summaryRows) + publicationBanner + processSection + defenseSection + appealSection + footerLink
+  );
 }
 
 export function renderStudentResults({ data: results }) {
@@ -113,7 +118,7 @@ export function renderStudentResults({ data: results }) {
     ) +
     (results.length
       ? results.map((item) => renderResultCard(item)).join("")
-      : empty(t("Bạn chưa có đề tài nghiên cứu nào để xem kết quả.")))
+      : empty(t("Bạn chưa tham gia đề tài nào nên chưa có kết quả.")))
   );
 }
 

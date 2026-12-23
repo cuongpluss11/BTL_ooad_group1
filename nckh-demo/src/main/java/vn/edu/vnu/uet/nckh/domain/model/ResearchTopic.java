@@ -132,7 +132,7 @@ public final class ResearchTopic {
                                     && input.description() == null
                                     && input.periodId() == null),
                     HttpStatus.CONFLICT,
-                    "Thông tin cốt lõi đã khóa. Bạn có thể cập nhật tiêu chí, sản phẩm và tài liệu hướng dẫn.");
+                    "Đề tài đã duyệt. Bạn chỉ sửa được tiêu chí, sản phẩm và tài liệu hướng dẫn.");
             if (input != null) {
                 if (input.selectionCriteria() != null)
                     this.selectionCriteria = optional(input.selectionCriteria(), 10000);

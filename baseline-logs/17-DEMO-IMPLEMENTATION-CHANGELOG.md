@@ -706,3 +706,13 @@ Thêm `nckh-demo/.env.example` để sao chép thành `.env` khi chạy demo. M�
 - **Đạt:** `BG-03`, `RCV-03`, `UI-10`, `UI-13`, FI-01 nhánh timeout và `422`. `LT-03` `peak_500`: 338.747 yêu cầu, 0% lỗi, P95 372 ms, đo trong mạng Docker nội bộ, không qua Kaggle. `mvn -B test`: 56/56.
 - **Sửa kịch bản `FI-01` trong `nckh-demo/TESTING-PLAN.md`:** bản cũ yêu cầu `503` chờ theo `Retry-After`, khác với thiết kế. Bản mới cho `503` lùi theo hàm mũ và thêm nhánh `429` chờ theo `Retry-After`. Đo lại: `503` gửi lại sau 2,06 s, `429` sau 3,05 s, cả bốn nhánh đạt.
 - **Không đạt một phần:** `UI-11` chặn đúng khi thiếu lý do nhưng thông báo lỗi theo ngôn ngữ trình duyệt.
+
+## 24/12/2026 02:36 (UTC+7) — Sửa câu chữ giao diện VI/EN (nhánh `fix/ui-copy-review`)
+
+- Áp dụng 47 đề xuất trong `COPY-REVIEW.md` của Lực, Dũng, Lâm và Duy Anh vào `static/js/**`, `messages-en.js` và thông báo lỗi Java. Phần của Cường đã áp dụng từ trước.
+- Khác đề xuất một chỗ: câu xác nhận duyệt đề tài nêu thêm lĩnh vực và mô tả, vì hệ thống khóa cả hai trường này.
+- Sửa thêm các câu lộ từ nội bộ mà biên bản chưa nêu: "trường cốt lõi", "cửa sổ đăng ký", "tác vụ", `Idempotency-Key`, mô tả cấu hình đăng nhập.
+- Bổ sung nhãn cho 30 loại thao tác trong Nhật ký kiểm toán, trước đây hiện mã thô. Bổ sung bản tiếng Anh cho tiêu đề thông báo và lỗi tải tệp.
+- Sửa nút **Khóa** tài khoản hiện "Cohort" trong bản tiếng Anh.
+- `scripts/check-ui-dung.py`: đổi tên nút theo câu mới. Không đổi API, CSDL hay tiêu đề thông báo.
+- Kiểm chứng trên stack tạm (ClamAV giả lập): `mvn -B test` 56/56, `check-demo.py` 20/20, `node --check` 40/40. Đã mở các trang của 5 vai trò bằng cả hai ngôn ngữ trên Chrome, không có lỗi JavaScript hay 5xx.

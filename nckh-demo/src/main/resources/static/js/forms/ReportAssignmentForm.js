@@ -37,7 +37,7 @@ export function renderReportAssignments(endpoint, { supervisor, reportAssignment
                 t("Giao báo cáo"),
                 async (element) => {
                   await post(path, inputValues(element));
-                  await done(t("Đã tạo mục báo cáo."));
+                  await done(t("Đã giao báo cáo."));
                 }
               )
             );
@@ -103,10 +103,11 @@ export function renderReportAssignments(endpoint, { supervisor, reportAssignment
     create +
     "</div>" +
     (cards.length ? cards.join("") : empty(t("Chưa có mục báo cáo được giao."))) +
-    "</section>" + (cards.length ? monthCalendar(reportAssignments.map(a => [a.dueAt, a.title, "closing"])) + "</div>" : "")
+    "</section>" +
+    (cards.length ? monthCalendar(reportAssignments.map((a) => [a.dueAt, a.title, "closing"])) + "</div>" : "")
   );
 }
 
 function deadline(assignment) {
-  return description(t("Hạn nộp ·") + " " + date(assignment.dueAt));
+  return description(t("Hạn nộp:") + " " + date(assignment.dueAt));
 }

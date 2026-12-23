@@ -29,7 +29,7 @@ class FileValidationPolicy {
         require(
                 !name.contains("/") && !name.contains("\\") && name.chars().noneMatch(Character::isISOControl),
                 HttpStatus.UNPROCESSABLE_ENTITY,
-                "Tên tệp không hợp lệ.");
+                "Tên tệp không được chứa ký tự điều khiển hoặc dấu gạch chéo (/, \\).");
         return name;
     }
 
@@ -38,7 +38,7 @@ class FileValidationPolicy {
         require(
                 dot > 0 && dot < fileName.length() - 1,
                 HttpStatus.UNPROCESSABLE_ENTITY,
-                "Tệp phải có phần mở rộng hợp lệ.");
+                "Tệp cần có phần mở rộng (ví dụ: .pdf, .docx).");
         return fileName.substring(dot + 1).toLowerCase(Locale.ROOT);
     }
 
@@ -52,23 +52,23 @@ class FileValidationPolicy {
         require(
                 !BLOCKED_EXTENSIONS.contains(extension),
                 HttpStatus.UNPROCESSABLE_ENTITY,
-                "Định dạng tệp thực thi bị cấm tải lên.");
+                "Không hỗ trợ tệp thực thi (.exe, .bat, .sh, .vbs, .cmd, .msi). Hãy chọn tài liệu hợp lệ.");
         require(
                 sizeBytes > 0 && sizeBytes <= limitBytes,
                 HttpStatus.UNPROCESSABLE_ENTITY,
-                "Dung lượng tệp phải lớn hơn 0 và không vượt quá " + (limitBytes / (1024 * 1024)) + " MB.");
+                "Tệp rỗng hoặc vượt quá " + (limitBytes / (1024 * 1024)) + " MB. Hãy chọn tệp nhỏ hơn.");
         // Raw text EICAR reaches ClamAV before regular format validation.
         require(
                 allowedExtensions(type).contains(extension) || "txt".equals(extension),
                 HttpStatus.UNPROCESSABLE_ENTITY,
-                "Định dạng tệp không phù hợp với loại tài liệu.");
+                "Định dạng tệp không được chấp nhận cho mục này. Kiểm tra đuôi tệp cho phép ngay tại ô tải lên.");
     }
 
     String validatePostScanAndDetectContentType(Path path, String extension, AttachmentType type) throws IOException {
         require(
                 allowedExtensions(type).contains(extension),
                 HttpStatus.UNPROCESSABLE_ENTITY,
-                "Định dạng tệp không phù hợp với loại tài liệu.");
+                "Định dạng tệp không được chấp nhận cho mục này. Kiểm tra đuôi tệp cho phép ngay tại ô tải lên.");
         return detectContentType(path, extension);
     }
 
@@ -113,7 +113,7 @@ class FileValidationPolicy {
                             : null;
                     default -> null;
                 };
-        require(type != null, HttpStatus.UNPROCESSABLE_ENTITY, "Định dạng thực của tệp không khớp phần mở rộng.");
+        require(type != null, HttpStatus.UNPROCESSABLE_ENTITY, "Nội dung tệp không khớp phần mở rộng (có thể tệp bị hỏng hoặc đã đổi đuôi).");
         return type;
     }
 }
