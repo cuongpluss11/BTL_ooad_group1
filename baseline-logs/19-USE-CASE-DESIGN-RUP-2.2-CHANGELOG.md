@@ -392,7 +392,7 @@ Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi
   - **`Hình 2.5.5a` (Hoàng Xuân Lực):** vẫn còn đè chữ giữa `2.1.2.1.2` và `2.1.2.1.3` (cần xuất lại từ `.vpp` của Lực).
 - **Ảnh hưởng và kiểm chứng:** Không sửa đổi mã nguồn `nckh-demo`. Kiểm chứng lại AST bản chính thức Google Docs sau chỉnh sửa: bảo toàn `223/223` ảnh, `0` bình luận mở, `221/221` chú thích hình sạch (`0` dấu `–`, `0` dấu `()`, `0` khoảng trắng kép, `100%` Arial 13 pt in nghiêng căn giữa), `221/221` dòng `Bảng A.1` khớp tuyệt đối 1-1 với thân tài liệu (`0` sai lệch), `0` font ngoài Arial, `0` cỡ chữ lệch.
 
-## 18. Sửa trạng thái đơn phúc khảo ở UC 2.12 và UC 2.14 (23/12/2026 UTC+7)
+## 20. Sửa trạng thái đơn phúc khảo ở UC 2.12 và UC 2.14 (23/12/2026 UTC+7)
 
 - **Lý do:** `Hình 4.6` của Thiết kế lớp và `GradeAppealManager` chỉ cho chấm phúc khảo khi đơn ở `UNDER_REVIEW`; đơn chuyển `PENDING → UNDER_REVIEW` khi phân công hội đồng phúc khảo.
 - **Thay đổi:**
@@ -408,3 +408,13 @@ Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi
 | --- | --- |
 | `2.12.xml` | `2f091b33a83ec10ad3c4651b359d2fcf8da3596915e824a4d2111736665f2c88` |
 | `2.14.xml` | `e60b130fdd1ed0a88d613fc945972a51ef09622a60dd459ec21daa042de46613` |
+
+## 21. Sửa lỗi nhỏ ở phần chữ UC 2.13 và UC 2.16 (24/12/2026 UTC+7)
+
+- **UC 2.13, bảng cơ chế, dòng Phân tán:** `GET /api/v1/periods` thành `GET /api/v1/periods/current`. Mục `2.13.3` và màn hình `periods` trong `app.js` đều dùng `/periods/current`.
+- **UC 2.16, bảng cơ chế:** thêm dòng "Ghi nhật ký". Bảng 2.16 đã có `IAuditLogSystem` và sơ đồ đã gọi `recordRejectedLog`.
+- **UC 2.16.5:** `Hình 2.16.5a_1`, `Hình 2.16.5a_2` thành `Hình 2.16.5a.1`, `Hình 2.16.5a.2` cho khớp chú thích hình.
+- **Đã kiểm tra, không phải lỗi:** thiếu lý do trả `400` ở UC 2.15 và `422` ở UC 2.18 đều khớp mã nguồn trên `main` (`RegistrationShiftManager.cancel`, `AppointmentCoordinator.decide`).
+- **Ảnh hưởng:** chỉ sửa chữ trên Google Docs, không đổi hình, XML hay `nckh-demo`.
+- **Kiểm chứng:** đọc lại Google Docs, chỉ các chỗ trên thay đổi, số ảnh giữ nguyên.
+- Số mục nối tiếp Mục `18` và `19` của nhánh `claude/project-thread-g2f0vw`.

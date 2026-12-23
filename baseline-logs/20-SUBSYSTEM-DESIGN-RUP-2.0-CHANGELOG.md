@@ -263,3 +263,9 @@ Ghi nhận ngày **11/12/2026 (UTC+7)** cho 06 hệ thống con của Assignment
 | --- | --- |
 | `2.3.xml` | `e1226b57d7104b5ff16c9077d4d4d444ae0cbac5ea56c267b50ea29aa7614b12` |
 | `2.5.xml` | `af3cf86a2c7d5d11a3d1092617ccbb92cc16f3b9528373fa3c0c3ef47bd1b249` |
+
+## 14. Bổ sung tiêu đề Mục 2.2.1 (24/12/2026 UTC+7)
+
+- Thêm tiêu đề `2.2.1. Tổng quan và tích hợp cơ chế thiết kế`: Mục 2.2 bắt đầu từ `2.2.2`, trong khi năm hệ thống con còn lại đều có mục `x.1` này.
+- **Ảnh hưởng:** chỉ sửa chữ trên Google Docs; cần cập nhật mục lục. Không đổi hình, XML hay `nckh-demo`.
+- **Kiểm chứng:** đọc lại Google Docs, chỉ thêm một đoạn kiểu Heading 3, số ảnh giữ nguyên.

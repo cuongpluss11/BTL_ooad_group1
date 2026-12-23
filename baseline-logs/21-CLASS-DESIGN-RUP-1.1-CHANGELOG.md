@@ -235,3 +235,10 @@ Ngày 12/12/2026 (UTC+7). Phạm vi gồm 8 biểu đồ lớp và 8 biểu đ�
 | Tệp | SHA-256 (bản mới, chưa tải lên Drive) |
 | --- | --- |
 | `cd.xml` | `cec440618eaf87d4e21f7e5ead7e81bc77f407cbea13d3d7b37f85406986289d` |
+
+## Sửa tên thuộc tính `sha256Checksum` ở Mục 6.2 (24/12/2026 UTC+7)
+
+- Mục 6.2, điểm 8: `checksumSha256` thành `sha256Checksum`, đúng tên trong `cd.xml` và lớp `AttachmentMetadata` của mã nguồn.
+- **Đã kiểm tra, không phải lỗi:** `LoginAttemptPersistenceHelper` ở Mục 6.2, điểm 2 có trong mã nguồn trên `main` (`security/LoginAttemptPersistenceHelper.java`).
+- **Ảnh hưởng:** chỉ sửa chữ trên Google Docs. Không đổi hình, XML hay `nckh-demo`.
+- **Kiểm chứng:** đọc lại Google Docs, chỉ một đoạn thay đổi, số ảnh giữ nguyên.
