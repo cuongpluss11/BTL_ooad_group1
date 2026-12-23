@@ -214,10 +214,8 @@ Ngày 12/12/2026 (UTC+7). Phạm vi gồm 8 biểu đồ lớp và 8 biểu đ�
   6. **Mục `6.1` & `6.2`:** Đánh số rõ `1.`–`7.` cho 07 xung đột ở Mục `6.1` và `1.`–`8.` cho 08 quy chuẩn ở Mục `6.2`, in đậm tiêu đề trước dấu `:` (giữ nguyên in nghiêng tên lớp/phương thức bên trong), xóa dấu cách thừa đầu dòng, và bổ sung quy chuẩn thứ **`8. Đóng gói tệp nhị phân ngoài cơ sở dữ liệu và ủy quyền theo đối tượng`** (*AttachmentMetadata*, *IFileSecurityAndStorageSystem*) để khớp 100% câu mở đầu `"Tám quy chuẩn thiết kế mức lớp dưới đây..."`.
 - **Ảnh hưởng và kiểm chứng:** Không sửa đổi mã nguồn, cấu hình hay migration của `nckh-demo`. Kiểm chứng lại AST Google Docs sau khi sửa: bảo toàn `18/18` ảnh, tổng `6` bảng dữ liệu/bìa, `8/8` hạng mục kiểm tra đạt 100% (`0` lỗi chữ `biểu đồ i`, `7` tài liệu tham khảo, `05`/`09`/`05` đồng bộ ở `3.1`, `0` dấu cách thừa đầu dòng `3.6`, `Bảng 5.1` đủ `5×4`, đủ `7` mục đánh số in đậm ở `6.1` và `8` mục ở `6.2`, `0` chữ in nghiêng lỗi ở `Bảng A.1` dòng 2).
 
+## Sửa nội dung bản chính thức và gom hình cần xuất lại (24/12/2026 UTC+7)
 
-
-
-
-
-
-
+- **Chữ trên Google Docs `Thiết kế lớp`:** Mục 2 (05 thành phần Security Framework); Mục 3.2 (*TopicRegistration* là liên kết 1 --> 0..*, không phải Composition); Mục 3.3 và 6.1 (khóa duy nhất `(assignmentId, evaluationRound)`); Mục 3.7 (11 cạnh phụ thuộc, *AdminDB* dùng *EntityManager*); Bảng 5.1 (*ScoreMaskingFilter* gọi *copyWithMaskedScores()*); Mục 5.2, 6.1 (ràng buộc thành viên chỉ áp dụng bản ghi còn hiệu lực); Mục 6.2 (*recordRejectedLog()*, *LoginAttemptTracker*).
+- **Hình cần xuất lại:** nằm trong `docs/detail-design-fixes/fix_hinh_cd_ssd_db.xml` (25 biểu đồ dùng chung cho ba tài liệu; 2.432 định danh, không trùng, không tham chiếu hỏng). Tệp mới được kiểm tra cấu trúc và vẽ xem trước, **chưa nhập thử trên Visual Paradigm**.
+- **Hình trong tệp thuộc tài liệu này:** `cd_07_persistence_layer` (Hình 3.7): thêm phụ thuộc *AdminDB* tới *EntityManager* và 19 thao tác mà các biểu đồ hệ thống con đang gọi; `saveScheduledJob`, `saveFacultySyncTask` trả về đối tượng đã lưu.

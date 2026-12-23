@@ -35,3 +35,9 @@ Ngày 22/12/2026 18:52 (UTC+7). Phạm vi gồm kiểm chứng và đồng bộ 
 | `erd.xml` (đồng bộ `cd.xml` & `V1+V3`: `version_no`, `appeal_id`, `round_scope`, đảo chiều `appeal review`, thêm `error attachment`) | `1vDrPpgMMK9elpEWGS2mB1mzUe8VtOV-_` | `6fcf3c4c19d747237c7e80df2eed7247b261728dd90bc0530bf456fd09b04fa6` |
 | `Thiết kế cơ sở dữ liệu ` (Google Docs bản chính thức v1.1 — `.docx` nguồn nạp lên Drive) | `1TqlqReOlkPr-VcedfO4sBkV308Q-rm_H6sOfuNinxLs` | `667955200ff81764e75db0dff777e313d927de0b6dac9e1dc4f2f54ee63457bb` |
 | `Thiết kế cơ sở dữ liệu ` (`.docx` xuất ngược kiểm chứng từ Google Docs) | `1TqlqReOlkPr-VcedfO4sBkV308Q-rm_H6sOfuNinxLs` | `7f15566430487c32c8c6a40a6842abf39cbd6f86a6a21f04144ff7f5dc16d276` |
+
+## Sửa nội dung bản chính thức và gom hình cần xuất lại (24/12/2026 UTC+7)
+
+- **Chữ trên Google Docs `Thiết kế cơ sở dữ liệu`:** Bảng 2.1, 4.1, 5.1, 6.1 và Mục 3.3 sửa theo Flyway V1 và V3 (khóa ngoại thực có, quy tắc xóa, tên chỉ mục, UPDATE có điều kiện thay SKIP LOCKED, 09 liên kết ở Hình 3.3); bổ sung ghi chú kiểu dữ liệu hiển thị và hai dòng lịch sử sửa đổi.
+- **Hình cần xuất lại:** nằm trong `docs/detail-design-fixes/fix_hinh_cd_ssd_db.xml` (25 biểu đồ dùng chung cho ba tài liệu; 2.432 định danh, không trùng, không tham chiếu hỏng). Tệp mới được kiểm tra cấu trúc và vẽ xem trước, **chưa nhập thử trên Visual Paradigm**.
+- **Hình trong tệp thuộc tài liệu này:** `erd_03_research_reg` (Hình 3.3: kiểu `version_no`, thêm liên kết research_periods tới topic_registrations) và `erd_04_eval_appeal` (Hình 3.4: khóa ngoại đặt ở `council_assignments.appeal_id`, bội số 0..1 phía grade_appeals).
