@@ -544,3 +544,16 @@ Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi
 - **Ảnh hưởng:** chỉ sửa chữ trên Google Docs, không đổi hình, XML hay `nckh-demo`.
 - **Kiểm chứng:** đọc lại Google Docs, chỉ các chỗ trên thay đổi, số ảnh giữ nguyên.
 - Số mục nối tiếp Mục `18` và `19` của nhánh `claude/project-thread-g2f0vw`.
+
+## 22. Bổ sung tên khung ref ở Hình 2.2.4a và Hình 2.11.5a (24/12/2026 UTC+7)
+
+- **Lý do:** hai ảnh xuất từ `ucd_fix_hinh_hong.xml` có khung `ref` trống. Visual Paradigm không tự vẽ tên `InteractionOccurrence`; hai biểu đồ thiếu `TextBox` ghi tên. Tọa độ của `Hinh_2_11_5a` chỉ được đổi ở thuộc tính `Shape`, chưa đổi ở `DiagramElementProperties`.
+- **Thay đổi:** thêm 05 `TextBox` ghi tên khung (`Hinh_2_2_4a_1` đến `_3`, `Hinh_2_11_5a_1` và `_2`); đồng bộ tọa độ, thu gọn khoảng cách đường sống và đặt tên ở chỗ không bị nét đứt cắt qua. Không đổi đối tượng, thứ tự đường sống hay điều kiện khung.
+- **Google Docs:** thay 02 ảnh, bỏ dòng trống giữa `Hình 2.11.5a` và chú thích.
+- **Tệp:** `docs/ucd-final-fixes/ucd_fix_ref.xml` (dựa trên `ucd_fix_hinh_hong.xml` của nhánh `claude/project-thread-g2f0vw`; dùng bản này cho hai hình trên), `docs/ucd-2.2/png-xml/`, `docs/ucd-2.11/png-xml/`.
+- **Ảnh hưởng:** không đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`. XML trên Drive **chưa** thay.
+- **Kiểm chứng:** so hai XML, chỉ hai biểu đồ trên khác, 06 biểu đồ còn lại giữ nguyên; `0` ID `Shape` trùng; tên khung khớp tên biểu đồ con trong `2.2.xml` và `2.11.xml`.
+
+| Tệp | SHA-256 |
+| --- | --- |
+| `ucd_fix_ref.xml` | `ef2c5b927f9f138d4111e3892b15cf1350830ce5c8a5fa8ac3fee01ed7b3b1a7` |
