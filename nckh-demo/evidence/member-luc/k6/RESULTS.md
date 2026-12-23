@@ -2,7 +2,7 @@
 
 ## Bối cảnh
 
-Dùng nguyên script k6 ở Cell 2 của [tài liệu kịch bản](../../../../docs/KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md) và k6 v0.54.0. Khác bảng phân công ở nơi chạy: hệ thống và k6 cùng nằm trên một máy ảo GitHub Actions (4 vCPU, 16 GB RAM), không qua Kaggle và đường hầm. Số đo vì vậy không gồm độ trễ Internet, k6 dùng chung CPU với hệ thống, và không so trực tiếp được với `LT-01`, `LT-02` đo qua đường hầm.
+Dùng nguyên script k6 ở Cell 2 của [tài liệu kịch bản](../../../../docs/KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md) và k6 v0.54.0. Khác bảng phân công, hệ thống và k6 chạy trên cùng một máy ảo GitHub Actions (4 vCPU, 16 GB RAM), không qua Kaggle và đường hầm. Số đo không gồm độ trễ Internet, k6 dùng chung CPU với hệ thống, nên không so trực tiếp được với `LT-01`, `LT-02` đo qua đường hầm.
 
 ## Kết quả ba lượt
 
@@ -12,7 +12,7 @@ Dùng nguyên script k6 ở Cell 2 của [tài liệu kịch bản](../../../../
 | [2](https://github.com/cuongpluss11/BTL_ooad_group1/actions/runs/51126857152) | 148.787 | 1.096,0 | 0,000% | 100% | 215 | 501 | 471 | 435 | 667 | 0 |
 | [3](https://github.com/cuongpluss11/BTL_ooad_group1/actions/runs/51131712433) | 222.899 | 1.644,1 | 0,000% | 100% | 113 | 288 | 267 | 240 | 437 | 0 |
 
-Cả ba lượt đạt mọi ngưỡng trong script (lỗi dưới 3%, checks trên 97%). Ba lượt chạy lại cũng đạt với lỗi 0%: [lượt 4](https://github.com/cuongpluss11/BTL_ooad_group1/actions/runs/51135565339) P95 432 ms, [lượt 5](https://github.com/cuongpluss11/BTL_ooad_group1/actions/runs/51139874040) 419 ms, [lượt 6](https://github.com/cuongpluss11/BTL_ooad_group1/actions/runs/51146958985) 468 ms.
+Cả ba lượt đạt ngưỡng trong script: lỗi dưới 3%, checks trên 97%. Hồ sơ này không đặt ngưỡng độ trễ. Ba lượt chạy lại cũng đạt với lỗi 0%: [lượt 4](https://github.com/cuongpluss11/BTL_ooad_group1/actions/runs/51135565339) P95 432 ms, [lượt 5](https://github.com/cuongpluss11/BTL_ooad_group1/actions/runs/51139874040) 419 ms, [lượt 6](https://github.com/cuongpluss11/BTL_ooad_group1/actions/runs/51146958985) 468 ms.
 
 ## Diễn biến lượt 2, lượt chậm nhất
 
@@ -26,7 +26,7 @@ Cả ba lượt đạt mọi ngưỡng trong script (lỗi dưới 3%, checks tr
 | 120-130 | 40 | 272 | 2 | 7 |
 | 130-140 | 9 | 50 | 2 | 3 |
 
-Khi tải giảm về dưới 40 người dùng, P95 trở lại 7 ms.
+Khi tải giảm còn 40 người dùng, P95 trở về 7 ms.
 
 ## Máy chủ
 
@@ -35,4 +35,4 @@ Khi tải giảm về dưới 40 người dùng, P95 trở lại 7 ms.
 
 ## Tệp thô
 
-[`spike_500_summary.json`](spike_500_summary.json), [`spike_500_raw.csv.gz`](spike_500_raw.csv.gz) và [`docker-stats.txt`](docker-stats.txt) là của lượt 4 (164.955 yêu cầu, P95 432 ms). Tệp thô của các lượt khác nằm trong artifact `member-luc`, cần đăng nhập GitHub để tải.
+[`spike_500_summary.json`](spike_500_summary.json), [`spike_500_raw.csv.gz`](spike_500_raw.csv.gz) và [`docker-stats.txt`](docker-stats.txt) là của lượt 4 (164.955 yêu cầu, P95 432 ms). Tệp thô của các lượt khác ở artifact `member-luc` của lượt đó, cần đăng nhập GitHub để tải.

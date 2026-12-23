@@ -1,6 +1,6 @@
 # Rà soát câu chữ VI/EN của Lực
 
-Phạm vi: 10 tệp được giao trong [bảng phân công](../../../docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md), đối chiếu `messages-en.js` ở commit `c52e052`. Đây là đề xuất; chưa sửa tệp giao diện nào.
+Phạm vi: 10 tệp được giao trong [bảng phân công](../../../docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md), đối chiếu `messages-en.js` ở commit `c52e052`. Chưa sửa tệp giao diện nào.
 
 | Tệp & dòng | Chuỗi VI hiện tại | Đề xuất VI mới | Đề xuất EN tương ứng (`messages-en.js`) | Ghi chú (có ảnh hưởng test không) |
 | :--- | :--- | :--- | :--- | :--- |
@@ -27,10 +27,10 @@ Phạm vi: 10 tệp được giao trong [bảng phân công](../../../docs/PHAN-
 
 ## Tệp không cần sửa
 
-`forms/ReportSubmissionForm.js`, `forms/ReportTrackingForm.js` và `components/ReportTable.js` dùng câu ngắn, đúng việc, không lộ mã Enum hay thuật ngữ nội bộ.
+`forms/ReportSubmissionForm.js`, `forms/ReportTrackingForm.js` và `components/ReportTable.js` không lộ mã Enum hay thuật ngữ nội bộ.
 
-## Giữ nguyên có chủ ý
+## Câu giữ nguyên
 
 - `views/NotificationView.js:133` "Bạn chưa có thông báo mới nào.": Log 17 mục 4.30 ghi câu này lấy theo đặc tả UC 3.3.
-- Dấu gạch ngang trong khung giờ (`09:00 – 10:30`) là ký hiệu khoảng thời gian, không phải nối câu.
+- Dấu gạch ngang trong khung giờ (`09:00 – 10:30`) là ký hiệu khoảng thời gian.
 - Nhãn "Nộp trễ" nằm ở `ui.js`, ngoài phạm vi của Lực. Kịch bản UI-09 ghi "Trễ hạn"; nhóm nên chọn một cách gọi.
