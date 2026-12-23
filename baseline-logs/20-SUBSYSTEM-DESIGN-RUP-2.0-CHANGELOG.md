@@ -281,3 +281,24 @@ Ghi nhận ngày **11/12/2026 (UTC+7)** cho 06 hệ thống con của Assignment
 
 - **Thay đổi trên Google Docs:** 38 chú thích hình về cỡ 13 (trước đó 23 chú thích cỡ 11), bỏ màu chữ xám, hình và chú thích căn giữa, bỏ thụt đầu dòng. Không sửa chữ, không sửa hình.
 - **Kiểm chứng:** đọc lại Google Docs, 38/38 chú thích cỡ 13. Đã xem lại 38 hình, chỉ có Hình 2.1.3 bị dòng bản quyền của Visual Paradigm đè lên chữ.
+
+## 16. Vẽ lại 12 hình và sửa lỗi trình bày (24/12/2026 UTC+7)
+
+- **Thay đổi trên Google Docs:** vẽ lại `Hình 2.1.3`, `2.2.6`, `2.3.1`, `2.3.9`, `2.3.10`, `2.4.1`, `2.4.2`, `2.4.5`, `2.5.3`, `2.5.7`, `2.5.9`, `2.6.5` (hiện thực hóa dùng nét đứt và tam giác rỗng tới giao diện, tách đường nối và nhãn bị đè, bỏ dòng bản quyền của Visual Paradigm). Xóa tiêu đề rỗng lọt vào mục lục; bỏ 04 dấu cách thừa trước dấu câu.
+- **Ảnh hưởng:** không đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`. Ảnh PNG sửa hoặc vẽ bằng script, chưa có bản tương ứng trong Visual Paradigm; XML trên Drive **chưa** thay. Số trang thay đổi nên cần cập nhật mục lục.
+- **Kiểm chứng:** đọc lại Google Docs còn `40` ảnh, 12/12 ảnh đúng chú thích; đã xem bản PDF.
+
+| Tệp trong `docs/hinh-hoan-thien/images/` | SHA-256 |
+| --- | --- |
+| `SSD_2.1.3.png` | `6a5f6679879cb912bdc2cdd582fb74cf7accd9bc1faf4ec5e4de81ca63cc8d09` |
+| `SSD_2.2.6.png` | `ee23555048c67b39b72ec837c4e04852575c77300b24d56f32b2d1b6eac2db61` |
+| `SSD_2.3.1.png` | `06c6a91d133801f0819308b84eefc9704197a804e0343ffafcb93c63576ab481` |
+| `SSD_2.3.10.png` | `806cadc122455ec10788615928f817ee90b7dd65fe2e96a2d28e68e221439be5` |
+| `SSD_2.3.9.png` | `2c3c39dedcfb45f368a1b3ebcf948bb795ca0af47cb81b007632fe2447adeab2` |
+| `SSD_2.4.1.png` | `91e76a30acba3ca198f96a05f31ad5a84525391e160eac01595e1a5780389a9b` |
+| `SSD_2.4.2.png` | `4ba189932b600a543aa7b2d3506a52af83641f746f80800fb18923f646fe956e` |
+| `SSD_2.4.5.png` | `45103b31d3195218e726acbf63bb8f2b9f1db5ee6cb1b836e16bc0b5377b01a7` |
+| `SSD_2.5.3.png` | `ae342149db23fbb65bcb5c410ef6858011f548399b74b9b8d45c378e3d957658` |
+| `SSD_2.5.7.png` | `b923ab36b2998c4609862cabfdd367c3d896f8aee2129b962213507eacb4833d` |
+| `SSD_2.5.9.png` | `58203e9f1f0e82ece862a36a22c64e6e6ab473eef953f6fa8a745de0a15ce378` |
+| `SSD_2.6.5.png` | `af71d304afc5e824909a19c0b4da47edc82b4bea09bc94e132da8fa61ecdde4a` |

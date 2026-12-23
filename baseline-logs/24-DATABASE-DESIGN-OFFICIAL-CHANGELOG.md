@@ -67,3 +67,16 @@ Ngày 22/12/2026 18:52 (UTC+7). Phạm vi gồm kiểm chứng và đồng bộ 
 - **Thay đổi trên Google Docs:** chữ còn ở cỡ 11, 11,5 và 12 trong bảng Lịch sử sửa đổi, `Bảng 2.1`, `2.2`, `2.3`, `4.1`, `5.1`, `6.1`, `A.1`, `B.1` lên cỡ 13. Cân lại độ rộng cột ở Lịch sử sửa đổi, `Bảng 2.2`, `2.3`, `A.1` (tổng độ rộng giữ nguyên), lề ô của `Bảng 2.3` còn 2,5 pt để tên không bị ngắt giữa chừng.
 - **Không đổi:** `Đoạn mã 5.1` giữ cỡ 9,5; chữ, hình và chú thích.
 - **Kiểm chứng:** đọc lại Google Docs, 10/10 bảng chỉ còn cỡ 13, vẫn `7` ảnh; đã xem bản PDF 32 trang.
+
+## Vẽ lại Hình 3.3, 3.4, 3.5 với đủ khóa ngoại (24/12/2026 UTC+7)
+
+- **Lý do:** ba hình thiếu đường nối tới bảng thuộc cụm khác dù cột đã ghi khóa ngoại.
+- **Thay đổi trên Google Docs:** thay 03 hình, thêm bảng ngữ cảnh vẽ rút gọn nền nhạt. Số liên kết khóa ngoại: `Hình 3.3` từ 09 thành 14, `Hình 3.4` từ 05 thành 10, `Hình 3.5` từ 03 thành 13; sửa theo ở Mục 3.3, 3.4, 3.5 và `Bảng A.1`. Mục 3 thêm chú giải ký hiệu `PK`, `FK`, `PF`, `N`, `U`. Bỏ dấu cách thừa ở trang bìa.
+- **Ảnh hưởng:** không đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`. Ảnh PNG sửa hoặc vẽ bằng script, chưa có bản tương ứng trong Visual Paradigm; XML trên Drive **chưa** thay. Số trang thay đổi nên cần cập nhật mục lục.
+- **Kiểm chứng:** đọc lại Google Docs còn `7` ảnh, 3/3 ảnh đúng chú thích; đã xem bản PDF.
+
+| Tệp trong `docs/hinh-hoan-thien/images/` | SHA-256 |
+| --- | --- |
+| `DB_3.3.png` | `40ae5902606ffe5813375de97dea7aedd04275685294b89bf99591fd6c5d1663` |
+| `DB_3.4.png` | `257a7e529ec3cf56d1ab93e496820dec869ccfa49393a951ee27b768a894434b` |
+| `DB_3.5.png` | `810ada7ee960017933fa0de4f297d59e7dee5389d84c15d7909bdd516eae4e7c` |

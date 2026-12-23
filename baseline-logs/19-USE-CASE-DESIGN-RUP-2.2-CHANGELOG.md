@@ -681,3 +681,76 @@ Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi
 | Tệp | SHA-256 |
 | --- | --- |
 | `ucd_fix_ref.xml` | `ef2c5b927f9f138d4111e3892b15cf1350830ce5c8a5fa8ac3fee01ed7b3b1a7` |
+
+## 28. Hoàn thiện 57 hình trước khi nộp (24/12/2026 UTC+7)
+
+- **Lý do:** rà soát toàn bộ hình, còn kiểu số thực cho điểm số, khung `ref` không có tên biểu đồ con và các ghi chú gộp nhiều bước trên biểu đồ tuần tự.
+- **Thay đổi trên Google Docs:** thay 57 hình.
+  - 19 hình VOPC và lớp: điểm số dùng `BigDecimal`.
+  - 13 hình tổng: khung `ref` ghi đúng số và tên của biểu đồ con.
+  - 24 hình tuần tự: bỏ ghi chú gộp che thông điệp (có hình thuộc cả nhóm trên).
+  - `Hình 2.15.4a`, `Hình 3.2`: vẽ lại; `Hình 3.2` ghi 21 Entities, khớp Mục 3.2.
+  - Mục 2.15.4 và 2.16.5: bỏ chữ nghiêng và chữ xanh lá dùng nhầm.
+- **Không sửa:** `Hình 2.2.2a`, `2.2.2b`, `2.6.3b`.
+- **Ảnh hưởng:** không đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`. Ảnh PNG sửa hoặc vẽ bằng script, chưa có bản tương ứng trong Visual Paradigm; XML trên Drive **chưa** thay. Số trang thay đổi nên cần cập nhật mục lục.
+- **Kiểm chứng:** đọc lại Google Docs còn `223` ảnh; 57/57 ảnh mới nằm đúng trên chú thích cùng số, đúng tỉ lệ. Chưa xem được bản PDF vì tệp vượt giới hạn xuất qua API.
+
+| Tệp trong `docs/hinh-hoan-thien/images/` | SHA-256 |
+| --- | --- |
+| `UCD_2.1.5a.png` | `1ccc74a363d3ec5158653f332e09caa5368ce5ce9d552895ccfd4e527123f232` |
+| `UCD_2.10.5a.1.png` | `a2d503156c992008f442b05aae85c6273efebbf82bd6c7f0e3702b0f53202ed5` |
+| `UCD_2.10.5a.png` | `02b890bce9ea22f9083caa58cc3a11076365c5afa51c0ea76e59c9738e4c18cd` |
+| `UCD_2.11.1b.png` | `57a2401eeb8e785759ed2fe66e0c1d76978764d42dc3949b8be40d9b927c516b` |
+| `UCD_2.11.2b.png` | `9d1ef10feec4d102f11d6accb98159a023b55fa6f3e240b492c094c223c1bd81` |
+| `UCD_2.11.3a.png` | `3825bc05d889a3ce943505db92f49ee2aa830d5403238e8ec056610047397ecc` |
+| `UCD_2.11.3b.png` | `453248da5ab881ffe18f251e4a3a149bd6fee144248810824ae1265a0b342afa` |
+| `UCD_2.11.4b.png` | `0f4477dbbc28b91949766bab1ad6049dcb82ac83b14c059b87d4b2051c64b1eb` |
+| `UCD_2.11.5a.1.png` | `eefe75f52220907724a3d3022d19f6a36f3095f1b471815e219c9353146abf6a` |
+| `UCD_2.11.5a.2.png` | `c880d5e0db54f80909196f209015256cf7efc2efbb78429f9f7936f0d4bf8bc0` |
+| `UCD_2.11.5a.png` | `407ef32502df60d62c60892377371087771bf26c85feefc9ef8852f0f7b5f93b` |
+| `UCD_2.11.5b.png` | `bf68bcc0575d70b1a62b0ac5f56ba5114e39e5b03a58a06c94db4fdaa8f5a696` |
+| `UCD_2.12.1a.png` | `c2bea61a7b310e9441cb827d65dcaf86c98f021f2681023980fd606df340b735` |
+| `UCD_2.12.1b.png` | `3cf1c3b7d3d03ddd88a819bcd3b6fd7d2a662bba1994586a45225b0bd3135a47` |
+| `UCD_2.12.2b.png` | `43896b75586a90b617995d8318a54112b7287b7267c9702bf1a71d9f128a6897` |
+| `UCD_2.12.3a.png` | `eb419612a2ea90799bf66aea7d95ddb571f4c14d21d205155f9a1f46f852d482` |
+| `UCD_2.12.3b.png` | `1b750f4f819eeb31dedfb07168e88ad97a61f3bf99a5d0e362de06e682dff3f9` |
+| `UCD_2.12.4b.png` | `889303a9e84a6e687bca45512af921ebc31b8817023fcfcbc14915c5eb3dad17` |
+| `UCD_2.12.5a.1.png` | `6ff00cfdbee0cd898ae8f39ce669ffe4cf023a331022599a23a0d93c8ae7a62e` |
+| `UCD_2.12.5a.2.png` | `c5cd596fa272cf2c6db28594ff17be2da928ca300f653a6d960f83443cd03298` |
+| `UCD_2.12.5a.png` | `15dc41411a00499c28bd1dcf1148adf9478cbfa49f08a0fe35ff263a681a2c3a` |
+| `UCD_2.12.5b.png` | `7da6b61273b97455649d6c20e50d2eb94b739c160a1df7d7ba2732f89bf5c2c7` |
+| `UCD_2.14.4a.png` | `c4aabb5d78fc3ef53248501bfa789b0150eec991857c64e283df17f08af668ac` |
+| `UCD_2.15.4a.png` | `a5e8bc5df69249be8d1bab7a10bab812a1abeefb711c2ef46b58337cac437087` |
+| `UCD_2.15.6a.2.png` | `b01cf8a0cbbf845b624c995d914a13d54e0c5da0297331be3fa318f50e77331b` |
+| `UCD_2.15.6a.png` | `fea37092c97276e41c7acab94139eea15a0788c5fe1e6bc9f9c00205d1cbf76d` |
+| `UCD_2.16.5a.png` | `8e790e2c93e46434c7388500cf7ded4ed80c2d67f5c1771556b4723274a9d6a2` |
+| `UCD_2.17.5a.png` | `32ff84c7cb77a15448e8b6737311e542eaf317c728993f071c53147950dafff8` |
+| `UCD_2.18.1a.png` | `ac184ea2c7056bae7aa81494108ef5306f5d57243e1fc881626b1ee25f144e09` |
+| `UCD_2.18.5a.1.png` | `5d81c065e483da1734cdde6ea46af3f927a957204a857ea02d3aa002c1462457` |
+| `UCD_2.18.5a.png` | `541e19ce1b06da607e38d915474f99aec9adb1410e0e6b766d792ade576a8389` |
+| `UCD_2.19.5a.1.png` | `ac5fc8d76e5245aa59b9f174994e7378ade103c0fb8858290e24a520808c49d8` |
+| `UCD_2.19.5a.2.png` | `0863b97d6d0180fff618034b1ebecb6e4d8f936ce832a1a5ed1169b6b82d2947` |
+| `UCD_2.19.5a.png` | `2e4ae988dda1068871dad5c2f9728126d2cdbc6f95a07c066ed66477e85dfd1a` |
+| `UCD_2.2.4a.2.png` | `1b357d417d4dae0af6f765f5a73c5188ba7fc534f9b4d150683232576fc1ef71` |
+| `UCD_2.2.4a.png` | `543c2331f7315295779427a7f6c4e94a6b647cf562598c716e5a38af734ad7f1` |
+| `UCD_2.3.1b.png` | `d4624aea8c4941f1dba2848275c514542b4cd315cc971d6227e1133b8d52a4fb` |
+| `UCD_2.3.3a.png` | `c052375fdf59e42fc691ab254613819b9a2139b8ff3080508db48470687d6840` |
+| `UCD_2.3.3b.png` | `fb084d690d49922434545c813b10ad0b422d1c9c619605aac0346a2d517ecfe8` |
+| `UCD_2.3.5a.png` | `0569def710e5a787b0b474bed0ac7b30ecf71b6a8d2bb347f243cdd54a042545` |
+| `UCD_2.3.5b.png` | `c55bf9df846799b0f179c3ff0b23b4c07266f08e5442549169df1d29d56ab25c` |
+| `UCD_2.4.3b.png` | `655cd6c1620eaae3822390e5a1ad9872e53ffd94527345c4c670a865ee2be3de` |
+| `UCD_2.4.5a.png` | `65687c888758b669a0dbe7f0a06ed9fedf8842b9c1990af39cb97a8d381dcc4c` |
+| `UCD_2.4.5b.png` | `c8ab2fd577bfe5117246459bf96e24b5d1c6ddba7e0214db7a3000d8c88e80b3` |
+| `UCD_2.5.3a.png` | `0c414fe0846b173b82344694e43d989c77f029fe541b824e35e9acdb2e8eb5c9` |
+| `UCD_2.5.5a.3.png` | `8d315070676266c176ada23e16b09fd712b175f7a51fee76e75ea784b0bd4b51` |
+| `UCD_2.5.5a.png` | `5cec8d16936504b6810e7ca089ca281d60a55a22f828882be42657267251745a` |
+| `UCD_2.6.5a.png` | `f69f1673681cb64197cd62223464fe5ac8e629732f3d02a5760bc07806b7403f` |
+| `UCD_2.8.3a.png` | `e343f755a875b9866251ac2655c86b0526eda7ce61a57a9c8da6955f38aa4139` |
+| `UCD_2.8.5a.1.png` | `5672614f852492eb0acad52e8cb55675999ed8ff22df519f1cfa1d8264626bb7` |
+| `UCD_2.8.5a.png` | `0aa276c25b0eba3ae44221821524d50ba6ed63373f59ba705867b83d76775bda` |
+| `UCD_2.9.1b.png` | `85e8f430d7cbd3afd73a06123fab0116b5d1f5aa65ce5bdca609f81834cde94f` |
+| `UCD_2.9.3b.png` | `acde7910e0eff0222989d02878624305f11ddc97925c0bb94f0eb4f5aa9a3215` |
+| `UCD_2.9.4b.png` | `e0e7b430678df3db56d59fefd04fda92f93f7c139c5da6944e58b0fe7e74c7c8` |
+| `UCD_2.9.5a.png` | `785dc0e2178264bfa72de565af2bc2e945d7571919dc7fe6485d8b45eb49e5b4` |
+| `UCD_2.9.5b.png` | `803ea0dd5591b4b51cf9a6fe50e7de651e7a921fd8a02bf8ecb3906ed57d3df6` |
+| `UCD_3.2.png` | `e330206a8b4bea5ec097de9984b27e06f48c743d6f02663112744b4c33b00dc2` |

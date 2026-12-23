@@ -269,3 +269,18 @@ Ngày 12/12/2026 (UTC+7). Phạm vi gồm 8 biểu đồ lớp và 8 biểu đ�
 | --- | --- |
 | `docs/detail-design-fixes/images/Hinh_CD_3_1.png` | `75d280b0e499206bb4122662b60f84d71a249a311c346adf2d56a85cbe4cff33` |
 | `docs/class-design/xml/cd.xml` | `19bb1d2e1b3a3e6193c3f42ff36fe4aec8f7cf0187e3a1252024b9db225486d8` |
+
+## Vẽ lại 6 hình và sửa Mục 3.5 (24/12/2026 UTC+7)
+
+- **Thay đổi trên Google Docs:** thay `Hình 3.2` (xóa dòng bản quyền), vẽ lại `Hình 3.5` và máy trạng thái `4.2`, `4.3`, `4.5`, `4.6`. Mục 3.5 đổi `06 quan hệ` thành `13 quan hệ` (05 phụ thuộc, 08 liên kết) và liệt kê từng liên kết. Phiên bản cuối ghi `Bản chính thức` như ba tài liệu còn lại; bỏ dấu cách thừa ở trang bìa và `Bảng 5.1`.
+- **Ảnh hưởng:** không đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`. Ảnh PNG sửa hoặc vẽ bằng script, chưa có bản tương ứng trong Visual Paradigm; XML trên Drive **chưa** thay. Số trang thay đổi nên cần cập nhật mục lục.
+- **Kiểm chứng:** đọc lại Google Docs còn `18` ảnh, 6/6 ảnh đúng chú thích; đã xem bản PDF.
+
+| Tệp trong `docs/hinh-hoan-thien/images/` | SHA-256 |
+| --- | --- |
+| `CD_3.2.png` | `c49b7a89852c9dbcd25cb05e8a718cc132254906a942734f6a19268cc8955cc1` |
+| `CD_3.5.png` | `4eaae6723401435caa83735c02ce14836498438221334a000dc458f2b239857b` |
+| `CD_4.2.png` | `c004f6f4d2bb31c2b65599231bd05bdb0c012502c2b13318bd8afe74c252d1c2` |
+| `CD_4.3.png` | `34d5cc019ad0ce040baaad8b8b3f5b9da94340042a52e6f08803b98d9801afa1` |
+| `CD_4.5.png` | `1ae983ce9f5189b2a4d8cb5b437026020340c88d560d2b3a900f379cdf4a6aab` |
+| `CD_4.6.png` | `3653603910578932fc0bd750fe2bfa737b69ce99e63b3751ebfe1f2b5232e84a` |
