@@ -698,3 +698,10 @@ Thêm `nckh-demo/.env.example` để sao chép thành `.env` khi chạy demo. M�
     - `upload_10mb` (PDF `10 MB`, `5/5`): Upload TB `465,8 ms`, **P95 = `1.181,0 ms`**, Download **P95 = `136,9 ms`** (`exit_code = 0`).
     - `upload_45mb` (PDF `45 MB`, `10/10`): Upload TB `2.572,4 ms`, **P95 = `5.033,5 ms`**, Max `6.061,2 ms`, Download **P95 = `470,5 ms`** (`exit_code = 0`).
   - Đỉnh CPU: `backend` `204,18%`, `mysql` `119,71%`, `clamav` `135,97%`; `0` dòng `ERROR`, `0` lỗi `Hikari`; stack QA đã dọn sạch.
+
+## 24/12/2026 02:15 (UTC+7) — Kết quả kiểm thử phần Vũ Việt Dũng (nhánh `test/dung`)
+
+- **Thay đổi:** thêm `nckh-demo/evidence/member-dung/`, `scripts/check-nfr-dung.py`, `scripts/check-ui-dung.py` và lớp test `FacultyFaultInjectionTest.java`. Không sửa mã ứng dụng, cấu hình, image, cổng hay migration.
+- **Bản được đo:** stack `nckh-qa-dung` chạy mã `0571df6`; JUnit chạy trên `b984fc9`.
+- **Đạt:** `BG-03`, `RCV-03`, `UI-10`, `UI-13`, FI-01 nhánh timeout và `422`. `LT-03` `peak_500`: 338.747 yêu cầu, 0% lỗi, P95 372 ms, đo trong mạng Docker nội bộ, không qua Kaggle. `mvn -B test`: 56/56.
+- **Không đạt theo kịch bản:** `FI-01` nhánh `503` gửi lại sau 2 s thay vì theo `Retry-After: 3`, do kịch bản khác thiết kế. `UI-11` chặn đúng khi thiếu lý do nhưng thông báo lỗi theo ngôn ngữ trình duyệt.

@@ -1,0 +1,77 @@
+# audit_logs
++-------------------------------+--------------------------------------+------------+----------+-------------------------+
+| action_name                   | target_entity_id                     | actor_type | outcome  | timestamp               |
++-------------------------------+--------------------------------------+------------+----------+-------------------------+
+| SHIFT_CLOSED                  | shift-demo                           | USER       | SUCCESS  | 2026-12-24 01:47:40.956 |
+| FACULTY_SYNC_COMPLETED        | c62740e7-612f-402f-aa6d-52a364c5a747 | SYSTEM     | SUCCESS  | 2026-12-24 01:47:41.306 |
+| SHIFT_CREATED                 | 94b389eb-2397-45d7-99db-444584771ba0 | USER       | SUCCESS  | 2026-12-24 01:47:41.936 |
+| SHIFT_OPENED                  | 94b389eb-2397-45d7-99db-444584771ba0 | SYSTEM     | SUCCESS  | 2026-12-24 01:47:45.555 |
+| SHIFT_CLOSED                  | 94b389eb-2397-45d7-99db-444584771ba0 | SYSTEM     | SUCCESS  | 2026-12-24 01:47:51.635 |
+| FACULTY_SYNC_COMPLETED        | ecd33795-f0f8-4c9d-b695-9cd0f9914abe | SYSTEM     | SUCCESS  | 2026-12-24 01:47:52.374 |
+| SYSTEM_FACULTY_SYNC_RECOVERED | NULL                                 | SYSTEM     | SUCCESS  | 2026-12-24 01:47:54.404 |
+| FACULTY_SYNC_COMPLETED        | ecd33795-f0f8-4c9d-b695-9cd0f9914abe | SYSTEM     | SUCCESS  | 2026-12-24 01:47:54.445 |
+| SHIFT_CREATED                 | d111d5e9-31cf-4f69-9a79-4ce1c258384f | USER       | SUCCESS  | 2026-12-24 01:47:54.731 |
+| SHIFT_OPENED                  | d111d5e9-31cf-4f69-9a79-4ce1c258384f | SYSTEM     | SUCCESS  | 2026-12-24 01:47:58.702 |
+| SHIFT_CLOSED                  | d111d5e9-31cf-4f69-9a79-4ce1c258384f | SYSTEM     | SUCCESS  | 2026-12-24 01:48:04.767 |
+| FACULTY_SYNC_COMPLETED        | 8575f510-8062-4105-b7ce-8d62a36ef1d0 | SYSTEM     | SUCCESS  | 2026-12-24 01:48:07.585 |
+| SHIFT_CREATED                 | 992c3725-e2d9-4003-b9b3-e9edbc86aa34 | USER       | SUCCESS  | 2026-12-24 01:48:38.070 |
+| SHIFT_OPENED                  | 992c3725-e2d9-4003-b9b3-e9edbc86aa34 | SYSTEM     | SUCCESS  | 2026-12-24 01:48:42.887 |
+| SHIFT_CLOSED                  | 992c3725-e2d9-4003-b9b3-e9edbc86aa34 | SYSTEM     | SUCCESS  | 2026-12-24 01:48:48.946 |
+| FACULTY_SYNC_COMPLETED        | 7f977bb8-4502-4d03-8c88-1da7150a138f | SYSTEM     | SUCCESS  | 2026-12-24 01:48:51.777 |
+| SHIFT_CREATED                 | ff731aaa-39cc-4698-9170-ddcad9cac108 | USER       | SUCCESS  | 2026-12-24 01:48:52.034 |
+| SHIFT_OPENED                  | ff731aaa-39cc-4698-9170-ddcad9cac108 | SYSTEM     | SUCCESS  | 2026-12-24 01:48:56.010 |
+| SHIFT_CLOSED                  | ff731aaa-39cc-4698-9170-ddcad9cac108 | SYSTEM     | SUCCESS  | 2026-12-24 01:49:01.066 |
+| FACULTY_SYNC_COMPLETED        | 8688979b-7ca6-44e2-9859-d24210241318 | SYSTEM     | SUCCESS  | 2026-12-24 01:49:07.385 |
+| SHIFT_CREATED                 | b65e7131-b976-4698-b214-d487c74d1286 | USER       | SUCCESS  | 2026-12-24 01:49:07.568 |
+| SHIFT_OPENED                  | b65e7131-b976-4698-b214-d487c74d1286 | SYSTEM     | SUCCESS  | 2026-12-24 01:49:11.157 |
+| SHIFT_CLOSED                  | b65e7131-b976-4698-b214-d487c74d1286 | SYSTEM     | SUCCESS  | 2026-12-24 01:49:17.210 |
+| FACULTY_SYNC_FAILED           | 804638c6-5111-4953-89c2-8e3b7e47d018 | SYSTEM     | REJECTED | 2026-12-24 01:49:17.449 |
+| FACULTY_SYNC_REQUEUED         | 804638c6-5111-4953-89c2-8e3b7e47d018 | USER       | SUCCESS  | 2026-12-24 01:49:17.829 |
+| FACULTY_SYNC_COMPLETED        | 804638c6-5111-4953-89c2-8e3b7e47d018 | SYSTEM     | SUCCESS  | 2026-12-24 01:49:18.505 |
+| SHIFT_CREATED                 | 569b0fd5-1cae-437c-84ac-78a3e8a557c1 | USER       | SUCCESS  | 2026-12-24 02:00:16.163 |
+| SHIFT_OPENED                  | 569b0fd5-1cae-437c-84ac-78a3e8a557c1 | SYSTEM     | SUCCESS  | 2026-12-24 02:00:20.294 |
+| SHIFT_CLOSED                  | 569b0fd5-1cae-437c-84ac-78a3e8a557c1 | SYSTEM     | SUCCESS  | 2026-12-24 02:00:26.357 |
+| FACULTY_SYNC_COMPLETED        | 39b1a353-b752-4f02-8a67-aa0801fb7660 | SYSTEM     | SUCCESS  | 2026-12-24 02:00:29.367 |
+| SHIFT_CREATED                 | 716acf3e-d8a3-49b6-90a1-f434621bead8 | USER       | SUCCESS  | 2026-12-24 02:00:29.811 |
+| SHIFT_OPENED                  | 716acf3e-d8a3-49b6-90a1-f434621bead8 | SYSTEM     | SUCCESS  | 2026-12-24 02:00:33.426 |
+| SHIFT_CLOSED                  | 716acf3e-d8a3-49b6-90a1-f434621bead8 | SYSTEM     | SUCCESS  | 2026-12-24 02:00:39.511 |
+| FACULTY_SYNC_COMPLETED        | aaaeaa70-7888-4960-8c8b-2ce86fccd4ef | SYSTEM     | SUCCESS  | 2026-12-24 02:00:45.977 |
+| SHIFT_CREATED                 | bf07d9b8-5c16-435e-86cf-6f6881391e4d | USER       | SUCCESS  | 2026-12-24 02:00:46.278 |
+| SHIFT_OPENED                  | bf07d9b8-5c16-435e-86cf-6f6881391e4d | SYSTEM     | SUCCESS  | 2026-12-24 02:00:50.593 |
+| SHIFT_CLOSED                  | bf07d9b8-5c16-435e-86cf-6f6881391e4d | SYSTEM     | SUCCESS  | 2026-12-24 02:00:56.653 |
+| FACULTY_SYNC_FAILED           | c9450d7c-771b-40a3-ac7e-c0ec0ddd15eb | SYSTEM     | REJECTED | 2026-12-24 02:00:57.034 |
+| FACULTY_SYNC_REQUEUED         | c9450d7c-771b-40a3-ac7e-c0ec0ddd15eb | USER       | SUCCESS  | 2026-12-24 02:00:57.271 |
+| FACULTY_SYNC_COMPLETED        | c9450d7c-771b-40a3-ac7e-c0ec0ddd15eb | SYSTEM     | SUCCESS  | 2026-12-24 02:00:58.093 |
++-------------------------------+--------------------------------------+------------+----------+-------------------------+
++--------------------------------------+--------------------------------------+-----------+-------------+----------------------------------------------+
+| task_id                              | shift_id                             | status    | retry_count | idempotency_key                              |
++--------------------------------------+--------------------------------------+-----------+-------------+----------------------------------------------+
+| 39b1a353-b752-4f02-8a67-aa0801fb7660 | 569b0fd5-1cae-437c-84ac-78a3e8a557c1 | COMPLETED |           1 | shift:569b0fd5-1cae-437c-84ac-78a3e8a557c1:1 |
+| 7f977bb8-4502-4d03-8c88-1da7150a138f | 992c3725-e2d9-4003-b9b3-e9edbc86aa34 | COMPLETED |           1 | shift:992c3725-e2d9-4003-b9b3-e9edbc86aa34:1 |
+| 804638c6-5111-4953-89c2-8e3b7e47d018 | b65e7131-b976-4698-b214-d487c74d1286 | COMPLETED |           0 | shift:b65e7131-b976-4698-b214-d487c74d1286:1 |
+| 8575f510-8062-4105-b7ce-8d62a36ef1d0 | d111d5e9-31cf-4f69-9a79-4ce1c258384f | COMPLETED |           1 | shift:d111d5e9-31cf-4f69-9a79-4ce1c258384f:1 |
+| 8688979b-7ca6-44e2-9859-d24210241318 | ff731aaa-39cc-4698-9170-ddcad9cac108 | COMPLETED |           1 | shift:ff731aaa-39cc-4698-9170-ddcad9cac108:1 |
+| aaaeaa70-7888-4960-8c8b-2ce86fccd4ef | 716acf3e-d8a3-49b6-90a1-f434621bead8 | COMPLETED |           1 | shift:716acf3e-d8a3-49b6-90a1-f434621bead8:1 |
+| c62740e7-612f-402f-aa6d-52a364c5a747 | shift-demo                           | COMPLETED |           0 | shift:shift-demo:1                           |
+| c9450d7c-771b-40a3-ac7e-c0ec0ddd15eb | bf07d9b8-5c16-435e-86cf-6f6881391e4d | COMPLETED |           0 | shift:bf07d9b8-5c16-435e-86cf-6f6881391e4d:1 |
+| ecd33795-f0f8-4c9d-b695-9cd0f9914abe | 94b389eb-2397-45d7-99db-444584771ba0 | COMPLETED |           0 | shift:94b389eb-2397-45d7-99db-444584771ba0:1 |
++--------------------------------------+--------------------------------------+-----------+-------------+----------------------------------------------+
+
+# WireMock Khoa: thoi diem (UTC), HTTP, Idempotency-Key, so byte body, SHA-256 body
+2026-12-23T18:47:41.233Z 200 shift:shift-demo:1 36 8074daa731d4f688
+2026-12-23T18:47:52.366Z 200 shift:94b389eb-2397-45d7-99db-444584771ba0:1 280 c94b3afc9863771e
+2026-12-23T18:47:54.436Z 200 shift:94b389eb-2397-45d7-99db-444584771ba0:1 280 c94b3afc9863771e
+2026-12-23T18:48:05.502Z 503 shift:d111d5e9-31cf-4f69-9a79-4ce1c258384f:1 62 4f5731670bdeab01
+2026-12-23T18:48:07.557Z 200 shift:d111d5e9-31cf-4f69-9a79-4ce1c258384f:1 62 4f5731670bdeab01
+2026-12-23T18:48:49.729Z 503 shift:992c3725-e2d9-4003-b9b3-e9edbc86aa34:1 62 8de2f702a8bfe3b8
+2026-12-23T18:48:51.771Z 200 shift:992c3725-e2d9-4003-b9b3-e9edbc86aa34:1 62 8de2f702a8bfe3b8
+2026-12-23T18:49:01.834Z 200 shift:ff731aaa-39cc-4698-9170-ddcad9cac108:1 62 bb821befa7282e88
+2026-12-23T18:49:07.375Z 200 shift:ff731aaa-39cc-4698-9170-ddcad9cac108:1 62 bb821befa7282e88
+2026-12-23T18:49:17.438Z 422 shift:b65e7131-b976-4698-b214-d487c74d1286:1 62 43d7d5d6c706e09a
+2026-12-23T18:49:18.499Z 200 shift:b65e7131-b976-4698-b214-d487c74d1286:1 62 43d7d5d6c706e09a
+2026-12-23T19:00:27.311Z 503 shift:569b0fd5-1cae-437c-84ac-78a3e8a557c1:1 62 e2b722ef5c41fd2d
+2026-12-23T19:00:29.356Z 200 shift:569b0fd5-1cae-437c-84ac-78a3e8a557c1:1 62 e2b722ef5c41fd2d
+2026-12-23T19:00:40.429Z 200 shift:716acf3e-d8a3-49b6-90a1-f434621bead8:1 62 557be25bea0de85d
+2026-12-23T19:00:45.968Z 200 shift:716acf3e-d8a3-49b6-90a1-f434621bead8:1 62 557be25bea0de85d
+2026-12-23T19:00:57.026Z 422 shift:bf07d9b8-5c16-435e-86cf-6f6881391e4d:1 62 e2f2f683c2bf33aa
+2026-12-23T19:00:58.089Z 200 shift:bf07d9b8-5c16-435e-86cf-6f6881391e4d:1 62 e2f2f683c2bf33aa

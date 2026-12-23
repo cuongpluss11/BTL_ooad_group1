@@ -1,0 +1,13 @@
+# Lượt 1, 24/12/2026 01:47 (UTC+7): BG-03, RCV-03
+{"case": "BG-03", "shift": "94b389eb-2397-45d7-99db-444584771ba0", "open_delay_s": 0.659576, "close_delay_s": 0.76846, "sync_delay_s": 1.477053}
+{"case": "RCV-03", "task": "ecd33795-f0f8-4c9d-b695-9cd0f9914abe", "requests": 2, "identical_key_and_body": true, "recovery_audit": true}
+
+# Lượt 1, 01:48: FI-01
+{"case": "FI-01/503", "result": "FAIL", "shift": "992c3725-e2d9-4003-b9b3-e9edbc86aa34", "observed": "PENDING", "retry_count": 1, "fault_observed_s": 1.955423, "request_interval_s": 2.042, "final": "COMPLETED"}
+{"case": "FI-01/timeout", "result": "PASS", "shift": "ff731aaa-39cc-4698-9170-ddcad9cac108", "observed": "PENDING", "retry_count": 1, "fault_observed_s": 4.475528, "request_interval_s": 5.541, "final": "COMPLETED"}
+{"case": "FI-01/422", "result": "PASS", "shift": "b65e7131-b976-4698-b214-d487c74d1286", "observed": "FAILED_INTERVENTION_REQUIRED", "retry_count": 1, "fault_observed_s": 0.769822, "request_interval_s": 1.061, "final": "COMPLETED"}
+
+# Lượt 2, 02:00: FI-01
+{"case": "FI-01/503", "result": "FAIL", "shift": "569b0fd5-1cae-437c-84ac-78a3e8a557c1", "observed": "PENDING", "retry_count": 1, "fault_observed_s": 1.387985, "request_interval_s": 2.045, "final": "COMPLETED"}
+{"case": "FI-01/timeout", "result": "PASS", "shift": "716acf3e-d8a3-49b6-90a1-f434621bead8", "observed": "PENDING", "retry_count": 1, "fault_observed_s": 5.232124, "request_interval_s": 5.539, "final": "COMPLETED"}
+{"case": "FI-01/422", "result": "PASS", "shift": "bf07d9b8-5c16-435e-86cf-6f6881391e4d", "observed": "FAILED_INTERVENTION_REQUIRED", "retry_count": 1, "fault_observed_s": 1.214682, "request_interval_s": 1.063, "final": "COMPLETED"}
