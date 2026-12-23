@@ -1,132 +1,120 @@
-CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O         PIDS
-6e3d4993a4f7   nckh-qa-lam-backend-1   8.28%     332.8MiB / 3.681GiB   8.83%     234kB / 231kB    35.6MB / 36.9kB   48
-8614b394fa85   nckh-qa-lam-mysql-1     7.91%     439MiB / 3.681GiB     11.65%    234kB / 235kB    52.9MB / 335MB    69
-f90f94a9ebf2   nckh-qa-lam-clamav-1    0.01%     1006MiB / 3.681GiB    26.68%    261kB / 64.5kB   60.2MB / 382MB    5
-CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O         PIDS
-6e3d4993a4f7   nckh-qa-lam-backend-1   127.80%   329.1MiB / 3.681GiB   8.73%     279kB / 273kB    35.8MB / 36.9kB   48
-8614b394fa85   nckh-qa-lam-mysql-1     13.08%    439.3MiB / 3.681GiB   11.65%    266kB / 272kB    53.3MB / 339MB    69
-f90f94a9ebf2   nckh-qa-lam-clamav-1    0.03%     1006MiB / 3.681GiB    26.68%    261kB / 64.5kB   60.2MB / 382MB    5
-CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
-6e3d4993a4f7   nckh-qa-lam-backend-1   55.85%    330.3MiB / 3.681GiB   8.76%     9.96MB / 9.39MB   35.8MB / 36.9kB   48
-8614b394fa85   nckh-qa-lam-mysql-1     5.40%     423.4MiB / 3.681GiB   11.23%    294kB / 304kB     54.9MB / 340MB    69
-f90f94a9ebf2   nckh-qa-lam-clamav-1    19.09%    1005MiB / 3.681GiB    26.65%    5.03MB / 118kB    60.2MB / 382MB    6
-CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
-6e3d4993a4f7   nckh-qa-lam-backend-1   55.26%    331.1MiB / 3.681GiB   8.78%     38.8MB / 38.8MB   35.8MB / 33.1MB   48
-8614b394fa85   nckh-qa-lam-mysql-1     6.59%     425.5MiB / 3.681GiB   11.29%    325kB / 331kB     59.4MB / 341MB    69
-f90f94a9ebf2   nckh-qa-lam-clamav-1    38.86%    996MiB / 3.681GiB     26.42%    38.3MB / 353kB    60.4MB / 382MB    6
-CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
-6e3d4993a4f7   nckh-qa-lam-backend-1   127.03%   333.2MiB / 3.681GiB   8.84%     81.8MB / 81.7MB   35.8MB / 75.6MB   48
-8614b394fa85   nckh-qa-lam-mysql-1     7.80%     425.7MiB / 3.681GiB   11.29%    376kB / 374kB     60.3MB / 342MB    69
-f90f94a9ebf2   nckh-qa-lam-clamav-1    83.94%    995.6MiB / 3.681GiB   26.41%    81MB / 624kB      62.2MB / 385MB    7
 CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O        PIDS
-6e3d4993a4f7   nckh-qa-lam-backend-1   76.18%    336.8MiB / 3.681GiB   8.93%     129MB / 114MB    35.8MB / 115MB   48
-8614b394fa85   nckh-qa-lam-mysql-1     12.81%    426.6MiB / 3.681GiB   11.32%    451kB / 439kB    60.6MB / 345MB   69
-f90f94a9ebf2   nckh-qa-lam-clamav-1    99.05%    994.3MiB / 3.681GiB   26.38%    129MB / 1.09MB   62.2MB / 386MB   9
+b1c5ad8b6c34   nckh-qa-lam-backend-1   4.81%     294.3MiB / 3.681GiB   7.81%     259kB / 255kB    105MB / 49.2kB   48
+3ef91a32c5cf   nckh-qa-lam-mysql-1     4.40%     519.6MiB / 3.681GiB   13.78%    260kB / 261kB    193MB / 319MB    69
+6ba074cc3e81   nckh-qa-lam-clamav-1    0.01%     987.4MiB / 3.681GiB   26.19%    248kB / 62.5kB   67.5MB / 327MB   5
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+b1c5ad8b6c34   nckh-qa-lam-backend-1   27.80%    303.4MiB / 3.681GiB   8.05%     5.07MB / 5.06MB   105MB / 9.54MB   48
+3ef91a32c5cf   nckh-qa-lam-mysql-1     4.37%     519.2MiB / 3.681GiB   13.77%    299kB / 309kB     193MB / 320MB    69
+6ba074cc3e81   nckh-qa-lam-clamav-1    0.01%     987.4MiB / 3.681GiB   26.19%    248kB / 62.5kB    67.5MB / 327MB   5
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+b1c5ad8b6c34   nckh-qa-lam-backend-1   46.55%    316.4MiB / 3.681GiB   8.39%     28.9MB / 28.9MB   105MB / 9.54MB   48
+3ef91a32c5cf   nckh-qa-lam-mysql-1     5.35%     519.7MiB / 3.681GiB   13.79%    338kB / 344kB     193MB / 321MB    69
+6ba074cc3e81   nckh-qa-lam-clamav-1    0.02%     986.7MiB / 3.681GiB   26.18%    19.2MB / 107kB    67.5MB / 331MB   6
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+b1c5ad8b6c34   nckh-qa-lam-backend-1   68.91%    328.6MiB / 3.681GiB   8.72%     76.5MB / 76.4MB   105MB / 42.6MB   48
+3ef91a32c5cf   nckh-qa-lam-mysql-1     8.41%     520.4MiB / 3.681GiB   13.80%    398kB / 395kB     193MB / 323MB    69
+6ba074cc3e81   nckh-qa-lam-clamav-1    27.45%    986.4MiB / 3.681GiB   26.17%    57MB / 154kB      67.5MB / 331MB   7
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O        PIDS
+b1c5ad8b6c34   nckh-qa-lam-backend-1   204.18%   336.5MiB / 3.681GiB   8.93%     138MB / 133MB   105MB / 130MB    48
+3ef91a32c5cf   nckh-qa-lam-mysql-1     39.34%    520.5MiB / 3.681GiB   13.81%    461kB / 449kB   193MB / 325MB    69
+6ba074cc3e81   nckh-qa-lam-clamav-1    6.22%     986.6MiB / 3.681GiB   26.17%    118MB / 242kB   67.5MB / 331MB   7
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O        PIDS
+b1c5ad8b6c34   nckh-qa-lam-backend-1   166.46%   340.6MiB / 3.681GiB   9.04%     186MB / 171MB   105MB / 130MB    48
+3ef91a32c5cf   nckh-qa-lam-mysql-1     16.48%    521.8MiB / 3.681GiB   13.84%    531kB / 509kB   193MB / 328MB    70
+6ba074cc3e81   nckh-qa-lam-clamav-1    118.32%   986.5MiB / 3.681GiB   26.17%    189MB / 425kB   67.5MB / 341MB   7
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O        PIDS
+b1c5ad8b6c34   nckh-qa-lam-backend-1   67.13%    346MiB / 3.681GiB     9.18%     243MB / 243MB   105MB / 263MB    48
+3ef91a32c5cf   nckh-qa-lam-mysql-1     29.22%    519.2MiB / 3.681GiB   13.77%    617kB / 582kB   193MB / 331MB    68
+6ba074cc3e81   nckh-qa-lam-clamav-1    27.98%    986.1MiB / 3.681GiB   26.16%    270MB / 564kB   67.5MB / 341MB   7
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O        PIDS
+b1c5ad8b6c34   nckh-qa-lam-backend-1   188.48%   355.3MiB / 3.681GiB   9.42%     356MB / 356MB   106MB / 373MB    49
+3ef91a32c5cf   nckh-qa-lam-mysql-1     119.71%   518.8MiB / 3.681GiB   13.76%    710kB / 658kB   193MB / 333MB    68
+6ba074cc3e81   nckh-qa-lam-clamav-1    0.88%     985.9MiB / 3.681GiB   26.15%    326MB / 631kB   67.5MB / 341MB   7
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O        PIDS
+b1c5ad8b6c34   nckh-qa-lam-backend-1   72.80%    375MiB / 3.681GiB     9.95%     436MB / 425MB   119MB / 504MB    48
+3ef91a32c5cf   nckh-qa-lam-mysql-1     14.03%    518.4MiB / 3.681GiB   13.75%    791kB / 727kB   193MB / 336MB    68
+6ba074cc3e81   nckh-qa-lam-clamav-1    97.45%    985.6MiB / 3.681GiB   26.15%    416MB / 848kB   67.5MB / 345MB   7
 CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O        PIDS
-6e3d4993a4f7   nckh-qa-lam-backend-1   34.44%    338MiB / 3.681GiB     8.97%     187MB / 186MB    35.8MB / 216MB   48
-8614b394fa85   nckh-qa-lam-mysql-1     10.98%    426.6MiB / 3.681GiB   11.32%    505kB / 485kB    60.6MB / 347MB   69
-f90f94a9ebf2   nckh-qa-lam-clamav-1    191.90%   994.4MiB / 3.681GiB   26.38%    176MB / 1.15MB   62.2MB / 386MB   9
+b1c5ad8b6c34   nckh-qa-lam-backend-1   77.54%    376.3MiB / 3.681GiB   9.98%     518MB / 518MB    119MB / 527MB    48
+3ef91a32c5cf   nckh-qa-lam-mysql-1     11.42%    519.1MiB / 3.681GiB   13.77%    914kB / 828kB    193MB / 339MB    68
+6ba074cc3e81   nckh-qa-lam-clamav-1    30.16%    984.6MiB / 3.681GiB   26.12%    516MB / 1.55MB   67.5MB / 350MB   7
 CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O        PIDS
-6e3d4993a4f7   nckh-qa-lam-backend-1   49.94%    337.9MiB / 3.681GiB   8.96%     215MB / 210MB    35.8MB / 259MB   48
-8614b394fa85   nckh-qa-lam-mysql-1     11.08%    429.4MiB / 3.681GiB   11.39%    581kB / 549kB    65.2MB / 350MB   69
-f90f94a9ebf2   nckh-qa-lam-clamav-1    27.53%    991.4MiB / 3.681GiB   26.30%    238MB / 1.43MB   62.2MB / 400MB   9
+b1c5ad8b6c34   nckh-qa-lam-backend-1   100.51%   383.8MiB / 3.681GiB   10.18%    637MB / 637MB    119MB / 716MB    48
+3ef91a32c5cf   nckh-qa-lam-mysql-1     17.63%    519.5MiB / 3.681GiB   13.78%    1.01MB / 906kB   193MB / 341MB    68
+6ba074cc3e81   nckh-qa-lam-clamav-1    13.73%    984.1MiB / 3.681GiB   26.11%    601MB / 1.65MB   67.5MB / 350MB   7
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+b1c5ad8b6c34   nckh-qa-lam-backend-1   48.90%    392.1MiB / 3.681GiB   10.40%    779MB / 779MB     119MB / 837MB    48
+3ef91a32c5cf   nckh-qa-lam-mysql-1     10.02%    519.7MiB / 3.681GiB   13.79%    1.14MB / 1.02MB   193MB / 345MB    68
+6ba074cc3e81   nckh-qa-lam-clamav-1    39.75%    984.4MiB / 3.681GiB   26.11%    739MB / 2.43MB    67.5MB / 366MB   8
 CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O        PIDS
-6e3d4993a4f7   nckh-qa-lam-backend-1   137.58%   341.3MiB / 3.681GiB   9.05%     306MB / 301MB    35.8MB / 324MB   48
-8614b394fa85   nckh-qa-lam-mysql-1     13.35%    428.9MiB / 3.681GiB   11.38%    673kB / 625kB    66.6MB / 354MB   69
-f90f94a9ebf2   nckh-qa-lam-clamav-1    37.87%    991.7MiB / 3.681GiB   26.31%    316MB / 1.75MB   62.2MB / 407MB   9
-CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O        PIDS
-6e3d4993a4f7   nckh-qa-lam-backend-1   124.18%   347.2MiB / 3.681GiB   9.21%     401MB / 397MB    38.7MB / 406MB   48
-8614b394fa85   nckh-qa-lam-mysql-1     8.15%     430.4MiB / 3.681GiB   11.42%    765kB / 699kB    67.7MB / 357MB   69
-f90f94a9ebf2   nckh-qa-lam-clamav-1    41.90%    990MiB / 3.681GiB     26.26%    395MB / 1.99MB   62.2MB / 407MB   9
-CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O        PIDS
-6e3d4993a4f7   nckh-qa-lam-backend-1   19.23%    346.7MiB / 3.681GiB   9.20%     439MB / 438MB    38.7MB / 542MB   48
-8614b394fa85   nckh-qa-lam-mysql-1     9.01%     430.5MiB / 3.681GiB   11.42%    822kB / 751kB    67.7MB / 358MB   69
-f90f94a9ebf2   nckh-qa-lam-clamav-1    43.70%    989.8MiB / 3.681GiB   26.26%    444MB / 2.05MB   62.2MB / 414MB   10
-CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O        PIDS
-6e3d4993a4f7   nckh-qa-lam-backend-1   134.86%   349.9MiB / 3.681GiB   9.28%     553MB / 548MB    45.6MB / 673MB   48
-8614b394fa85   nckh-qa-lam-mysql-1     13.87%    431.2MiB / 3.681GiB   11.44%    919kB / 830kB    67.8MB / 362MB   69
-f90f94a9ebf2   nckh-qa-lam-clamav-1    12.23%    989.1MiB / 3.681GiB   26.24%    519MB / 2.46MB   62.2MB / 418MB   10
-CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O        PIDS
-6e3d4993a4f7   nckh-qa-lam-backend-1   117.17%   351.3MiB / 3.681GiB   9.32%     615MB / 610MB    45.6MB / 764MB   48
-8614b394fa85   nckh-qa-lam-mysql-1     22.65%    431.1MiB / 3.681GiB   11.44%    1.01MB / 910kB   67.8MB / 364MB   69
-f90f94a9ebf2   nckh-qa-lam-clamav-1    36.32%    988.7MiB / 3.681GiB   26.23%    636MB / 3.17MB   62.2MB / 418MB   10
-CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O        PIDS
-6e3d4993a4f7   nckh-qa-lam-backend-1   93.63%    353.7MiB / 3.681GiB   9.38%     762MB / 761MB    45.6MB / 877MB   48
-8614b394fa85   nckh-qa-lam-mysql-1     11.84%    431.6MiB / 3.681GiB   11.45%    1.11MB / 987kB   67.9MB / 366MB   69
-f90f94a9ebf2   nckh-qa-lam-clamav-1    44.80%    989MiB / 3.681GiB     26.24%    759MB / 3.32MB   62.2MB / 418MB   10
+b1c5ad8b6c34   nckh-qa-lam-backend-1   32.39%    396.9MiB / 3.681GiB   10.53%    875MB / 874MB    119MB / 959MB    48
+3ef91a32c5cf   nckh-qa-lam-mysql-1     8.02%     520.1MiB / 3.681GiB   13.80%    1.24MB / 1.1MB   193MB / 347MB    68
+6ba074cc3e81   nckh-qa-lam-clamav-1    20.27%    984.1MiB / 3.681GiB   26.11%    852MB / 2.58MB   67.5MB / 374MB   9
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+b1c5ad8b6c34   nckh-qa-lam-backend-1   57.58%    409.2MiB / 3.681GiB   10.85%    994MB / 983MB     119MB / 1.19GB   48
+3ef91a32c5cf   nckh-qa-lam-mysql-1     25.92%    520.4MiB / 3.681GiB   13.81%    1.33MB / 1.18MB   193MB / 349MB    68
+6ba074cc3e81   nckh-qa-lam-clamav-1    58.87%    985.1MiB / 3.681GiB   26.13%    979MB / 2.75MB    67.5MB / 381MB   9
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+b1c5ad8b6c34   nckh-qa-lam-backend-1   112.01%   410.2MiB / 3.681GiB   10.88%    1.09GB / 1.09GB   119MB / 1.31GB   48
+3ef91a32c5cf   nckh-qa-lam-mysql-1     12.02%    519.9MiB / 3.681GiB   13.79%    1.48MB / 1.3MB    193MB / 352MB    68
+6ba074cc3e81   nckh-qa-lam-clamav-1    114.23%   983.2MiB / 3.681GiB   26.08%    1.08GB / 3.26MB   67.5MB / 387MB   9
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+b1c5ad8b6c34   nckh-qa-lam-backend-1   64.08%    421MiB / 3.681GiB     11.17%    1.22GB / 1.22GB   123MB / 1.4GB    48
+3ef91a32c5cf   nckh-qa-lam-mysql-1     13.20%    519.9MiB / 3.681GiB   13.79%    1.62MB / 1.41MB   193MB / 355MB    68
+6ba074cc3e81   nckh-qa-lam-clamav-1    31.93%    983MiB / 3.681GiB     26.08%    1.25GB / 3.47MB   67.5MB / 392MB   9
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+b1c5ad8b6c34   nckh-qa-lam-backend-1   35.56%    423.7MiB / 3.681GiB   11.24%    1.35GB / 1.35GB   123MB / 1.54GB   48
+3ef91a32c5cf   nckh-qa-lam-mysql-1     15.59%    514.6MiB / 3.681GiB   13.65%    1.69MB / 1.47MB   193MB / 356MB    68
+6ba074cc3e81   nckh-qa-lam-clamav-1    21.02%    981.8MiB / 3.681GiB   26.05%    1.32GB / 4.09MB   67.5MB / 392MB   9
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+b1c5ad8b6c34   nckh-qa-lam-backend-1   16.59%    427.4MiB / 3.681GiB   11.34%    1.4GB / 1.4GB     123MB / 1.66GB   48
+3ef91a32c5cf   nckh-qa-lam-mysql-1     7.47%     514.8MiB / 3.681GiB   13.66%    1.79MB / 1.56MB   193MB / 359MB    68
+6ba074cc3e81   nckh-qa-lam-clamav-1    6.24%     982MiB / 3.681GiB     26.05%    1.41GB / 4.3MB    67.5MB / 392MB   9
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+b1c5ad8b6c34   nckh-qa-lam-backend-1   1.01%     431.9MiB / 3.681GiB   11.46%    1.43GB / 1.43GB   125MB / 1.66GB   48
+3ef91a32c5cf   nckh-qa-lam-mysql-1     4.09%     514.6MiB / 3.681GiB   13.65%    1.83MB / 1.59MB   193MB / 361MB    68
+6ba074cc3e81   nckh-qa-lam-clamav-1    3.43%     982.4MiB / 3.681GiB   26.06%    1.43GB / 4.31MB   67.5MB / 392MB   9
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+b1c5ad8b6c34   nckh-qa-lam-backend-1   38.78%    441.2MiB / 3.681GiB   11.70%    1.45GB / 1.46GB   125MB / 1.69GB   48
+3ef91a32c5cf   nckh-qa-lam-mysql-1     7.19%     514.5MiB / 3.681GiB   13.65%    1.87MB / 1.64MB   193MB / 369MB    68
+6ba074cc3e81   nckh-qa-lam-clamav-1    9.56%     981.5MiB / 3.681GiB   26.04%    1.46GB / 4.62MB   67.5MB / 392MB   9
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+b1c5ad8b6c34   nckh-qa-lam-backend-1   1.54%     458.2MiB / 3.681GiB   12.15%    1.48GB / 1.53GB   125MB / 1.75GB   48
+3ef91a32c5cf   nckh-qa-lam-mysql-1     7.68%     509.2MiB / 3.681GiB   13.51%    1.91MB / 1.68MB   193MB / 370MB    68
+6ba074cc3e81   nckh-qa-lam-clamav-1    0.01%     978MiB / 3.681GiB     25.94%    1.48GB / 4.86MB   67.5MB / 392MB   9
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+b1c5ad8b6c34   nckh-qa-lam-backend-1   41.42%    449.3MiB / 3.681GiB   11.92%    1.53GB / 1.56GB   125MB / 1.84GB   48
+3ef91a32c5cf   nckh-qa-lam-mysql-1     8.53%     495.3MiB / 3.681GiB   13.14%    1.94MB / 1.71MB   193MB / 384MB    68
+6ba074cc3e81   nckh-qa-lam-clamav-1    42.87%    978.4MiB / 3.681GiB   25.96%    1.5GB / 4.88MB    67.5MB / 412MB   9
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+b1c5ad8b6c34   nckh-qa-lam-backend-1   1.18%     405.8MiB / 3.681GiB   10.76%    1.53GB / 1.58GB   131MB / 1.84GB   48
+3ef91a32c5cf   nckh-qa-lam-mysql-1     5.63%     485.6MiB / 3.681GiB   12.88%    1.96MB / 1.73MB   197MB / 385MB    68
+6ba074cc3e81   nckh-qa-lam-clamav-1    97.80%    1.037GiB / 3.681GiB   28.18%    1.53GB / 5.17MB   71.2MB / 439MB   9
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+b1c5ad8b6c34   nckh-qa-lam-backend-1   63.95%    361.6MiB / 3.681GiB   9.59%     1.58GB / 1.68GB   143MB / 1.94GB   48
+3ef91a32c5cf   nckh-qa-lam-mysql-1     3.03%     445.3MiB / 3.681GiB   11.81%    1.98MB / 1.76MB   201MB / 386MB    68
+6ba074cc3e81   nckh-qa-lam-clamav-1    122.14%   965MiB / 3.681GiB     25.60%    1.55GB / 5.46MB   71.2MB / 462MB   9
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+b1c5ad8b6c34   nckh-qa-lam-backend-1   35.59%    436.4MiB / 3.681GiB   11.58%    1.68GB / 1.82GB   159MB / 2.11GB   48
+3ef91a32c5cf   nckh-qa-lam-mysql-1     3.68%     439.7MiB / 3.681GiB   11.66%    2.02MB / 1.8MB    201MB / 388MB    68
+6ba074cc3e81   nckh-qa-lam-clamav-1    63.51%    960.8MiB / 3.681GiB   25.49%    1.62GB / 6.25MB   71.2MB / 462MB   9
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+b1c5ad8b6c34   nckh-qa-lam-backend-1   32.01%    399.5MiB / 3.681GiB   10.60%    1.72GB / 1.97GB   161MB / 2.22GB   48
+3ef91a32c5cf   nckh-qa-lam-mysql-1     3.89%     433.8MiB / 3.681GiB   11.51%    2.05MB / 1.83MB   208MB / 392MB    68
+6ba074cc3e81   nckh-qa-lam-clamav-1    103.64%   959.6MiB / 3.681GiB   25.46%    1.72GB / 7.08MB   72.6MB / 546MB   9
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+b1c5ad8b6c34   nckh-qa-lam-backend-1   98.84%    520.7MiB / 3.681GiB   13.81%    1.77GB / 2.06GB   709MB / 2.32GB   48
+3ef91a32c5cf   nckh-qa-lam-mysql-1     7.75%     392.8MiB / 3.681GiB   10.42%    2.08MB / 1.91MB   211MB / 410MB    68
+6ba074cc3e81   nckh-qa-lam-clamav-1    135.97%   926MiB / 3.681GiB     24.57%    1.73GB / 7.2MB    72.6MB / 583MB   9
 CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
-6e3d4993a4f7   nckh-qa-lam-backend-1   77.49%    355MiB / 3.681GiB     9.42%     880MB / 880MB     45.6MB / 1.15GB   48
-8614b394fa85   nckh-qa-lam-mysql-1     12.62%    431.8MiB / 3.681GiB   11.45%    1.22MB / 1.08MB   67.9MB / 369MB    69
-f90f94a9ebf2   nckh-qa-lam-clamav-1    82.18%    988.9MiB / 3.681GiB   26.23%    877MB / 3.47MB    62.6MB / 478MB    10
-CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O         PIDS
-6e3d4993a4f7   nckh-qa-lam-backend-1   27.44%    355MiB / 3.681GiB     9.42%     984MB / 984MB    45.6MB / 1.31GB   48
-8614b394fa85   nckh-qa-lam-mysql-1     11.60%    432.4MiB / 3.681GiB   11.47%    1.36MB / 1.2MB   67.9MB / 373MB    69
-f90f94a9ebf2   nckh-qa-lam-clamav-1    102.89%   989.6MiB / 3.681GiB   26.25%    956MB / 3.82MB   62.8MB / 507MB    10
-CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
-6e3d4993a4f7   nckh-qa-lam-backend-1   134.15%   355MiB / 3.681GiB     9.42%     1.08GB / 1.08GB   45.6MB / 1.4GB   48
-8614b394fa85   nckh-qa-lam-mysql-1     21.97%    429.6MiB / 3.681GiB   11.40%    1.45MB / 1.28MB   69.6MB / 374MB   69
-f90f94a9ebf2   nckh-qa-lam-clamav-1    39.31%    984.4MiB / 3.681GiB   26.12%    1.08GB / 4.47MB   63.1MB / 522MB   10
+b1c5ad8b6c34   nckh-qa-lam-backend-1   79.78%    734MiB / 3.681GiB     19.47%    1.87GB / 2.23GB   1.86GB / 2.47GB   48
+3ef91a32c5cf   nckh-qa-lam-mysql-1     3.22%     378.1MiB / 3.681GiB   10.03%    2.12MB / 1.95MB   211MB / 420MB     68
+6ba074cc3e81   nckh-qa-lam-clamav-1    3.85%     878.9MiB / 3.681GiB   23.31%    1.81GB / 7.65MB   76.2MB / 673MB    9
 CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
-6e3d4993a4f7   nckh-qa-lam-backend-1   40.38%    357.5MiB / 3.681GiB   9.48%     1.18GB / 1.18GB   45.6MB / 1.49GB   48
-8614b394fa85   nckh-qa-lam-mysql-1     9.31%     429.4MiB / 3.681GiB   11.39%    1.56MB / 1.36MB   69.6MB / 377MB    69
-f90f94a9ebf2   nckh-qa-lam-clamav-1    15.69%    981.2MiB / 3.681GiB   26.03%    1.15GB / 4.56MB   63.1MB / 525MB    10
+b1c5ad8b6c34   nckh-qa-lam-backend-1   35.95%    697MiB / 3.681GiB     18.49%    1.96GB / 2.39GB   1.92GB / 2.58GB   48
+3ef91a32c5cf   nckh-qa-lam-mysql-1     6.19%     361.8MiB / 3.681GiB   9.60%     2.16MB / 2MB      220MB / 442MB     68
+6ba074cc3e81   nckh-qa-lam-clamav-1    55.79%    842.9MiB / 3.681GiB   22.36%    1.91GB / 8.24MB   82.3MB / 797MB    9
 CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
-6e3d4993a4f7   nckh-qa-lam-backend-1   41.99%    360.2MiB / 3.681GiB   9.56%     1.25GB / 1.25GB   46.2MB / 1.57GB   48
-8614b394fa85   nckh-qa-lam-mysql-1     17.33%    429.4MiB / 3.681GiB   11.39%    1.62MB / 1.41MB   69.6MB / 379MB    69
-f90f94a9ebf2   nckh-qa-lam-clamav-1    47.33%    980.7MiB / 3.681GiB   26.02%    1.24GB / 4.69MB   63.1MB / 525MB    10
-CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
-6e3d4993a4f7   nckh-qa-lam-backend-1   1.11%     361.3MiB / 3.681GiB   9.59%     1.27GB / 1.27GB   46.2MB / 1.66GB   48
-8614b394fa85   nckh-qa-lam-mysql-1     3.21%     429.8MiB / 3.681GiB   11.40%    1.67MB / 1.46MB   69.6MB / 383MB    69
-f90f94a9ebf2   nckh-qa-lam-clamav-1    2.33%     980.8MiB / 3.681GiB   26.02%    1.26GB / 4.73MB   63.1MB / 525MB    10
-CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
-6e3d4993a4f7   nckh-qa-lam-backend-1   106.01%   361.2MiB / 3.681GiB   9.58%     1.28GB / 1.28GB   46.2MB / 1.66GB   48
-8614b394fa85   nckh-qa-lam-mysql-1     22.01%    429.6MiB / 3.681GiB   11.40%    1.69MB / 1.48MB   69.6MB / 396MB    69
-f90f94a9ebf2   nckh-qa-lam-clamav-1    15.16%    987.1MiB / 3.681GiB   26.19%    1.28GB / 4.74MB   63.1MB / 525MB    10
-CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
-6e3d4993a4f7   nckh-qa-lam-backend-1   39.57%    385.4MiB / 3.681GiB   10.23%    1.3GB / 1.32GB    53.1MB / 1.67GB   48
-8614b394fa85   nckh-qa-lam-mysql-1     10.33%    432.7MiB / 3.681GiB   11.48%    1.75MB / 1.55MB   74.7MB / 399MB    69
-f90f94a9ebf2   nckh-qa-lam-clamav-1    13.93%    980.9MiB / 3.681GiB   26.02%    1.31GB / 4.87MB   66MB / 525MB      10
-CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
-6e3d4993a4f7   nckh-qa-lam-backend-1   1.23%     412.8MiB / 3.681GiB   10.95%    1.32GB / 1.37GB   53.1MB / 1.71GB   48
-8614b394fa85   nckh-qa-lam-mysql-1     25.60%    432.4MiB / 3.681GiB   11.47%    1.78MB / 1.58MB   80.9MB / 404MB    69
-f90f94a9ebf2   nckh-qa-lam-clamav-1    0.01%     976.8MiB / 3.681GiB   25.91%    1.32GB / 4.89MB   66MB / 526MB      10
-CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
-6e3d4993a4f7   nckh-qa-lam-backend-1   110.53%   398.4MiB / 3.681GiB   10.57%    1.37GB / 1.37GB   57MB / 1.74GB    48
-8614b394fa85   nckh-qa-lam-mysql-1     8.15%     430.1MiB / 3.681GiB   11.41%    1.8MB / 1.6MB     85.9MB / 404MB   69
-f90f94a9ebf2   nckh-qa-lam-clamav-1    0.02%     973.2MiB / 3.681GiB   25.82%    1.32GB / 4.89MB   66MB / 526MB     10
-CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
-6e3d4993a4f7   nckh-qa-lam-backend-1   2.07%     397.6MiB / 3.681GiB   10.55%    1.37GB / 1.42GB   57MB / 1.74GB    48
-8614b394fa85   nckh-qa-lam-mysql-1     4.92%     430.2MiB / 3.681GiB   11.41%    1.82MB / 1.62MB   85.9MB / 405MB   69
-f90f94a9ebf2   nckh-qa-lam-clamav-1    98.57%    1013MiB / 3.681GiB    26.86%    1.37GB / 5.23MB   68MB / 572MB     10
-CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
-6e3d4993a4f7   nckh-qa-lam-backend-1   3.78%     397.1MiB / 3.681GiB   10.54%    1.37GB / 1.42GB   57MB / 1.8GB     48
-8614b394fa85   nckh-qa-lam-mysql-1     3.72%     430.2MiB / 3.681GiB   11.41%    1.84MB / 1.64MB   85.9MB / 405MB   69
-f90f94a9ebf2   nckh-qa-lam-clamav-1    99.44%    1.042GiB / 3.681GiB   28.30%    1.37GB / 5.23MB   68.3MB / 573MB   10
-CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
-6e3d4993a4f7   nckh-qa-lam-backend-1   1.55%     424.6MiB / 3.681GiB   11.26%    1.37GB / 1.47GB   57MB / 1.8GB     48
-8614b394fa85   nckh-qa-lam-mysql-1     28.09%    425.3MiB / 3.681GiB   11.28%    1.87MB / 1.67MB   89.5MB / 407MB   69
-f90f94a9ebf2   nckh-qa-lam-clamav-1    0.01%     958MiB / 3.681GiB     25.41%    1.37GB / 5.23MB   68.3MB / 580MB   10
-CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
-6e3d4993a4f7   nckh-qa-lam-backend-1   168.15%   403.3MiB / 3.681GiB   10.70%    1.42GB / 1.51GB   60.7MB / 1.9GB   48
-8614b394fa85   nckh-qa-lam-mysql-1     7.31%     419.5MiB / 3.681GiB   11.13%    1.89MB / 1.73MB   90.2MB / 408MB   69
-f90f94a9ebf2   nckh-qa-lam-clamav-1    96.03%    958.1MiB / 3.681GiB   25.42%    1.41GB / 5.68MB   72.6MB / 618MB   10
-CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
-6e3d4993a4f7   nckh-qa-lam-backend-1   100.04%   549.2MiB / 3.681GiB   14.57%    1.42GB / 1.57GB   224MB / 1.9GB    48
-8614b394fa85   nckh-qa-lam-mysql-1     6.50%     416.1MiB / 3.681GiB   11.04%    1.91MB / 1.76MB   99.5MB / 410MB   69
-f90f94a9ebf2   nckh-qa-lam-clamav-1    47.71%    957.2MiB / 3.681GiB   25.39%    1.41GB / 5.75MB   81MB / 630MB     11
-CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
-6e3d4993a4f7   nckh-qa-lam-backend-1   187.12%   516.2MiB / 3.681GiB   13.69%    1.45GB / 1.57GB   394MB / 1.92GB   48
-8614b394fa85   nckh-qa-lam-mysql-1     41.30%    390.8MiB / 3.681GiB   10.37%    1.93MB / 1.78MB   116MB / 427MB    69
-f90f94a9ebf2   nckh-qa-lam-clamav-1    0.01%     915.1MiB / 3.681GiB   24.28%    1.41GB / 5.75MB   81.6MB / 671MB   7
-CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
-6e3d4993a4f7   nckh-qa-lam-backend-1   204.92%   550.8MiB / 3.681GiB   14.61%    1.47GB / 1.66GB   733MB / 2GB      48
-8614b394fa85   nckh-qa-lam-mysql-1     125.55%   388.8MiB / 3.681GiB   10.31%    1.96MB / 1.81MB   150MB / 448MB    70
-f90f94a9ebf2   nckh-qa-lam-clamav-1    11.19%    885MiB / 3.681GiB     23.48%    1.46GB / 6.01MB   83.3MB / 713MB   7
-CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
-6e3d4993a4f7   nckh-qa-lam-backend-1   152.25%   528.9MiB / 3.681GiB   14.03%    1.52GB / 1.71GB   1.08GB / 2.1GB   48
-8614b394fa85   nckh-qa-lam-mysql-1     33.43%    367.1MiB / 3.681GiB   9.74%     1.99MB / 1.84MB   154MB / 465MB    69
-f90f94a9ebf2   nckh-qa-lam-clamav-1    34.52%    827.6MiB / 3.681GiB   21.95%    1.51GB / 6.55MB   84MB / 821MB     7
-CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
-6e3d4993a4f7   nckh-qa-lam-backend-1   36.39%    645.9MiB / 3.681GiB   17.13%    1.56GB / 1.85GB   1.44GB / 2.2GB   48
-8614b394fa85   nckh-qa-lam-mysql-1     8.58%     356MiB / 3.681GiB     9.44%     2.01MB / 1.87MB   154MB / 469MB    69
-f90f94a9ebf2   nckh-qa-lam-clamav-1    0.01%     810.5MiB / 3.681GiB   21.50%    1.56GB / 6.58MB   85.3MB / 870MB   7
+b1c5ad8b6c34   nckh-qa-lam-backend-1   1.40%     738.4MiB / 3.681GiB   19.59%    1.96GB / 2.49GB   1.92GB / 2.61GB   48
+3ef91a32c5cf   nckh-qa-lam-mysql-1     3.20%     369.8MiB / 3.681GiB   9.81%     2.18MB / 2.03MB   240MB / 444MB     68
+6ba074cc3e81   nckh-qa-lam-clamav-1    0.01%     840.9MiB / 3.681GiB   22.31%    1.95GB / 8.27MB   82.3MB / 798MB    9
