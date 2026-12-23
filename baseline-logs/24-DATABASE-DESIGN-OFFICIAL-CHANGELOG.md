@@ -61,3 +61,9 @@ Ngày 22/12/2026 18:52 (UTC+7). Phạm vi gồm kiểm chứng và đồng bộ 
 | Tệp | SHA-256 |
 | --- | --- |
 | `docs/detail-design-fixes/images/Hinh_DB_3_2.png` | `9f324dddbe88fce2ecaf27d43995d56fc77ed4e12e4b439504a2026b72c43cde` |
+
+## Đưa chữ trong các bảng về cỡ 13 (24/12/2026 UTC+7)
+
+- **Thay đổi trên Google Docs:** chữ còn ở cỡ 11, 11,5 và 12 trong bảng Lịch sử sửa đổi, `Bảng 2.1`, `2.2`, `2.3`, `4.1`, `5.1`, `6.1`, `A.1`, `B.1` lên cỡ 13. Cân lại độ rộng cột ở Lịch sử sửa đổi, `Bảng 2.2`, `2.3`, `A.1` (tổng độ rộng giữ nguyên), lề ô của `Bảng 2.3` còn 2,5 pt để tên không bị ngắt giữa chừng.
+- **Không đổi:** `Đoạn mã 5.1` giữ cỡ 9,5; chữ, hình và chú thích.
+- **Kiểm chứng:** đọc lại Google Docs, 10/10 bảng chỉ còn cỡ 13, vẫn `7` ảnh; đã xem bản PDF 32 trang.
