@@ -245,3 +245,21 @@ Ghi nhận ngày **11/12/2026 (UTC+7)** cho 06 hệ thống con của Assignment
 | Tệp | SHA-256 (bản mới, chưa tải lên Drive) |
 | --- | --- |
 | `2.4.xml` | `94f5355b64e263404214b52d510d4fbfd7ba097e1d42bac507e73297c80608ea` |
+
+## 13. Đồng bộ tên trạng thái, thuộc tính và thao tác với Thiết kế lớp (23/12/2026 UTC+7)
+
+- **Lý do:** Một số tên trong hình không có ở Thiết kế lớp và mã nguồn.
+- **Thay đổi:**
+  - `Hình 2.3.7`: `recipientRec.deliveryStatus` và `updateDeliveryStatus(...)` dùng `DELIVERED` thay `SENT` (`DeliveryStatusEnum`, Hình 3.4 Thiết kế lớp).
+  - `Hình 2.3.7`, `Hình 2.3.9`: `validateActiveSession` thành `validate`, thống nhất với Thiết kế ca sử dụng.
+  - `Hình 2.5.2`: `SCHEDULED / OPEN` thành `UPCOMING / OPEN`. `Hình 2.5.3`: `appointment.scheduledAt` thành `appointment.startTime`. `Hình 2.5.5`: `period.reportSubmissionEnd` thành `period.reportDeadline`.
+  - Google Docs: thay 05 ảnh; sửa `SENT/DONE`, `startTime/endTime`, `period.reportSubmissionEnd` ở đoạn mô tả `Hình 2.3.7`, `2.5.2`, `2.5.5`.
+  - Dàn lại bố cục 05 hình, không đổi thông điệp nào khác.
+- **Tệp:** `docs/ssd-2.3/`, `docs/ssd-2.5/`.
+- **Ảnh hưởng:** Không đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`. XML trên Drive **chưa** thay.
+- **Kiểm chứng:** So XML trước và sau, chỉ các tên trên thay đổi; `0` ID trùng, `0` tham chiếu treo mới. Đọc lại Google Docs: số đoạn và số ảnh không đổi.
+
+| Tệp | SHA-256 (bản mới, chưa tải lên Drive) |
+| --- | --- |
+| `2.3.xml` | `e1226b57d7104b5ff16c9077d4d4d444ae0cbac5ea56c267b50ea29aa7614b12` |
+| `2.5.xml` | `af3cf86a2c7d5d11a3d1092617ccbb92cc16f3b9528373fa3c0c3ef47bd1b249` |
