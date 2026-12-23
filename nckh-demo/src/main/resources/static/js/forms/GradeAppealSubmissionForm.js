@@ -17,7 +17,7 @@ import {
   inputValues,
   done,
   description,
-  downloadLink
+  attachmentLinks
 } from "../ui.js";
 
 export function renderGradeAppealSubmission({ data: [rows, groups] }) {
@@ -80,7 +80,7 @@ export function renderGradeAppealSubmission({ data: [rows, groups] }) {
           (row.topic_code ? '<br><small class="subtle">' + h(row.topic_code) + "</small>" : ""),
         h(row.appeal_reason) +
           (row.evidence_file_id
-            ? "<br>" + downloadLink(t("Minh chứng"), "/appeals/" + url(row.appeal_id) + "/files/" + url(row.evidence_file_id))
+            ? "<br>" + attachmentLinks(t("Minh chứng"), "/appeals/" + url(row.appeal_id) + "/files/" + url(row.evidence_file_id))
             : ""),
         date(row.created_at),
         badge(row.status),

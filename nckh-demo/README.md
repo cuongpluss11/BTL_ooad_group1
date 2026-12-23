@@ -164,9 +164,23 @@ Bộ tài liệu Thiết kế chi tiết (Thiết kế ca sử dụng, Thiết k
 | **Trưởng khoa** | `dean01` | `2.13` (`3.21` Lên lịch trình đợt), `2.14` (`3.22` Phân công hội đồng) | `3.23` Tạo báo cáo tổng kết đợt NCKH (thống kê, xuất CSV/JSON, chốt `SUMMARIZED`) |
 | **Quản trị viên** | `admin01`, `admin02` | `2.19` (`3.24` Quản lý tài khoản & Khóa/Mở TK), `2.15` (`3.28` Quản lý ca đăng ký & Đồng bộ Khoa) | `3.25` Quản lý danh sách đề tài & chỉ tiêu trong ca, `3.26` Quản lý thông báo theo nhóm & thu hồi, `3.27` Phản hồi báo cáo lỗi + cấu hình động `SystemConfigApiController` |
 
-**Nhóm 3 — Tiện ích mở rộng riêng của bản thử nghiệm (ngoài 28 UC):** Trang chào khách (`GuestLandingView`), Không gian nhóm & hội thoại đề tài (`ResearchWorkspaceApiController`, `ResearchWorkspaceManager`, `V8`-`V9`), xem trước CV và tệp đính kèm chat (`ChatDocumentPreview`), lịch rảnh theo khung giờ (`V12`), tiêu chí ngoại lệ GPA/năm học (`V13`), giao mục báo cáo riêng theo đề tài (`V15`) và giao diện song ngữ VI/EN.
+**Nhóm 3 — Tiện ích mở rộng riêng của bản thử nghiệm (ngoài 28 UC):** Trang chào khách (`GuestLandingView`), Không gian nhóm & hội thoại đề tài (`ResearchWorkspaceApiController`, `ResearchWorkspaceManager`, `V8`-`V9`), xem trước tất cả tệp đính kèm, lịch rảnh theo khung giờ (`V12`), tiêu chí ngoại lệ GPA/năm học (`V13`), giao mục báo cáo riêng theo đề tài (`V15`) và giao diện song ngữ VI/EN.
 
 ---
+
+### Xem trước tệp tải lên
+
+Chọn **Xem trước** cạnh tệp trong danh sách tài liệu đề tài, báo cáo tiến độ/tổng kết, bài nộp theo mục, minh chứng phúc khảo hoặc tệp đính kèm báo lỗi. Bản xem mở ở thẻ mới để bạn có thể quay lại biểu mẫu đang làm. CV và tệp trong hội thoại mở ngay tại màn hình hiện tại. Quyền xem trước giống quyền tải tệp, kể cả với tệp đã nộp trước khi cập nhật.
+
+| Định dạng được phép tại từng màn hình | Nội dung xem trước |
+| --- | --- |
+| PDF, PNG, JPG/JPEG | Trang PDF hoặc ảnh gốc |
+| DOCX, PPTX | Văn bản trong tài liệu Word hoặc văn bản theo từng slide PowerPoint |
+| ZIP, RAR | Danh sách tên tệp bên trong, tối đa 200 mục |
+
+Bản xem văn bản dài có thể được rút gọn. Với tệp nén bị hỏng hoặc có danh sách tên tệp được mã hóa, hệ thống có thể không đọc được danh sách. Chọn liên kết tải bên cạnh để lấy bản gốc.
+
+Image ứng dụng có sẵn `bsdtar` để đọc danh sách RAR. Sau khi cập nhật mã nguồn, chạy `docker compose up -d --build`. Nếu chạy Java trực tiếp, Linux cần `bsdtar` (gói `libarchive-tools` trên Ubuntu), Windows dùng `tar.exe` của hệ thống.
 
 ## 4. Kiểm thử hệ thống và bằng chứng đã thực thi
 

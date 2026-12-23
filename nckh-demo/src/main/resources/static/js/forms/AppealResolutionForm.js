@@ -1,6 +1,6 @@
 import { t } from "../i18n.js";
 import { post } from "../api.js";
-import { h, url, badge, page, table, inline, downloadLink } from "../ui.js";
+import { h, url, badge, page, table, inline, attachmentLinks } from "../ui.js";
 import { renderScoreAction } from "../components/EvaluationScoreForm.js";
 import { topicHeading } from "../components/topicDisplay.js";
 
@@ -16,7 +16,7 @@ export function renderAppealResolution({ data: rows }) {
         row.score == null ? t("Chưa chấm") : h(row.score) + " / 10",
         inline(
           row.evidence_file_id
-            ? downloadLink(t("Minh chứng"), "/appeals/" + url(row.appeal_id) + "/files/" + url(row.evidence_file_id))
+            ? attachmentLinks(t("Minh chứng"), "/appeals/" + url(row.appeal_id) + "/files/" + url(row.evidence_file_id))
             : "",
           row.status === "UNDER_REVIEW"
             ? renderScoreAction(row, t("Chấm phúc khảo"), (data) =>

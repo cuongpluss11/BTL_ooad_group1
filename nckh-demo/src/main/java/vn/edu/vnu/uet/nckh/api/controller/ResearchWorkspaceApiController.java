@@ -77,12 +77,13 @@ class ResearchWorkspaceApiController {
 
     @GetMapping("/{id}/report-assignments/{assignment}/submissions/{submission}/file")
     @PreAuthorize("hasAnyRole('STUDENT','LECTURER')")
-    ResponseEntity<Resource> reportAssignmentFile(
+    ResponseEntity<?> reportAssignmentFile(
             @AuthenticationPrincipal PrincipalAccount actor,
             @PathVariable String id,
             @PathVariable String assignment,
-            @PathVariable String submission) {
-        return HttpFiles.download(workspaces.reportAssignmentFile(actor, id, assignment, submission));
+            @PathVariable String submission,
+            @RequestParam(defaultValue = "false") boolean preview) {
+        return HttpFiles.attachment(workspaces.reportAssignmentFile(actor, id, assignment, submission), preview);
     }
 
     @GetMapping("/{id}/messages")
@@ -139,9 +140,12 @@ class ResearchWorkspaceApiController {
 
     @GetMapping("/{id}/files/{file}")
     @PreAuthorize("hasAnyRole('STUDENT','LECTURER')")
-    ResponseEntity<Resource> material(
-            @AuthenticationPrincipal PrincipalAccount actor, @PathVariable String id, @PathVariable String file) {
-        return HttpFiles.download(workspaces.material(actor, id, file));
+    ResponseEntity<?> material(
+            @AuthenticationPrincipal PrincipalAccount actor,
+            @PathVariable String id,
+            @PathVariable String file,
+            @RequestParam(defaultValue = "false") boolean preview) {
+        return HttpFiles.attachment(workspaces.material(actor, id, file), preview);
     }
 
     @PostMapping(path = "/{id}/files", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)

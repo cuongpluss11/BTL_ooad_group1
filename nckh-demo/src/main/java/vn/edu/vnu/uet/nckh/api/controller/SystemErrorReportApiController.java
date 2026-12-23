@@ -3,7 +3,6 @@ package vn.edu.vnu.uet.nckh.api.controller;
 import jakarta.servlet.http.HttpServletRequest;
 import java.io.IOException;
 import java.util.List;
-import org.springframework.core.io.Resource;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -74,7 +73,10 @@ class SystemErrorReportApiController {
 
     @GetMapping("/admin/error-reports/{id}/files/{file}")
     @PreAuthorize("hasRole('ADMIN')")
-    ResponseEntity<Resource> attachment(@PathVariable String id, @PathVariable String file) {
-        return HttpFiles.download(reports.attachment(id, file));
+    ResponseEntity<?> attachment(
+            @PathVariable String id,
+            @PathVariable String file,
+            @RequestParam(defaultValue = "false") boolean preview) {
+        return HttpFiles.attachment(reports.attachment(id, file), preview);
     }
 }

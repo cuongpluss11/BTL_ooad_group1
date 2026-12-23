@@ -2,6 +2,8 @@
 
 Bài tập lớn môn **Phân tích và Thiết kế Hướng đối tượng (OOAD)** tại Khoa Công nghệ Thông tin, Trường Đại học Công nghệ, ĐHQGHN.
 
+Bản demo hỗ trợ **xem trước tệp tải lên ngay trên trình duyệt** cho CV, hội thoại, tài liệu hướng dẫn, báo cáo, bài nộp, minh chứng phúc khảo và báo lỗi. Người có quyền truy cập có thể đọc PDF, xem ảnh, đọc nội dung Word/PowerPoint hoặc xem danh sách tệp trong ZIP/RAR. [Hướng dẫn xem trước tệp](nckh-demo/README.md#xem-trước-tệp-tải-lên)
+
 ## Tài liệu hướng dẫn chính trên GitHub
 
 - **[`nckh-demo/README.md`](nckh-demo/README.md)**: Tài liệu cài đặt thử nghiệm ứng dụng, cấu trúc mã nguồn, môi trường thực thi (Docker Compose, MySQL 8.0, ClamAV, Mailpit, WireMock), và bảng ánh xạ từ Thiết kế sang Cài đặt (phân biệt rõ **19 ca sử dụng cốt lõi** đã thiết kế chi tiết và **trọn bộ 28 ca sử dụng**).
