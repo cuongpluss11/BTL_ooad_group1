@@ -1,0 +1,138 @@
+2026-12-24T02:00:59+07:00
+nckh-qa-dung-backend-1 83.79% 844.2MiB / 7.4GiB
+nckh-qa-dung-mysql-1 24.15% 540.1MiB / 7.4GiB
+2026-12-24T02:01:04+07:00
+nckh-qa-dung-backend-1 76.01% 846.6MiB / 7.4GiB
+nckh-qa-dung-mysql-1 72.02% 541.1MiB / 7.4GiB
+2026-12-24T02:01:10+07:00
+nckh-qa-dung-backend-1 139.78% 855.1MiB / 7.4GiB
+nckh-qa-dung-mysql-1 106.21% 541.1MiB / 7.4GiB
+2026-12-24T02:01:16+07:00
+nckh-qa-dung-backend-1 132.87% 853.9MiB / 7.4GiB
+nckh-qa-dung-mysql-1 136.02% 541.5MiB / 7.4GiB
+2026-12-24T02:01:21+07:00
+nckh-qa-dung-backend-1 137.74% 855.5MiB / 7.4GiB
+nckh-qa-dung-mysql-1 137.22% 541.9MiB / 7.4GiB
+2026-12-24T02:01:25+07:00
+nckh-qa-dung-backend-1 231.24% 857.5MiB / 7.4GiB
+nckh-qa-dung-mysql-1 156.96% 542.2MiB / 7.4GiB
+2026-12-24T02:01:30+07:00
+nckh-qa-dung-backend-1 211.86% 859.4MiB / 7.4GiB
+nckh-qa-dung-mysql-1 176.32% 542.1MiB / 7.4GiB
+2026-12-24T02:01:36+07:00
+nckh-qa-dung-backend-1 221.33% 861.3MiB / 7.4GiB
+nckh-qa-dung-mysql-1 214.86% 542.4MiB / 7.4GiB
+2026-12-24T02:01:41+07:00
+nckh-qa-dung-backend-1 226.90% 862.7MiB / 7.4GiB
+nckh-qa-dung-mysql-1 208.91% 542.3MiB / 7.4GiB
+2026-12-24T02:01:47+07:00
+nckh-qa-dung-backend-1 242.94% 866.3MiB / 7.4GiB
+nckh-qa-dung-mysql-1 229.48% 542.1MiB / 7.4GiB
+2026-12-24T02:01:53+07:00
+nckh-qa-dung-backend-1 255.46% 866.4MiB / 7.4GiB
+nckh-qa-dung-mysql-1 243.55% 543MiB / 7.4GiB
+2026-12-24T02:01:57+07:00
+nckh-qa-dung-backend-1 255.05% 868.5MiB / 7.4GiB
+nckh-qa-dung-mysql-1 233.35% 542.7MiB / 7.4GiB
+2026-12-24T02:02:02+07:00
+nckh-qa-dung-backend-1 233.73% 869.5MiB / 7.4GiB
+nckh-qa-dung-mysql-1 236.31% 542.1MiB / 7.4GiB
+2026-12-24T02:02:08+07:00
+nckh-qa-dung-backend-1 242.12% 869.6MiB / 7.4GiB
+nckh-qa-dung-mysql-1 225.49% 542.4MiB / 7.4GiB
+2026-12-24T02:02:13+07:00
+nckh-qa-dung-backend-1 249.32% 869.9MiB / 7.4GiB
+nckh-qa-dung-mysql-1 239.23% 542.8MiB / 7.4GiB
+2026-12-24T02:02:19+07:00
+nckh-qa-dung-backend-1 265.37% 870.1MiB / 7.4GiB
+nckh-qa-dung-mysql-1 228.03% 542.4MiB / 7.4GiB
+2026-12-24T02:02:24+07:00
+nckh-qa-dung-backend-1 248.22% 869.7MiB / 7.4GiB
+nckh-qa-dung-mysql-1 230.36% 543.1MiB / 7.4GiB
+2026-12-24T02:02:29+07:00
+nckh-qa-dung-backend-1 276.33% 870.6MiB / 7.4GiB
+nckh-qa-dung-mysql-1 240.81% 542.9MiB / 7.4GiB
+2026-12-24T02:02:34+07:00
+nckh-qa-dung-backend-1 238.78% 870.5MiB / 7.4GiB
+nckh-qa-dung-mysql-1 230.90% 542.5MiB / 7.4GiB
+2026-12-24T02:02:40+07:00
+nckh-qa-dung-backend-1 253.46% 870.8MiB / 7.4GiB
+nckh-qa-dung-mysql-1 227.95% 543.2MiB / 7.4GiB
+2026-12-24T02:02:46+07:00
+nckh-qa-dung-backend-1 236.77% 870.8MiB / 7.4GiB
+nckh-qa-dung-mysql-1 223.47% 543.3MiB / 7.4GiB
+2026-12-24T02:02:51+07:00
+nckh-qa-dung-backend-1 281.90% 870.5MiB / 7.4GiB
+nckh-qa-dung-mysql-1 249.54% 543.1MiB / 7.4GiB
+2026-12-24T02:02:56+07:00
+nckh-qa-dung-backend-1 269.00% 871MiB / 7.4GiB
+nckh-qa-dung-mysql-1 228.81% 542.8MiB / 7.4GiB
+2026-12-24T02:03:02+07:00
+nckh-qa-dung-backend-1 266.65% 871.2MiB / 7.4GiB
+nckh-qa-dung-mysql-1 233.71% 542.8MiB / 7.4GiB
+2026-12-24T02:03:08+07:00
+nckh-qa-dung-backend-1 261.00% 871MiB / 7.4GiB
+nckh-qa-dung-mysql-1 240.03% 543.3MiB / 7.4GiB
+2026-12-24T02:03:13+07:00
+nckh-qa-dung-backend-1 268.16% 871.1MiB / 7.4GiB
+nckh-qa-dung-mysql-1 242.61% 543.6MiB / 7.4GiB
+2026-12-24T02:03:18+07:00
+nckh-qa-dung-backend-1 252.20% 871MiB / 7.4GiB
+nckh-qa-dung-mysql-1 233.87% 543MiB / 7.4GiB
+2026-12-24T02:03:23+07:00
+nckh-qa-dung-backend-1 267.12% 871.1MiB / 7.4GiB
+nckh-qa-dung-mysql-1 257.64% 543.9MiB / 7.4GiB
+2026-12-24T02:03:29+07:00
+nckh-qa-dung-backend-1 288.40% 871.8MiB / 7.4GiB
+nckh-qa-dung-mysql-1 238.74% 543.6MiB / 7.4GiB
+2026-12-24T02:03:35+07:00
+nckh-qa-dung-backend-1 251.31% 871.7MiB / 7.4GiB
+nckh-qa-dung-mysql-1 242.96% 543.3MiB / 7.4GiB
+2026-12-24T02:03:41+07:00
+nckh-qa-dung-backend-1 273.83% 871.2MiB / 7.4GiB
+nckh-qa-dung-mysql-1 249.45% 543.3MiB / 7.4GiB
+2026-12-24T02:03:46+07:00
+nckh-qa-dung-backend-1 286.19% 872.1MiB / 7.4GiB
+nckh-qa-dung-mysql-1 234.59% 542.9MiB / 7.4GiB
+2026-12-24T02:03:52+07:00
+nckh-qa-dung-backend-1 265.90% 874.1MiB / 7.4GiB
+nckh-qa-dung-mysql-1 249.98% 543.5MiB / 7.4GiB
+2026-12-24T02:03:57+07:00
+nckh-qa-dung-backend-1 249.59% 873.7MiB / 7.4GiB
+nckh-qa-dung-mysql-1 231.47% 543.4MiB / 7.4GiB
+2026-12-24T02:04:02+07:00
+nckh-qa-dung-backend-1 257.51% 872.7MiB / 7.4GiB
+nckh-qa-dung-mysql-1 261.46% 543.4MiB / 7.4GiB
+2026-12-24T02:04:08+07:00
+nckh-qa-dung-backend-1 255.65% 873.5MiB / 7.4GiB
+nckh-qa-dung-mysql-1 242.58% 543.6MiB / 7.4GiB
+2026-12-24T02:04:14+07:00
+nckh-qa-dung-backend-1 240.61% 873.1MiB / 7.4GiB
+nckh-qa-dung-mysql-1 228.59% 543.7MiB / 7.4GiB
+2026-12-24T02:04:20+07:00
+nckh-qa-dung-backend-1 255.63% 872.6MiB / 7.4GiB
+nckh-qa-dung-mysql-1 239.85% 543.9MiB / 7.4GiB
+2026-12-24T02:04:25+07:00
+nckh-qa-dung-backend-1 261.94% 873.1MiB / 7.4GiB
+nckh-qa-dung-mysql-1 232.54% 543.8MiB / 7.4GiB
+2026-12-24T02:04:30+07:00
+nckh-qa-dung-backend-1 239.10% 873.1MiB / 7.4GiB
+nckh-qa-dung-mysql-1 212.22% 543.5MiB / 7.4GiB
+2026-12-24T02:04:35+07:00
+nckh-qa-dung-backend-1 230.12% 873MiB / 7.4GiB
+nckh-qa-dung-mysql-1 204.78% 544.1MiB / 7.4GiB
+2026-12-24T02:04:40+07:00
+nckh-qa-dung-backend-1 194.93% 873.3MiB / 7.4GiB
+nckh-qa-dung-mysql-1 180.39% 544.5MiB / 7.4GiB
+2026-12-24T02:04:45+07:00
+nckh-qa-dung-backend-1 151.68% 873.3MiB / 7.4GiB
+nckh-qa-dung-mysql-1 147.89% 544.1MiB / 7.4GiB
+2026-12-24T02:04:50+07:00
+nckh-qa-dung-backend-1 111.58% 872.8MiB / 7.4GiB
+nckh-qa-dung-mysql-1 106.86% 544MiB / 7.4GiB
+2026-12-24T02:04:55+07:00
+nckh-qa-dung-backend-1 61.90% 872MiB / 7.4GiB
+nckh-qa-dung-mysql-1 70.69% 544.2MiB / 7.4GiB
+2026-12-24T02:05:00+07:00
+nckh-qa-dung-backend-1 9.82% 871.6MiB / 7.4GiB
+nckh-qa-dung-mysql-1 11.99% 544.1MiB / 7.4GiB
