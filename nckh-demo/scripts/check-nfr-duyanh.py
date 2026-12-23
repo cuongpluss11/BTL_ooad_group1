@@ -124,9 +124,12 @@ def run_fi05(project, base_url):
     assert "45000" in delete_err or "append-only" in delete_err.lower(), delete_err
 
     # 2. Repeated RBAC 403 violations & REQUIRES_NEW persistence + Admin alert <= 60s
-    admin = Client(api); admin.login("admin01")
-    sv = Client(api); sv.login("24020052")
-    gv = Client(api); gv.login("gv01")
+    admin = Client(api)
+    admin.login("admin01")
+    sv = Client(api)
+    sv.login("24020052")
+    gv = Client(api)
+    gv.login("gv01")
 
     audit_before = int(mysql(project, "SELECT COUNT(*) FROM audit_logs WHERE action_name IN ('ACCESS_DENIED','OBJECT_ACCESS_DENIED')").strip())
     alerts_before = len([n for n in admin.call("GET", "/notifications") if "Cảnh báo truy cập bị từ chối" in n.get("title", "")])

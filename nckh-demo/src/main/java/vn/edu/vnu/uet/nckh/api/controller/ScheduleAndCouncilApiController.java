@@ -85,7 +85,10 @@ class ScheduleAndCouncilApiController {
     @PostMapping("/councils/assignments")
     @PreAuthorize("hasRole('DEAN')")
     @ResponseStatus(HttpStatus.CREATED)
-    List<CouncilAssignmentDTO> assign(@AuthenticationPrincipal PrincipalAccount actor, @RequestBody AssignmentInput input) {
-        return schedule.assign(actor.id(), input).stream().map(CouncilAssignmentDTO::from).toList();
+    List<CouncilAssignmentDTO> assign(
+            @AuthenticationPrincipal PrincipalAccount actor, @RequestBody AssignmentInput input) {
+        return schedule.assign(actor.id(), input).stream()
+                .map(CouncilAssignmentDTO::from)
+                .toList();
     }
 }

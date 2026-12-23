@@ -267,7 +267,9 @@ public class ScheduleAndCouncilManager {
 
     @Transactional
     public ExportedReport exportReport(String dean, String periodId, String rawFormat, List<String> rawMetrics) {
-        String format = rawFormat == null || rawFormat.isBlank() ? "csv" : rawFormat.strip().toLowerCase(Locale.ROOT);
+        String format = rawFormat == null || rawFormat.isBlank()
+                ? "csv"
+                : rawFormat.strip().toLowerCase(Locale.ROOT);
         require(
                 Set.of("csv", "json").contains(format),
                 HttpStatus.BAD_REQUEST,
@@ -333,44 +335,82 @@ public class ScheduleAndCouncilManager {
         } else {
             var csv = new StringBuilder();
             csv.append('\uFEFF');
-            csv.append("Báo cáo tổng hợp đợt NCKH,").append(csvCell(period.get("period_name"))).append('\n');
+            csv.append("Báo cáo tổng hợp đợt NCKH,")
+                    .append(csvCell(period.get("period_name")))
+                    .append('\n');
             csv.append("Năm học,").append(csvCell(period.get("academic_year"))).append('\n');
             csv.append("Trạng thái đợt,").append(csvCell(period.get("status"))).append('\n');
-            csv.append("Thời điểm xuất,").append(csvCell(LocalDateTime.now(clock).toString())).append("\n\n");
+            csv.append("Thời điểm xuất,")
+                    .append(csvCell(LocalDateTime.now(clock).toString()))
+                    .append("\n\n");
             csv.append("Chỉ tiêu thống kê,Giá trị\n");
             if (selectedMetrics.contains("topics")) {
-                csv.append("Tổng số đề tài,").append(csvCell(data.get("total_topics"))).append('\n');
-                csv.append("Chờ phê duyệt,").append(csvCell(data.get("pending_topics"))).append('\n');
-                csv.append("Đã duyệt / mở đăng ký,").append(csvCell(data.get("approved_topics"))).append('\n');
-                csv.append("Đang thực hiện,").append(csvCell(data.get("in_progress_topics"))).append('\n');
-                csv.append("Đang nghiệm thu,").append(csvCell(data.get("under_evaluation_topics"))).append('\n');
-                csv.append("Đã đánh giá,").append(csvCell(data.get("evaluated_topics"))).append('\n');
-                csv.append("Đang phúc khảo,").append(csvCell(data.get("under_appeal_topics"))).append('\n');
-                csv.append("Từ chối,").append(csvCell(data.get("rejected_topics"))).append('\n');
+                csv.append("Tổng số đề tài,")
+                        .append(csvCell(data.get("total_topics")))
+                        .append('\n');
+                csv.append("Chờ phê duyệt,")
+                        .append(csvCell(data.get("pending_topics")))
+                        .append('\n');
+                csv.append("Đã duyệt / mở đăng ký,")
+                        .append(csvCell(data.get("approved_topics")))
+                        .append('\n');
+                csv.append("Đang thực hiện,")
+                        .append(csvCell(data.get("in_progress_topics")))
+                        .append('\n');
+                csv.append("Đang nghiệm thu,")
+                        .append(csvCell(data.get("under_evaluation_topics")))
+                        .append('\n');
+                csv.append("Đã đánh giá,")
+                        .append(csvCell(data.get("evaluated_topics")))
+                        .append('\n');
+                csv.append("Đang phúc khảo,")
+                        .append(csvCell(data.get("under_appeal_topics")))
+                        .append('\n');
+                csv.append("Từ chối,")
+                        .append(csvCell(data.get("rejected_topics")))
+                        .append('\n');
             }
             if (selectedMetrics.contains("scores")) {
-                csv.append("Điểm nghiệm thu trung bình,").append(csvCell(data.get("average_defense_score"))).append('\n');
+                csv.append("Điểm nghiệm thu trung bình,")
+                        .append(csvCell(data.get("average_defense_score")))
+                        .append('\n');
             }
             if (selectedMetrics.contains("students")) {
-                csv.append("Sinh viên tham gia,").append(csvCell(data.get("active_students"))).append('\n');
+                csv.append("Sinh viên tham gia,")
+                        .append(csvCell(data.get("active_students")))
+                        .append('\n');
             }
             if (selectedMetrics.contains("reports")) {
-                csv.append("Báo cáo đã nộp,").append(csvCell(data.get("submitted_reports"))).append('\n');
+                csv.append("Báo cáo đã nộp,")
+                        .append(csvCell(data.get("submitted_reports")))
+                        .append('\n');
             }
             if (selectedMetrics.contains("appeals")) {
-                csv.append("Đơn phúc khảo chưa xử lý,").append(csvCell(data.get("open_appeals"))).append('\n');
+                csv.append("Đơn phúc khảo chưa xử lý,")
+                        .append(csvCell(data.get("open_appeals")))
+                        .append('\n');
             }
-            csv.append("\nMã đề tài,Tên đề tài,Lĩnh vực,Giảng viên hướng dẫn,Trạng thái,SV đã duyệt,Chỉ tiêu,Số báo cáo đã nộp,Điểm nghiệm thu\n");
+            csv.append(
+                    "\nMã đề tài,Tên đề tài,Lĩnh vực,Giảng viên hướng dẫn,Trạng thái,SV đã duyệt,Chỉ tiêu,Số báo cáo đã nộp,Điểm nghiệm thu\n");
             for (var topic : topics) {
-                csv.append(csvCell(topic.get("topic_code"))).append(',')
-                        .append(csvCell(topic.get("title"))).append(',')
-                        .append(csvCell(topic.get("research_area"))).append(',')
-                        .append(csvCell(topic.get("supervisor_name"))).append(',')
-                        .append(csvCell(topic.get("status"))).append(',')
-                        .append(csvCell(topic.get("current_approved_students"))).append(',')
-                        .append(csvCell(topic.get("max_quota"))).append(',')
-                        .append(csvCell(topic.get("submitted_reports"))).append(',')
-                        .append(csvCell(topic.get("final_defense_score"))).append('\n');
+                csv.append(csvCell(topic.get("topic_code")))
+                        .append(',')
+                        .append(csvCell(topic.get("title")))
+                        .append(',')
+                        .append(csvCell(topic.get("research_area")))
+                        .append(',')
+                        .append(csvCell(topic.get("supervisor_name")))
+                        .append(',')
+                        .append(csvCell(topic.get("status")))
+                        .append(',')
+                        .append(csvCell(topic.get("current_approved_students")))
+                        .append(',')
+                        .append(csvCell(topic.get("max_quota")))
+                        .append(',')
+                        .append(csvCell(topic.get("submitted_reports")))
+                        .append(',')
+                        .append(csvCell(topic.get("final_defense_score")))
+                        .append('\n');
             }
             bytes = csv.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8);
             contentType = "text/csv;charset=UTF-8";

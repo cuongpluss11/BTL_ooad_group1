@@ -159,7 +159,8 @@ public class TopicCatalogManager {
     }
 
     @Transactional
-    public Map<String, Object> edit(String actor, String topicId, TopicInput input, IFileSecurityAndStorageSystem.Upload upload) {
+    public Map<String, Object> edit(
+            String actor, String topicId, TopicInput input, IFileSecurityAndStorageSystem.Upload upload) {
         var topic = db.lockTopic(topicId);
         require(
                 actor.equals(topic.get("supervisor_id")),

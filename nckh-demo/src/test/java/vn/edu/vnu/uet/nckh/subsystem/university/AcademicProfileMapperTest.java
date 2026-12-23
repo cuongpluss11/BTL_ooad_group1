@@ -21,11 +21,11 @@ class AcademicProfileMapperTest {
     @Test
     void rejectsBlankAcademicFieldsBeforeUpdatingLocalProfile() {
         assertThatThrownBy(() -> mapper.validateAndMap(profile(" ", "2024–2028")))
-                .isInstanceOfSatisfying(ResponseStatusException.class,
-                        error -> assertThat(error.getStatusCode()).isEqualTo(HttpStatus.BAD_GATEWAY));
+                .isInstanceOfSatisfying(ResponseStatusException.class, error -> assertThat(error.getStatusCode())
+                        .isEqualTo(HttpStatus.BAD_GATEWAY));
         assertThatThrownBy(() -> mapper.validateAndMap(profile("K69-IT", "\t")))
-                .isInstanceOfSatisfying(ResponseStatusException.class,
-                        error -> assertThat(error.getStatusCode()).isEqualTo(HttpStatus.BAD_GATEWAY));
+                .isInstanceOfSatisfying(ResponseStatusException.class, error -> assertThat(error.getStatusCode())
+                        .isEqualTo(HttpStatus.BAD_GATEWAY));
     }
 
     private static AcademicProfile profile(String className, String academicYear) {

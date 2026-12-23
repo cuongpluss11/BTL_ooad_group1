@@ -204,7 +204,6 @@ export default {
   "Tải CV đã nộp": "Download Submitted CV",
   "Hồ sơ của sinh viên đăng ký vào đề tài bạn hướng dẫn.": "Applications from students to topics you supervise.",
   "Thao tác": "Actions",
-  "Chưa tham gia đề tài trong đợt hiện hành": "You have not joined a topic this period",
   "Sau khi giảng viên duyệt đăng ký, đề tài sẽ hiện trong menu.":
     "Your topic will appear in the menu once the supervisor approves your application.",
   "Trang chủ": "Home",
@@ -238,7 +237,6 @@ export default {
   "Ghi chú": "Notes",
   "Tệp báo cáo · tối đa 50 MB": "Report file · up to 50 MB",
   "Đã nộp báo cáo.": "Report submitted.",
-  "Báo cáo của đề tài": "Topic Reports",
   "Hạn nộp:": "Due:",
   "Thành viên đề tài": "Topic Members",
   "Chưa có sinh viên được duyệt.": "No student applications have been approved.",
@@ -303,7 +301,6 @@ export default {
   "Kiểm tra mục tiêu và chỉ tiêu trước khi quyết định.":
     "Review the research objectives and capacity before making a decision.",
   "Đợt NCKH": "Research period",
-  "Xem mô tả": "View Description",
   "Phê duyệt": "Approve",
   "Sau khi duyệt, đề tài sẽ được công bố. Giảng viên sẽ không thể sửa tên, lĩnh vực, mô tả, mục tiêu và số sinh viên tối đa.":
     "Once approved, the topic will be published. The lecturer can no longer edit its title, research area, description, objectives or maximum number of students.",
@@ -396,13 +393,11 @@ export default {
   "Hệ thống": "System",
   "Không có thông báo chưa đọc.": "No unread notifications.",
   "Đánh dấu đã đọc": "Mark as Read",
-  "Chưa có thông báo.": "No notifications yet.",
   "Gửi thông báo chung": "Send General Announcement",
   "Kênh gửi": "Delivery channel",
   "Web và email": "Web and email",
   "Chỉ web": "Web only",
   "Chỉ email": "Email only",
-  "Gửi đến tài khoản đang hoạt động": "Send to Active Accounts",
   "Đã gửi thông báo.": "Announcement sent.",
   "Đã thu hồi": "Revoked",
   "Đã gửi": "Sent",
@@ -437,7 +432,6 @@ export default {
   "Không thể đọc nội dung xem trước của tệp.": "The preview could not be read.",
   "Mở đề tài": "Open Topic",
   "Cổng NCKH UET · Tổng quan": "UET Research Portal · Dashboard",
-  "UET Nghiên cứu": "UET Research",
   "Trường Đại học Công nghệ": "University of Engineering and Technology",
   "Đại học Quốc gia Hà Nội": "Vietnam National University, Hanoi",
   "Đến nội dung chính": "Skip to main content",
@@ -465,11 +459,9 @@ export default {
   "Dung lượng tệp vượt giới hạn.": "The file exceeds the size limit.",
   "Tên tệp không được chứa ký tự điều khiển hoặc dấu gạch chéo (/, \\).":
     "File name cannot contain slashes (/, \\) or control characters.",
-  "Bạn đã thuộc một nhóm trong đợt này.": "You already belong to a research group in this period.",
   "Bạn đã gửi đăng ký đề tài này.": "You have already applied for this topic.",
   "Đề tài chưa nhận đăng ký hoặc đã đủ chỉ tiêu.": "The topic is not accepting applications or has reached capacity.",
   "Ca đăng ký đã đóng": "The registration session has closed",
-  "Sinh viên đã được duyệt vào đề tài khác trong đợt": "The student was approved for another topic in this period",
   "Ca đăng ký đang đóng hoặc chưa đến thời gian xử lý.": "The registration session is closed or has not opened yet.",
   "Ca đã kết thúc hoặc bị hủy.": "The session has ended or was cancelled.",
   "Chỉ đóng được ca đang mở.": "Only open sessions can be closed.",
@@ -567,8 +559,6 @@ export default {
   "Nêu lý do muốn tham gia và mức độ đáp ứng yêu cầu của đề tài.":
     "State why you want to join and how you meet the topic's requirements.",
   "Lý do đăng ký ngoại lệ": "Reason for requesting an exception",
-  "Lý do đăng ký ngoại lệ là bắt buộc (tối đa 2000 ký tự).":
-    "Enter a reason for requesting an exception (up to 2,000 characters).",
   "Bạn chưa đạt tiêu chí của đề tài. Nhập lý do đăng ký ngoại lệ để gửi.":
     "You do not meet the topic's criteria. Enter a reason to request an exception.",
   "GPA tối thiểu phải từ 0 đến 4, tối đa hai chữ số thập phân.":

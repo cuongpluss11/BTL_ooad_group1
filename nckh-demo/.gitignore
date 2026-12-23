@@ -4,4 +4,5 @@ target/
 !.env.example
 tls/
 *.log
+!evidence/**/*.log
 __pycache__/

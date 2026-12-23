@@ -74,7 +74,7 @@ class GradeAppealApiController {
             @PathVariable String id,
             @RequestBody EvaluationInput input) {
         var result = appeals.resolve(actor.id(), id, input);
-        return new ResolutionDTO(result.evaluationId(), result.version(), result.completed(),
-                GradeAppealDTO.from(result.appeal()));
+        return new ResolutionDTO(
+                result.evaluationId(), result.version(), result.completed(), GradeAppealDTO.from(result.appeal()));
     }
 }

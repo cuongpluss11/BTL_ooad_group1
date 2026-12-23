@@ -10,7 +10,6 @@ import subprocess
 import sys
 import time
 from pathlib import Path
-from uuid import uuid4
 
 demo = runpy.run_path(str(Path(__file__).with_name("check-demo.py")))
 Client = demo["Client"]
@@ -127,9 +126,12 @@ def run_bg04(project, base_url):
 
 def run_fi04(project, base_url, mailpit_port):
     api = base_url + "/api/v1"
-    sv = Client(api); sv.login("24020052")
-    gv = Client(api); gv.login("gv01")
-    admin = Client(api); admin.login("admin01")
+    sv = Client(api)
+    sv.login("24020052")
+    gv = Client(api)
+    gv.login("gv01")
+    admin = Client(api)
+    admin.login("admin01")
 
     # Baseline counts
     meta_before = int(mysql(project, "SELECT COUNT(*) FROM attachment_metadata").strip())
@@ -138,7 +140,6 @@ def run_fi04(project, base_url, mailpit_port):
 
     # Dừng ClamAV
     subprocess.run(["docker", "compose", "-p", project, "stop", "clamav"], check=True)
-    stop_ts = time.time()
 
     flows = {}
     try:
@@ -214,7 +215,8 @@ def run_fi04(project, base_url, mailpit_port):
 
 def run_rcv04(project, base_url):
     api = base_url + "/api/v1"
-    gv = Client(api); gv.login("gv01")
+    gv = Client(api)
+    gv.login("gv01")
 
     # 1. Tải 03 tệp hợp lệ F1, F2, F3 làm tài liệu hướng dẫn trên topic-report
     contents = {
@@ -257,7 +259,7 @@ def run_rcv04(project, base_url):
 
     # 3. Tiêm sự cố trên /var/nckh/files: xóa F1, sửa 1 byte F2, giữ nguyên F3, tạo tệp .upload lùi mtime 2h
     orphan_name = "00000000-0000-4000-8000-000000000001.upload"
-    k1, k2, k3 = meta["F1"]["storage_key"], meta["F2"]["storage_key"], meta["F3"]["storage_key"]
+    k1, k2 = meta["F1"]["storage_key"], meta["F2"]["storage_key"]
     backend_sh(project, f"""
       rm -f /var/nckh/files/{k1}
       python3 -c '
@@ -294,7 +296,8 @@ open(p,"wb").write(d)
     orphan_exists_after = backend_sh(project, f"test -f /var/nckh/files/{orphan_name} && echo YES || echo NO")
 
     # 6. Đăng nhập lại (session có thể vẫn còn trong DB nhưng login cho chắc) và tải F3 -> 200 khớp SHA-256
-    gv2 = Client(api); gv2.login("gv01")
+    gv2 = Client(api)
+    gv2.login("gv01")
     f3_bytes = gv2.call("GET", f"/workspaces/topic-report/files/{meta['F3']['file_id']}", expected=200)
     f3_sha_after = hashlib.sha256(f3_bytes).hexdigest()
     f3_status_after = mysql(project, f"SELECT storage_status FROM attachment_metadata WHERE file_id='{meta['F3']['file_id']}'").strip()
