@@ -652,3 +652,7 @@ Mẫu ngắn cho mục tiếp theo
 ## 23/12/2026 (UTC+7) — Lịch tháng bên cạnh các mốc
 
 MonthCalendar.js, PeriodScheduleForm.js, ReportAssignmentForm.js, messages-en.js và app.css bổ sung lịch tháng VI/EN cho đợt NCKH, ca đăng ký và hạn báo cáo được giao. Lịch dùng ngày Việt Nam, phân màu mốc và chuyển tháng ngay trên trang. Thay đổi ở giao diện. Đã kiểm tra cú pháp bốn mô-đun, chuyển tháng và ngày nhuận bằng Node.
+
+## 23/12/2026 (UTC+7) — Phân nhóm tính năng trong README
+
+Hai README đưa lịch tháng và xem trước tệp vào nhóm tiện ích demo ngoài 28 ca sử dụng. Đã đối chiếu các tiêu đề liên kết và kiểm tra diff. Thay đổi chỉ ở tài liệu.
