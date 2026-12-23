@@ -17,7 +17,7 @@ import vn.edu.vnu.uet.nckh.subsystem.interfaces.IFileSecurityAndStorageSystem.Do
 import vn.edu.vnu.uet.nckh.subsystem.interfaces.IFileSecurityAndStorageSystem.Download;
 import vn.edu.vnu.uet.nckh.subsystem.interfaces.IFileSecurityAndStorageSystem.PreviewSection;
 
-final class ChatDocumentPreview {
+public final class AttachmentDocumentPreview {
     private static final int MAX_XML_BYTES = 512 * 1024;
     private static final int MAX_TEXT = 12000;
     private static final int MAX_SLIDES = 20;
@@ -28,9 +28,10 @@ final class ChatDocumentPreview {
             "http://purl.oclc.org/ooxml/wordprocessingml/main",
             "http://purl.oclc.org/ooxml/drawingml/main");
 
-    private ChatDocumentPreview() {}
+    private AttachmentDocumentPreview() {}
 
-    static DocumentPreview read(Download file) {
+    public static DocumentPreview read(Download file) {
+        if ("application/vnd.rar".equals(file.contentType())) return rarEntries(file);
         try (var zip = new ZipFile(file.resource().getFile())) {
             return switch (file.contentType()) {
                 case "application/vnd.openxmlformats-officedocument.wordprocessingml.document" -> {
@@ -48,10 +49,46 @@ final class ChatDocumentPreview {
         }
     }
 
+    private static DocumentPreview rarEntries(Download file) {
+        String command = java.io.File.separatorChar == '\\' ? "tar.exe" : "bsdtar";
+        Process process = null;
+        try {
+            process = new ProcessBuilder(command, "-tf", file.resource().getFile().getAbsolutePath())
+                    .redirectError(ProcessBuilder.Redirect.DISCARD)
+                    .start();
+            process.getOutputStream().close();
+            final Process listingProcess = process;
+            process.onExit().orTimeout(5, java.util.concurrent.TimeUnit.SECONDS).exceptionally(error -> {
+                listingProcess.destroyForcibly();
+                return null;
+            });
+            try (var output = process.inputReader(java.nio.charset.StandardCharsets.UTF_8)) {
+                var listing = new StringBuilder();
+                int value;
+                int entries = 0;
+                while ((value = output.read()) != -1) {
+                    if (entries >= MAX_ENTRIES || listing.length() >= MAX_TEXT)
+                        return new DocumentPreview(List.of(new PreviewSection(null, listing.toString())), true);
+                    listing.append((char) value);
+                    if (value == '\n') entries++;
+                }
+                if (process.waitFor() != 0) throw new IOException("Cannot list RAR archive");
+                return new DocumentPreview(List.of(new PreviewSection(null, listing.toString().stripTrailing())), false);
+            }
+        } catch (InterruptedException error) {
+            Thread.currentThread().interrupt();
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Không thể đọc nội dung xem trước của tệp.", error);
+        } catch (IOException error) {
+            throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_ENTITY, "Không thể đọc nội dung xem trước của tệp.", error);
+        } finally {
+            if (process != null) process.destroyForcibly();
+        }
+    }
+
     private static DocumentPreview slides(ZipFile zip) throws IOException, XMLStreamException {
         var slides = zip.stream()
                 .filter(entry -> entry.getName().matches("ppt/slides/slide[0-9]{1,8}\\.xml"))
-                .sorted(Comparator.comparingInt(ChatDocumentPreview::slideNumber))
+                .sorted(Comparator.comparingInt(AttachmentDocumentPreview::slideNumber))
                 .limit(MAX_SLIDES + 1L)
                 .toList();
         var sections = new ArrayList<PreviewSection>();

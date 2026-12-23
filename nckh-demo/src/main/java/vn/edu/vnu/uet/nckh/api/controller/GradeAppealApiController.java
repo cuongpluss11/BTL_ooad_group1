@@ -2,7 +2,6 @@ package vn.edu.vnu.uet.nckh.api.controller;
 
 import java.io.IOException;
 import java.util.List;
-import org.springframework.core.io.Resource;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -60,9 +59,12 @@ class GradeAppealApiController {
 
     @GetMapping("/{id}/files/{file}")
     @PreAuthorize("hasAnyRole('STUDENT','COUNCIL_MEMBER')")
-    ResponseEntity<Resource> evidence(
-            @AuthenticationPrincipal PrincipalAccount actor, @PathVariable String id, @PathVariable String file) {
-        return HttpFiles.download(appeals.evidence(actor.id(), id, file));
+    ResponseEntity<?> evidence(
+            @AuthenticationPrincipal PrincipalAccount actor,
+            @PathVariable String id,
+            @PathVariable String file,
+            @RequestParam(defaultValue = "false") boolean preview) {
+        return HttpFiles.attachment(appeals.evidence(actor.id(), id, file), preview);
     }
 
     @PostMapping("/{id}/resolve")

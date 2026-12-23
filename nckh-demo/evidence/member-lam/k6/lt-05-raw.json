@@ -1,0 +1,54 @@
+{
+  "upload_50mb_cv_4_5mb": {
+    "exit_code": 0,
+    "http_reqs": 312,
+    "http_req_rate": 4.0163958270783535,
+    "http_req_failed": 0,
+    "checks_rate": 1,
+    "upload_avg_ms": 453.08642798006645,
+    "upload_med_ms": 245.0142,
+    "upload_p95_ms": 1226.241869,
+    "upload_max_ms": 2024.892391,
+    "download_avg_ms": null,
+    "download_p95_ms": null,
+    "download_max_ms": null
+  },
+  "upload_10mb_report": {
+    "exit_code": 0,
+    "http_reqs": 17,
+    "http_req_rate": 2.9810782697617118,
+    "http_req_failed": 0,
+    "checks_rate": 1,
+    "upload_avg_ms": 465.78736319999996,
+    "upload_med_ms": 219.186714,
+    "upload_p95_ms": 1181.0018843999999,
+    "upload_max_ms": 1408.504782,
+    "download_avg_ms": 89.448151,
+    "download_p95_ms": 136.934655,
+    "download_max_ms": 148.830819
+  },
+  "upload_45mb_report": {
+    "exit_code": 0,
+    "http_reqs": 32,
+    "http_req_rate": 0.8745153644640683,
+    "http_req_failed": 0,
+    "checks_rate": 1,
+    "upload_avg_ms": 2572.4094684999995,
+    "upload_med_ms": 1954.1541965000001,
+    "upload_p95_ms": 5033.526875249998,
+    "upload_max_ms": 6061.217172,
+    "download_avg_ms": 246.63053560000003,
+    "download_p95_ms": 470.5329764999996,
+    "download_max_ms": 637.050999
+  },
+  "health_after": {
+    "status": "UP"
+  },
+  "backend_error_lines": 0,
+  "backend_hikari_errors": 0,
+  "peak_cpu_pct": {
+    "nckh-qa-lam-backend-1": 204.18,
+    "nckh-qa-lam-mysql-1": 119.71,
+    "nckh-qa-lam-clamav-1": 135.97
+  }
+}

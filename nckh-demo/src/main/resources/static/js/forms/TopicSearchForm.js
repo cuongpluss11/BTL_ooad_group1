@@ -16,7 +16,7 @@ import {
   select,
   inputValues,
   empty,
-  downloadLink
+  attachmentLinks
 } from "../ui.js";
 import { renderTopicCard } from "../components/topicDisplay.js";
 import {
@@ -30,17 +30,23 @@ export function renderTopicSearch({ arg, data: [catalog, periods] }) {
   const search = new URLSearchParams(arg);
   const filters = form(
     field(t("Từ khóa"), "q", { value: search.get("q"), required: false }) +
+      field(t("Lĩnh vực"), "area", { value: search.get("area"), required: false }) +
       select(
         t("Đợt nghiên cứu"),
         "period",
         periods.map((row) => [row.period_id, row.period_name]),
         { value: search.get("period"), required: false, placeholder: t("Tất cả các đợt") }
       ) +
-      select(t("Trạng thái"), "status", statusOptions("APPROVED", "FULL_QUOTA", "IN_PROGRESS", "EVALUATED"), {
-        value: search.get("status"),
-        required: false,
-        placeholder: t("Tất cả trạng thái")
-      }),
+      select(
+        t("Trạng thái"),
+        "status",
+        statusOptions("APPROVED", "FULL_QUOTA", "IN_PROGRESS", "UNDER_EVALUATION", "EVALUATED", "UNDER_APPEAL"),
+        {
+          value: search.get("status"),
+          required: false,
+          placeholder: t("Tất cả trạng thái")
+        }
+      ),
     t("Tìm kiếm"),
     (element) => {
       location.hash = "#topics/" + url(new URLSearchParams(inputValues(element)).toString());
@@ -71,6 +77,16 @@ export function renderTopicSearch({ arg, data: [catalog, periods] }) {
 
 export function renderTopicDetail({ arg, login, data: detail }) {
   const button = renderRegistrationAction(detail, arg, login);
+  const fullQuota =
+    detail.status === "FULL_QUOTA" ||
+    (detail.max_quota != null && detail.current_approved_students >= detail.max_quota);
+  const fullQuotaBanner = fullQuota
+    ? '<div class="eligibility-warning" role="status"><strong>' +
+      h(t("Đề tài đã đủ chỉ tiêu")) +
+      "</strong><p>" +
+      h(t("Đề tài đã nhận đủ sinh viên, tạm ngừng nhận đăng ký mới.")) +
+      "</p></div>"
+    : "";
   return (
     page(detail.title, detail.topic_code + " · " + detail.research_area, button) +
     panel(
@@ -82,6 +98,7 @@ export function renderTopicDetail({ arg, login, data: detail }) {
         ...(detail.final_defense_score == null ? [] : [[t("Điểm nghiệm thu"), h(detail.final_defense_score) + " / 10"]])
       ])
     ) +
+    fullQuotaBanner +
     renderRegistrationNotice(detail.eligibility) +
     panel(
       "<h2>" +
@@ -106,7 +123,7 @@ export function renderTopicDetail({ arg, login, data: detail }) {
             inline(
               ...detail.guidance_files.map((file) =>
                 state.actor
-                  ? downloadLink(file.original_file_name, "/topics/" + url(arg) + "/files/" + url(file.file_id))
+                  ? attachmentLinks(file.original_file_name, "/topics/" + url(arg) + "/files/" + url(file.file_id))
                   : action(file.original_file_name, login)
               )
             )

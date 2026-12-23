@@ -1,0 +1,37 @@
+# Baseline Log 24 — Khởi tạo Bản chính thức Thiết kế cơ sở dữ liệu (RUP) & Đồng bộ `erd.xml`
+
+Ngày 22/12/2026 18:52 (UTC+7). Phạm vi gồm kiểm chứng và đồng bộ toàn diện [`erd.xml`](https://drive.google.com/file/d/1vDrPpgMMK9elpEWGS2mB1mzUe8VtOV-_/view) (05 sơ đồ ERD, 27 bảng) với `Thiết kế lớp` (`cd.xml`), `Thiết kế hệ thống con` (SSD v2.5), `Thiết kế ca sử dụng` (UCD RUP v2.2) và lược đồ `V1 + V3` (19 ca sử dụng lõi) trong mã nguồn `nckh-demo`; đồng thời khởi tạo bản chính thức Google Docs [`Thiết kế cơ sở dữ liệu `](https://docs.google.com/document/d/1TqlqReOlkPr-VcedfO4sBkV308Q-rm_H6sOfuNinxLs/edit) trong thư mục [`Thiết kế cơ sở dữ liệu `](https://drive.google.com/drive/folders/14waN1SUj6rHbJuhPusNTIdwaRUJt9Xro) theo chuẩn quy trình Thiết kế cơ sở dữ liệu RUP và quy cách trình bày `gdocs-doc-formatting.md` + `humanizer.md`.
+
+## 1. Kiểm chứng và đồng bộ `erd.xml` (`05` sơ đồ ERD, `27` bảng lõi)
+
+Đối chiếu trực tiếp tệp XML nguồn `erd.xml` với `cd.xml` (đã cập nhật 22/12/2026), SSD v2.5 và các migration `V1`–`V15` của `nckh-demo` trong phạm vi 19 ca sử dụng lõi phát hiện `04` điểm cần đồng bộ và đã cập nhật triệt để trên `erd.xml` (`593` ID duy nhất, `0` ID trùng, `0` lỗi `metaModelElement`, `0` lỗi `DiagramElementRef`, `0` broken ref, `0` chồng hộp):
+
+1. **`progress_reports` (`erd_03_research_reg` — `Hình 3.3`):** Bổ sung cột `version_no` (`INT NOT NULL`, `DCOLV13000000001`, tăng chiều cao hộp lên `248 px`) khớp thuộc tính `ProgressReport.versionNo` trên `cd.xml` và ràng buộc `uq_report_version` trong `V3__scope_appeal_rounds_and_report_versions.sql`.
+2. **`council_assignments` & `grade_appeals` (`erd_04_eval_appeal` — `Hình 3.4`):** Bổ sung `appeal_id` (`CHAR(36) NULL`, `DCOLV13000000002`) và cột sinh `round_scope` (`CHAR(36) NOT NULL`, `DCOLV13000000003`, tăng chiều cao hộp lên `229 px`) lên `council_assignments`; đảo chiều khóa ngoại `DFKY000000000026` (`appeal review`) thành **`grade_appeals (1) --< (0..*) council_assignments`** để khớp `GradeAppeal (1) --> (0..*) CouncilAssignment` trên `cd_03_domain_evaluation` và `fk_ca_appeal` của `V3` (hỗ trợ hội đồng phúc khảo đa thành viên).
+3. **`research_periods -> registration_shifts` (`erd_03_research_reg` — `Hình 3.3`):** Chuẩn hóa nhãn `DFKY00000000001A` từ `'1..*'` sang `'shifts'` cho khớp bội số `1 *-- 0..*` của `cd_02_domain_research`.
+4. **`attachment_metadata -> system_error_reports` (`erd_05_interaction_infra` — `Hình 3.5`):** Bổ sung khóa ngoại `DFKYV13000000001` / `CONNV13000000001` (`error attachment`, `0..1` → `0..*`, `ON DELETE SET NULL`) đi qua hành lang ngang trống `y=528` (không cắt hộp nào) để khớp `fk_err_att` trong `V1` và `SystemErrorReport (0..*) --> (0..1) AttachmentMetadata` trên `cd_05_domain_admin_infra`.
+
+*(Ghi chú phạm vi mã nguồn `nckh-demo`: lược đồ chính thức giữ đúng 27 bảng cốt lõi đồng bộ 100% với `V1 + V3` phục vụ 19 ca sử dụng lõi của bộ tài liệu Thiết kế chi tiết; 03 bảng mở rộng chat/bài tập báo cáo ở `V8`/`V15` và các cột mở rộng riêng của demo ở `V4`/`V9`/`V12`/`V13` thuộc phạm vi bản demo mở rộng ngoài 19 UC lõi).*
+
+## 2. Khởi tạo Bản chính thức Google Docs `Thiết kế cơ sở dữ liệu ` (`v1.1`)
+
+- **Cấu trúc thuần RUP (theo IBM Lecture 14 & rút kinh nghiệm khóa trước):**
+  - Bảo toàn nguyên vẹn trang bìa chuẩn Nhóm 1 (logo UET, bảng 05 thành viên, sửa lỗi thừa dấu cách ở tiêu đề bìa) và bổ sung đánh số trang ở chân trang bắt đầu sau trang bìa (`titlePg`).
+  - Hệ thống mục chuẩn: `Mục lục` (trường TOC tự động), `Lịch sử sửa đổi` (`Bảng 0.1`), `1. Giới thiệu` (`1.1`–`1.4`), `2. Ánh xạ mô hình lớp thiết kế sang mô hình dữ liệu quan hệ` (`2.1` Quy tắc chuyển đổi lớp/thuộc tính/quan hệ/kế thừa + `Bảng 2.1`, `2.2` Phân bổ 27 bảng cho 06 `*DB` + `Bảng 2.2`), `3. Lược đồ cơ sở dữ liệu quan hệ` (`3.1`–`3.5` kèm 05 khung chờ xuất ảnh từ `erd.xml :: erd_01_overview` .. `erd_05_interaction_infra` đồng bộ 1-1 với văn bản phía trên), `4. Đặc tả chi tiết 27 bảng dữ liệu` (`Bảng 4.1`), `5. Phân bổ hành vi lớp vào cơ sở dữ liệu` (`5.1`–`5.2`, `Bảng 5.1`, `Đoạn mã 5.1` SQL `student_period_memberships` và 02 trigger `audit_logs`), `6. Thiết kế chỉ mục, hiệu năng và phục hồi dữ liệu` (`6.1` `Bảng 6.1`, `6.2`), `Phụ lục` (`Phụ lục A. Danh mục hình ảnh` `Bảng A.1`, `Phụ lục B. Bảng thuật ngữ và từ viết tắt` `Bảng B.1`).
+- **Quy chuẩn trình bày & biên tập (`gdocs-doc-formatting.md` + `humanizer.md`):**
+  - Khổ Letter, lề 1 inch, `NORMAL_TEXT` Arial 13 pt căn đều thụt đầu dòng `27 pt`, in nghiêng tự động tên lớp/giao diện/phương thức trong văn xuôi, Heading 1 xanh dương đậm `20 pt`, Heading 2 `16 pt`, toàn bộ bảng viền đen `#000000` với hàng tiêu đề nền `#a4c2f4` in đậm căn giữa.
+  - Không để lọt viện dẫn bài giảng (`IBM`, `Lecture 14`, `Slide`), mã nội bộ (`R-01`–`R-13`, `NS-01`), thuật ngữ demo (`Flyway`, `V1`–`V15`, `nckh-demo`) hay dấu gạch ngang dài (`—`, `–`).
+
+## 3. Ảnh hưởng và kiểm chứng
+
+- Không sửa đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`.
+- Kiểm chứng `erd.xml` tải ngược từ Drive đạt `0` lỗi và khớp `100%` `SHA-256`.
+- Kiểm chứng bản `.docx` xuất ngược từ Google Docs xác nhận giữ nguyên `9` `Heading 1`, `17` `Heading 2`, `10` bảng (`#a4c2f4`), `2/2` ảnh bìa, `5/5` khung chờ sơ đồ ERD, `0` lỗi namespace `ns0:`. Nhóm chỉ cần nhập `erd.xml` mới vào Visual Paradigm để xuất 05 ảnh ERD chèn vào các vị trí chờ rồi cập nhật mục lục.
+
+### Phiên bản đã xác minh trên Drive (22/12/2026 18:52 UTC+7)
+
+| Tệp | Drive ID | SHA-256 |
+| --- | --- | --- |
+| `erd.xml` (đồng bộ `cd.xml` & `V1+V3`: `version_no`, `appeal_id`, `round_scope`, đảo chiều `appeal review`, thêm `error attachment`) | `1vDrPpgMMK9elpEWGS2mB1mzUe8VtOV-_` | `6fcf3c4c19d747237c7e80df2eed7247b261728dd90bc0530bf456fd09b04fa6` |
+| `Thiết kế cơ sở dữ liệu ` (Google Docs bản chính thức v1.1 — `.docx` nguồn nạp lên Drive) | `1TqlqReOlkPr-VcedfO4sBkV308Q-rm_H6sOfuNinxLs` | `667955200ff81764e75db0dff777e313d927de0b6dac9e1dc4f2f54ee63457bb` |
+| `Thiết kế cơ sở dữ liệu ` (`.docx` xuất ngược kiểm chứng từ Google Docs) | `1TqlqReOlkPr-VcedfO4sBkV308Q-rm_H6sOfuNinxLs` | `7f15566430487c32c8c6a40a6842abf39cbd6f86a6a21f04144ff7f5dc16d276` |

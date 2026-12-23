@@ -68,7 +68,12 @@ class SecurityConfig {
                 .headers(c -> c.frameOptions(frame -> frame.disable()).addHeaderWriter((request, response) -> {
                     boolean preview = cvPreview.matches(request)
                             || applicantCvPreview.matches(request)
-                            || chatPreview.matches(request);
+                            || chatPreview.matches(request)
+                            || ("GET".equals(request.getMethod())
+                                    && "true".equals(request.getParameter("preview"))
+                                    && "application/pdf".equals(response.getContentType())
+                                    && response.getHeader("Content-Disposition") != null
+                                    && response.getHeader("Content-Disposition").startsWith("inline;"));
                     response.setHeader("X-Frame-Options", preview ? "SAMEORIGIN" : "DENY");
                     response.setHeader(
                             "Content-Security-Policy",

@@ -30,7 +30,7 @@ public class ResearchTopicDB extends SqlStore {
             """
         SELECT t.topic_id,t.topic_code,t.title,t.research_area,t.description_and_objectives,t.expected_products,
         t.status,t.is_core_locked,p.period_id,p.period_name,p.status AS period_status,p.report_deadline,p.defense_date,
-        a.full_name AS supervisor_name,t.supervisor_id
+        p.result_publish_date,a.full_name AS supervisor_name,t.supervisor_id
         FROM research_topics t JOIN research_periods p USING(period_id) JOIN accounts a ON a.account_id=t.supervisor_id
         """;
 
@@ -212,7 +212,8 @@ public class ResearchTopicDB extends SqlStore {
     public List<Map<String, Object>> findPendingTopicsForCouncil(String excludeSupervisorId) {
         return list(
                 """
-            SELECT t.topic_id,t.topic_code,t.title,t.research_area,t.description_and_objectives,t.max_quota,
+            SELECT t.topic_id,t.topic_code,t.title,t.research_area,t.description_and_objectives,
+            t.selection_criteria,t.expected_products,t.minimum_gpa,t.eligible_study_years,t.max_quota,
             p.period_name,a.full_name AS supervisor_name FROM research_topics t JOIN research_periods p USING(period_id)
             JOIN accounts a ON a.account_id=t.supervisor_id WHERE t.status='PENDING_APPROVAL' AND t.supervisor_id<>?
             ORDER BY t.topic_code
@@ -363,6 +364,18 @@ public class ResearchTopicDB extends SqlStore {
                 periodId);
     }
 
+    public List<Map<String, Object>> findPeriodTopicsForReport(String periodId) {
+        return list(
+                """
+            SELECT t.topic_id,t.topic_code,t.title,t.research_area,a.full_name AS supervisor_name,
+            t.status,t.current_approved_students,t.max_quota,t.final_defense_score,
+            (SELECT COUNT(*) FROM progress_reports r WHERE r.topic_id=t.topic_id AND r.attachment_file_id IS NOT NULL) AS submitted_reports
+            FROM research_topics t JOIN accounts a ON a.account_id=t.supervisor_id
+            WHERE t.period_id=? ORDER BY t.topic_code
+            """,
+                periodId);
+    }
+
     public Map<String, Object> currentPeriod() {
         return optional(
                 """
@@ -464,6 +477,18 @@ public class ResearchTopicDB extends SqlStore {
             SELECT s.shift_id,s.open_time,s.close_time,p.registration_start_date,p.registration_end_date
             FROM shift_topics st JOIN registration_shifts s USING(shift_id) JOIN research_periods p ON p.period_id=s.period_id
             WHERE st.topic_id=? AND s.status='OPEN' AND s.open_time<=? AND s.close_time>? ORDER BY s.open_time LIMIT 1 FOR UPDATE OF s
+            """,
+                topicId,
+                now,
+                now);
+    }
+
+    public Map<String, Object> findOpenShiftForTopic(String topicId, LocalDateTime now) {
+        return optional(
+                """
+            SELECT s.shift_id,s.open_time,s.close_time,p.registration_start_date,p.registration_end_date
+            FROM shift_topics st JOIN registration_shifts s USING(shift_id) JOIN research_periods p ON p.period_id=s.period_id
+            WHERE st.topic_id=? AND s.status='OPEN' AND s.open_time<=? AND s.close_time>? ORDER BY s.open_time LIMIT 1
             """,
                 topicId,
                 now,
@@ -709,6 +734,23 @@ public class ResearchTopicDB extends SqlStore {
                 """
             SELECT a.full_name FROM student_period_memberships m JOIN accounts a ON a.account_id=m.student_id
             WHERE m.topic_id=? AND m.is_active ORDER BY a.full_name,m.student_id
+            """,
+                topicId);
+    }
+
+    public List<Map<String, Object>> findActiveMemberProfilesForTopic(String topicId) {
+        return list(
+                """
+            SELECT m.student_id,a.full_name,a.email,p.student_code,p.class_name,p.academic_year,p.gpa,p.cpa,
+            p.phone_number,p.skills_json,p.research_interests_json,p.experiences,p.cv_file_id,
+            (SELECT r.registration_id FROM topic_registrations r
+             WHERE r.topic_id=m.topic_id AND r.student_id=m.student_id AND r.status='APPROVED'
+             ORDER BY r.registered_at DESC LIMIT 1) AS registration_id
+            FROM student_period_memberships m
+            JOIN accounts a ON a.account_id=m.student_id
+            LEFT JOIN student_profiles p ON p.account_id=m.student_id
+            WHERE m.topic_id=? AND m.is_active
+            ORDER BY a.full_name,m.student_id
             """,
                 topicId);
     }
@@ -995,6 +1037,19 @@ public class ResearchTopicDB extends SqlStore {
 
     public int countReportsByTopic(String topicId) {
         return count("SELECT COUNT(*) FROM progress_reports WHERE topic_id=?", topicId);
+    }
+
+    public int countReportAssignmentSubmissionsByTopic(String topicId) {
+        return count(
+                """
+            SELECT COUNT(*) FROM report_assignment_submissions s JOIN report_assignments r USING(assignment_id)
+            WHERE r.topic_id=?
+            """,
+                topicId);
+    }
+
+    public List<Map<String, Object>> findReportsByTopic(String topicId) {
+        return list(REPORT_DETAILS + " WHERE r.topic_id=? ORDER BY r.submitted_at DESC LIMIT 150", topicId);
     }
 
     public Map<String, Object> findReportDownloadMeta(String reportId) {

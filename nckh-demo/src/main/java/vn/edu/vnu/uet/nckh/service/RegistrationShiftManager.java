@@ -94,8 +94,11 @@ public class RegistrationShiftManager {
                 attach(shift, periodId, min, new ShiftTopic(topic, null));
         }
         jobs.scheduleShiftJobs(shift, input.openTime(), input.closeTime(), 0);
-        notify.sendLinked(
-                actor, users.activeWithRole("STUDENT"), "Đã lên lịch ca đăng ký", input.shiftName(), "WEB", "#periods");
+        var recipients = new LinkedHashSet<>(users.activeWithRole("STUDENT"));
+        recipients.addAll(users.activeWithRole("LECTURER"));
+        if (!recipients.isEmpty()) {
+            notify.sendLinked(actor, recipients, "Đã lên lịch ca đăng ký", input.shiftName(), "WEB", "#periods");
+        }
         audit.record(actor, "SHIFT_CREATED", "RegistrationShift", shift, Map.of("periodId", periodId));
         return shift;
     }

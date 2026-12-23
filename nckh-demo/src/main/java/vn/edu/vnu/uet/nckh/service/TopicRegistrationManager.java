@@ -148,7 +148,8 @@ public class TopicRegistrationManager {
         if (action.equals("unassign")) {
             require(
                     RegistrationStatusEnum.APPROVED.name().equals(request.get("status"))
-                            && db.countReportsByTopic(topicId) == 0,
+                            && db.countReportsByTopic(topicId) == 0
+                            && db.countReportAssignmentSubmissionsByTopic(topicId) == 0,
                     HttpStatus.CONFLICT,
                     "Không thể hủy phân công khi đề tài đã nộp báo cáo hoặc hồ sơ chưa được duyệt.");
             db.deactivateMembership(student, topicId);

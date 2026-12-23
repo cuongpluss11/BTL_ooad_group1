@@ -85,4 +85,49 @@ class UseCaseApiContractTest {
         assertThat(json.path("status").asText()).isEqualTo("PENDING");
         assertThat(json.path("retry_count").asInt()).isZero();
     }
+
+    @Test
+    void periodReportExportReturnsAttachmentHeadersAndPayload() {
+        var schedule = mock(vn.edu.vnu.uet.nckh.service.ScheduleAndCouncilManager.class);
+        byte[] csv = "\uFEFFHeader\n".getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        when(schedule.exportReport("dean", "p1", "csv", List.of("topics")))
+                .thenReturn(new vn.edu.vnu.uet.nckh.service.ScheduleAndCouncilManager.ExportedReport(
+                        "bao-cao-dot-p1.csv", "text/csv;charset=UTF-8", csv));
+        var dean = new PrincipalAccount("dean", "dean01", "Trưởng khoa", List.of("DEAN"), "session");
+
+        var response = new ScheduleAndCouncilApiController(schedule).exportReport(dean, "p1", "csv", List.of("topics"));
+
+        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
+        assertThat(response.getHeaders().getFirst("Content-Disposition")).contains("bao-cao-dot-p1.csv");
+        assertThat(response.getBody()).isEqualTo(csv);
+    }
+
+    @Test
+    void topicResultEndpointOmitsUnpublishedDefenseScoreInJson() throws Exception {
+        var evaluations = mock(vn.edu.vnu.uet.nckh.service.CouncilEvaluationManager.class);
+        when(evaluations.topicResult(STUDENT, "topic-1"))
+                .thenReturn(new vn.edu.vnu.uet.nckh.service.CouncilEvaluationManager.TopicEvaluationResult(
+                        java.util.Map.of(
+                                "topic_id", "topic-1",
+                                "topic_code", "NCKH-001",
+                                "title", "AI",
+                                "period_name", "Đợt 1",
+                                "supervisor_name", "GV 1",
+                                "status", "EVALUATED"),
+                        false,
+                        "Kết quả đánh giá chưa được công bố.",
+                        null,
+                        List.of(),
+                        null,
+                        null));
+
+        var dto = new EvaluationApiController(evaluations).topicResult(STUDENT, "topic-1");
+        var mapper = JsonMapper.builder().build();
+        var json = mapper.readTree(mapper.writeValueAsString(dto));
+
+        assertThat(json.path("published").asBoolean()).isFalse();
+        assertThat(json.path("message").asText()).isEqualTo("Kết quả đánh giá chưa được công bố.");
+        assertThat(json.has("final_defense_score")).isFalse();
+        assertThat(json.has("defense_evaluations")).isFalse();
+    }
 }

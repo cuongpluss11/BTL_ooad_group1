@@ -1,9 +1,36 @@
 import { t } from "../i18n.js";
 import { post } from "../api.js";
-import { h, url, page, table, inline, action, modal, confirmAction, reasonAction } from "../ui.js";
+import { h, url, page, table, info, inline, action, modal, confirmAction, reasonAction } from "../ui.js";
+import { renderAdmissionCriteria } from "./TopicRegistrationForm.js";
 
 export function renderTopicApproval({ data: rows }) {
   const path = (row, decision) => "/evaluations/topics/" + url(row.topic_id) + "/" + decision;
+  const details = (row) =>
+    action(t("Xem chi tiết"), () =>
+      modal(
+        row.title,
+        () =>
+          info([
+            [t("Mã đề tài"), h(row.topic_code)],
+            [t("Lĩnh vực"), h(row.research_area)],
+            [t("Giảng viên hướng dẫn"), h(row.supervisor_name)],
+            [t("Đợt nghiên cứu"), h(row.period_name)],
+            [t("Chỉ tiêu tối đa"), h(row.max_quota)]
+          ]) +
+          "<h3>" +
+          h(t("Mô tả và mục tiêu")) +
+          '</h3><p class="workspace-text">' +
+          h(row.description_and_objectives) +
+          "</p>" +
+          (row.selection_criteria
+            ? "<h3>" + h(t("Tiêu chí tuyển chọn")) + '</h3><p class="workspace-text">' + h(row.selection_criteria) + "</p>"
+            : "") +
+          renderAdmissionCriteria(row) +
+          (row.expected_products
+            ? "<h3>" + h(t("Sản phẩm dự kiến")) + '</h3><p class="workspace-text">' + h(row.expected_products) + "</p>"
+            : "")
+      )
+    );
   return (
     page(t("Phê duyệt đề tài"), t("Kiểm tra mục tiêu và chỉ tiêu trước khi quyết định.")) +
     table(
@@ -20,7 +47,7 @@ export function renderTopicApproval({ data: rows }) {
         h(row.period_name),
         h(row.max_quota),
         inline(
-          action(t("Xem mô tả"), () => modal(row.title, () => "<p>" + h(row.description_and_objectives) + "</p>")),
+          details(row),
           action(
             t("Phê duyệt"),
             () =>

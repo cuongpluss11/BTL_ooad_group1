@@ -3,10 +3,12 @@ package vn.edu.vnu.uet.nckh.api.controller;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.Set;
+import java.util.stream.Collectors;
 import org.springframework.core.io.Resource;
 import org.springframework.http.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
+import vn.edu.vnu.uet.nckh.subsystem.filesecurity.AttachmentDocumentPreview;
 import vn.edu.vnu.uet.nckh.subsystem.interfaces.IFileSecurityAndStorageSystem.*;
 
 final class HttpFiles {
@@ -31,6 +33,23 @@ final class HttpFiles {
                                 .toString())
                 .header(HttpHeaders.CACHE_CONTROL, "private, no-store")
                 .body(file.resource());
+    }
+
+    static ResponseEntity<?> attachment(Download file, boolean preview) {
+        if (!preview) return download(file);
+        if (supportsInlinePreview(file)) return inline(file);
+        var document = AttachmentDocumentPreview.read(file);
+        String text = document.sections().stream()
+                .map(section -> section.slideNumber() == null
+                        ? section.text()
+                        : "Slide " + section.slideNumber() + "\n" + section.text())
+                .collect(Collectors.joining("\n\n"));
+        if (text.isBlank()) text = "Tệp không có nội dung chữ để xem trước.";
+        if (document.truncated()) text += "\n…";
+        return ResponseEntity.ok()
+                .contentType(new MediaType("text", "plain", StandardCharsets.UTF_8))
+                .cacheControl(CacheControl.noStore())
+                .body(text);
     }
 
     static ResponseEntity<Resource> previewCv(Download file) {

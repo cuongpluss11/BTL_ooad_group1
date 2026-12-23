@@ -1,4 +1,5 @@
 import { t } from "../i18n.js";
+import { monthCalendar } from "../components/MonthCalendar.js";
 import { post } from "../api.js";
 import {
   h,
@@ -23,8 +24,8 @@ export const periodMilestones = [
   ["proposal_start_date", "Bắt đầu nhận đề xuất"],
   ["proposal_end_date", "Hạn đề xuất"],
   ["approval_end_date", "Hạn phê duyệt"],
-  ["registration_start_date", "Mở cửa sổ đăng ký"],
-  ["registration_end_date", "Hạn cửa sổ đăng ký"],
+  ["registration_start_date", "Bắt đầu đăng ký"],
+  ["registration_end_date", "Hạn đăng ký"],
   ["report_deadline", "Hạn báo cáo"],
   ["defense_date", "Nghiệm thu"],
   ["result_publish_date", "Công bố điểm"]
@@ -53,8 +54,8 @@ export function renderPeriodSchedule({ data: period }) {
                 dateField(t("Bắt đầu nhận đề xuất"), "proposalStart") +
                 dateField(t("Hạn đề xuất"), "proposalEnd") +
                 dateField(t("Hạn phê duyệt"), "approvalEnd") +
-                dateField(t("Mở đăng ký"), "registrationStart") +
-                dateField(t("Kết thúc đăng ký"), "registrationEnd") +
+                dateField(t("Bắt đầu đăng ký"), "registrationStart") +
+                dateField(t("Hạn đăng ký"), "registrationEnd") +
                 dateField(t("Hạn báo cáo"), "reportDeadline") +
                 dateField(t("Ngày nghiệm thu"), "defenseDate") +
                 dateField(t("Công bố kết quả"), "resultPublishDate") +
@@ -73,7 +74,7 @@ export function renderPeriodSchedule({ data: period }) {
   if (!period) return header + empty(t("Chưa có đợt nghiên cứu đã công bố."));
   const shifts = period.registration_shifts ?? [];
   return (
-    header +
+    header + '<div class="month-layout"><div>' +
     '<section class="panel period-panel"><div class="section-bar"><div><h2>' +
     h(period.period_name) +
     '</h2><p class="subtle">' +
@@ -98,6 +99,14 @@ export function renderPeriodSchedule({ data: period }) {
             badge(shift.status)
           ])
         )
-      : empty(t("Chưa có ca đăng ký")))
+      : empty(t("Chưa có ca đăng ký"))) +
+    "</div>" + monthCalendar([
+      ...periodMilestones.map(([key, label]) => [period[key], t(label),
+        key.includes("start") ? "opening" : key.includes("end") || key.includes("deadline") ? "closing" : "milestone"]),
+      ...shifts.filter(shift => shift.status !== "CANCELLED").flatMap(shift => [
+        [shift.open_time, t("Mở theo lịch") + " · " + shift.shift_name, "opening"],
+        [shift.close_time, t("Đóng theo lịch") + " · " + shift.shift_name, "closing"]
+      ])
+    ]) + "</div>"
   );
 }

@@ -1,0 +1,96 @@
+{
+  "BG-05": {
+    "target_username": "24020214",
+    "five_wrong_attempts_http": [
+      401,
+      401,
+      401,
+      401,
+      401
+    ],
+    "locked_state": {
+      "account_id": "sv03",
+      "attempts": 5,
+      "locked_until": "2026-12-23 23:27:41.943",
+      "minutes_remaining": 29
+    },
+    "valid_password_while_locked_http": 401,
+    "login_after_expiry_http": 200,
+    "login_after_expiry_account": "24020214",
+    "attempts_reset_to": 0,
+    "background_system_audit_row": "f179a90e-3729-4166-bfa3-b3dc100e5b97\tSYSTEM\tNULL\tPERIOD_PHASE_CHANGED\tResearchPeriod\tSUCCESS\t2026-12-23 22:57:44.628",
+    "user_audit_rows_sample": [
+      "LOGIN_SUCCEEDED\tSUCCESS\t172.20.0.1\t{}",
+      "LOGIN_BLOCKED\tREJECTED\t172.20.0.1\t{}",
+      "LOGIN_FAILED\tREJECTED\t172.20.0.1\t{\"attempts\": 5}",
+      "LOGIN_FAILED\tREJECTED\t172.20.0.1\t{\"attempts\": 4}",
+      "LOGIN_FAILED\tREJECTED\t172.20.0.1\t{\"attempts\": 3}",
+      "LOGIN_FAILED\tREJECTED\t172.20.0.1\t{\"attempts\": 2}",
+      "LOGIN_FAILED\tREJECTED\t172.20.0.1\t{\"attempts\": 1}",
+      "LOGIN_SUCCEEDED\tSUCCESS\t172.20.0.1\t{}"
+    ],
+    "mailpit_lockout_alerts": 4
+  },
+  "FI-05": {
+    "mysql_update_error": "ERROR 1644 (45000) at line 1: AuditLog is append-only: UPDATE forbidden",
+    "mysql_delete_error": "ERROR 1644 (45000) at line 1: AuditLog is append-only: DELETE forbidden",
+    "rbac_probes": [
+      {
+        "actor": "admin01",
+        "endpoint": "GET /evaluations/topics/topic-appeal/result",
+        "http": 403
+      },
+      {
+        "actor": "admin01",
+        "endpoint": "GET /evaluations/results",
+        "http": 403
+      },
+      {
+        "actor": "24020052",
+        "endpoint": "GET /admin/audit",
+        "http": 403
+      },
+      {
+        "actor": "24020052",
+        "endpoint": "POST /evaluations/topics/topic-pending/approve",
+        "http": 403
+      },
+      {
+        "actor": "gv01",
+        "endpoint": "POST /evaluations/topics/topic-pending/approve",
+        "http": 403
+      }
+    ],
+    "audit_denied_delta": 5,
+    "admin_alert_delay_seconds": 0.32,
+    "admin_alert_count": 1,
+    "defense_scored_logs_checked": 1,
+    "all_scores_masked": true,
+    "sample_masked_audit_entry": {
+      "username": "hd02",
+      "outcome": "SUCCESS",
+      "timestamp": "2026-12-23T22:56:22.946",
+      "log_id": "4d363d13-8f12-4d47-baa4-c93c00680ae6",
+      "actor_type": "USER",
+      "actor_id": "hd02",
+      "active_role": "COUNCIL_MEMBER",
+      "client_ip_address": "172.20.0.1",
+      "action_name": "DEFENSE_SCORED",
+      "target_entity_name": "EvaluationRecord",
+      "target_entity_id": "6b96e087-dd75-4b2e-a5b5-9576489f6370",
+      "previous_data_value": {},
+      "new_data_value": {
+        "score": "[MASKED]"
+      }
+    }
+  },
+  "RCV-05-DB": {
+    "mysqldump_bytes": 107588,
+    "mysqldump_seconds": 0.659,
+    "restore_rto_seconds": 28.769,
+    "invariant_1_quota_mismatch_count": 0,
+    "invariant_2_duplicate_membership_count": 0,
+    "invariant_3_score_mismatch_count": 0,
+    "audit_triggers_intact": 2
+  }
+}

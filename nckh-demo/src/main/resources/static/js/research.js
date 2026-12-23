@@ -9,6 +9,7 @@ import { renderReportTracking } from "./forms/ReportTrackingForm.js";
 import { renderGradeAppealSubmission } from "./forms/GradeAppealSubmissionForm.js";
 import { renderAppointmentBooking } from "./forms/AppointmentBookingForm.js";
 import { renderAppointmentManagement } from "./forms/AppointmentManagementForm.js";
+import { renderStudentResults } from "./views/EvaluationResultView.js";
 
 export const researchViews = {
   topics: renderTopicSearch,
@@ -20,6 +21,7 @@ export const researchViews = {
   applicants: renderApplicantApproval,
   reports: renderMyResearch,
   workspace: renderResearchWorkspace,
+  results: renderStudentResults,
   tracking: renderReportTracking,
   appeals: renderGradeAppealSubmission,
   booking: renderAppointmentBooking,

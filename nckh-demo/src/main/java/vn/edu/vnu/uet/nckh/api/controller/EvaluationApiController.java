@@ -4,7 +4,6 @@ import static vn.edu.vnu.uet.nckh.domain.model.Rules.require;
 
 import java.util.List;
 import java.util.Set;
-import org.springframework.core.io.Resource;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -67,9 +66,12 @@ class EvaluationApiController {
 
     @GetMapping("/topics/{topic}/files/{file}")
     @PreAuthorize("hasRole('COUNCIL_MEMBER')")
-    ResponseEntity<Resource> reportFile(
-            @AuthenticationPrincipal PrincipalAccount actor, @PathVariable String topic, @PathVariable String file) {
-        return HttpFiles.download(evaluations.download(actor.id(), topic, file));
+    ResponseEntity<?> reportFile(
+            @AuthenticationPrincipal PrincipalAccount actor,
+            @PathVariable String topic,
+            @PathVariable String file,
+            @RequestParam(defaultValue = "false") boolean preview) {
+        return HttpFiles.attachment(evaluations.download(actor.id(), topic, file), preview);
     }
 
     @PutMapping("/topics/{topic}")
@@ -80,5 +82,35 @@ class EvaluationApiController {
             @RequestBody EvaluationInput input) {
         var result = evaluations.evaluate(actor.id(), topic, input);
         return new ReceiptDTO(result.evaluationId(), result.completed(), EvaluationRecordDTO.from(result.detail()));
+    }
+
+    @GetMapping("/results")
+    @PreAuthorize("hasRole('STUDENT')")
+    List<vn.edu.vnu.uet.nckh.api.dto.TopicResultDTO> studentResults(@AuthenticationPrincipal PrincipalAccount actor) {
+        return evaluations.studentResults(actor).stream()
+                .map(result -> vn.edu.vnu.uet.nckh.api.dto.TopicResultDTO.from(
+                        result.topic(),
+                        result.published(),
+                        result.message(),
+                        result.finalDefenseScore(),
+                        result.processReports(),
+                        result.defenseEvaluations(),
+                        result.appeals()))
+                .toList();
+    }
+
+    @GetMapping("/topics/{topic}/result")
+    @PreAuthorize("hasAnyRole('STUDENT','LECTURER','COUNCIL_MEMBER','DEAN')")
+    vn.edu.vnu.uet.nckh.api.dto.TopicResultDTO topicResult(
+            @AuthenticationPrincipal PrincipalAccount actor, @PathVariable String topic) {
+        var result = evaluations.topicResult(actor, topic);
+        return vn.edu.vnu.uet.nckh.api.dto.TopicResultDTO.from(
+                result.topic(),
+                result.published(),
+                result.message(),
+                result.finalDefenseScore(),
+                result.processReports(),
+                result.defenseEvaluations(),
+                result.appeals());
     }
 }

@@ -1,0 +1,267 @@
+{
+  "UI-07": {
+    "academic_fields": {
+      "formFields": [
+        "phoneNumber",
+        "skills",
+        "researchInterests",
+        "experiences",
+        "file"
+      ],
+      "readOnlyLabels": [
+        "Sinh viên",
+        "Mã sinh viên",
+        "Lớp",
+        "Khóa",
+        "GPA",
+        "CPA",
+        "Email",
+        "CV"
+      ]
+    },
+    "sync_toast": "Đã đồng bộ thông tin học vụ.",
+    "synced_details": {
+      "Sinh viên": "Nguyễn Mạnh Cường",
+      "Mã sinh viên": "24020052",
+      "Lớp": "K69-CA-CLC",
+      "Khóa": "2024–2028",
+      "GPA": "3.72",
+      "CPA": "3.61",
+      "Email": "24020052@uet.demo",
+      "CV": "Chưa tải lên"
+    },
+    "self_fields_preserved": {
+      "phoneNumber": "0912345678",
+      "skills": "Java, Spring Boot, SQL",
+      "researchInterests": "LLM, Verification",
+      "experiences": "Kinh nghiem tu khai UI-07"
+    },
+    "cv_preview": {
+      "src": "/api/v1/profile/cv/d72c5b83-5775-4994-8096-d542b25d8956/preview",
+      "responses": [
+        {
+          "url": "http://127.0.0.1:8184/api/v1/profile/cv/d72c5b83-5775-4994-8096-d542b25d8956/preview",
+          "status": 200,
+          "content_type": "application/pdf"
+        },
+        {
+          "url": "http://127.0.0.1:8184/api/v1/profile/cv/d72c5b83-5775-4994-8096-d542b25d8956/preview",
+          "status": 200,
+          "content_type": null
+        }
+      ]
+    }
+  },
+  "UI-08": {
+    "full_quota": {
+      "has_warning_heading": true,
+      "has_warning_desc": true,
+      "register_button_count": 0,
+      "exception_button_count": 0
+    },
+    "double_submit": {
+      "ui_click": {
+        "found": true,
+        "disabledAfterFirst": true,
+        "label": "Gửi đăng ký"
+      },
+      "network_requests": [
+        {
+          "url": "http://127.0.0.1:8184/api/v1/registrations/topics/topic-other",
+          "idempotency_key": "2d62846b-99a2-428d-bbd3-a52e3664162d"
+        }
+      ],
+      "registrations_rows_for_NCKH_002": 1
+    }
+  },
+  "UI-15": {
+    "profile_cv": [
+      {
+        "file": "malware_test.exe",
+        "error_message": "Định dạng tệp thực thi bị cấm tải lên.",
+        "submit_re_enabled": true,
+        "http": {
+          "url": "http://127.0.0.1:8184/api/v1/profile",
+          "method": "PUT",
+          "status": 422,
+          "body": "{\"message\":\"Định dạng tệp thực thi bị cấm tải lên.\"}"
+        }
+      },
+      {
+        "file": "script_test.sh",
+        "error_message": "Định dạng tệp thực thi bị cấm tải lên.",
+        "submit_re_enabled": true,
+        "http": {
+          "url": "http://127.0.0.1:8184/api/v1/profile",
+          "method": "PUT",
+          "status": 422,
+          "body": "{\"message\":\"Định dạng tệp thực thi bị cấm tải lên.\"}"
+        }
+      },
+      {
+        "file": "oversized_cv_6mb.pdf",
+        "error_message": "Dung lượng tệp phải lớn hơn 0 và không vượt quá 5 MB.",
+        "submit_re_enabled": true,
+        "http": null
+      }
+    ],
+    "progress_report": [
+      {
+        "file": "malware_test.exe",
+        "error_message": "Định dạng tệp thực thi bị cấm tải lên.",
+        "submit_re_enabled": true,
+        "http": {
+          "url": "http://127.0.0.1:8184/api/v1/reports/topics/topic-report",
+          "method": "POST",
+          "status": 422,
+          "body": "{\"message\":\"Định dạng tệp thực thi bị cấm tải lên.\"}"
+        }
+      },
+      {
+        "file": "script_test.sh",
+        "error_message": "Định dạng tệp thực thi bị cấm tải lên.",
+        "submit_re_enabled": true,
+        "http": {
+          "url": "http://127.0.0.1:8184/api/v1/reports/topics/topic-report",
+          "method": "POST",
+          "status": 422,
+          "body": "{\"message\":\"Định dạng tệp thực thi bị cấm tải lên.\"}"
+        }
+      },
+      {
+        "file": "oversized_52mb.pdf",
+        "error_message": "Dung lượng tệp phải lớn hơn 0 và không vượt quá 50 MB.",
+        "submit_re_enabled": true,
+        "http": null
+      }
+    ],
+    "grade_appeal": [
+      {
+        "file": "malware_test.exe",
+        "error_message": "Định dạng tệp thực thi bị cấm tải lên.",
+        "submit_re_enabled": true,
+        "http": {
+          "url": "http://127.0.0.1:8184/api/v1/appeals/topics/topic-appeal",
+          "method": "POST",
+          "status": 422,
+          "body": "{\"message\":\"Định dạng tệp thực thi bị cấm tải lên.\"}"
+        }
+      },
+      {
+        "file": "script_test.sh",
+        "error_message": "Định dạng tệp thực thi bị cấm tải lên.",
+        "submit_re_enabled": true,
+        "http": {
+          "url": "http://127.0.0.1:8184/api/v1/appeals/topics/topic-appeal",
+          "method": "POST",
+          "status": 422,
+          "body": "{\"message\":\"Định dạng tệp thực thi bị cấm tải lên.\"}"
+        }
+      },
+      {
+        "file": "oversized_52mb.pdf",
+        "error_message": "Dung lượng tệp phải lớn hơn 0 và không vượt quá 50 MB.",
+        "submit_re_enabled": true,
+        "http": null
+      }
+    ],
+    "guidance_doc": [
+      {
+        "file": "malware_test.exe",
+        "error_message": "Định dạng tệp thực thi bị cấm tải lên.",
+        "submit_re_enabled": true,
+        "http": {
+          "url": "http://127.0.0.1:8184/api/v1/workspaces/topic-report/files",
+          "method": "POST",
+          "status": 422,
+          "body": "{\"message\":\"Định dạng tệp thực thi bị cấm tải lên.\"}"
+        }
+      },
+      {
+        "file": "script_test.sh",
+        "error_message": "Định dạng tệp thực thi bị cấm tải lên.",
+        "submit_re_enabled": true,
+        "http": {
+          "url": "http://127.0.0.1:8184/api/v1/workspaces/topic-report/files",
+          "method": "POST",
+          "status": 422,
+          "body": "{\"message\":\"Định dạng tệp thực thi bị cấm tải lên.\"}"
+        }
+      },
+      {
+        "file": "oversized_52mb.pdf",
+        "error_message": "Dung lượng tệp phải lớn hơn 0 và không vượt quá 50 MB.",
+        "submit_re_enabled": true,
+        "http": null
+      }
+    ]
+  },
+  "telemetry": {
+    "console_errors": [
+      "Failed to load resource: the server responded with a status of 401 ()",
+      "Failed to load resource: the server responded with a status of 401 ()",
+      "Failed to load resource: the server responded with a status of 401 ()",
+      "Failed to load resource: the server responded with a status of 422 ()",
+      "Failed to load resource: the server responded with a status of 422 ()",
+      "Failed to load resource: the server responded with a status of 422 ()",
+      "Failed to load resource: the server responded with a status of 422 ()",
+      "Failed to load resource: the server responded with a status of 422 ()",
+      "Failed to load resource: the server responded with a status of 422 ()",
+      "Failed to load resource: the server responded with a status of 401 ()",
+      "Failed to load resource: the server responded with a status of 422 ()",
+      "Failed to load resource: the server responded with a status of 422 ()"
+    ],
+    "page_errors": [],
+    "http_500": [],
+    "http_4xx": [
+      {
+        "url": "http://127.0.0.1:8184/api/v1/auth/me",
+        "status": 401
+      },
+      {
+        "url": "http://127.0.0.1:8184/api/v1/auth/me",
+        "status": 401
+      },
+      {
+        "url": "http://127.0.0.1:8184/api/v1/auth/me",
+        "status": 401
+      },
+      {
+        "url": "http://127.0.0.1:8184/api/v1/profile",
+        "status": 422
+      },
+      {
+        "url": "http://127.0.0.1:8184/api/v1/profile",
+        "status": 422
+      },
+      {
+        "url": "http://127.0.0.1:8184/api/v1/reports/topics/topic-report",
+        "status": 422
+      },
+      {
+        "url": "http://127.0.0.1:8184/api/v1/reports/topics/topic-report",
+        "status": 422
+      },
+      {
+        "url": "http://127.0.0.1:8184/api/v1/appeals/topics/topic-appeal",
+        "status": 422
+      },
+      {
+        "url": "http://127.0.0.1:8184/api/v1/appeals/topics/topic-appeal",
+        "status": 422
+      },
+      {
+        "url": "http://127.0.0.1:8184/api/v1/auth/me",
+        "status": 401
+      },
+      {
+        "url": "http://127.0.0.1:8184/api/v1/workspaces/topic-report/files",
+        "status": 422
+      },
+      {
+        "url": "http://127.0.0.1:8184/api/v1/workspaces/topic-report/files",
+        "status": 422
+      }
+    ]
+  }
+}

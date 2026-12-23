@@ -48,4 +48,6 @@ public interface INotificationSystem {
     void closeAccount(String account);
 
     void closeSession(String sessionHash);
+
+    default void sendDirectEmail(String toEmail, String subject, String content) {}
 }

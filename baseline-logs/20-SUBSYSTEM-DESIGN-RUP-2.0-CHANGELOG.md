@@ -147,3 +147,125 @@ Ghi nhận ngày **11/12/2026 (UTC+7)** cho 06 hệ thống con của Assignment
 | `2.5.xml` | `1yX7bM87LyiRKeeEdkY-GDveeTZc5el4T` | `2eec6618b25315c810d0af14dbb17f19d82dcc663e7c0a6d23607ae7672e590a` |
 | `2.6.xml` | `1RLDHSPGh33NAINn9LPilwgbdi4A3hGZJ` | `127a0c2a3ad6f0d7e691692c9bb786abe072f816218caaa4db584f82fa41eef8` |
 
+## 8. Đồng bộ SSD v2.5 và `2.3.xml` với `INotificationSystem::sendDirectEmail` (21/12/2026 15:43 UTC+7)
+
+- **Phạm vi xử lý:** Hiệu chỉnh trực tiếp `2.3.xml` (`1W0khkUF4byvZiylbq2xfpOUVcEkuZfW2`) và bản mẫu Word chính thức `Thiết kế hệ thống con v2.5 (6 hệ thống con - 39 sơ đồ).docx` (`1OO_DM6gmj1DHjZp98pbeb_OWEJDiAA_z`, nâng từ v2.4) để tương thích hoàn chỉnh với thao tác `INotificationSystem::sendDirectEmail` vừa bổ sung trong đợt hoàn thiện 28 UC (`cda77e7`, phục vụ phản hồi báo cáo lỗi ẩn danh `UC 3.27`). Giữ nguyên 06 tệp XML còn lại (`1.1.xml`, `2.1.xml`, `2.2.xml`, `2.4.xml`, `2.5.xml`, `2.6.xml`) vì đã khớp 100%.
+- **Thay đổi chi tiết trên `2.3.xml` (9 → 10 sơ đồ):**
+  1. **Hợp đồng giao diện & lớp nội bộ (`Hinh_2_3_9`, đổi tên từ `Hinh_2_3_8`):** Bổ sung `+sendDirectEmail(toEmail : String, subject : String, content : String) : void` trên `INotificationSystem` và `NotificationSystem`; bổ sung thao tác quá tải `~sendEmail(toEmail : String, subject : String, content : String) : void` trên `EmailNotificationChannel`; bổ sung quan hệ liên kết có hướng `NotificationSystem --> EmailNotificationChannel` (`ASSCV25000000001` / `CCONV25000000002`); sửa tham chiếu `CDEP00000000009B` còn sót về đúng `SecurityContext` (`CCLSV240000000101`) và định tuyến lại toàn bộ 19 đường nối trực giao 90° kèm lề `pad >= 50px`.
+  2. **Biểu đồ tuần tự mới `Hinh_2_3_6` (`INotificationSystem::sendDirectEmail`):** Bổ sung sơ đồ tuần tự gồm 04 đường đời (`NotificationClient (SystemErrorReportManager)`, `NotificationSystem`, `EmailNotificationChannel`, `MailServer (SMTP/TLS)`), 03 lời gọi phân cấp (`1`, `1.1`, `1.1.1`), 03 phản hồi chuẩn hóa (`250 OK`, `4xx / timeout`, `<<exception>> MailDeliveryException`), 02 khung kết hợp (`opt` cho điều kiện `toEmail` hợp lệ / chạy `afterCommit`, `alt` cho 2 nhánh SMTP) và 03 nhãn `TextBox` mã hóa thực thể HTML chuẩn VP 16.1.
+  3. **Đánh số lại nối tiếp trong `2.3.xml`:** Chuyển `Hinh_2_3_6` → `Hinh_2_3_7` (`NotificationWorker`), `Hinh_2_3_7` → `Hinh_2_3_8` (`OutboxRecoveryHandler`), `Hinh_2_3_8` → `Hinh_2_3_9` (Biểu đồ lớp `NotificationSystem`), `Hinh_2_3_9` → `Hinh_2_3_10` (Biểu đồ phụ thuộc `NotificationSystem`).
+- **Thay đổi trên bản Word `v2.5` (`1OO_DM6gmj1DHjZp98pbeb_OWEJDiAA_z`):** Nâng trang bìa, mục lục và bảng lịch sử sửa đổi lên v2.5 (`21/12/2026`); cập nhật Mục 1 (`20 thao tác`, `39 biểu đồ`, `NotificationSystem: 6 (+2)`), Mục 2.3 (bổ sung đặc tả và nhúng ảnh 2x `Hình 2.3.6`, cập nhật ảnh 2x `Hình 2.3.9`, đánh số lại `Hình 2.3.7`–`2.3.10`), Bảng 3.1 (26 dòng: 20 thao tác + 06 luồng nền), Bảng 3.2 (20/20 chữ ký, 26/26 biểu đồ tuần tự, `178` lời gọi phân cấp, `119` phản hồi chuẩn hóa, `69` nhãn điều kiện) và Phụ lục Danh mục 39 hình ảnh. Giữ nguyên phong cách thuần RUP (`0` token đối chiếu demo/Java).
+- **Ảnh hưởng và kiểm chứng:** Không sửa đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`. Kiểm chứng tự động đạt **`0` lỗi** trên `2.3.xml` (`772` định danh, `10` sơ đồ, `0` trùng ID, `0` broken ref, `0` trùng `visibility`, `0` chồng hộp, `0` cạnh phi trực giao, `0` lỗi bbox `pad < 50px`), đạt **`0` lỗi** trên gói `.docx` v2.5 (`40` tệp ảnh gồm logo + 39 hình, `156` bookmark duy nhất, `40` `docPr` duy nhất, `0` token cũ/cấm) và khớp **2/2 SHA-256** sau tải ngược từ Google Drive.
+
+### Bảng mã băm SHA-256 bản v2.5 đã xác minh trên Drive (21/12/2026 15:43 UTC+7)
+
+| Tệp | Drive ID | SHA-256 |
+| --- | --- | --- |
+| `Thiết kế hệ thống con v2.5 (6 hệ thống con - 39 sơ đồ).docx` | `1OO_DM6gmj1DHjZp98pbeb_OWEJDiAA_z` | `47cb09eb67fe40cae63c3c3f204d07660986675af9f429f134b2ae6a6e3e8447` |
+| `2.3.xml` | `1W0khkUF4byvZiylbq2xfpOUVcEkuZfW2` | `ae5df0854c835028169233885175bdc6af40936bc18ca578541f4e9bf52ff1da` |
+
+## 9. Sửa triệt để lỗi liên kết mô hình XML Visual Paradigm trên `Hình 2.3.5` và các sơ đồ kế thừa (`2.3.xml`, `2.6.xml`, SSD v2.5) (22/12/2026 00:19 UTC+7)
+
+- **Nguyên nhân gốc rễ phát hiện:** Khi kiểm tra thực tế `Hình 2.3.5` (`INotificationSystem::closeAccount`) trong bản Word v2.5 (`word/media/image40.png`) và tệp nguồn `2.3.xml`, phát hiện Visual Paradigm đã kết xuất sai hoàn toàn thành 3 đường đời trùng nhau (`:NotificationClient`) và 2 mũi tên trùng nhau (`1: sendUserNotification(recipient, notification)`). Nguyên nhân do khi nhân bản sơ đồ từ `Hinh_2_3_1` ở đợt v2.0, phần tử `<DiagramElementProperties>` của `Hinh_2_3_5` chỉ cập nhật thuộc tính `@model` nhưng vẫn giữ nguyên `<ModelRefProperty name="metaModelElement">` trỏ về mô hình của `Hinh_2_3_1` (`LIFE00000000000V`, `ACTM000000000004`, `MSGM000000000002`), đồng thời `_rootFrame` và `parentFrame` trên toàn bộ Shape/Connector vẫn trỏ về `FRAM00000000000S`, và các thông điệp có 2 thẻ `<ModelRefProperty>` thiếu thuộc tính `name="fromActivation"`/`name="toActivation"`. Rà soát toàn bộ 07 tệp SSD XML phát hiện lỗi cấu trúc kế thừa tương tự trên `Hinh_2_3_6` (`2.3.xml`) và trên `Hinh_2_6_1`, `Hinh_2_6_2` (`2.6.xml`); 05 tệp còn lại (`1.1.xml`, `2.1.xml`, `2.2.xml`, `2.4.xml`, `2.5.xml`) sạch 100% (`0` lỗi).
+- **Thay đổi chi tiết:**
+  1. **`2.3.xml` (`1W0khkUF4byvZiylbq2xfpOUVcEkuZfW2`):** Đồng bộ `metaModelElement == @model` cho toàn bộ 8 Shape/Connector của `Hinh_2_3_5`; gán đúng `_rootFrame` và `parentFrame` cho toàn bộ phần tử của `Hinh_2_3_5` (`V200000000000080`) và `Hinh_2_3_6` (`FRMV250000000001`); chuẩn hóa tên `fromActivation`/`toActivation` và ID kích hoạt trên 05 thông điệp gọi của `Hinh_2_3_5` và `Hinh_2_3_6`; cập nhật tên Frame `FRAM00000000005a` (`Hinh 2.3.7`) và `FRAM00000000006k` (`Hinh 2.3.8`); nới khoảng cách lifeline `:SsePublisherRegistry` (`x=760, width=170`) để nhãn `1.1: closeEmittersByAccountId(accountId)` không sát cạnh.
+  2. **`2.6.xml` (`1RLDHSPGh33NAINn9LPilwgbdi4A3hGZJ`):** Điền đủ `metaModelElement == @model` cho toàn bộ 35 Shape/Connector của `Hinh_2_6_1` và `Hinh_2_6_2`; gán đúng `_rootFrame` và `parentFrame` (`V200000000000010` cho `Hinh_2_6_1`, `V200000000000050` cho `Hinh_2_6_2`); chuẩn hóa `fromActivation`/`toActivation` trên 13 thông điệp và sửa đúng cặp kích hoạt phản hồi trên `MRTN000000000139` (`V200000000000029` → `V200000000000025`) và `MRTN000000000140` (`V200000000000025` → `V200000000000023`); cập nhật tên Frame `FRAM00000000001o` (`Hinh 2.6.3`).
+  3. **`Thiết kế hệ thống con v2.5 (6 hệ thống con - 39 sơ đồ).docx` (`1OO_DM6gmj1DHjZp98pbeb_OWEJDiAA_z`):** Thay thế ảnh nhúng lỗi `word/media/image40.png` (`Hình 2.3.5`) bằng ảnh 2x (`1832 × 514`) kết xuất sạch từ `2.3.xml` đã sửa (`:NotificationClient (UserAccountManager / SessionTokenStore)` → `:NotificationSystem` `1: closeAccount(accountId)` → `:SsePublisherRegistry` `1.1: closeEmittersByAccountId(accountId)`) và cập nhật tỷ lệ `<wp:extent>`/`<a:ext>` (`5850000 × 1641321` EMU). Xác nhận trực quan các ảnh `Hình 2.3.6`, `Hình 2.6.1`, `Hình 2.6.2` trong bản `.docx` đều hiển thị đúng.
+- **Ảnh hưởng và kiểm chứng:** Không sửa đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`. Kiểm chứng toàn diện cả 07 tệp SSD XML đạt **`0` lỗi** (`0` trùng ID, `0` broken ref, `0` sai `metaModelElement`, `0` trùng/sai `_rootFrame`, `0` sai `parentFrame`, `0` `ModelRefProperty` thiếu `name`, `0` lỗi tham chiếu chéo Frame); gói `.docx` đạt **`0` lỗi** (`40` tệp ảnh, `40` `a:blip`, `0` thiếu liên kết); cả 3 tệp tải ngược từ Google Drive khớp byte-for-byte (`cmp -s`) và khớp 3/3 mã băm `SHA-256`.
+
+### Bảng mã băm SHA-256 bản sửa lỗi `Hình 2.3.5` & XML VP đã xác minh trên Drive (22/12/2026 00:19 UTC+7)
+
+| Tệp | Drive ID | SHA-256 |
+| --- | --- | --- |
+| `Thiết kế hệ thống con v2.5 (6 hệ thống con - 39 sơ đồ).docx` | `1OO_DM6gmj1DHjZp98pbeb_OWEJDiAA_z` | `a93a1d6ee210208a265a35abeaf2a23b33efa6ba594d7c3d931cd37a4e544062` |
+| `2.3.xml` | `1W0khkUF4byvZiylbq2xfpOUVcEkuZfW2` | `80ae5baa20ec5e786f80dcd64bc2b1ada73fdc7b1fa302ab9d5f559066a01f23` |
+| `2.6.xml` | `1RLDHSPGh33NAINn9LPilwgbdi4A3hGZJ` | `9f3be08fffadce67b4e851832164ee14e26073dfcadb2c3a4146a1da440285cb` |
+
+## 10. Chuẩn hóa thanh kích hoạt (`Activation`) trên `2.4.xml` (`Hinh_2_4_1`, `Hinh_2_4_2`, `Hinh_2_4_3`) (22/12/2026 10:00 UTC+7)
+
+- **Nguyên nhân gốc rễ phát hiện:** Khi kiểm tra trực tiếp `Hinh_2_4_2` (`IFileSecurityAndStorageSystem::retrieveAttachment`) trên Visual Paradigm CE (`SSD_2.4`) và đối chiếu `2.4.xml` (`14m46VauM-zWDB6SB_-CyOccj9VdRYh4f`), phát hiện 03 lỗi thanh kích hoạt:
+  1. Thanh kích hoạt `ACTS00000000003L` (`:AttachmentAuthorizationGuard`) bị kéo thừa từ `y=334` tới `y=568` (sau khi đợt v2.0 bỏ reply `void` ở nhánh `[được phép truy cập]` mà không rút ngắn thanh kích hoạt), khiến mũi tên `1.3: recordRejectedLog(FILE_ACCESS_DENIED)` (`y=452`) đâm xuyên ngang thanh kích hoạt và đáy thanh thò lơ lửng trong nhánh `[được phép truy cập]`.
+  2. Tại khối `alt` cuối của `Hinh_2_4_2`, thanh kích hoạt `ACTS00000000003d` (`:FileStorage`, `y=766..848`) và `ACTS00000000003Z` (`:LocalFileStorageAdapter`, `y=730..884`) kết thúc ở nhánh 1, khiến hai phản hồi lỗi `FileNotFoundError` (`y=1000`) và `<<exception>> PhysicalFileMissingException` (`y=1036`) ở nhánh 2 thiếu `fromActivation`/`toActivation`.
+  3. Thiếu thanh kích hoạt trên `:FileClient (Application Managers)` và `:IAuditLogSystem` (`fromActivation`/`toActivation` trống), khiến Visual Paradigm tự sinh các ô vuông kích hoạt rời rạc trên từng mũi tên phản hồi. Rà soát toàn bộ `2.4.xml` cũng ghi nhận lỗi tương tự trên `Hinh_2_4_1` (`ACTS00000000000N` của `:FileValidationPolicy` kéo thừa đến `y=456`, thiếu `Activation` trên `:FileClient`/`:IAuditLogSystem`/`:INotificationSystem` và nhánh 2–3 của `:ClamAV`/`:ClamAvScanClient`, thiếu tham chiếu `MSGMV240000000104` trong `messageEnds` của `ACTM00000000001A`) và `Hinh_2_4_3` (thiếu `Activation` đích tại bước `1.3` và `1.4`).
+- **Thay đổi chi tiết trên `2.4.xml` (`14m46VauM-zWDB6SB_-CyOccj9VdRYh4f`):**
+  1. **`Hinh_2_4_2`:** Rút ngắn `ACTS00000000003L` (`:AttachmentAuthorizationGuard`) về `y=334..416` (`height=82`); kéo dài `ACTS00000000003d` (`:FileStorage`) tới `y=1000` (`height=234`) và `ACTS00000000003Z` (`:LocalFileStorageAdapter`) tới `y=1036` (`height=306`) kèm gắn đủ `fromActivation`/`toActivation`, `messageEnds` và khớp tọa độ `x` của `MCON00000000003l`/`MCON00000000003n`; bổ sung thanh kích hoạt liên tục cho `:FileClient` (`ACTMV260000000201`/`ACTSV260000000202`, `y=100..1360`) và 02 thanh kích hoạt cho `:IAuditLogSystem` tại `1.3` (`y=452`) và `1.5` (`y=1144`).
+  2. **`Hinh_2_4_1`:** Rút ngắn `ACTS00000000000N` (`:FileValidationPolicy`) về `y=136..340` (`height=204`); bổ sung thanh kích hoạt cho `:FileClient` (`y=100..1638`), nhánh 2–3 của `:ClamAV` và `:ClamAvScanClient`, `:IAuditLogSystem` (`y=682, 906, 1494`) và `:INotificationSystem` (`y=718, 942`); bổ sung `MSGMV240000000104` (`1.3.2: computeSha256(file)`) vào `messageEnds` của `ACTM00000000001A`.
+  3. **`Hinh_2_4_3`:** Bổ sung 02 thanh kích hoạt đích (`height=36`) cho `:AttachmentDB` tại `1.3: markUnavailable` (`y=450`) và `:IAuditLogSystem` tại `1.4: recordImmutableLog` (`y=486`).
+- **Ảnh hưởng và kiểm chứng:** Không thay đổi tên lớp, chữ ký phương thức, đánh số phân cấp hay mã nguồn `nckh-demo`. Kiểm chứng tự động toàn tệp `2.4.xml` đạt **`0` lỗi** (`628` định danh duy nhất, `0` trùng ID, `0` broken ref, `0` thiếu `Activation`, `0` lỗi `messageEnds`, `0` mũi tên cắt xuyên ngang thanh kích hoạt trung gian, giữ nguyên 100% thực thể HTML tiếng Việt). Đã tải đè in-place lên Drive và xác nhận tải ngược khớp byte-for-byte (`cmp -s`).
+
+### Bảng mã băm SHA-256 đợt chuẩn hóa `2.4.xml` đã xác minh trên Drive (22/12/2026 10:00 UTC+7)
+
+| Tệp | Drive ID | SHA-256 |
+| --- | --- | --- |
+| `2.4.xml` | `14m46VauM-zWDB6SB_-CyOccj9VdRYh4f` | `def0689d8f87247377938a98673c0b5ceb50fa3c40099d655849f83c09b83dd3` |
+
+## 11. Rà soát toàn diện bản chính thức Google Docs (38 ảnh), sửa 05 tệp XML (`2.2`–`2.6`) và bổ sung Phụ lục A & B (22/12/2026 12:04 UTC+7)
+
+- **Phạm vi xử lý:** Kiểm tra trực quan từng ảnh (`38/38` sơ đồ Mục 2) trên bản chính thức Google Docs `Thiết kế hệ thống con` (`1y_h0qgCpfqhzdv-8QOUu_rOCV6CFlVI1gsAaqbkN24w`), sửa dứt điểm toàn bộ lỗi gốc trong 05 tệp XML (`2.2.xml`–`2.6.xml`) trên Drive, chỉnh sửa văn bản/định dạng/bảng Lịch sử sửa đổi và bổ sung **Phụ lục A (Danh mục hình ảnh)** cùng **Phụ lục B (Bảng thuật ngữ và từ viết tắt)** trực tiếp lên Google Docs, đồng thời đồng bộ 05 điểm ghi vết/bảo mật trong mã nguồn `nckh-demo` (xem [Log 17](17-DEMO-IMPLEMENTATION-CHANGELOG.md#66-22122026-1204-utc7--đồng-bộ-ghi-vết-và-kiểm-soát-quyền-hệ-thống-con-với-ssd-bản-chính-thức)).
+- **Thay đổi trên 05 tệp XML Visual Paradigm (`2.2.xml`–`2.6.xml`):**
+  1. **Xóa sạch 08 nhãn phụ thuộc sai ngữ nghĩa `alerts Admin <= 1 min` sót trong `<StringProperty name="name">`:**
+     - `2.2.xml` (`Hinh_2_2_5`): đổi `CDEP00000000006h` (`FacultyPayloadSerializer -> RegistrationShift`) và `CDEP00000000006j` (`FacultyPayloadSerializer -> ResearchTopic`) thành `serializes`.
+     - `2.3.xml` (`Hinh_2_3_9`): đổi `CDEP0000000000A9` (`InteractionDB -> Notification`) và `CDEP0000000000AB` (`InteractionDB -> NotificationRecipient`) thành `persists`.
+     - `2.4.xml` (`Hinh_2_4_4`): đổi `CDEP00000000009H` (`AttachmentReconciliationService -> IAuditLogSystem`) thành `logs mismatch`.
+     - `2.5.xml` (`Hinh_2_5_8`): đổi `CDEP00000000009m` (`BackgroundJobSchedulerSystem -> IAuditLogSystem`) thành `logs recovery`.
+     - `2.6.xml` (`Hinh_2_6_4`): đổi `CDEP00000000004L` (`AuditEventSanitizer -> AuditEvent`) thành `sanitizes` và `CDEP00000000004T` (`AdminDB -> AuditLogFilter`) thành `filters by`.
+  2. **Sửa lỗi hiển thị & thanh kích hoạt trên sơ đồ tuần tự/phụ thuộc:**
+     - `2.2.xml`: di chuyển phần tử `SequenceParticipants` về gói gốc `Models` để bỏ tiền tố `: SequenceParticipants.FacultyClient` trên `Hinh_2_2_1`/`Hinh_2_2_2`; dịch 05 nhãn guard (`TBSH00000000003f`–`3j`) trên `Hinh_2_2_3` sang `x=370` tránh bị khung `alt` và thanh kích hoạt `:FacultySyncWorker` đè chữ.
+     - `2.3.xml`: kéo dài `ACTS00000000005H` (`:MailServer`, `h=270`) và `ACTS00000000005D` (`:EmailNotificationChannel`, `h=342`) kèm gắn `fromActivation`/`toActivation`/`messageEnds` cho nhánh lỗi SMTP (`MSGM00000000005Q`/`5S`) trên `Hinh_2_3_7`; dịch nhãn `[phiên đã thu hồi / hết hạn]` (`TBSH000000000066`) sang `x=1150`.
+     - `2.5.xml`: tách 04 thanh kích hoạt đích riêng (`height=36`) trên `:ResearchTopicDB` của `Hinh_2_5_7` (`MSGM00000000006Y`, `6a`, `6c`, `6m`); nới chiều rộng hộp gói `BackgroundJobSchedulerSystem` (`PSHP0000000000Aa`, `w=190 → 230`) trên `Hinh_2_5_9` để không ngắt giữa từ `BackgroundJobSchedulerSy/stem`.
+- **Thay đổi trực tiếp trên bản chính thức Google Docs (`1y_h0qgCpfqhzdv-8QOUu_rOCV6CFlVI1gsAaqbkN24w`):**
+  - Chuẩn hóa bảng `Lịch sử sửa đổi` (xóa 07 dòng trống thừa, sửa lỗi `RU`, `Hệ thống con UniversityDBSystem`, cập nhật mốc `1.0` → `Bản chính thức` ngày `22/12/2026`).
+  - Sửa thống nhất `19 thao tác` → `20 thao tác` (Mục `1.1`, `1.3`), cập nhật dẫn chiếu `Mục 3` → `Phụ lục` (Mục `1.2`), bổ sung đoạn mô tả trước `Hình 2.1.3` ở Mục `2.1.4`, bổ sung `ERROR_ATTACHMENT, CHAT_ATTACHMENT <= 10 MB` ở Mục `2.4.1`, xóa rác `(B3)` tại caption `Hình 2.2.4` và `Hình 2.3.8`, xóa số bước sót `(1.1)` ở `Hình 2.4.3`, sửa dấu cách (`1. Giới thiệu`, `academic. Khi`, `Đặng Đức Hạnh, Kiều Văn Tuyên`, `UNAVAILABLE,`).
+  - Áp dụng in nghiêng (`italic`) cho **101** vị trí tên lớp và phương thức trong văn bản thường (`NORMAL_TEXT`) theo quy chuẩn `gdocs-doc-formatting.md`.
+  - Bổ sung `Heading 1: Phụ lục`, `Heading 2: Phụ lục A. Danh mục hình ảnh` (Bảng `A.1` gồm `38` sơ đồ, viền đen `0.5pt`, tiêu đề `#a4c2f4`, tên lớp/phương thức in nghiêng) và `Heading 2: Phụ lục B. Bảng thuật ngữ và từ viết tắt` (Bảng `B.1` gồm `21` thuật ngữ).
+  - *(Ghi chú xuất hình thủ công trên Visual Paradigm: cần import lại 05 tệp XML mới nhất và xuất thay thế các ảnh lỗi trong Google Docs gồm `Hình 2.6.2` đang nhầm ảnh `2.6.1`, `Hình 2.4.1`, `2.2.1`–`2.2.3`, `2.2.5`, `2.3.7`, `2.3.9`, `2.4.4`, `2.5.7`–`2.5.9`, `2.6.4`.)*
+- **Kiểm chứng:** Cả 05 tệp XML đạt `0` lỗi (`0` trùng ID, `0` broken ref, `0` nhãn `alerts Admin\n` sót) và tải ngược từ Drive khớp byte-for-byte; Google Docs sau chỉnh sửa kiểm tra AST đạt `4` bảng (`5×3`, `8×4`, `39×4`, `22×2`), `0` chuỗi lỗi tồn đọng.
+
+### Bảng mã băm SHA-256 đợt chuẩn hóa 05 XML đã xác minh trên Drive (22/12/2026 12:04 UTC+7)
+
+| Tệp | Drive ID | SHA-256 |
+| --- | --- | --- |
+| `2.2.xml` | `1GmkA4fs7TSMpk5VPrpm_aX_5hKZ2cu2W` | `f1d9ac9c73ac94e5eb4b3e7e1b63ab1afe02dbe456e28b9c33575460faa4e224` |
+| `2.3.xml` | `1W0khkUF4byvZiylbq2xfpOUVcEkuZfW2` | `c5b4be047214c05453781c79e23c89f2e05414bc98dc0dc4dc06703786a581b5` |
+| `2.4.xml` | `14m46VauM-zWDB6SB_-CyOccj9VdRYh4f` | `b5b714ea72e550dd5a859554602d671ec497d9698683a53cb7725c493de2d6a8` |
+| `2.5.xml` | `1yX7bM87LyiRKeeEdkY-GDveeTZc5el4T` | `21dc81023304821ef623ee6b6c03ecf6e61f375b41de2eab4eaeec494063e265` |
+| `2.6.xml` | `1RLDHSPGh33NAINn9LPilwgbdi4A3hGZJ` | `f8cfe2c8c04007f9d8d0a34635daa7bafe7e8ed07487980170aeb9027537063a` |
+
+## 12. Xuất lại và thay ảnh `Hình 2.4.1` trên Google Docs (23/12/2026 UTC+7)
+
+- **Lý do:** Ảnh cũ của `Hình 2.4.1` lẫn nội dung của biểu đồ khác: đường sống đầu tiên là `: OutboxRepository` thay cho `: FileClient (Application Managers)`, và có thông điệp `enqueueOutboxEvent(...)`, `outboxEvent`. Hai tên này không có trong `2.4.xml`, nên lỗi nằm ở ảnh xuất ra, nhiều khả năng do nhập nhiều tệp XML vào cùng một dự án Visual Paradigm.
+- **Thay đổi:**
+  - Nhập riêng `2.4.xml` vào một dự án trống và xuất lại `Hinh_2_4_1`.
+  - Thu hẹp bề ngang từ 2.635 px còn 2.098 px, ngắt dòng các nhãn dài và điều kiện đầu tiên của khung `alt`, bỏ viền xám quanh nhãn. Không thêm, bớt hay đổi thông điệp, đường sống hoặc số thứ tự.
+  - Thay ảnh tại `Hình 2.4.1` trên bản chính thức Google Docs; chữ và chú thích giữ nguyên.
+- **Tệp:** `docs/ssd-2.4/xml/2.4.xml` (chỉ đổi `Hinh_2_4_1`), `docs/ssd-2.4/png-xml/Hinh_2_4_1.png`.
+- **Ảnh hưởng:** Không đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`. `2.4.xml` trên Drive (`14m46VauM-zWDB6SB_-CyOccj9VdRYh4f`) **chưa** thay; cần tải bản mới lên.
+- **Kiểm chứng:** Tên thông điệp và hai đầu nối của cả 05 biểu đồ khớp bản XML trước; `Hinh_2_4_2`–`Hinh_2_4_5` không đổi. Đọc lại Google Docs: vẫn 40 ảnh, phần nội dung ngoài ảnh này không đổi.
+
+| Tệp | SHA-256 (bản mới, chưa tải lên Drive) |
+| --- | --- |
+| `2.4.xml` | `94f5355b64e263404214b52d510d4fbfd7ba097e1d42bac507e73297c80608ea` |
+
+## 13. Đồng bộ tên trạng thái, thuộc tính và thao tác với Thiết kế lớp (23/12/2026 UTC+7)
+
+- **Lý do:** Một số tên trong hình không có ở Thiết kế lớp và mã nguồn.
+- **Thay đổi:**
+  - `Hình 2.3.7`: `recipientRec.deliveryStatus` và `updateDeliveryStatus(...)` dùng `DELIVERED` thay `SENT` (`DeliveryStatusEnum`, Hình 3.4 Thiết kế lớp).
+  - `Hình 2.3.7`, `Hình 2.3.9`: `validateActiveSession` thành `validate`, thống nhất với Thiết kế ca sử dụng.
+  - `Hình 2.5.2`: `SCHEDULED / OPEN` thành `UPCOMING / OPEN`. `Hình 2.5.3`: `appointment.scheduledAt` thành `appointment.startTime`. `Hình 2.5.5`: `period.reportSubmissionEnd` thành `period.reportDeadline`.
+  - Google Docs: thay 05 ảnh; sửa `SENT/DONE`, `startTime/endTime`, `period.reportSubmissionEnd` ở đoạn mô tả `Hình 2.3.7`, `2.5.2`, `2.5.5`.
+  - Dàn lại bố cục 05 hình, không đổi thông điệp nào khác.
+- **Tệp:** `docs/ssd-2.3/`, `docs/ssd-2.5/`.
+- **Ảnh hưởng:** Không đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`. XML trên Drive **chưa** thay.
+- **Kiểm chứng:** So XML trước và sau, chỉ các tên trên thay đổi; `0` ID trùng, `0` tham chiếu treo mới. Đọc lại Google Docs: số đoạn và số ảnh không đổi.
+
+| Tệp | SHA-256 (bản mới, chưa tải lên Drive) |
+| --- | --- |
+| `2.3.xml` | `e1226b57d7104b5ff16c9077d4d4d444ae0cbac5ea56c267b50ea29aa7614b12` |
+| `2.5.xml` | `af3cf86a2c7d5d11a3d1092617ccbb92cc16f3b9528373fa3c0c3ef47bd1b249` |
+
+## 14. Bổ sung tiêu đề Mục 2.2.1 (24/12/2026 UTC+7)
+
+- Thêm tiêu đề `2.2.1. Tổng quan và tích hợp cơ chế thiết kế`: Mục 2.2 bắt đầu từ `2.2.2`, trong khi năm hệ thống con còn lại đều có mục `x.1` này.
+- **Ảnh hưởng:** chỉ sửa chữ trên Google Docs; cần cập nhật mục lục. Không đổi hình, XML hay `nckh-demo`.
+- **Kiểm chứng:** đọc lại Google Docs, chỉ thêm một đoạn kiểu Heading 3, số ảnh giữ nguyên.

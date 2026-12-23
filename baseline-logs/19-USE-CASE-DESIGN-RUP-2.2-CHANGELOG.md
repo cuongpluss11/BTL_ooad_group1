@@ -425,3 +425,122 @@ Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi
 - **Tệp:** `docs/ucd-2.18/`. XML trên Drive **chưa** thay (SHA-256 bản mới `c3427acc85f07c0e25cfc26e6bc1ff1731343022350b0dd76105d85ecdb29b8c`).
 - **Ảnh hưởng vận hành:** không (chỉ sơ đồ). Mã nguồn khóa tài khoản trước rồi mới khóa lịch hẹn; hình khóa lịch hẹn trước.
 - **Kiểm chứng:** so XML trước và sau, `0` ID trùng, `0` tham chiếu treo mới; đọc lại Google Docs, số đoạn và số ảnh không đổi.
+
+## 13. Bổ sung tệp Visual Paradigm, ảnh sơ đồ và XML UC 2.1, 2.2, 2.7, 2.17 (20/12/2026 22:50 UTC+7, Nguyễn Tuấn Lâm)
+
+- **Phạm vi thay đổi:** Đưa bộ sản phẩm thiết kế ca sử dụng vào thư mục `docs/tuanlam/` và đẩy lên nhánh `lam` (tổng cộng 48 tệp hợp lệ; các tệp sao lưu tự động `*.vpp.bak_*` được `.gitignore` loại trừ):
+  - **5 tệp dự án Visual Paradigm:** `docs/tuanlam/2_1.vpp`, `docs/tuanlam/2_2.vpp`, `docs/tuanlam/2_7.vpp`, `docs/tuanlam/2_17.vpp`, `docs/tuanlam/20-12.vpp`.
+  - **41 ảnh sơ đồ `.jpg`:** UC 2.1 (`Hinh_2_1_1a.jpg`–`Hinh_2_1_5b.jpg`, 10 ảnh), UC 2.2 (`Hinh_2_2_1a.jpg`–`Hinh_2_2_4b.jpg` gồm `4a_1`–`4a_3`, 11 ảnh), UC 2.7 (`Hinh_2_7_1a.jpg`–`Hinh_2_7_5b.jpg`, 10 ảnh), UC 2.17 (`Hinh_2_17_1a.jpg`–`Hinh_2_17_5b.jpg`, 10 ảnh).
+  - **2 tệp xuất/đóng gói bổ trợ:** `docs/tuanlam/project.xml`, `docs/tuanlam/data.zip`.
+- **Ảnh hưởng kỹ thuật/vận hành:** Chỉ bổ sung tài liệu thiết kế và hình sơ đồ trong `docs/tuanlam/`; không thay đổi mã nguồn, cấu hình, thư viện hay migration của `nckh-demo`.
+- **Kiểm chứng:** Kiểm tra `git status` xác nhận đủ 48 tệp hợp lệ trong `docs/tuanlam/` (0 tệp `*.vpp.bak_*`), đối chiếu `SHA-256` các tệp nguồn chính bên dưới, commit đúng tác giả `Nguyễn Tuấn Lâm <24020196@vnu.edu.vn>` và xác nhận nhánh `origin/lam` khớp commit local.
+
+| Tệp | SHA-256 |
+| --- | --- |
+| `docs/tuanlam/2_1.vpp` | `e624c29a4b5d8ff3875c5591558be0b98156582c68f3543e669f448d50207e0b` |
+| `docs/tuanlam/2_2.vpp` | `1ca147b083f950ee8390ca94d611b4f24a14f1e09890b3d75334cd3f1948ef3c` |
+| `docs/tuanlam/2_7.vpp` | `b0c023eda2965587d0a0d835ec49ec6123a6f0076051fd08e79c83d8b71ae705` |
+| `docs/tuanlam/2_17.vpp` | `e3efa9103f4095294511a2cc27a4306228c5a2b6ac537dc7cd0fdbfb380f2b9b` |
+| `docs/tuanlam/20-12.vpp` | `262d8bcfddbb52537724476c20be2b0da5c80d41cdb846ae488f26c476288b1d` |
+| `docs/tuanlam/project.xml` | `e6816f462a59d6407f4125e7373c3cd94e5e336bd2254bc83418f1428e998ccb` |
+| `docs/tuanlam/data.zip` | `64680d6c8c20e39c83831dd047451eaf2411829c282a802ff7f861e7b0a4fbfb` |
+
+## 14. Đánh giá bản chính thức Google Docs (`222` ảnh), đối chiếu XML/tài liệu/mã nguồn và chuẩn hóa định dạng (23/12/2026 00:50 UTC+7)
+
+- **Phạm vi kiểm chứng:** Tải và rà soát toàn diện bản chính thức Google Docs [`Thiết kế ca sử dụng`](https://docs.google.com/document/d/17ODy79qojWRnjP3bBUn1PxpvN8N0qIOhVNzEf0ZT_UU/edit?tab=t.0) (`222` ảnh nhúng, `40` bảng, `7` bình luận mở) đối chiếu trực tiếp với `21` tệp XML trên Drive (`diagrams-ucd-192-xml`, `217` sơ đồ), `4` tệp XML trong repo (`docs/ucd-{2.5,2.9,2.16,2.18}/xml/`), `Tài liệu về xác định các cơ chế thiết kế` (`1hWg4J012aq8aCc3NKENZb7O4Q5AWBzVF42zXj39NmwA`), `Thiết kế hệ thống con` (`1y_h0qgCpfqhzdv-8QOUu_rOCV6CFlVI1gsAaqbkN24w`), `Thiết kế lớp` (`12sXVWUuLEkAnjZTqqe4IuHxoJyHTul0RLDwQ_SVU4oo`), `Thiết kế cơ sở dữ liệu` (`1TqlqReOlkPr-VcedfO4sBkV308Q-rm_H6sOfuNinxLs`), bộ `baseline-logs/` (`00`, `05`, `19`, `20`, `23`) và mã nguồn `nckh-demo` tại commit `c52e052`.
+- **Thay đổi đã áp dụng trực tiếp lên Google Docs (`17ODy79qojWRnjP3bBUn1PxpvN8N0qIOhVNzEf0ZT_UU`, chế độ an toàn theo vị trí, bảo toàn 100% ảnh và bình luận):**
+  1. **Sửa chữ, chú thích và đồng bộ văn bản (`33` thao tác đợt 1):**
+     - Sửa tiêu đề `1.Giới thiệu` → `1. Giới thiệu`, xóa dấu cách thừa trang bìa (`Đặng Đức Hạnh, Kiều Văn Tuyên`, `Thiết kế ca sử dụng - Nhóm 1`), bổ sung dấu chấm cuối `[4]`–`[5]` ở Mục `1.4` và 02 câu thiếu chấm ở UC `2.6.4` và `2.11.5`.
+     - Sửa lỗi kép khoảng trắng tại UC `2.1.1`, `2.3.5`, `2.4.5`, `2.8.5`; bổ sung dấu hai chấm thống nhất `Tác nhân chính:` tại 05 UC (`2.3`, `2.6`, `2.10`, `2.11`, `2.12`); xóa dòng mẫu thừa `Phân tích ca sử dụng, Cơ chế thiết kế, XML 2.11` ở UC `2.11`.
+     - Sửa tên phương thức cũ `processAuthenticatedRequest()` → `doFilterInternal()` tại UC `2.3.2` khớp `2.3.xml` và `cd_06`.
+     - Xóa khoảng trắng căn giữa thủ công trước 04 chú thích (`Hình 2.6.1a`, `2.6.4a`, `2.11.4a`, `2.12.4a`); tách xuống dòng giữa ảnh và chú thích `Hình 2.18.5a.1`; bổ sung 02 chú thích bị thiếu (`Hình 2.11.5b`, `Hình 2.12.5a`).
+     - Bổ sung đoạn mô tả đồng bộ 1-1 với `3.2.xml` và chú thích `Hình 3.2. Biểu đồ phụ thuộc gói và hệ thống con theo kiến trúc 4 tầng` tại Mục `3.2`.
+  2. **Chuẩn hóa toàn bộ định dạng theo `gdocs-doc-formatting.md` (`3.717` yêu cầu API đợt 2):**
+     - Gỡ kiểu `HEADING_1`/`HEADING_2` trên `8` đoạn rỗng/ngắt trang/chứa ảnh (`[23]`, `Hình 2.4.2a`, `[360]`, `[362]`, `[525]`, `Hình 2.10.3b`, `[708]`, `Hình 2.12.5b`); chuẩn hóa đồng nhất toàn bộ `123` Heading (`H1` Arial 20pt Bold `#0000FF`, `H2` Arial 16pt `#000000`, `H3` Arial 14pt `#434343`, bỏ override in nghiêng/in đậm lệch ở UC `2.6`/`2.10`/`2.11`/`2.12`).
+     - Chuẩn hóa toàn bộ đoạn `NORMAL_TEXT` từ Mục 1 trở đi về Arial 13pt, căn đều `JUSTIFIED`, thụt đầu dòng `27 pt`, giãn dòng `1.15`, `avoidWidowAndOrphan`; sửa `Roboto Mono` ở `2.16.5` và cỡ `11 pt` sót.
+     - Áp dụng in nghiêng (`italic`) cho **498** vị trí tên lớp/giao diện/DTO/DB và **86** vị trí lời gọi phương thức trong `NORMAL_TEXT`.
+     - Chuẩn hóa toàn bộ `220` chú thích hình (`CENTER`, `italic`, `Arial 13pt`, thụt `0 pt`), `19` tiêu đề bảng `Bảng 2.X` (`keepWithNext`, `CENTER`, `italic`, thụt `0 pt`) và toàn bộ `39` bảng dữ liệu (`Lịch sử sửa đổi` + `38` bảng UC: tiêu đề `#a4c2f4` in đậm căn giữa, sửa `8` bảng màu cũ `#e9f0f8` của UC `2.6`/`2.10`/`2.11`/`2.12`, viền đen `0.5 pt`, nền thân trắng căn trái Arial).
+- **Các tồn đọng cần thành viên xử lý bằng tay trên Visual Paradigm / bảng nội dung (không xóa ảnh tự động để tránh mất ngữ cảnh):**
+  1. **UC 2.10 & 2.11 (Tạ Duy Anh):** `Hình 2.10.5a`, `2.10.5a.1`, `2.10.5a.2` đang dán nhầm sang Mục `2.11` (trước `2.11.1`); **thiếu hoàn toàn ảnh + chú thích `Hình 2.10.5b` (Unified VOPC)**.
+  2. **Ảnh VOPC xuất bị lẫn lớp do dùng chung `.vpp` (Tạ Duy Anh):** `Hình 2.11.5b` (`EvaluationApiController` hiện phương thức `submitGradeAppeal`/`verifyAppealWindow7WorkingDays` của UC 2.6, `ResearchTopic` lặp 2 lần thay cho `ResearchTopicDB`) và `Hình 2.12.5b` (`IAuditLogSystem` dính `type: AttachmentType`, `INotificationSystem` dính thuộc tính `periodId`/`resultPublishDate` của `ResearchPeriod`, `ResearchTopic` dính `findTopicById`/`findReportsByTopic`); tệp `2.11.xml`/`2.12.xml` trên Drive không có lỗi này nên cần nhập mỗi XML vào dự án VP sạch riêng rồi xuất lại ảnh.
+  3. **Đồng bộ XML ↔ Docs & quy chuẩn XML:** `2.5.xml` trên Drive/repo mới có `10` sơ đồ trong khi Docs đã tách `4` hình con `2.5.5a.1`–`2.5.5a.4` (và `2.5`/`2.9`/`2.16`/`2.18` trên Drive chưa khớp bản mới trong repo); `2.1.xml` còn 01 reply có dấu ngoặc `LoginOutcome(...)`; `2.4.xml` (`1`) và `2.15.xml` (`4`) còn nhãn tiếng Việt; `doFilterInternal` chưa thống nhất tham số giữa 2 nhóm XML (`cookieToken, csrfToken` vs `request, response, chain`).
+  4. **Chuẩn hóa tên cơ chế & Lịch sử sửa đổi:** `18/19` bảng cơ chế chưa liệt kê `Phân tán` (`2.4.8`) và `15/19` UC còn dùng tên cơ chế tự đặt thay cho 8 tên chuẩn trong `Tài liệu về xác định các cơ chế thiết kế`; bảng `Lịch sử sửa đổi` còn 12 dòng trống của Lâm, Dũng, Duy Anh; UC `2.15` cần đổi `FacultyManagementAPI` về `IFacultyManagementSystem` / `FacultyApiClient`; `Hình 3.1` & `3.1.xml` hiện có 19/20 thao tác `I*System` (chưa phản ánh `INotificationSystem.sendDirectEmail` mới bổ sung ở SSD v2.5 cho UC 3.27 ngoài phạm vi 19 UC lõi).
+- **Ảnh hưởng và kiểm chứng:** Không sửa đổi mã nguồn, cấu hình hay migration của `nckh-demo` (`56/56` tuyến API trong tài liệu khớp mã nguồn `c52e052`). Kiểm chứng lại AST bản chính thức Google Docs sau chỉnh sửa: bảo toàn đủ `222/222` ảnh và `7/7` bình luận mở; `0` font ngoài Arial, `0` cỡ chữ lệch trong `NORMAL_TEXT`, `0` Heading lỗi, `0` lỗi chú thích, `0` lỗi tiêu đề/màu bảng trên `39/39` bảng dữ liệu, `0` lỗi khoảng trắng kép/dấu câu/tên cũ `processAuthenticatedRequest()`, `498` lớp và `86/86` phương thức `()` trong văn bản thường đã in nghiêng.
+
+## 15. Chuẩn hóa 19 bảng cơ chế, đổi `FacultyManagementAPI`, hoàn thiện `Lịch sử sửa đổi` và định vị chi tiết ảnh lỗi theo từng thành viên (23/12/2026 01:09 UTC+7)
+
+- **Thay đổi đã áp dụng trực tiếp trên bản chính thức Google Docs (`17ODy79qojWRnjP3bBUn1PxpvN8N0qIOhVNzEf0ZT_UU`, tab `t.0`):**
+  1. **Chuẩn hóa toàn bộ 19 bảng `Cơ chế thiết kế áp dụng`:** Đưa toàn bộ cột `Cơ chế` của cả 19 UC (`2.1`–`2.19`) về đúng tập **08 tên cơ chế chuẩn** của *Tài liệu về xác định các cơ chế thiết kế* (`2.4.1`–`2.4.8`: `Bảo mật`, `Lưu trữ bền vững`, `Quản lý giao dịch và đồng thời`, `Giao tiếp`, `Tiến trình chạy ngầm`, `Giao tiếp hệ thống ngoài`, `Ghi nhật ký`, `Phân tán`) và bổ sung đầy đủ dòng **`Phân tán`** (`2.4.8`) ghi rõ hợp đồng biên HTTP/DTO cho cả 19/19 UC.
+  2. **Chuẩn hóa `FacultyManagementAPI` (UC `2.15`):** Gỡ phần tử thừa `, FacultyManagementAPI` ở `Bảng 2.15` dòng `R6` (đã có `IFacultyManagementSystem` ở `R3` và `FacultyApiClient` ở `R6`) và đổi cụm `sang FacultyManagementAPI` ở đoạn mô tả `2.15.4` thành `tới hệ thống Quản lý Khoa`.
+  3. **Hoàn thiện bảng `Lịch sử sửa đổi` (`30` hàng = tiêu đề + `29` mục):** Điền đủ `12` dòng trống của Nguyễn Tuấn Lâm (`R17`–`R20`: UC `2.1`, `2.2`, `2.7`, `2.17`), Vũ Việt Dũng (`R21`–`R24`: UC `2.13`, `2.14`, `2.15`, `2.19`), Tạ Duy Anh (`R25`–`R28`: UC `2.6`, `2.10`, `2.11`, `2.12`) và bổ sung dòng `R29` (`Nguyễn Mạnh Cường | 23/12/2026 | Rà soát toàn diện, chuẩn hóa định dạng, 19 bảng cơ chế, Mục 3.2 và đồng bộ tài liệu | 2.0`).
+  4. **Định dạng đồng nhất 20 bảng vừa cập nhật (`796` yêu cầu API):** Tiêu đề `#a4c2f4` Arial 13pt in đậm căn giữa, thân nền trắng Arial 13pt không in đậm căn trái, thụt `0 pt`, viền đen `0.5 pt`.
+- **Rà soát ảnh VOPC mở rộng cho cả 05 thành viên (phát hiện thêm 05 ảnh VOPC lẫn phương thức/tham số do xuất chung `.vpp`):**
+  - **Tạ Duy Anh (`UC 2.10`, `2.11`, `2.12`):** `Hình 2.10.5a`/`5a.1`/`5a.2` dán nhầm sang Mục `2.11` và thiếu `Hình 2.10.5b`; các ảnh VOPC `Hình 2.11.1b`, `Hình 2.11.5b`, `Hình 2.12.1b`, `Hình 2.12.2b`, `Hình 2.12.5b` bị lẫn lớp/tham số giữa các UC.
+  - **Nguyễn Tuấn Lâm (`UC 2.1`, `2.7`, `2.17`):** `Hình 2.7.5b` (`TopicCatalogApiController` dính `+updateSupervisedTopic` của UC `2.17`), `Hình 2.17.5b` (`TopicCatalogManager.getSupervisedTopics` dính tham số thừa `file : MultipartFile`), `Hình 2.1.4a` & `2.1.5a` (reply `LoginOutcome(...)`).
+  - **Hoàng Xuân Lực (`UC 2.5`, `2.16`):** `Hình 2.5.5a` đè chữ `verifyStudentMembershipInTopic` và `2.5.xml` trên Drive/repo chưa đồng bộ 4 sơ đồ con `5a.1`–`5a.4` (cùng `2.9`/`2.16`/`2.18.xml` trên Drive chưa khớp repo); `Hình 2.16.5a` quá dẹt (`468 × 63.6 pt`).
+  - **Vũ Việt Dũng (`UC 2.15`):** `Hình 2.15.4a` còn 4 nhãn tiếng Việt trong `2.15.xml` (`2.13.4b`, `2.14.4b`, `2.15.6b`, `2.19.5b` sạch).
+  - **Nguyễn Mạnh Cường (`UC 2.4`):** `Hình 2.4.5a` còn 1 nhãn tiếng Việt `[Khóa Account trước]` trong `2.4.xml` (`2.3.5b`, `2.4.5b`, `2.8.5b` sạch).
+- **Ảnh hưởng và kiểm chứng:** Không sửa đổi mã nguồn `nckh-demo`. Kiểm chứng lại AST bản chính thức Google Docs sau Pass 2: bảo toàn `222/222` ảnh và `7/7` bình luận mở; `0` chuỗi `FacultyManagementAPI` còn sót; `0` ô trống trên `30` hàng bảng `Lịch sử sửa đổi`; `19/19` bảng cơ chế dùng `100%` tên chuẩn (`0` tên ngoài bộ 8 cơ chế, `19/19` có dòng `Phân tán`).
+
+
+
+## 16. Đánh giá bản cuối Google Docs (`223` ảnh, `25` bình luận) và đóng gói tệp XML sửa lỗi riêng `ucd_final_fixes.xml` (23/12/2026 20:58 UTC+7)
+
+- **Phạm vi kiểm chứng:** Đọc lại toàn bộ bản mới nhất của Google Docs [`Thiết kế ca sử dụng`](https://docs.google.com/document/d/17ODy79qojWRnjP3bBUn1PxpvN8N0qIOhVNzEf0ZT_UU/edit?tab=t.0) (`223` ảnh = `2` ảnh bìa + `221` biểu đồ có chú thích, `42` bảng gồm `Phụ lục A` `221` dòng và `Phụ lục B` `23` thuật ngữ, `25` luồng bình luận gồm `8` mở và `17` đã giải quyết), tải và đối chiếu trực tiếp toàn bộ `21` tệp XML trên Drive (`diagrams-ucd-192-xml`), `4` XML trong repo (`docs/ucd-{2.5,2.9,2.16,2.18}/xml/`), mã nguồn `nckh-demo` (`CouncilEvaluationManager.java`, `GradeAppealManager.java`) và kiểm tra trực quan các ảnh đã sửa/nghi ngờ.
+- **Kết quả đánh giá bản cuối:**
+  - **Văn bản & định dạng:** Đạt chuẩn `gdocs-doc-formatting.md` (`0` font ngoài Arial, `0` cỡ chữ lệch `13 pt` trong `NORMAL_TEXT`, `0` Heading lỗi, `0` khoảng trắng kép, `0` tên lớp/phương thức quên in nghiêng, `19/19` bảng cơ chế dùng đúng 8 tên chuẩn + đủ dòng `Phân tán`, `221/221` chú thích hình khớp tuyệt đối với `Bảng A.1` Phụ lục A). Chỉ còn `2` hàng trống cuối bảng `Lịch sử sửa đổi` (`R35` trống hoàn toàn, `R36` chỉ ghi `Bản chính thức`) và cần bổ sung 1 câu về quy tắc giảng viên hướng dẫn không tự chấm đề tài mình ở Mục `2.11.5`.
+  - **Phát hiện nghiêm trọng trên ảnh & bình luận:**
+    1. **`Hình 2.4.2b` dán trùng ảnh `Hình 2.4.1b` (MD5 `48b2f36d43`):** Thiếu hoàn toàn `SecurityFilterChain` và `SessionTokenStore`.
+    2. **Comment mở `doco.56IPM8Z8Cd1_RDUtGHcM5Q` (Hoàng Xuân Lực — UC `2.11`):** `Hình 2.11.2a` và `Hình 2.11.5a.2` thiếu điều kiện `403` cấm giảng viên hướng dẫn tự chấm đề tài của mình (`memberId == freshTopic.supervisorId`, đã cài tại `CouncilEvaluationManager.java:107-110`); tương tự `Hình 2.12.5a.2` cần bổ sung điều kiện xung đột phúc khảo (`GradeAppealManager.java:134-141`).
+    3. **`Hình 2.12.5a.1` chưa đổi thứ tự kiểm quyền trước `retrieveAttachment`:** Dù đã xử lý ở `2.11.5a.1` (`doco.igt7XxMpxL0WfmPcnt-WhQ`), `2.12.5a.1` vẫn gọi `retrieveAttachment(fileId)` trước khung `alt` kiểm quyền (trái `GradeAppealManager.java:116-122`); đồng thời cả `2.11.5a.1` và `2.12.5a.1` cần bỏ mũi tên ngoại lệ từ `IFileSecurityAndStorageSystem` ở nhánh chưa được cấp quyền.
+    4. **`Hình 2.1.4a` và `2.1.5a` (đã resolve nhầm):** Vẫn giữ dấu ngoặc tròn `loginOutcome(opaqueToken, userSummary, roles)` (và `;;` ở `2.1.5a`, `authentication (accountId, roles)`), chưa đổi sang `loginOutcome {opaqueToken, userSummary, roles}` theo `sequence-reply-and-vopc-rules.md`.
+    5. **Các lỗi hiển thị/cắt chữ khác cần xuất lại:** `Hình 2.6.5a` (cắt `1.1: POST ...`, ngắt dòng `GradeAppealApiControll/er`, thiếu `:` trên 4 lifeline, XML gốc còn `[Minh chứng bắt buộc]`); `Hình 2.10.4b` (cắt chữ `reason` bị watermark đè); `Hình 2.10.5b` (cắt chữ ký `cha...`, `Notific...`); `Hình 2.11.5a` (gõ thiếu số `2` ở `2.11.5a.: submitDefenseScore` và đường actor đè `[`); `Hình 2.11.5b` (`0..*` đè vào `-assignmentId : String` của `CouncilAssignment`); `Hình 2.12.5a` (đường actor đè `[`); `Hình 2.12.5a.2` (cắt ký tự đầu 6 guard bên trái); `Hình 2.12.5b` (cắt nửa dòng `+saveGradeAppeal` trong `EvaluationDB`); `Hình 2.16.5a` (tỷ lệ quá dẹt `2048×278 px`, `r = 7.35:1`).
+    6. **Tồn đọng phụ của thành viên khác:** `Hình 2.5.5a` bị đè chữ giữa `2.1.2.1.2` và `2.1.2.1.3` (cần Hoàng Xuân Lực xuất lại từ `.vpp` nội bộ và đồng bộ `2.5.xml` có 4 sơ đồ con `5a.1`–`5a.4` lên Drive/repo); `Hình 2.15.4a`/`2.15.4b` còn nhãn `Faculty Management API`/`FacultyManagementAPI` (Vũ Việt Dũng); `doFilterInternal` còn khác tham số giữa 11 XML (`cookieToken, csrfToken`) và 2 XML (`request, response, chain`).
+- **Tệp bàn giao mới:** Đóng gói 01 tệp XML Visual Paradigm riêng [`docs/ucd-final-fixes/ucd_final_fixes.xml`](../docs/ucd-final-fixes/ucd_final_fixes.xml) chứa trọn bộ **16 sơ đồ đã sửa** (`Hinh_2_1_4a`, `Hinh_2_1_5a`, `Hinh_2_4_2b`, `Hinh_2_6_5a`, `Hinh_2_10_4b`, `Hinh_2_10_5b`, `Hinh_2_11_2a`, `Hinh_2_11_5a`, `Hinh_2_11_5a_1`, `Hinh_2_11_5a_2`, `Hinh_2_11_5b`, `Hinh_2_12_5a`, `Hinh_2_12_5a_1`, `Hinh_2_12_5a_2`, `Hinh_2_12_5b`, `Hinh_2_16_5a`), mỗi UC gán tiền tố ID riêng (`U21_`..`U216_`) chống trộn lớp khi nhập vào Visual Paradigm:
+  - **Drive ID (`Thiết kế ca sử dụng`):** `11wkUXLVZCW2ka23a7oKK1Vd3Z_msNLZx`
+  - **SHA-256 (xác minh tải ngược):** `72138de7602b4202a07564edf01ad442f6439aa78e5953197cb76d251c937093`
+- **Ảnh hưởng và kiểm chứng:** Không sửa đổi mã nguồn, cấu hình hay migration của `nckh-demo`; không ghi đè trực tiếp lên Google Docs. Kiểm chứng tự động trên `ucd_final_fixes.xml`: `16` sơ đồ, `2.415` định danh, `0` ID trùng lặp, `0` tham chiếu lỗi (`broken = 0`), `0` nhãn tiếng Việt, `0` mũi tên reply vi phạm, `0` phản hồi `void`, tỷ lệ `Hinh_2_16_5a` cải thiện từ `7.35` xuống `3.30`.
+
+## 17. Rà soát lần cuối sau cập nhật ảnh (`13/16` ảnh mới, `0` comment mở) và đồng bộ tên toàn bộ `221` hình + `Bảng A.1` (23/12/2026 22:46 UTC+7)
+
+- **Phạm vi kiểm chứng:** Đọc lại bản mới nhất của Google Docs [`Thiết kế ca sử dụng`](https://docs.google.com/document/d/17ODy79qojWRnjP3bBUn1PxpvN8N0qIOhVNzEf0ZT_UU/edit?tab=t.0) (`223` ảnh, `42` bảng, `38/38` bình luận đã giải quyết — `0` bình luận mở, `Lịch sử sửa đổi` đã hoàn thiện `35` dòng kèm nhãn `Bản chính thức`), tải và kiểm tra trực quan toàn bộ `13` ảnh vừa được thay mới (`2.1.4a`, `2.1.5a`, `2.4.2b`, `2.6.5a`, `2.10.4b`, `2.10.5b`, `2.11.2a`, `2.11.5a`, `2.11.5a.2`, `2.11.5b`, `2.12.5a.2`, `2.12.5b`, `2.16.5a`).
+- **Thay đổi đã áp dụng trực tiếp lên Google Docs (`17ODy79qojWRnjP3bBUn1PxpvN8N0qIOhVNzEf0ZT_UU`, tab `t.0`, chế độ an toàn theo vị trí, bảo toàn `223/223` ảnh):**
+  1. **Đồng bộ cách đặt tên toàn bộ `221` chú thích hình (`218` lượt sửa `mutate sed`):**
+     - Chuyển toàn bộ `214` dấu gạch ngang dài `–` và `1` lỗi khoảng trắng kép `-  ` (`Hình 2.10.5b`) về dấu gạch nối chuẩn ` - `.
+     - Gỡ toàn bộ phần mở ngoặc ở chú thích (`(khung ref)`, `(Unified VOPC)`, `(requestSearchTopic)`, `(viewTopicDetail)`, `(requestDownloadAttachment)`, `(openProfileForm)`, `(submitProfileUpdate)`, `(Approve)`, `(Reject)`, `(downloadDefenseReport)`, `(submitDefenseScore)`, `(downloadEvidence)`, `(submitAppealResolution)`).
+     - Thống nhất toàn bộ cụm `Biểu đồ tuần tự tổng quan - ` → `Biểu đồ tuần tự - ` và `Khung nhìn các lớp tham gia hợp nhất - ` → `Khung nhìn các lớp tham gia - ` (giữ nguyên `Hình 3.1` và `Hình 3.2`).
+     - Sửa lỗi chính tả `Hình 2.17.5b`: `Tích hợp đầy đi` → `Tích hợp đầy đủ`.
+  2. **Đồng bộ toàn bộ `221` dòng `Bảng A.1` (`Phụ lục A. Danh mục hình ảnh`):** Cập nhật trực tiếp bằng `mutate update-table --auto-fit-tables=false` để khớp `221/221` 1-1 với chú thích thân tài liệu (`0` dấu `–`, `0` dấu ngoặc tròn `()`).
+  3. **Đồng bộ văn bản Mục `2.11.5`:** Bổ sung cụm *"giảng viên hướng dẫn tự chấm đề tài của mình"* vào mục *Luồng thay thế và ngoại lệ* để khớp 1-1 với `Hình 2.11.5a.2` và `CouncilEvaluationManager.java`.
+- **Tồn đọng cuối trên ảnh (để người dùng chọn thay nốt từ `ucd_final_fixes.xml`):**
+  - **Còn 3/16 ảnh từ `ucd_final_fixes.xml` chưa thay:** `Hình 2.12.5a.1` (**quan trọng**, vẫn gọi `retrieveAttachment(fileId)` trước khung `alt` kiểm quyền), `Hình 2.11.5a.1` (thanh kích hoạt `IFileSecurityAndStorageSystem` thò trên `alt` và có mũi tên exception ở nhánh chưa cấp quyền), `Hình 2.12.5a` (đường actor đè dấu `[`).
+  - **`Hình 2.11.5a` mới thay bị lỗi hiển thị từ chỉnh tay:** hộp `: CouncilEvaluationManager` mất nền xanh/viền và ngắt chữ `r` xuống dòng, nhãn `ref` gõ lỗi chính tả `HInh 2.11.5a.1 - downloadDefenseRepor` (thiếu `t`) và `Hin h 2.11.5a.2` — nên thay lại đúng bản `Hinh_2_11_5a` sạch trong `ucd_final_fixes.xml`.
+  - **`Hình 2.5.5a` (Hoàng Xuân Lực):** vẫn còn đè chữ giữa `2.1.2.1.2` và `2.1.2.1.3` (cần xuất lại từ `.vpp` của Lực).
+- **Ảnh hưởng và kiểm chứng:** Không sửa đổi mã nguồn `nckh-demo`. Kiểm chứng lại AST bản chính thức Google Docs sau chỉnh sửa: bảo toàn `223/223` ảnh, `0` bình luận mở, `221/221` chú thích hình sạch (`0` dấu `–`, `0` dấu `()`, `0` khoảng trắng kép, `100%` Arial 13 pt in nghiêng căn giữa), `221/221` dòng `Bảng A.1` khớp tuyệt đối 1-1 với thân tài liệu (`0` sai lệch), `0` font ngoài Arial, `0` cỡ chữ lệch.
+
+## 20. Sửa trạng thái đơn phúc khảo ở UC 2.12 và UC 2.14 (23/12/2026 UTC+7)
+
+- **Lý do:** `Hình 4.6` của Thiết kế lớp và `GradeAppealManager` chỉ cho chấm phúc khảo khi đơn ở `UNDER_REVIEW`; đơn chuyển `PENDING → UNDER_REVIEW` khi phân công hội đồng phúc khảo.
+- **Thay đổi:**
+  - `Hình 2.12.3a`: điều kiện `lockedAppeal.status == PENDING` thành `UNDER_REVIEW`; đánh số `1.2` cho `displayOutcome()`.
+  - `Hình 2.14.2a`, `Hình 2.14.4a`: thêm khung `opt [dto.councilType == APPEAL]` với `saveGradeAppeal(underReviewAppeal)` sau `saveAssignments`; tăng số hai thông điệp phía sau.
+  - `Hình 2.14.2b`, `Hình 2.14.4b`: `EvaluationDB` thêm `saveGradeAppeal(appeal : GradeAppeal) : GradeAppeal`; dàn lại vị trí lớp.
+  - Google Docs: thay 05 ảnh và sửa bước 4 của Mục `2.14.4`.
+- **Tệp:** `docs/ucd-2.12/`, `docs/ucd-2.14/`. `2.14.xml` dựa trên bản của nhánh `docs/ucd-dung-admin`.
+- **Ảnh hưởng:** Không đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`. XML trên Drive **chưa** thay.
+- **Kiểm chứng:** So XML trước và sau, chỉ các phần tử trên thay đổi; `0` ID trùng, `0` tham chiếu treo mới. Đọc lại Google Docs: số đoạn và số ảnh không đổi.
+
+| Tệp | SHA-256 (bản mới, chưa tải lên Drive) |
+| --- | --- |
+| `2.12.xml` | `2f091b33a83ec10ad3c4651b359d2fcf8da3596915e824a4d2111736665f2c88` |
+| `2.14.xml` | `e60b130fdd1ed0a88d613fc945972a51ef09622a60dd459ec21daa042de46613` |
+
+## 21. Sửa lỗi nhỏ ở phần chữ UC 2.13 và UC 2.16 (24/12/2026 UTC+7)
+
+- **UC 2.13, bảng cơ chế, dòng Phân tán:** `GET /api/v1/periods` thành `GET /api/v1/periods/current`. Mục `2.13.3` và màn hình `periods` trong `app.js` đều dùng `/periods/current`.
+- **UC 2.16, bảng cơ chế:** thêm dòng "Ghi nhật ký". Bảng 2.16 đã có `IAuditLogSystem` và sơ đồ đã gọi `recordRejectedLog`.
+- **UC 2.16.5:** `Hình 2.16.5a_1`, `Hình 2.16.5a_2` thành `Hình 2.16.5a.1`, `Hình 2.16.5a.2` cho khớp chú thích hình.
+- **Đã kiểm tra, không phải lỗi:** thiếu lý do trả `400` ở UC 2.15 và `422` ở UC 2.18 đều khớp mã nguồn trên `main` (`RegistrationShiftManager.cancel`, `AppointmentCoordinator.decide`).
+- **Ảnh hưởng:** chỉ sửa chữ trên Google Docs, không đổi hình, XML hay `nckh-demo`.
+- **Kiểm chứng:** đọc lại Google Docs, chỉ các chỗ trên thay đổi, số ảnh giữ nguyên.
+- Số mục nối tiếp Mục `18` và `19` của nhánh `claude/project-thread-g2f0vw`.

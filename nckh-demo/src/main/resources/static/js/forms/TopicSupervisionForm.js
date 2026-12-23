@@ -20,7 +20,7 @@ import {
   confirmAction,
   empty,
   description,
-  downloadLink
+  attachmentLinks
 } from "../ui.js";
 import {
   renderTopicFields,
@@ -65,7 +65,7 @@ export function renderTopicSupervision({ data: [rows, periods] }) {
               .map(
                 (file) =>
                   '<div class="entry">' +
-                  h(file.original_file_name) +
+                  attachmentLinks(file.original_file_name, "/workspaces/" + url(row.topic_id) + "/files/" + url(file.file_id)) +
                   " " +
                   action(
                     t("Xóa"),
@@ -154,7 +154,7 @@ export function renderWorkspaceMaterials({ endpoint, topic, supervisor, material
                 date(file.uploaded_at) +
                 "</p></div>" +
                 inline(
-                  downloadLink(t("Tải tệp"), endpoint + "/files/" + url(file.file_id)),
+                  attachmentLinks(t("Tải tệp"), endpoint + "/files/" + url(file.file_id)),
                   supervisor && file.linked_entity_type === "RESEARCH_WORKSPACE"
                     ? action(
                         t("Gỡ tệp"),

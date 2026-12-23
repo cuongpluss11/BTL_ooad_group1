@@ -26,20 +26,44 @@ public class NotificationManager {
 
     @Transactional
     public String send(String admin, String title, String content, String channel) {
+        return send(admin, title, content, channel, null);
+    }
+
+    @Transactional
+    public String send(
+            String admin,
+            String title,
+            String content,
+            String channel,
+            List<vn.edu.vnu.uet.nckh.domain.enums.RoleCodeEnum> targetRoles) {
         title = text(title, 200, "Tiêu đề");
         content = text(content, 10000, "Nội dung");
         require(
                 channel != null && Set.of("WEB", "EMAIL", "BOTH").contains(channel),
                 HttpStatus.BAD_REQUEST,
                 "Chọn kênh gửi hợp lệ.");
-        var recipients = users.activeAccountIds();
+        List<String> roleCodes = targetRoles == null
+                ? List.of()
+                : targetRoles.stream()
+                        .filter(java.util.Objects::nonNull)
+                        .map(Enum::name)
+                        .distinct()
+                        .toList();
+        var recipients = roleCodes.isEmpty() ? users.activeAccountIds() : users.activeWithRoles(roleCodes);
+        require(!recipients.isEmpty(), HttpStatus.CONFLICT, "Không có tài khoản hoạt động thuộc nhóm người nhận đã chọn.");
         String id = notify.send(admin, recipients, title, content, channel);
         audit.record(
                 admin,
                 "ANNOUNCEMENT_SENT",
                 "Notification",
                 id,
-                Map.of("channel", channel, "recipients", recipients.size()));
+                Map.of(
+                        "channel",
+                        channel,
+                        "recipients",
+                        recipients.size(),
+                        "targetRoles",
+                        roleCodes.isEmpty() ? List.of("ALL") : roleCodes));
         return id;
     }
 

@@ -1,5 +1,7 @@
 target/
 .env
+.env.*
+!.env.example
 tls/
 *.log
 __pycache__/

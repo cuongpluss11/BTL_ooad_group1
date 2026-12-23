@@ -2,7 +2,6 @@ package vn.edu.vnu.uet.nckh.api.controller;
 
 import java.io.IOException;
 import java.util.List;
-import org.springframework.core.io.Resource;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -89,8 +88,12 @@ class ProgressReportApiController {
 
     @GetMapping("/{id}/files/{file}")
     @PreAuthorize("hasAnyRole('STUDENT','LECTURER')")
-    ResponseEntity<Resource> download(
-            @AuthenticationPrincipal PrincipalAccount actor, @PathVariable String id, @PathVariable String file) {
-        return HttpFiles.download(reports.download(actor.id(), id, file, actor.has("LECTURER"), actor.has("STUDENT")));
+    ResponseEntity<?> download(
+            @AuthenticationPrincipal PrincipalAccount actor,
+            @PathVariable String id,
+            @PathVariable String file,
+            @RequestParam(defaultValue = "false") boolean preview) {
+        var attachment = reports.download(actor.id(), id, file, actor.has("LECTURER"), actor.has("STUDENT"));
+        return HttpFiles.attachment(attachment, preview);
     }
 }

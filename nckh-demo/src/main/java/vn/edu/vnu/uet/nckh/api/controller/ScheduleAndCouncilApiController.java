@@ -60,6 +60,22 @@ class ScheduleAndCouncilApiController {
         return PeriodSummaryDTO.from(schedule.summarize(actor.id(), id));
     }
 
+    @GetMapping("/periods/{id}/report")
+    @PreAuthorize("hasRole('DEAN')")
+    ResponseEntity<byte[]> exportReport(
+            @AuthenticationPrincipal PrincipalAccount actor,
+            @PathVariable String id,
+            @RequestParam(defaultValue = "csv") String format,
+            @RequestParam(required = false) List<String> metrics) {
+        var exported = schedule.exportReport(actor.id(), id, format, metrics);
+        return ResponseEntity.ok()
+                .header(
+                        org.springframework.http.HttpHeaders.CONTENT_DISPOSITION,
+                        "attachment; filename=\"" + exported.filename() + "\"")
+                .header(org.springframework.http.HttpHeaders.CONTENT_TYPE, exported.contentType())
+                .body(exported.content());
+    }
+
     @GetMapping("/councils/candidates")
     @PreAuthorize("hasRole('DEAN')")
     CouncilCandidatesDTO candidates(@RequestParam String type) {

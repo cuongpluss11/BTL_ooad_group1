@@ -118,6 +118,7 @@ const auditLabels = {
   ERROR_REPORT_REJECTED: "Từ chối báo cáo lỗi",
   SYSTEM_CONFIG_UPDATED: "Cập nhật cấu hình hệ thống",
   PERIOD_SUMMARIZED: "Tổng hợp đợt NCKH",
+  PERIOD_REPORT_EXPORTED: "Xuất báo cáo đợt NCKH",
   REPORT_ASSIGNMENT_CREATED: "Tạo mục báo cáo",
   REPORT_ASSIGNMENT_SUBMITTED: "Nộp tệp báo cáo"
 };

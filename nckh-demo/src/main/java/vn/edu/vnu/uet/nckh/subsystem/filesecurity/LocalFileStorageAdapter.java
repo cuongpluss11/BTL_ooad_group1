@@ -2,6 +2,7 @@ package vn.edu.vnu.uet.nckh.subsystem.filesecurity;
 
 import static vn.edu.vnu.uet.nckh.domain.model.Rules.require;
 
+import java.io.BufferedOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
@@ -20,6 +21,7 @@ import org.springframework.stereotype.Component;
 class LocalFileStorageAdapter {
     record StoredTemp(Path tempPath, long sizeBytes, String sha256) {}
 
+    private static final int IO_BUFFER_BYTES = 262144;
     private final Path root;
 
     LocalFileStorageAdapter(@Value("${nckh.storage}") String root) {
@@ -41,8 +43,9 @@ class LocalFileStorageAdapter {
         var digest = MessageDigest.getInstance("SHA-256");
         long size = 0;
         try (var input = new DigestInputStream(content, digest);
-                var output = Files.newOutputStream(temp, StandardOpenOption.CREATE_NEW)) {
-            byte[] buffer = new byte[32768];
+                var output = new BufferedOutputStream(
+                        Files.newOutputStream(temp, StandardOpenOption.CREATE_NEW), IO_BUFFER_BYTES)) {
+            byte[] buffer = new byte[IO_BUFFER_BYTES];
             int copied;
             while ((copied = input.read(buffer)) != -1) {
                 size += copied;

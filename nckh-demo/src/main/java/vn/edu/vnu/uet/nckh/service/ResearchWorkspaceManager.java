@@ -53,6 +53,8 @@ public class ResearchWorkspaceManager {
             boolean supervisor,
             boolean submissionsOpen,
             List<String> members,
+            List<Map<String, Object>> memberProfiles,
+            boolean canUnassignMembers,
             List<Map<String, Object>> materials,
             List<Map<String, Object>> announcements,
             List<Map<String, Object>> reports,
@@ -75,12 +77,23 @@ public class ResearchWorkspaceManager {
         var topic = db.findWorkspaceTopic(id);
         boolean supervisor = authorize(actor, topic);
         var members = db.findActiveMemberNames(id);
+        var memberProfiles = db.findActiveMemberProfilesForTopic(id);
         boolean canSubmit = !supervisor && reports.submissionsOpen(topic, time(topic, "defense_date"));
+        var now = LocalDateTime.now(clock);
+        var openShift = supervisor ? db.findOpenShiftForTopic(id, now) : null;
+        boolean canUnassign = supervisor
+                && openShift != null
+                && !now.isBefore(time(openShift, "registration_start_date"))
+                && now.isBefore(time(openShift, "registration_end_date"))
+                && db.countReportsByTopic(id) == 0
+                && db.countReportAssignmentSubmissionsByTopic(id) == 0;
         return new Workspace(
                 topic,
                 supervisor,
                 canSubmit,
                 members,
+                memberProfiles,
+                canUnassign,
                 attachments.findGuidanceFilesByTopic(id, true),
                 notifications.researchGroupAnnouncements(id),
                 reports.list(actor.id(), supervisor, id),

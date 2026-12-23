@@ -17,6 +17,8 @@
 
 ### 2.1. Dịch vụ Docker Compose
 
+Image runtime của ứng dụng cài thêm gói `libarchive-tools` để liệt kê nội dung RAR bằng `bsdtar`.
+
 | Dịch vụ | Image hoặc bản build | Cổng và dữ liệu |
 | --- | --- | --- |
 | Backend | `nckh-demo-backend:latest`, build với `maven:3.9-eclipse-temurin-21`, chạy bằng `eclipse-temurin:21-jre` với người dùng `nckh`. | `127.0.0.1:8080`, tệp nghiệp vụ gắn từ volume `file-storage` vào `/var/nckh/files`. |
@@ -500,6 +502,52 @@ Các truy vấn lấy bản ghi phản hồi dùng khóa định danh và chạy
 - **Vận hành và phạm vi giữ nguyên:** Không thay đổi migration Flyway (`V1`–`V15`), image, cổng, thư viện hay route Web API. Giữ nguyên kiến trúc `SqlStore` (`JdbcTemplate`) + Java `record` cho 6 `*DB` (chỉ `EvaluationRecord` dùng JPA `@Version`), giữ 15 Controller/15 Manager và hành vi HTTP `409 Conflict` khi sửa trường cốt lõi đã khóa (`NS-05`, khớp UCD v2.2).
 - **Kiểm chứng:** Bổ sung kiểm thử cho toàn bộ phương thức miền mới trong `DomainRulesAndStateTest`, thêm `ScheduledJobHandlerTest` (2 test) và `LoginAttemptPersistenceHelperTest` (1 test). Chạy `mvn -o -B test` đạt **21/21 kiểm thử** (10 lớp test, 0 lỗi, 0 bỏ qua).
 
+### 4.30. 21/12/2026 13:55 (UTC+7) — Rà soát và bổ sung đầy đủ 28 Ca sử dụng chức năng (phân tách rõ 19 UC chính & 09 UC phụ)
+
+Rà soát toàn bộ mã nguồn `nckh-demo` (15 Controller, 15 Manager, 6 `*DB`, 6 Subsystem và giao diện SPA) đối chiếu từng yêu cầu trong [Baseline Log 02 — 28 UC](02-USE-CASE-MODEL-28-UCS.md) và [Baseline Log 01 — SRS/RBAC](01-REQUIREMENTS-NFR-GLOSSARY.md). Để phục vụ trình bày báo cáo demo mạch lạc, các hạng mục bổ sung được phân tách thành đúng **02 nhóm phạm vi**:
+
+#### 4.30.1. Nhóm A — 19 UC chính đã phân tích & thiết kế chi tiết (`2.1`–`2.19` trong Report 2 & UCD As3)
+
+- **11/19 UC chính đã đầy đủ từ trước:** `2.1` (`3.1` Đăng nhập), `2.3` (`3.5` Hồ sơ cá nhân), `2.5` (`3.7` Nộp báo cáo), `2.7` (`3.11` Đề xuất đề tài), `2.8` (`3.12` Phê duyệt SV), `2.9` (`3.15` Theo dõi báo cáo), `2.13` (`3.21` Lên lịch trình đợt), `2.14` (`3.22` Phân công hội đồng), `2.16` (`3.8` Đặt lịch hẹn), `2.17` (`3.13` Quản lý đề tài hướng dẫn), `2.18` (`3.17` Quản lý lịch hẹn).
+- **08/19 UC chính được bổ sung hoàn thiện các điểm biên trong đợt này:**
+
+| Mã PT/TK ↔ UC Model | Thiếu sót phát hiện | Thay đổi bổ sung & tệp chính |
+| --- | --- | --- |
+| **`2.2` ↔ `UC 3.2`** *(Extend: Lọc đề tài)* | Backend đã có tham số `area` nhưng UI thiếu trường lọc lĩnh vực và thiếu tùy chọn trạng thái `UNDER_EVALUATION`, `UNDER_APPEAL`. | Bổ sung ô lọc **Lĩnh vực** (`area`) và đầy đủ trạng thái công khai trong `static/js/forms/TopicSearchForm.js`. |
+| **`2.4` ↔ `UC 3.6`** *(Extend: Cảnh báo hết chỉ tiêu)* | Khi `FULL_QUOTA` chỉ ẩn nút đăng ký mà chưa hiển thị cảnh báo hết chỉ tiêu. | Thêm banner **Cảnh báo hết chỉ tiêu** trên trang chi tiết đề tài trong `TopicSearchForm.js`. |
+| **`2.6` ↔ `UC 3.10`** *(Khiếu nại điểm)* | Bảng khiếu nại chưa hiện mã theo dõi đơn (`appeal_id`) và liên kết tải tệp minh chứng đã nộp. | Bổ sung `g.evidence_file_id` và `t.topic_code` vào `EvaluationDB.APPEAL_DETAILS`; hiển thị cột **Mã theo dõi** và nút **Minh chứng** trong `GradeAppealSubmissionForm.js`. |
+| **`2.10` ↔ `UC 3.18`** *(Include: Xem chi tiết đề tài)* | Modal duyệt đề tài chỉ hiện mỗi mô tả, thiếu tiêu chí tuyển chọn, GPA/năm học và sản phẩm dự kiến. | Mở rộng `ResearchTopicDB.findPendingTopicsForCouncil` và nâng cấp modal **Xem chi tiết** trong `TopicApprovalForm.js`. |
+| **`2.11` & `2.12` ↔ `UC 3.19`, `3.20`** *(Đánh giá & Phúc khảo)* | Chưa có kiểm tra tường minh `!actor.equals(supervisor_id)` tại thời điểm chấm điểm; phúc khảo mới gửi thông báo cho 1 SV gửi đơn. | Bổ sung kiểm tra tường minh chống xung đột lợi ích GVHD trong `CouncilEvaluationManager.evaluate()` và `GradeAppealManager.resolve()`; gửi kết quả phúc khảo tới toàn bộ thành viên đang hoạt động của đề tài. |
+| **`2.15` ↔ `UC 3.28`** *(Quản lý ca đăng ký)* | Tạo ca mới chỉ gửi thông báo cho SV, chưa gửi cho GV. | Gửi thông báo lịch ca mới cho cả `STUDENT` và `LECTURER` trong `RegistrationShiftManager.create()`. |
+| **`2.19` ↔ `UC 3.24`** *(Extend: Khóa/Mở khóa TK)* | `UserAccountManager.lock()` ghi nhật ký nhưng chưa gửi thông báo Web/Email kèm lý do cho người dùng. | Bổ sung `notify.sendLinked(..., "BOTH", "#notifications")` trong `UserAccountManager.lock()`. |
+
+#### 4.30.2. Nhóm B — 09 UC phụ còn lại (`R-11`, nằm trong Use Case Model 28 UC, cài đặt hoàn thiện trên Demo)
+
+- **02/09 UC phụ đã đầy đủ từ trước:** `UC 3.4` (Báo cáo lỗi hệ thống — hỗ trợ khách chưa đăng nhập), `UC 3.16` (Giảng viên gửi thông báo nhóm).
+- **07/09 UC phụ được bổ sung hoàn thiện trong đợt này:**
+
+| Mã UC phụ (`R-11`) | Thiếu sót phát hiện | Thay đổi bổ sung & tệp chính |
+| --- | --- | --- |
+| **`UC 3.3`** *(Xem thông báo)* | Chưa phân biệt trực quan chưa đọc/đã đọc, click mở thông báo chưa tự đánh dấu đã đọc, câu thông báo rỗng chưa khớp đặc tả. | Nâng cấp `NotificationView.js` và `app.css` (`.entry-unread`, nhãn `Chưa đọc`/`Đã đọc`, tự gọi `POST /notifications/{id}/read` khi mở, câu rỗng `"Bạn chưa có thông báo mới nào."`). |
+| **`UC 3.9`** *(Xem kết quả)* | Thiếu trang/tab xem tổng hợp điểm quá trình, điểm nghiệm thu, nhận xét hội đồng, kết quả phúc khảo và thông báo chặn `"Kết quả đánh giá chưa được công bố."` trước `result_publish_date`. | Thêm `GET /api/v1/evaluations/results` và `GET /api/v1/evaluations/topics/{topic}/result` (`EvaluationApiController`, `CouncilEvaluationManager`, `EvaluationDB`, `ResearchTopicDB`, `TopicResultDTO`) chặn tuyệt đối `ADMIN` (`403`) và ẩn điểm nghiệm thu/hội đồng trước mốc công bố với sinh viên; thêm `EvaluationResultView.js`, mục **Kết quả đánh giá** (`#results`) trong `app.js`/`research.js` và tab **Kết quả** trong `ResearchWorkspaceView.js`. |
+| **`UC 3.14`** *(Quản lý DS SV tham gia)* | Tab Thành viên workspace chỉ hiện danh sách tên (`List<String>`), GVHD không xem được hồ sơ chi tiết hay hủy phân công tại đây; bước hủy phân công chưa kiểm tra bài nộp mục báo cáo được giao. | Bổ sung `ResearchTopicDB.findActiveMemberProfilesForTopic`, `findOpenShiftForTopic`, `countReportAssignmentSubmissionsByTopic`, mở rộng `WorkspaceDTO` thêm `memberProfiles` (ẩn GPA/CPA/SĐT/CV với sinh viên theo quy tắc riêng tư 2.5.6) & `canUnassignMembers`; nâng cấp tab **Thành viên** trong `ResearchWorkspaceView.js` cho GVHD xem hồ sơ và **Hủy phân công** kèm Popup xác nhận; siết kiểm tra bài nộp trong `TopicRegistrationManager.decide("unassign")`. |
+| **`UC 3.23`** *(Tạo báo cáo đợt NCKH)* | Thiếu biểu đồ trực quan, thiếu chọn chỉ tiêu thống kê, thiếu xuất file báo cáo và ghi nhật ký xuất báo cáo. | Bổ sung `GET /api/v1/periods/{id}/report?format=csv\|json&metrics=...` (`ScheduleAndCouncilApiController`, `ScheduleAndCouncilManager.exportReport`, `ResearchTopicDB.findPeriodTopicsForReport`, chống CSV injection, ghi `AuditLog` `PERIOD_REPORT_EXPORTED`); thêm biểu đồ SVG phân bố trạng thái đề tài, chọn chỉ tiêu và xuất CSV/JSON trên `PeriodReportStatisticalView.js` + nhãn kiểm toán trong `UserAccountManagementForm.js`. |
+| **`UC 3.25`** *(Quản lý DS đề tài — Admin)* | Dropdown sửa chỉ tiêu chưa hiện số SV hiện tại (`đã duyệt/tối đa`). | Hiển thị `(current/max SV)` trong modal `Đề tài / chỉ tiêu` của `RegistrationShiftManagementForm.js`. |
+| **`UC 3.26`** *(Quản lý thông báo — Admin)* | Admin chưa chọn được nhóm người dùng nhận thông báo (luôn gửi toàn hệ thống). | Mở rộng `Actions.Announcement` thêm `targetRoles` tùy chọn (giữ tương thích ngược 100%), thêm `UserDB.activeWithRoles`, cập nhật `NotificationManager.send`, `NotificationApiController` và thêm bộ chọn nhóm người nhận trong `NotificationView.js`. |
+| **`UC 3.27`** *(Phản hồi báo cáo lỗi)* | Tiếp nhận (`take`) chưa báo người gửi; báo cáo lỗi ẩn danh (UC 3.4) chưa gửi email phản hồi tới `sender_email`. | Thêm `INotificationSystem.sendDirectEmail` (`NotificationSystem`, chạy `afterCommit` an toàn) và gửi thông báo/email phản hồi ở cả 3 nhánh `take`, `resolve`, `reject` trong `SystemErrorReportManager`. |
+
+- **Vận hành & tương thích:** Giữ nguyên kiến trúc 4 tầng, lược đồ CSDL (`V1`–`V15`, không cần migration mới), image Docker, cổng và toàn bộ hợp đồng API cũ. Bổ sung đầy đủ bản dịch tiếng Anh trong `static/js/messages-en.js` (0 khóa trùng lặp) và mở rộng kịch bản hồi quy trong `scripts/check-demo.py`.
+- **Kiểm chứng:**
+  - Bổ sung 11 kiểm thử đơn vị mới (`UseCase28GapClosureTest`: 9 test; `UseCaseApiContractTest`: +2 test). Chạy `mvn -o -B test` đạt **32/32 kiểm thử** (11 lớp test, 0 lỗi, 0 thất bại, 0 bỏ qua).
+  - Kiểm tra cú pháp `node --check` đạt **39/39 mô-đun JS**; kiểm tra `messages-en.js` đạt **0 khóa trùng lặp**; `python3 -m py_compile scripts/check-demo.py` đạt; `git diff --check` đạt sạch.
+
+### 4.31. 23/12/2026 (UTC+7) — Kiểm thử phần Hoàng Xuân Lực chạy trên GitHub Actions
+
+- **Thay đổi:** Thêm script cho các ca được giao trong [bảng phân công kiểm thử](../docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md): `BG-01`, `FI-03`, `RCV-02`, `LT-04`, `UI-04`, `UI-05`, `UI-09`, `UI-12`. Thêm 4 kiểm thử đơn vị cho tác vụ nhắc lịch hẹn và workflow chạy tất cả trên máy ảo GitHub.
+- **Tệp chính:** `nckh-demo/scripts/check-nfr-luc.py`, `check-load-luc.py`, `check-ui-luc.py`, `nckh-demo/src/test/java/vn/edu/vnu/uet/nckh/subsystem/scheduler/AppointmentReminderJobTest.java`, `.github/workflows/test-luc.yml`, `nckh-demo/evidence/member-luc/`.
+- **Ảnh hưởng vận hành:** Không đổi mã ứng dụng, image, thư viện của demo hay migration. Playwright và k6 v0.54.0 chỉ cài trên máy ảo. Stack `nckh-qa-luc` dùng cổng 8182, 8122, 8192, 8292.
+- **Kiểm chứng:** `LT-04`, `BG-01`, `FI-03` đạt; `mvn -B test` 38 ca, 0 lỗi. Năm ca còn lại chưa đạt hoàn toàn: `UI-04` tràn ngang 173 px ở 390 px và ngắt chữ nút "Tải tệp" ở 768 px, 390 px; `UI-05` còn lỗi 401 của `/auth/me` trên Console, chưa kiểm Safari thật; `UI-09` thiếu thanh tiến độ; `UI-12` có 1/25 thông báo tới sau 2.397 ms (ngưỡng 1 s); `RCV-02` có 1/27 lần thu hồi vẫn lọt 1 email. Chi tiết trong `nckh-demo/evidence/member-luc/`.
+
 ## 5. Cách cập nhật log khi sửa mã
 
 Mỗi đợt thay đổi mã hoặc cấu hình cần một mục mới trong phần 4, hoặc một dòng bổ sung vào mục đang thực hiện nếu cùng một thay đổi. Ghi ngày theo UTC+7, chức năng hoặc lỗi, tệp chính, ảnh hưởng đến bản build/dữ liệu và kết quả kiểm chứng thực tế. Khi có phụ thuộc, image, cổng hoặc migration mới, cập nhật thêm mục 2 hoặc 3. Có thể ghi mã commit khi đã tạo commit.
@@ -518,15 +566,15 @@ Mẫu ngắn cho mục tiếp theo
 
 | Nhãn phân loại | Nguồn tham chiếu | Phạm vi thành phần trong mã nguồn |
 | --- | --- | --- |
-| **`[Thiết kế chi tiết]`** | `10a–10d` (UCD 19 UC), `11a–11b` (SSD 6 Subsystem), `14` (Class Design), `15` (Database Design — 27 bảng), `16` (Demo Plan `DS-01`–`DS-10`) | 11 Controller/Manager lõi + `NotificationApiController`/`NotificationManager` (`UC 3.3`, `UC 3.16`), 6 `*DB`, 6 `I*System` & các lớp package-private, 20 Enum (`domain/enums/`), các lớp miền (`domain/model/`), Flyway `V1` (27 bảng + trigger bất biến), `V2` (seed), `V5` (3 tham số khóa đăng nhập `R-02`), cấu hình Hikari pool 30 & `--sync-binlog=1` (`RPO=0`), 403/401 Audit `REQUIRES_NEW`, che điểm `[MASKED]`, whitelist `NS-05`, đối soát SHA-256, `Idempotency-Key` đăng ký/báo cáo, xóa `ScheduledWorkflowCoordinator` (`R-12`). |
-| **`[Mở rộng theo SRS/CSDL]`** | `01-REQUIREMENTS` (`NFR 6`), `02-USE-CASE-MODEL-28-UCS` (`UC 3.4`, `UC 3.23`, `UC 3.27`), `15-DATABASE-DESIGN` (`system_error_reports`, `system_configs`, `sm_01: SUMMARIZED`) — **nằm ngoài 19 UC lõi của `UCD 10a–10d`** | `SystemErrorReportApiController`/`SystemErrorReportManager` (`UC 3.4` gửi ẩn danh/đăng nhập, `UC 3.27` Admin xử lý); `SystemConfigApiController`/`SystemConfigManager` (quản trị `system_configs`); endpoint `/periods/{id}/summary` & `/periods/{id}/summarize` trên `ScheduleAndCouncilApiController`/`ScheduleAndCouncilManager` (`UC 3.23`). Không tạo thêm bảng mới (vẫn giữ đúng 27 bảng). |
-| **`[Mở rộng Demo/UX & QA]`** | Không thuộc tài liệu thiết kế gốc; bổ sung riêng cho bản demo vận hành, trải nghiệm UET và kiểm thử tự động | `ResearchWorkspaceApiController`/`ResearchWorkspaceManager` (không gian nhóm theo vai trò, tài liệu nội bộ `RESEARCH_WORKSPACE`), Flyway `V3` (phiên bản báo cáo `version_no`, phạm vi vòng phúc khảo `appeal_id`/`round_scope`) & `V4` (đợt hiện hành `current_research_period`, thông báo theo đề tài `research_topic_id`), giao diện thương hiệu UET (`uet.webp`), thu gọn sidebar desktop, chuyển đổi song ngữ VI/EN (`i18n.js`, `messages-en.js`), WireMock/Mailpit/`compose.mock-clamav.yml`, `scripts/check-demo.py` (17 kịch bản) và `scripts/load-test.js` (`k6` 100–150 CCU). |
+| **`[19 UC chính · Thiết kế chi tiết]`** | `10a–10d` / `19` (UCD 19 UC `2.1`–`2.19`), `11a–11b` / `20` (SSD 6 Subsystem), `14` / `21` (Class Design), `15` (Database Design — 27 bảng), `16` (Demo Plan `DS-01`–`DS-10`) | 11 Controller/Manager lõi cho đúng **19 UC chính** (`3.1, 3.2, 3.5, 3.6, 3.7, 3.8, 3.10, 3.11, 3.12, 3.13, 3.15, 3.17, 3.18, 3.19, 3.20, 3.21, 3.22, 3.24, 3.28`), 6 `*DB`, 6 `I*System` & các lớp package-private, 20 Enum (`domain/enums/`), các lớp miền (`domain/model/`), Flyway `V1` (27 bảng + trigger bất biến), `V2` (seed), `V5` (3 tham số khóa đăng nhập `R-02`), cấu hình Hikari pool 30 & `--sync-binlog=1` (`RPO=0`), 403/401 Audit `REQUIRES_NEW`, che điểm `[MASKED]`, whitelist `NS-05`, đối soát SHA-256, `Idempotency-Key` đăng ký/báo cáo, xóa `ScheduledWorkflowCoordinator` (`R-12`). |
+| **`[09 UC phụ · R-11 / Mở rộng SRS]`** | `01-REQUIREMENTS` (`NFR 6`), `02-USE-CASE-MODEL-28-UCS` (**09 UC phụ còn lại `R-11`**: `3.3, 3.4, 3.9, 3.14, 3.16, 3.23, 3.25, 3.26, 3.27`), `15-DATABASE-DESIGN` (`system_error_reports`, `system_configs`, `sm_01: SUMMARIZED`) — **nằm ngoài 19 UC chính của `UCD`** | `NotificationApiController`/`NotificationManager` (`UC 3.3` xem/đánh dấu đã đọc SSE, `UC 3.26` gửi theo nhóm vai trò & thu hồi); `SystemErrorReportApiController`/`SystemErrorReportManager` (`UC 3.4` gửi ẩn danh/đăng nhập, `UC 3.27` Admin tiếp nhận/xử lý/từ chối & email phản hồi); `SystemConfigApiController`/`SystemConfigManager` (`NFR 6`); `/evaluations/results` & `/evaluations/topics/{topic}/result` (`UC 3.9` + `EvaluationResultView.js`); `/periods/{id}/summary`, `/report` (CSV/JSON) & `/summarize` (`UC 3.23` + biểu đồ SVG); quản lý hồ sơ thành viên & hủy phân công (`UC 3.14`); gửi thông báo nhóm GVHD (`UC 3.16`); quản lý đề tài & chỉ tiêu trong ca (`UC 3.25`). |
+| **`[Mở rộng Demo/UX & QA]`** | Không thuộc tài liệu thiết kế gốc; bổ sung riêng cho bản demo vận hành, trải nghiệm UET và kiểm thử tự động | `ResearchWorkspaceApiController`/`ResearchWorkspaceManager` (không gian nhóm theo vai trò, tài liệu nội bộ `RESEARCH_WORKSPACE`, chat nhóm `V8`–`V9`, báo cáo giao riêng `V15`), Flyway `V3` (phiên bản báo cáo `version_no`, phạm vi vòng phúc khảo `appeal_id`/`round_scope`), `V4` (đợt hiện hành `current_research_period`, thông báo theo đề tài `research_topic_id`), `V6`–`V14`, giao diện thương hiệu UET (`uet.webp`), thu gọn sidebar desktop, chuyển đổi song ngữ VI/EN (`i18n.js`, `messages-en.js`), WireMock/Mailpit/`compose.mock-clamav.yml`, `scripts/check-demo.py` (19 kịch bản) và `scripts/load-test.js` (`k6` 100–150 CCU). |
 
 ### 6.1. Quy tắc ranh giới tầng bắt buộc giữ nguyên khi mở rộng
 
 1. **Tầng Web API (`api/controller/`, `api/dto/`, `api/advice/`):**
    - Toàn bộ 15 `*ApiController` chỉ gọi `*Manager` (không gọi trực tiếp `*DB` hay `I*System`), nhận/trả Java `record` DTO (hoặc `ResponseEntity<Resource>` / `SseEmitter`).
-   - Giữ `@JsonInclude(JsonInclude.Include.NON_NULL)` trên `TopicDetailDTO.finalDefenseScore` để bảo vệ quyền xem điểm trước ngày công bố (`NS-04`).
+   - Giữ `@JsonInclude(JsonInclude.Include.NON_NULL)` trên `TopicDetailDTO.finalDefenseScore` và `TopicResultDTO` để bảo vệ quyền xem điểm trước ngày công bố (`NS-04`).
    - Mọi ngoại lệ `403`/`401` đều đi qua `SecurityIntrusionRecorder` (`REQUIRES_NEW`) ghi `audit_logs` bất kể transaction chính rollback.
 2. **Tầng Application (`service/`):**
    - Chứa 14 `*Manager`/`Coordinator` điều phối giao dịch (`@Transactional`) và kiểm tra quyền mức đối tượng.
@@ -536,31 +584,31 @@ Mẫu ngắn cho mục tiếp theo
 4. **Tầng Persistence (`persistence/`):**
    - Toàn bộ truy vấn SQL tập trung trong 6 lớp: `UserDB`, `ResearchTopicDB`, `EvaluationDB`, `InteractionDB`, `AdminDB`, `AttachmentDB` (cùng `EvaluationRecordRepository` JPA cho `@Version`).
    - Các phương thức SQL thô trong `SqlStore` để `protected` — trình biên dịch sẽ báo lỗi ngay nếu lớp ngoài gói `persistence` gọi SQL trực tiếp.
-   - Baseline đối soát Assignment 03 có **27 bảng**. `DS-10` kiểm tra **28 bảng** của demo, tính thêm `research_topic_messages`. Tham số cấu hình tiếp tục lưu trong `system_configs`.
+   - Baseline đối soát Assignment 03 có **27 bảng**. Lược đồ demo hiện hành (`V1`–`V15`) có **30 bảng** (27 bảng baseline + `research_topic_messages`, `report_assignments`, `report_assignment_submissions`). Tham số cấu hình tiếp tục lưu trong `system_configs`.
 5. **Tầng Subsystem (`subsystem/`):**
    - 6 lớp triển khai có tầm nhìn gói, tương ứng 6 giao diện công khai `I*System` (`UniversityDBSystem`, `FacultyManagementSystem`, `NotificationSystem`, `FileSecurityAndStorageSystem`, `BackgroundJobSchedulerSystem`, `AuditLogSystem`).
    - Mọi lớp trợ giúp bên trong (`*Adapter`, `*Client`, `*Worker`, `*Handler`, `*Policy`, `*Sanitizer`, `*Filter`, `*Registry`) để **package-private** (`Zero Public Internal Visibility`).
    - **Không gọi ngược lên `service/` (`R-12`):** `ScheduledJobHandler` xử lý trực tiếp qua `*DB` và `I*System`.
 
-### 6.2. Danh mục 15 nhóm API hiện có (gắn nhãn nguồn Thiết kế vs. Mở rộng)
+### 6.2. Danh mục 15 nhóm API hiện có (gắn nhãn nguồn 19 UC chính vs. 09 UC phụ vs. Mở rộng Demo)
 
 | Controller | Tiền tố / Đường dẫn chính | Nguồn gốc | Nhóm chức năng |
 | --- | --- | --- | --- |
-| `AuthApiController` | `/api/v1/auth/{csrf,login,me,logout}` | `[Thiết kế chi tiết]` | Xác thực DB + BCrypt, cookie phiên mờ, CSRF |
-| `TopicCatalogApiController` | `/api/v1/topics/**` | `[Thiết kế chi tiết]` | Tra cứu, chi tiết, đề xuất, cập nhật (`NS-05`), tài liệu hướng dẫn |
-| `StudentProfileApiController` | `/api/v1/profile/**` | `[Thiết kế chi tiết]` | Hồ sơ tự khai, đồng bộ học vụ từ Trường, tải/xem CV |
-| `TopicRegistrationApiController` | `/api/v1/registrations/**` | `[Thiết kế chi tiết]` | Đăng ký (`Idempotency-Key`), duyệt/từ chối/hủy phân công |
-| `ProgressReportApiController` | `/api/v1/reports/**` | `[Thiết kế chi tiết]` | Nộp báo cáo (`Idempotency-Key`), chấm quá trình, nhắc hạn (kèm `version_no` ở `V3`) |
-| `AppointmentApiController` | `/api/v1/appointments/**` | `[Thiết kế chi tiết]` | Đặt hẹn, ghi chú lịch rảnh, xác nhận/từ chối/hủy, chống trùng giờ |
-| `EvaluationApiController` | `/api/v1/evaluations/**` | `[Thiết kế chi tiết]` | Duyệt đề tài, chấm nghiệm thu hội đồng (`@Version`) |
-| `GradeAppealApiController` | `/api/v1/appeals/**` | `[Thiết kế chi tiết]` | Cửa sổ 7 ngày làm việc, nộp phúc khảo & hội đồng chấm lại |
-| `ScheduleAndCouncilApiController` | `/api/v1/periods/**`, `/api/v1/councils/**` | `[Thiết kế chi tiết]` + `[Mở rộng theo SRS/CSDL]` | Công bố đợt, phân công hội đồng (thiết kế); `/periods/current` (`[Mở rộng Demo/UX]`); `/summary` & `/summarize` (`UC 3.23`, `[Mở rộng theo SRS/CSDL]`) |
-| `AdminShiftApiController` | `/api/v1/admin/shifts/**`, `/api/v1/admin/faculty-sync/**` | `[Thiết kế chi tiết]` | Quản lý ca đăng ký, đóng/hủy ca, theo dõi & thử lại đồng bộ Khoa |
-| `UserAccountApiController` | `/api/v1/admin/accounts/**`, `/api/v1/admin/audit` | `[Thiết kế chi tiết]` | Quản lý tài khoản/vai trò, khóa phiên tức thời, tra cứu nhật ký có lọc |
-| `NotificationApiController` | `/api/v1/notifications/**` | `[Thiết kế chi tiết]` | Hộp thư, SSE `/stream`, đánh dấu đã đọc, gửi/thu hồi thông báo chung (`UC 3.3`, `UC 3.16`) |
-| `SystemErrorReportApiController` | `/api/v1/error-reports`, `/api/v1/admin/error-reports/**` | `[Mở rộng theo SRS/CSDL]` | Báo cáo lỗi ẩn danh/đăng nhập (`UC 3.4`) và tiếp nhận/xử lý (`UC 3.27`) |
-| `SystemConfigApiController` | `/api/v1/admin/configs/**` | `[Mở rộng theo SRS/CSDL]` | Xem & chỉnh tham số động `system_configs` (`NFR 6`) |
-| `ResearchWorkspaceApiController` | `/api/v1/workspaces/**` | `[Mở rộng Demo/UX]` | Không gian đề tài hiện hành, tài liệu riêng (`RESEARCH_WORKSPACE`) và thông báo nhóm (`V4`) |
+| `AuthApiController` | `/api/v1/auth/{csrf,login,me,logout}` | `[19 UC chính]` (`2.1`) | Xác thực DB + BCrypt, cookie phiên mờ, CSRF |
+| `TopicCatalogApiController` | `/api/v1/topics/**` | `[19 UC chính]` (`2.2, 2.7, 2.17`) | Tra cứu/lọc, chi tiết, đề xuất, cập nhật (`NS-05`), tài liệu hướng dẫn |
+| `StudentProfileApiController` | `/api/v1/profile/**` | `[19 UC chính]` (`2.3`) | Hồ sơ tự khai, đồng bộ học vụ từ Trường, tải/xem CV |
+| `TopicRegistrationApiController` | `/api/v1/registrations/**` | `[19 UC chính]` (`2.4, 2.8`) + `[09 UC phụ]` (`3.14`) | Đăng ký (`Idempotency-Key`), duyệt/từ chối (`2.4, 2.8`); hủy phân công SV (`3.14`) |
+| `ProgressReportApiController` | `/api/v1/reports/**` | `[19 UC chính]` (`2.5, 2.9`) | Nộp báo cáo (`Idempotency-Key`), chấm quá trình, nhắc hạn (kèm `version_no` ở `V3`) |
+| `AppointmentApiController` | `/api/v1/appointments/**` | `[19 UC chính]` (`2.16, 2.18`) | Đặt hẹn, ghi chú & khung giờ rảnh, xác nhận/từ chối/hủy, chống trùng giờ |
+| `EvaluationApiController` | `/api/v1/evaluations/**` | `[19 UC chính]` (`2.10, 2.11`) + `[09 UC phụ]` (`3.9`) | Duyệt đề tài, chấm nghiệm thu hội đồng (`@Version`); `/results` & `/topics/{topic}/result` (`UC 3.9`) |
+| `GradeAppealApiController` | `/api/v1/appeals/**` | `[19 UC chính]` (`2.6, 2.12`) | Cửa sổ 7 ngày làm việc, nộp phúc khảo & hội đồng chấm lại |
+| `ScheduleAndCouncilApiController` | `/api/v1/periods/**`, `/api/v1/councils/**` | `[19 UC chính]` (`2.13, 2.14`) + `[09 UC phụ]` (`3.23`) | Công bố đợt, phân công hội đồng (`2.13, 2.14`); `/periods/current` (`[Mở rộng Demo/UX]`); `/summary`, `/report` (CSV/JSON) & `/summarize` (`UC 3.23`) |
+| `AdminShiftApiController` | `/api/v1/admin/shifts/**`, `/api/v1/admin/faculty-sync/**` | `[19 UC chính]` (`2.15`) + `[09 UC phụ]` (`3.25`) | Quản lý ca đăng ký, đóng/hủy ca, đồng bộ Khoa (`2.15`); đưa đề tài vào ca & chỉnh chỉ tiêu (`3.25`) |
+| `UserAccountApiController` | `/api/v1/admin/accounts/**`, `/api/v1/admin/audit` | `[19 UC chính]` (`2.19`) | Quản lý tài khoản/vai trò, khóa/mở khóa phiên tức thời, tra cứu nhật ký có lọc |
+| `NotificationApiController` | `/api/v1/notifications/**` | `[09 UC phụ]` (`3.3, 3.26`) | Hộp thư, SSE `/stream`, đánh dấu đã đọc (`3.3`), gửi theo nhóm vai trò & thu hồi thông báo chung (`3.26`) |
+| `SystemErrorReportApiController` | `/api/v1/error-reports`, `/api/v1/admin/error-reports/**` | `[09 UC phụ]` (`3.4, 3.27`) | Báo cáo lỗi ẩn danh/đăng nhập (`3.4`) và tiếp nhận/xử lý/từ chối (`3.27`) |
+| `SystemConfigApiController` | `/api/v1/admin/configs/**` | `[Mở rộng SRS]` (`NFR 6`) | Xem & chỉnh tham số động `system_configs` |
+| `ResearchWorkspaceApiController` | `/api/v1/workspaces/**` | `[09 UC phụ]` (`3.14, 3.16`) + `[Mở rộng Demo/UX]` | Hồ sơ thành viên (`3.14`), thông báo nhóm GVHD (`3.16`); không gian đề tài, tài liệu riêng, chat nhóm & báo cáo giao riêng (`[Mở rộng Demo/UX]`) |
 
 ### 6.3. Quy trình kiểm chứng chuẩn khi sửa mã về sau
 
@@ -591,3 +639,62 @@ Mẫu ngắn cho mục tiếp theo
   - **05 hồ sơ kiểm tải `k6` chạy trên Kaggle Notebook (`LT-01`–`LT-05`):** hướng dẫn Cloudflare Tunnel + 05 cell Kaggle chạy thẳng (`smoke`, `standard_150`, `peak_500`, `spike_500`, `upload_50mb` khớp `PUT /api/v1/profile` với multipart `data`/`file` và `topic_id`), tự xuất bảng SLA CSV và vẽ biểu đồ độ trễ P50/P95.
 - **Ảnh hưởng & kiểm chứng:** Không sửa đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`; đã đối chiếu trực tiếp toàn bộ endpoint, tên khóa JSON (`topic_id`) và tên part multipart (`data`, `file`) với các `*ApiController.java` hiện hành và kiểm tra `0` liên kết cục bộ bị gãy.
 
+### 6.6. 22/12/2026 12:04 (UTC+7) — Đồng bộ ghi vết và kiểm soát quyền hệ thống con với SSD bản chính thức
+
+- **Phạm vi thay đổi (`nckh-demo`):**
+  1. `persistence/AttachmentDB.java`: gắn `@Transactional(propagation = Propagation.REQUIRES_NEW)` cho `markUnavailable(String fileId)` để việc đánh dấu `UNAVAILABLE` khi mất tệp vật lý không bị hoàn tác khi ném lỗi `404` (khớp `Hình 2.4.2`).
+  2. `subsystem/filesecurity/MalwareAlert.java` & `FileSecurityAndStorageSystem.java`: bổ sung `scannerUnavailable(...)` ghi `SCANNER_UNAVAILABLE` và cảnh báo Admin khi `ClamAV` lỗi `IOException` (fail-closed, khớp `Hình 2.4.1`); bổ sung gọi `IAuditLogSystem.record(...)` ghi `FILE_UPLOADED` sau khi lưu metadata thành công (`Hình 2.4.1`); bổ sung gọi `IAuditLogSystem.rejected(...)` ghi `FILE_MISSING_AFTER_RESTORE` khi phát hiện tệp vật lý bị mất trong `retrieveAttachment` (`Hình 2.4.2`).
+  3. `persistence/AdminDB.java` & `subsystem/scheduler/ScheduledJobHandler.java`: cho `resetInterruptedJobs()` trả về tổng số bản ghi được đặt lại, bổ sung `countOverduePendingJobs(LocalDateTime now)`, và ghi nhật ký `SYSTEM_JOB_FALLBACK_RECOVERY` trong `executeFallbackRecovery()` khi `resetCount > 0 || overdueCount > 0` (khớp `Hình 2.5.6`).
+  4. `persistence/AdminDB.java` & `subsystem/faculty/FacultySyncWorker.java`: cho `recoverFacultyTasks(LocalDateTime now)` trả về số tác vụ thu hồi và ghi nhật ký `SYSTEM_FACULTY_SYNC_RECOVERED` khi `recovered > 0` (khớp `Hình 2.2.4`).
+  5. `subsystem/audit/AuditLogSystem.java`: bổ sung kiểm tra phòng thủ chiều sâu vai trò `ADMIN` trực tiếp trong `retrieveAuditLogs(AuditLogFilter)` dựa trên `SecurityContextHolder` / `PrincipalAccount`, ném `403 FORBIDDEN` nếu tài khoản đã xác thực không mang vai trò `ADMIN` (khớp `Hình 2.6.3`).
+- **Ảnh hưởng vận hành & kiểm chứng:** Không thay đổi schema CSDL, cổng, cấu hình Docker hay chữ ký API REST công khai. Trên môi trường VM đám mây hiện tại, kho cục bộ `~/.m2` chưa có sẵn phụ thuộc Spring Boot và Maven Central trả mã `429 Too Many Requests` nên chưa chạy được `mvn test` tại chỗ; đã rà soát tĩnh toàn bộ import, kiểu dữ liệu, chữ ký constructor tiêm phụ thuộc Spring và đối chiếu không xung đột với 11 lớp test hiện hành (khuyến nghị chạy lại `mvn -B test` trên máy cục bộ/CI có cache Maven).
+
+
+## 23/12/2026, 08:56 (UTC+7) — Xem trước tệp tải lên
+
+- Giao diện thêm **Xem trước** cho tài liệu đề tài, báo cáo, bài nộp theo mục, minh chứng và tệp báo lỗi. Qua cùng API tải tệp, tham số tùy chọn `preview=true` trả nội dung sau khi kiểm tra quyền truy cập và trạng thái lưu trữ.
+- Tệp chính gồm `HttpFiles.java`, các controller phục vụ tệp, `AttachmentDocumentPreview.java`, `SecurityConfig.java`, `ui.js`, các biểu mẫu có tệp, Dockerfile và hai README. PDF/ảnh hiển thị trực tiếp, DOCX/PPTX có bản đọc văn bản, ZIP/RAR có danh sách mục. Cần build lại image để cài công cụ đọc RAR.
+- Kiểm chứng trên Windows bằng Maven: 41/41 ca đạt, gồm 7 ca mới trong `AttachmentPreviewTest`. Toàn bộ mô-đun JavaScript qua `node --check`. Chưa chạy E2E trên trình duyệt do Docker Engine chưa hoạt động.
+
+## 23/12/2026 (UTC+7) — Lịch tháng bên cạnh các mốc
+
+MonthCalendar.js, PeriodScheduleForm.js, ReportAssignmentForm.js, messages-en.js và app.css bổ sung lịch tháng VI/EN cho đợt NCKH, ca đăng ký và hạn báo cáo được giao. Lịch dùng ngày Việt Nam, phân màu mốc và chuyển tháng ngay trên trang. Thay đổi ở giao diện. Đã kiểm tra cú pháp bốn mô-đun, chuyển tháng và ngày nhuận bằng Node.
+
+## 23/12/2026 (UTC+7) — Phân nhóm tính năng trong README
+
+Hai README đưa lịch tháng và xem trước tệp vào nhóm tiện ích demo ngoài 28 ca sử dụng. Đã đối chiếu các tiêu đề liên kết và kiểm tra diff. Thay đổi chỉ ở tài liệu.
+
+## 23/12/2026 20:38 (UTC+7) — Cấu hình môi trường cho Docker Compose
+
+Thêm `nckh-demo/.env.example` để sao chép thành `.env` khi chạy demo. Mẫu giữ các cổng và profile mặc định, có chỗ điền mật khẩu MySQL và keystore TLS. Cập nhật `nckh-demo/.gitignore` để giữ cấu hình cục bộ ngoài Git. Đã kiểm tra quy tắc ignore và xác thực cấu hình Compose mặc định cùng cấu hình TLS bằng `config --quiet`.
+
+## 23/12/2026 23:01 (UTC+7) — Chặn tệp quá cỡ ở `api.js` và tối ưu timeout/buffer `ClamAvScanClient` (nhánh `test/lam`)
+
+- **Tác giả:** Nguyễn Tuấn Lâm (`24020196`).
+- **Thay đổi & tệp chính:**
+  - `nckh-demo/src/main/resources/static/js/api.js`: bổ sung `uploadLimitMb(path)` (`5 MB` cho `/profile`, `10 MB` cho `/error-reports` và `*/messages`, `50 MB` cho các luồng còn lại) kiểm tra `file.size` trước khi gửi `FormData` và bọc `fetch()` trong `try/catch` để không lọt `"Failed to fetch"`. Khắc phục triệt để lỗi `UI-15` khi tải tệp `52 MB`, `100 MB`... mà vẫn giữ nguyên `spring.servlet.multipart.max-file-size: 50MB` / `max-request-size: 51MB`.
+  - `nckh-demo/src/main/resources/application.yml`: thêm `nckh.clamd-timeout-ms: ${CLAMD_TIMEOUT_MS:30000}`; giữ nguyên `max-file-size: 50MB` và `max-request-size: 51MB`.
+  - `nckh-demo/src/main/java/vn/edu/vnu/uet/nckh/subsystem/filesecurity/ClamAvScanClient.java`: đọc `nckh.clamd-timeout-ms` thay cho hằng `8000` (giữ `connect` timeout `2500 ms` cho fail-closed `FI-04`); bọc `BufferedOutputStream`/`BufferedInputStream` và tăng buffer `zINSTREAM` từ `32 KB` lên `256 KB`.
+  - Cập nhật báo cáo và dữ liệu đo thực tế trong `nckh-demo/evidence/member-lam/` (`UI-RESULTS.md`, `NFR-RESULTS.md`, `ui-raw.json`, `nfr-raw.json`, `screenshots/`, `k6/*`).
+- **Ảnh hưởng vận hành:** Không đổi schema/migration Flyway, image Docker, cổng hay chữ ký API REST. Không sửa `ApiExceptionHandler.java`, `SecurityConfig.java`, `AuthApiController.java`, `app.js`, `messages-en.js`, `TESTING-PLAN.md` hay `baseline-logs/25-...`. Lỗi Console `401` khi chưa đăng nhập (`/api/v1/auth/me`) giữ nguyên ngoài phạm vi sửa.
+- **Kiểm chứng:**
+  - `node --check nckh-demo/src/main/resources/static/js/api.js`: đạt (`0` lỗi).
+  - `mvn -B test` (container Maven 3.9.9 / JDK 21 cài `libarchive-tools`): **48/48 PASS** (`0` lỗi, `0` thất bại, `0` bỏ qua).
+  - `check-ui-lam.py` (`nckh-qa-lam`, cổng `8184`, ClamAV thật): **`UI-07`, `UI-08`, `UI-15` đạt 100%** (CV `6 MB` và `52 MB` trên 03 form Báo cáo, Khiếu nại điểm, Tài liệu HD đều bị chặn ngay tại `api.js` với thông báo tiếng Việt `5 MB`/`50 MB`, `0` `ERR_CONNECTION_RESET`, `0` `"Failed to fetch"`, `0` ngoại lệ JS, `0` lỗi `500`).
+  - `check-nfr-lam.py`: **`BG-04`, `FI-04`, `RCV-04` đạt 100%** (`FI-04` đúng `8` email cảnh báo Mailpit; `RCV-04` `RTO = 11,073 s`).
+  - `check-load-lam.py` (`LT-05`, ClamAV thật): hết sạch lỗi `503 SCANNER_UNAVAILABLE` (`0,000%` lỗi ở cả 3 mức): `upload_50mb` CV `4,5 MB` (`267` lượt, `P95 = 1.507,5 ms`, exit `0`), `upload_10mb` (`5/5` `201`, Upload `P95 = 1.864,8 ms`, Download `P95 = 219,3 ms`, exit `0`), `upload_45mb` (`5/5` `201`, Upload TB `6.082,9 ms`, `P95 = 11.079,4 ms`, Download `P95 = 2.119,4 ms`, exit `99` — vượt ngưỡng `10 s` đúng `1,08 s` trên Docker cục bộ). Đỉnh CPU giảm mạnh (`backend` `938,69%` → `204,92%`, `mysql` `308,79%` → `125,55%`, `clamav` `285,20%` → `191,90%`).
+
+## 23/12/2026 23:19 (UTC+7) — Tối ưu buffer `256 KB` ở `LocalFileStorageAdapter`, `LT-05` đạt `3/3` hồ sơ SLA (nhánh `test/lam`)
+
+- **Tác giả:** Nguyễn Tuấn Lâm (`24020196`).
+- **Thay đổi & tệp chính:**
+  - `nckh-demo/src/main/java/vn/edu/vnu/uet/nckh/subsystem/filesecurity/LocalFileStorageAdapter.java`: bọc `BufferedOutputStream` (`256 KB`) và nâng mảng đệm đọc/băm `SHA-256` từ `32 KB` lên `256 KB` trong `writeTempWithDigest`. Giữ nguyên kích thước tệp kiểm thử `45 MB` và cấu hình `application.yml` (`50MB`).
+  - Cập nhật báo cáo và dữ liệu đo mới trong `nckh-demo/evidence/member-lam/k6/` (`RESULTS.md`, `lt-05-raw.json`, `docker-stats.txt`, `upload_*_summary.json`, `upload_*_raw.csv.gz`).
+- **Ảnh hưởng vận hành:** Không đổi schema/migration Flyway, image Docker, cổng hay chữ ký API REST.
+- **Kiểm chứng:**
+  - `mvn -B test` (container Maven 3.9.9 / JDK 21 cài `libarchive-tools`): **48/48 PASS** (`0` lỗi, `0` thất bại, `0` bỏ qua).
+  - `check-load-lam.py --iters-45 10` (`nckh-qa-lam`, cổng `8184`, ClamAV thật): **Đạt `3/3` hồ sơ (`exit_code = 0`, `0,000%` lỗi, `100,00%` checks)**:
+    - `upload_50mb` (CV `4,5 MB`, `10 VUs / 75s`): `301` lượt (`1.355 MB`), Upload TB `453,1 ms`, **P95 = `1.226,2 ms`**, Max `2.024,9 ms` (`exit_code = 0`).
+    - `upload_10mb` (PDF `10 MB`, `5/5`): Upload TB `465,8 ms`, **P95 = `1.181,0 ms`**, Download **P95 = `136,9 ms`** (`exit_code = 0`).
+    - `upload_45mb` (PDF `45 MB`, `10/10`): Upload TB `2.572,4 ms`, **P95 = `5.033,5 ms`**, Max `6.061,2 ms`, Download **P95 = `470,5 ms`** (`exit_code = 0`).
+  - Đỉnh CPU: `backend` `204,18%`, `mysql` `119,71%`, `clamav` `135,97%`; `0` dòng `ERROR`, `0` lỗi `Hikari`; stack QA đã dọn sạch.

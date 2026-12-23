@@ -25,7 +25,7 @@ export function renderSignInForm(onSignedIn) {
       ["admin01", t("admin01 · Quản trị viên")],
       ["admin02", t("admin02 · Quản trị viên")]
     ],
-    { required: false, placeholder: t("Chọn tài khoản demo") }
+    { required: false, placeholder: t("Chọn tài khoản mẫu") }
   );
   return (
     '<div class="sign-in-fields">' +
@@ -41,7 +41,7 @@ export function renderSignInForm(onSignedIn) {
       }
     ) +
     '<details class="demo-accounts"><summary>' +
-    h(t("Tài khoản trình diễn")) +
+    h(t("Tài khoản mẫu")) +
     "</summary>" +
     preset +
     "</details></div>"

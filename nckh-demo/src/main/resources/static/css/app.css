@@ -1744,3 +1744,63 @@ dialog:has(.chat-preview-frame, .chat-document-preview) {
   text-decoration: underline;
   margin-inline-start: 0.35rem;
 }
+.entry-unread {
+  background: #f2f8ff;
+  border-left: 3px solid var(--blue);
+  padding-inline: 12px;
+  border-radius: 6px;
+}
+.workspace-members .member-row {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.workspace-members .member-info {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+.workspace-members .member-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.report-chart-wrap {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.report-chart {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  display: block;
+}
+.report-chart .chart-label {
+  font-size: 13px;
+  fill: var(--ink);
+  font-weight: 600;
+}
+.report-chart .chart-value {
+  font-size: 13px;
+  fill: var(--muted);
+  font-weight: 700;
+}
+
+.month-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(260px,320px); gap:20px; align-items:start }
+.month-layout .period-panel { max-width:none }
+month-calendar { display:block; min-width:0 }
+.month-heading,.month-event { display:flex; align-items:center; gap:8px }
+.month-heading { justify-content:space-between }
+.month-heading button { background:white; border:1px solid #b8ccda; border-radius:6px; padding:4px 10px; cursor:pointer; font-size:1.15rem }
+.month-grid { display:grid; grid-template-columns:repeat(7,1fr); text-align:center; gap:2px; margin-top:12px }
+.month-grid small { color:#526878; padding-bottom:6px }
+.month-day { padding:4px 0; border-radius:5px }
+.month-day[aria-current] { outline:2px solid #1766a0; outline-offset:-2px; font-weight:bold }
+.month-day i { display:flex; justify-content:center; gap:2px; height:6px }
+.month-dot { display:inline-block; flex:none; width:6px; height:6px; border-radius:50%; background:#6452a2 }
+.month-dot.opening { background:#087654 }
+.month-dot.closing { background:#bd501b }
+.month-event { font-size:.86rem; padding:3px 0; overflow-wrap:anywhere }
+.month-today { font-size:.85rem; color:#175c8c }
+@media(max-width:1000px) { .month-layout { grid-template-columns:minmax(0,1fr) } month-calendar { width:min(100%,360px) } }

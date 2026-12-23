@@ -59,7 +59,16 @@ class ScheduledJobHandler {
     }
 
     void executeFallbackRecovery() {
-        admin.resetInterruptedJobs();
+        int resetCount = admin.resetInterruptedJobs();
+        int overdueCount = admin.countOverduePendingJobs(LocalDateTime.now(clock));
+        if (resetCount > 0 || overdueCount > 0) {
+            audit.record(
+                    null,
+                    "SYSTEM_JOB_FALLBACK_RECOVERY",
+                    "ScheduledJob",
+                    null,
+                    Map.of("resetCount", resetCount, "overdueCount", overdueCount));
+        }
         runDue();
     }
 

@@ -509,9 +509,24 @@ def run(args):
     sv.call("POST", "/appeals/topics/topic-appeal", {"reason": "Second open appeal"}, file=FILE, expected=409)
     payload = {"topicId": "topic-appeal", "type": "APPEAL", "memberIds": ["hd01"]}
     dean.call("POST", "/councils/assignments", payload, expected=422)
+    dean.call("POST", "/councils/assignments", {**payload, "memberIds": ["gv02"]}, expected=422)
+    dean.call("POST", "/councils/assignments", {**payload, "memberIds": ["dean01"]}, expected=422)
     assignments = dean.call("POST", "/councils/assignments", {**payload, "memberIds": ["hd02", "hd03"]}, expected=201)
     assert {row["council_member_id"] for row in assignments} == {"hd02", "hd03"}
     assert all(row["appeal_id"] == appeal and row["council_type"] == "APPEAL" for row in assignments)
+    mysql(args.project, """
+        INSERT INTO research_topics(topic_id,period_id,supervisor_id,topic_code,title,research_area,
+            description_and_objectives,max_quota,current_approved_students,is_core_locked,status)
+        VALUES('topic-defense-assign','period-defense','gv01','NCKH-QA-DEF','QA defense council assignment',
+            'Kỹ thuật phần mềm','Verify UC 2.14 defense assignment and conflict guards.',2,1,1,'IN_PROGRESS')
+        """)
+    defense_payload = {"topicId": "topic-defense-assign", "type": "DEFENSE", "memberIds": ["gv01"]}
+    dean.call("POST", "/councils/assignments", defense_payload, expected=422)
+    dean.call("POST", "/councils/assignments", {**defense_payload, "memberIds": ["dean01"]}, expected=422)
+    defense_panel = dean.call("POST", "/councils/assignments", {**defense_payload, "memberIds": ["hd01", "hd02"]}, expected=201)
+    assert {row["council_member_id"] for row in defense_panel} == {"hd01", "hd02"}
+    assert all(row["council_type"] == "DEFENSE" and row["appeal_id"] is None for row in defense_panel)
+    assert mysql(args.project, "SELECT status FROM research_topics WHERE topic_id='topic-defense-assign'").strip() == "UNDER_EVALUATION"
     hd1.call("POST", f"/appeals/{appeal}/resolve", {"score": 8, "comment": "Not assigned"}, expected=403)
     first = hd2.call("POST", f"/appeals/{appeal}/resolve", {"score": 8.2, "comment": "First review"})
     assert not first["completed"] and first["appeal_id"] == appeal and first["status"] == "UNDER_REVIEW"
@@ -581,7 +596,16 @@ def run(args):
                    for row in admin.call("GET", "/admin/audit?action=FACULTY_SYNC_COMPLETED"))
     finally:
         mock.call("DELETE", f"/__admin/mappings/{mapping}", expected=(200, 404))
-    print("PASS DS-08: public manual and scheduled close status, 503 retry, 422 intervention, stable idempotency key", flush=True)
+    cancel_now = datetime.now(VIETNAM)
+    cancel_stamp = lambda dt: dt.strftime("%Y-%m-%dT%H:%M:%S")
+    cancelled_shift = admin.call("POST", "/admin/shifts", {"periodId": "period-registration", "shiftName": "DS08-cancel",
+        "openTime": cancel_stamp(cancel_now + timedelta(days=2)), "closeTime": cancel_stamp(cancel_now + timedelta(days=3))})["id"]
+    admin.call("POST", f"/admin/shifts/{cancelled_shift}/cancel", {"reason": " "}, expected=400)
+    admin.call("POST", f"/admin/shifts/{cancelled_shift}/cancel", {"reason": "Schedule adjusted"})
+    assert public_shifts()[cancelled_shift]["status"] == "CANCELLED"
+    assert mysql(args.project, f"SELECT COUNT(*) FROM scheduled_jobs WHERE target_id='{cancelled_shift}' AND status='PENDING'").strip() == "0"
+    assert any(row.get("target_entity_id") == cancelled_shift for row in admin.call("GET", "/admin/audit?action=SHIFT_CANCELLED"))
+    print("PASS DS-08: public manual and scheduled close status, cancel shift, 503 retry, 422 intervention, stable idempotency key", flush=True)
 
     # DS-09
     with sv2.sse() as live:
@@ -625,6 +649,9 @@ def run(args):
     new_period = published["id"]
     assert published["period_id"] == new_period and published["period_name"] == period_input["name"]
     assert anonymous.call("GET", "/periods/current")["period_id"] == new_period
+    assert any(row["title"] == "Đã công bố đợt nghiên cứu" and row["content"] == period_input["name"] for row in sv.call("GET", "/notifications"))
+    assert any(row["title"] == "Đã công bố đợt nghiên cứu" and row["content"] == period_input["name"] for row in gv.call("GET", "/notifications"))
+    assert int(mysql(args.project, f"SELECT COUNT(*) FROM scheduled_jobs WHERE target_id='{new_period}' AND status='PENDING'").strip()) >= 5
     assert winner.call("GET", "/workspaces/current", expected=204) is None
     assert winner.call("GET", "/workspaces/shortcut")["topic_id"] == "topic-slot"
     other_shortcut = outsider.call("GET", "/workspaces/shortcut", expected=(200, 204))
@@ -659,15 +686,30 @@ def run(args):
     assert any(row["action_name"] == "SYSTEM_CONFIG_UPDATED" for row in admin.call("GET", "/admin/audit?action=SYSTEM_CONFIG_UPDATED"))
     print("PASS NFR 6: dynamic system_configs listing, validation, update and audit", flush=True)
 
-    # Optional 6.3: UC 3.23 (Dean period summary and SUMMARIZED transition)
+    # Optional 6.3: UC 3.23 (Dean period summary, CSV/JSON report export, and SUMMARIZED transition)
     summary = dean.call("GET", "/periods/period-results/summary")
     assert summary["can_summarize"] and summary["open_appeals"] == 0 and summary["evaluated_topics"] >= 1, summary
+    report_csv = dean.call("GET", "/periods/period-results/report?format=csv&metrics=topics&metrics=scores")
+    assert isinstance(report_csv, bytes) and b"NCKH-" in report_csv, report_csv[:200]
+    assert any(row["action_name"] == "PERIOD_REPORT_EXPORTED" and row["target_entity_id"] == "period-results"
+               for row in admin.call("GET", "/admin/audit?action=PERIOD_REPORT_EXPORTED"))
     finalized = dean.call("POST", "/periods/period-results/summarize")
     assert finalized["period"]["status"] == "SUMMARIZED" and not finalized["can_summarize"]
     dean.call("POST", "/periods/period-results/summarize", expected=409)
     assert any(row["action_name"] == "PERIOD_SUMMARIZED" and row["target_entity_id"] == "period-results"
                for row in admin.call("GET", "/admin/audit?action=PERIOD_SUMMARIZED"))
-    print("PASS UC 3.23: Dean period summary aggregation and transition to SUMMARIZED", flush=True)
+    print("PASS UC 3.23: Dean period summary, report export, and transition to SUMMARIZED", flush=True)
+
+    # UC 3.9 & UC 3.26: Student evaluation results + Admin RBAC block + targeted role notification
+    student_results = sv.call("GET", "/evaluations/results")
+    assert isinstance(student_results, list)
+    admin.call("GET", "/evaluations/topics/topic-appeal/result", expected=403)
+    targeted_notice = admin.call("POST", "/notifications", {
+        "title": "Targeted student notice", "content": "For students only", "channel": "WEB", "targetRoles": ["STUDENT"]
+    })["id"]
+    assert any(row["notification_id"] == targeted_notice for row in sv.call("GET", "/notifications"))
+    assert all(row["notification_id"] != targeted_notice for row in gv.call("GET", "/notifications"))
+    print("PASS UC 3.9 & 3.26: evaluation results RBAC gating and targeted role notifications", flush=True)
 
     # Startup Recovery B3: due IN_PROGRESS job recovers to COMPLETED on backend restart
     recovery_job = str(uuid4())

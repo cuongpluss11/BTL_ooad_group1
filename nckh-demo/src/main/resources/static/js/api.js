@@ -9,7 +9,20 @@ export class ApiError extends Error {
   }
 }
 
+function uploadLimitMb(path) {
+  if (path === "/profile") return 5;
+  if (path === "/error-reports" || path.endsWith("/messages")) return 10;
+  return 50;
+}
+
 export async function api(path, { method = "GET", body, key } = {}) {
+  if (body instanceof FormData) {
+    const file = body.get("file");
+    const maxMb = uploadLimitMb(path);
+    if (file instanceof File && file.size > maxMb * 1024 * 1024) {
+      throw new ApiError(422, t(`Dung lượng tệp phải lớn hơn 0 và không vượt quá ${maxMb} MB.`));
+    }
+  }
   const headers = { Accept: "application/json" };
   if (method !== "GET") {
     if (!csrfToken) csrfToken = (await api("/auth/csrf")).token;
@@ -20,7 +33,12 @@ export async function api(path, { method = "GET", body, key } = {}) {
     headers["Content-Type"] = "application/json";
     body = JSON.stringify(body);
   }
-  const response = await fetch(base + path, { method, headers, body, cache: "no-store" });
+  let response;
+  try {
+    response = await fetch(base + path, { method, headers, body, cache: "no-store" });
+  } catch {
+    throw new ApiError(0, t("Không thể kết nối máy chủ hoặc tệp vượt quá giới hạn dung lượng."));
+  }
   const text = await response.text();
   const data = text && response.headers.get("Content-Type")?.includes("json") ? JSON.parse(text) : null;
   if (!response.ok) throw new ApiError(response.status, t(data?.message ?? "Yêu cầu chưa được thực hiện."));

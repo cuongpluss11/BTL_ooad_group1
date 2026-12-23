@@ -128,9 +128,13 @@ public class GradeAppealManager {
     public Resolution resolve(String actor, String appealId, CouncilEvaluationManager.EvaluationInput input) {
         var ref = db.findAppealTopicId(appealId);
         String topicId = str(ref, "topic_id");
-        topics.lockTopic(topicId);
+        var topic = topics.lockTopic(topicId);
         var appeal = db.lockGradeAppeal(appealId);
         var assignment = assignment(actor, appealId);
+        require(
+                !actor.equals(topic.get("supervisor_id")),
+                HttpStatus.FORBIDDEN,
+                "Giảng viên hướng dẫn không được chấm phúc khảo đề tài mình hướng dẫn.");
         require(
                 !db.findDefenseMemberIdsForTopic(topicId).contains(actor),
                 HttpStatus.FORBIDDEN,
@@ -165,9 +169,11 @@ public class GradeAppealManager {
                     .name();
             db.resolveGradeAppeal(appealId, outcome, comment, now, status);
             topics.updateTopicFinalScore(topicId, outcome, TopicStatusEnum.EVALUATED.name());
+            var recipients = new LinkedHashSet<>(topics.findActiveMemberIds(topicId));
+            recipients.add(str(appeal, "student_id"));
             notify.sendLinked(
                     actor,
-                    List.of(str(appeal, "student_id")),
+                    recipients,
                     "Đã có kết quả phúc khảo",
                     "Mở mục Phúc khảo để xem kết quả.",
                     "BOTH",

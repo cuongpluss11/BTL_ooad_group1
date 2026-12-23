@@ -1,0 +1,123 @@
+{
+  "BG-04": {
+    "account_id": "sv04",
+    "last_accessed_before_sse": "2026-12-23 22:23:08.000",
+    "sse_events": [
+      {
+        "event": "ready",
+        "data": "ok",
+        "ts": 1798040589.435
+      },
+      {
+        "event": "heartbeat",
+        "data": "ok",
+        "ts": 1798040597.104
+      }
+    ],
+    "last_accessed_after_heartbeat": "2026-12-23 22:23:08.000",
+    "heartbeat_did_not_extend": true,
+    "last_accessed_after_31min_update": "2026-12-23 22:12:17.000",
+    "auth_me_status_after_31min": 401,
+    "last_accessed_after_401": "2026-12-23 22:12:17.000"
+  },
+  "FI-04": {
+    "flows_while_clamav_stopped": {
+      "cv_UC_2_3": {
+        "http": 503,
+        "body": {
+          "message": "Dịch vụ quét tệp chưa sẵn sàng. Tệp đã bị từ chối."
+        }
+      },
+      "report_UC_2_5": {
+        "http": 503,
+        "body": {
+          "message": "Dịch vụ quét tệp chưa sẵn sàng. Tệp đã bị từ chối."
+        }
+      },
+      "guidance_UC_2_17": {
+        "http": 503,
+        "body": {
+          "message": "Dịch vụ quét tệp chưa sẵn sàng. Tệp đã bị từ chối."
+        }
+      },
+      "appeal_UC_2_6": {
+        "http": 503,
+        "body": {
+          "message": "Dịch vụ quét tệp chưa sẵn sàng. Tệp đã bị từ chối."
+        }
+      }
+    },
+    "meta_before": 1,
+    "meta_during": 1,
+    "meta_delta_during_stop": 0,
+    "files_before": [
+      "dbd22c4a-2426-4a26-ae17-b72791bfdb86"
+    ],
+    "files_during": [
+      "dbd22c4a-2426-4a26-ae17-b72791bfdb86"
+    ],
+    "leftover_upload_files": [],
+    "audit_scanner_unavailable_delta": 4,
+    "admin_alert_notifications_count": 4,
+    "admin_alert_sample_title": "Dịch vụ quét mã độc không sẵn sàng",
+    "mailpit_scanner_alert_count": 8,
+    "after_restart_cv_file_id": "3c83285a-2d8c-42e7-b727-a30e4d3d33d7",
+    "rollback_after_store_check": {
+      "response": {
+        "message": "Đề tài hiện không nhận báo cáo."
+      },
+      "new_files_left": [],
+      "meta_delta": 0
+    }
+  },
+  "RCV-04": {
+    "files": {
+      "F1": {
+        "file_id": "ed17c62e-4a50-4279-a93c-4765d93f6b2e",
+        "storage_key": "ed17c62e-4a50-4279-a93c-4765d93f6b2e",
+        "sha256": "62cb7bf8d04efeecc9b6b28376cb4e13975d05f279cd23587c9e7484d60a75c6",
+        "status_before": "AVAILABLE",
+        "local_sha256": "62cb7bf8d04efeecc9b6b28376cb4e13975d05f279cd23587c9e7484d60a75c6"
+      },
+      "F2": {
+        "file_id": "6467f54d-2b6f-4cc3-9598-5482e45da699",
+        "storage_key": "6467f54d-2b6f-4cc3-9598-5482e45da699",
+        "sha256": "07e4365a15c2d24befd79deb9b56e74d70710152bbadb20a51bf25514deab103",
+        "status_before": "AVAILABLE",
+        "local_sha256": "07e4365a15c2d24befd79deb9b56e74d70710152bbadb20a51bf25514deab103"
+      },
+      "F3": {
+        "file_id": "bae15415-efcb-4fc2-9f09-f96ea334b6b0",
+        "storage_key": "bae15415-efcb-4fc2-9f09-f96ea334b6b0",
+        "sha256": "cb7a1e49693ea6a5b53396f4bc39e767e14008afb941b7fab5870d2a0e1f0b07",
+        "status_before": "AVAILABLE",
+        "local_sha256": "cb7a1e49693ea6a5b53396f4bc39e767e14008afb941b7fab5870d2a0e1f0b07"
+      }
+    },
+    "mysqldump_bytes": 90756,
+    "mysqldump_seconds": 0.792,
+    "restore_rto_seconds": 11.073,
+    "orphan_before": {
+      "name": "00000000-0000-4000-8000-000000000001.upload",
+      "exists": "YES",
+      "mtime": "2026-12-23 20:44:32.989691204 +0700"
+    },
+    "F1": {
+      "download_http": 404,
+      "storage_status": "UNAVAILABLE",
+      "audit": "FILE_MISSING_AFTER_RESTORE\ted17c62e-4a50-4279-a93c-4765d93f6b2e\t{\"entityId\": \"topic-report\", \"entityType\": \"RESEARCH_WORKSPACE\"}"
+    },
+    "reconcile_wait_seconds_after_health": 121.16,
+    "F2": {
+      "storage_status": "UNAVAILABLE",
+      "audit": "ATTACHMENT_INTEGRITY_FAILED\t6467f54d-2b6f-4cc3-9598-5482e45da699\t{\"reason\": \"CHECKSUM_MISMATCH\"}"
+    },
+    "orphan_exists_after_reconcile": "NO",
+    "F3": {
+      "download_http": 200,
+      "storage_status": "AVAILABLE",
+      "sha256_match": true,
+      "sha256_after": "cb7a1e49693ea6a5b53396f4bc39e767e14008afb941b7fab5870d2a0e1f0b07"
+    }
+  }
+}

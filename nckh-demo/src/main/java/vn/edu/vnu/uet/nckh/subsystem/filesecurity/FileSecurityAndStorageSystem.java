@@ -8,13 +8,16 @@ import java.security.NoSuchAlgorithmException;
 import java.util.Map;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.web.server.ResponseStatusException;
 import vn.edu.vnu.uet.nckh.persistence.AttachmentDB;
+import vn.edu.vnu.uet.nckh.security.PrincipalAccount;
 import vn.edu.vnu.uet.nckh.subsystem.interfaces.AttachmentType;
 import vn.edu.vnu.uet.nckh.subsystem.interfaces.FileData;
+import vn.edu.vnu.uet.nckh.subsystem.interfaces.IAuditLogSystem;
 import vn.edu.vnu.uet.nckh.subsystem.interfaces.IFileSecurityAndStorageSystem;
 
 @Component
@@ -24,18 +27,21 @@ class FileSecurityAndStorageSystem implements IFileSecurityAndStorageSystem {
     private final ClamAvScanClient scanner;
     private final LocalFileStorageAdapter storage;
     private final MalwareAlert alert;
+    private final IAuditLogSystem audit;
 
     FileSecurityAndStorageSystem(
             AttachmentDB attachments,
             FileValidationPolicy policy,
             ClamAvScanClient scanner,
             LocalFileStorageAdapter storage,
-            MalwareAlert alert) {
+            MalwareAlert alert,
+            IAuditLogSystem audit) {
         this.attachments = attachments;
         this.policy = policy;
         this.scanner = scanner;
         this.storage = storage;
         this.alert = alert;
+        this.audit = audit;
     }
 
     @Override
@@ -59,6 +65,7 @@ class FileSecurityAndStorageSystem implements IFileSecurityAndStorageSystem {
                             HttpStatus.UNPROCESSABLE_ENTITY, "Tệp bị chặn vì phát hiện mã độc.");
                 }
             } catch (IOException error) {
+                alert.scannerUnavailable(owner, entityId, type.name());
                 throw new ResponseStatusException(
                         HttpStatus.SERVICE_UNAVAILABLE, "Dịch vụ quét tệp chưa sẵn sàng. Tệp đã bị từ chối.");
             }
@@ -75,6 +82,16 @@ class FileSecurityAndStorageSystem implements IFileSecurityAndStorageSystem {
                     stored.sizeBytes(),
                     contentType,
                     stored.sha256());
+            audit.record(
+                    owner,
+                    "FILE_UPLOADED",
+                    "AttachmentMetadata",
+                    fileId,
+                    Map.of(
+                            "entityType", entityType,
+                            "entityId", entityId,
+                            "attachmentType", type.name(),
+                            "sizeBytes", stored.sizeBytes()));
             TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
                 @Override
                 public void afterCompletion(int status) {
@@ -97,6 +114,15 @@ class FileSecurityAndStorageSystem implements IFileSecurityAndStorageSystem {
         Path path = storage.resolveExistingFile(str(stored, "storage_key"));
         if (path == null) {
             attachments.markUnavailable(fileId);
+            var auth = SecurityContextHolder.getContext().getAuthentication();
+            String actorId = auth != null && auth.getPrincipal() instanceof PrincipalAccount p ? p.id() : null;
+            audit.rejected(
+                    actorId,
+                    null,
+                    "FILE_MISSING_AFTER_RESTORE",
+                    "AttachmentMetadata",
+                    fileId,
+                    Map.of("entityType", entityType, "entityId", entityId));
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Không tìm thấy tệp.");
         }
         return new Download(
@@ -105,7 +131,7 @@ class FileSecurityAndStorageSystem implements IFileSecurityAndStorageSystem {
 
     @Override
     public DocumentPreview previewChatDocument(Download file) {
-        return ChatDocumentPreview.read(file);
+        return AttachmentDocumentPreview.read(file);
     }
 
     @Override

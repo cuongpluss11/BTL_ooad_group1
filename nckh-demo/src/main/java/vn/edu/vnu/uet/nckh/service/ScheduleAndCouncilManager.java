@@ -262,4 +262,138 @@ public class ScheduleAndCouncilManager {
                 Map.of("status", PeriodStatusEnum.SUMMARIZED.name()));
         return summary(periodId);
     }
+
+    public record ExportedReport(String filename, String contentType, byte[] content) {}
+
+    @Transactional
+    public ExportedReport exportReport(String dean, String periodId, String rawFormat, List<String> rawMetrics) {
+        String format = rawFormat == null || rawFormat.isBlank() ? "csv" : rawFormat.strip().toLowerCase(Locale.ROOT);
+        require(
+                Set.of("csv", "json").contains(format),
+                HttpStatus.BAD_REQUEST,
+                "Định dạng xuất báo cáo không hỗ trợ (chọn csv hoặc json).");
+        var data = summary(periodId);
+        @SuppressWarnings("unchecked")
+        var period = (Map<String, Object>) data.get("period");
+        var topics = db.findPeriodTopicsForReport(periodId);
+        Set<String> allMetrics = Set.of("topics", "scores", "students", "reports", "appeals");
+        List<String> selectedMetrics = (rawMetrics == null || rawMetrics.isEmpty())
+                ? List.of("topics", "scores", "students", "reports", "appeals")
+                : rawMetrics.stream()
+                        .filter(Objects::nonNull)
+                        .map(m -> m.strip().toLowerCase(Locale.ROOT))
+                        .filter(allMetrics::contains)
+                        .distinct()
+                        .toList();
+        if (selectedMetrics.isEmpty()) selectedMetrics = List.of("topics", "scores", "students", "reports", "appeals");
+        String safeCode = str(period, "period_id").replaceAll("[^a-zA-Z0-9_-]", "_");
+        byte[] bytes;
+        String contentType;
+        String filename;
+        if ("json".equals(format)) {
+            var payload = new LinkedHashMap<String, Object>();
+            payload.put("period", period);
+            payload.put("exported_at", LocalDateTime.now(clock).toString());
+            payload.put("selected_metrics", selectedMetrics);
+            var metricsMap = new LinkedHashMap<String, Object>();
+            if (selectedMetrics.contains("topics")) {
+                metricsMap.put("total_topics", data.get("total_topics"));
+                metricsMap.put("pending_topics", data.get("pending_topics"));
+                metricsMap.put("approved_topics", data.get("approved_topics"));
+                metricsMap.put("in_progress_topics", data.get("in_progress_topics"));
+                metricsMap.put("under_evaluation_topics", data.get("under_evaluation_topics"));
+                metricsMap.put("evaluated_topics", data.get("evaluated_topics"));
+                metricsMap.put("under_appeal_topics", data.get("under_appeal_topics"));
+                metricsMap.put("rejected_topics", data.get("rejected_topics"));
+            }
+            if (selectedMetrics.contains("scores")) {
+                metricsMap.put("average_defense_score", data.get("average_defense_score"));
+            }
+            if (selectedMetrics.contains("students")) {
+                metricsMap.put("active_students", data.get("active_students"));
+            }
+            if (selectedMetrics.contains("reports")) {
+                metricsMap.put("submitted_reports", data.get("submitted_reports"));
+            }
+            if (selectedMetrics.contains("appeals")) {
+                metricsMap.put("open_appeals", data.get("open_appeals"));
+            }
+            payload.put("summary", metricsMap);
+            payload.put("topics", topics);
+            try {
+                bytes = new com.fasterxml.jackson.databind.ObjectMapper()
+                        .findAndRegisterModules()
+                        .writerWithDefaultPrettyPrinter()
+                        .writeValueAsBytes(payload);
+            } catch (Exception ex) {
+                throw new IllegalStateException("Không thể kết xuất báo cáo JSON.", ex);
+            }
+            contentType = "application/json;charset=UTF-8";
+            filename = "bao-cao-dot-" + safeCode + ".json";
+        } else {
+            var csv = new StringBuilder();
+            csv.append('\uFEFF');
+            csv.append("Báo cáo tổng hợp đợt NCKH,").append(csvCell(period.get("period_name"))).append('\n');
+            csv.append("Năm học,").append(csvCell(period.get("academic_year"))).append('\n');
+            csv.append("Trạng thái đợt,").append(csvCell(period.get("status"))).append('\n');
+            csv.append("Thời điểm xuất,").append(csvCell(LocalDateTime.now(clock).toString())).append("\n\n");
+            csv.append("Chỉ tiêu thống kê,Giá trị\n");
+            if (selectedMetrics.contains("topics")) {
+                csv.append("Tổng số đề tài,").append(csvCell(data.get("total_topics"))).append('\n');
+                csv.append("Chờ phê duyệt,").append(csvCell(data.get("pending_topics"))).append('\n');
+                csv.append("Đã duyệt / mở đăng ký,").append(csvCell(data.get("approved_topics"))).append('\n');
+                csv.append("Đang thực hiện,").append(csvCell(data.get("in_progress_topics"))).append('\n');
+                csv.append("Đang nghiệm thu,").append(csvCell(data.get("under_evaluation_topics"))).append('\n');
+                csv.append("Đã đánh giá,").append(csvCell(data.get("evaluated_topics"))).append('\n');
+                csv.append("Đang phúc khảo,").append(csvCell(data.get("under_appeal_topics"))).append('\n');
+                csv.append("Từ chối,").append(csvCell(data.get("rejected_topics"))).append('\n');
+            }
+            if (selectedMetrics.contains("scores")) {
+                csv.append("Điểm nghiệm thu trung bình,").append(csvCell(data.get("average_defense_score"))).append('\n');
+            }
+            if (selectedMetrics.contains("students")) {
+                csv.append("Sinh viên tham gia,").append(csvCell(data.get("active_students"))).append('\n');
+            }
+            if (selectedMetrics.contains("reports")) {
+                csv.append("Báo cáo đã nộp,").append(csvCell(data.get("submitted_reports"))).append('\n');
+            }
+            if (selectedMetrics.contains("appeals")) {
+                csv.append("Đơn phúc khảo chưa xử lý,").append(csvCell(data.get("open_appeals"))).append('\n');
+            }
+            csv.append("\nMã đề tài,Tên đề tài,Lĩnh vực,Giảng viên hướng dẫn,Trạng thái,SV đã duyệt,Chỉ tiêu,Số báo cáo đã nộp,Điểm nghiệm thu\n");
+            for (var topic : topics) {
+                csv.append(csvCell(topic.get("topic_code"))).append(',')
+                        .append(csvCell(topic.get("title"))).append(',')
+                        .append(csvCell(topic.get("research_area"))).append(',')
+                        .append(csvCell(topic.get("supervisor_name"))).append(',')
+                        .append(csvCell(topic.get("status"))).append(',')
+                        .append(csvCell(topic.get("current_approved_students"))).append(',')
+                        .append(csvCell(topic.get("max_quota"))).append(',')
+                        .append(csvCell(topic.get("submitted_reports"))).append(',')
+                        .append(csvCell(topic.get("final_defense_score"))).append('\n');
+            }
+            bytes = csv.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8);
+            contentType = "text/csv;charset=UTF-8";
+            filename = "bao-cao-dot-" + safeCode + ".csv";
+        }
+        audit.record(
+                dean,
+                "PERIOD_REPORT_EXPORTED",
+                "ResearchPeriod",
+                periodId,
+                Map.of("format", format, "metrics", selectedMetrics, "topicCount", topics.size()));
+        return new ExportedReport(filename, contentType, bytes);
+    }
+
+    private static String csvCell(Object raw) {
+        if (raw == null) return "";
+        String value = raw.toString();
+        if (!value.isEmpty() && Set.of('=', '+', '-', '@', '\t', '\r').contains(value.charAt(0))) {
+            value = "'" + value;
+        }
+        if (value.contains(",") || value.contains("\"") || value.contains("\n") || value.contains("\r")) {
+            return "\"" + value.replace("\"", "\"\"") + "\"";
+        }
+        return value;
+    }
 }
