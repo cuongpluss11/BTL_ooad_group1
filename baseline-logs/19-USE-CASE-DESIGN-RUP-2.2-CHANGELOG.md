@@ -403,4 +403,16 @@ Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi
   - `Hinh_3_2`: đảo chiều mũi tên hiện thực, đổi Domain thành `21 Entities`.
 - **Nguyên nhân có thể:** các XML theo ca dùng chung ID (`1.585` ID trỏ tới phần tử khác tên), nên nhập nhiều tệp vào một project có thể ghi đè lẫn nhau. Các khung `ref` tô nền đặc đều mất nhãn khi xuất, khung nền trong suốt thì không. Tệp mới dùng tiền tố ID riêng và nền trong suốt.
 - **Kiểm chứng:** `8` sơ đồ, `771` ID, `0` ID trùng, `0` tham chiếu lỗi, `0` ID trùng với các XML cũ. Chưa mở thử trong Visual Paradigm.
-- **Ảnh hưởng:** không sửa mã nguồn `nckh-demo` hay Google Docs. Các hình lệch hành vi so với mã được tạm bỏ qua theo yêu cầu.
+- **Ảnh hưởng:** không sửa mã nguồn `nckh-demo`; phần chữ trên Google Docs được sửa ở Mục 19. Các hình lệch hành vi so với mã được tạm bỏ qua theo yêu cầu.
+
+## 19. Sửa trực tiếp sai lệch nội dung trên Google Docs bản cuối (24/12/2026 00:02 UTC+7)
+
+- **Tài liệu:** Google Docs `17ODy79qojWRnjP3bBUn1PxpvN8N0qIOhVNzEf0ZT_UU`, sửa trực tiếp, giữ nguyên liên kết.
+- **Sửa chữ:**
+  - UC 2.8 (bảng ánh xạ, 2.8.3, 2.8.5): chặn duyệt khi sinh viên còn đề tài đang tham gia ở đợt chưa tổng hợp, theo mã nguồn; sai quyền trả `403`, các xung đột trả `409`.
+  - UC 2.10 (bảng cơ chế, 2.10.2): kiểm tra vai trò Hội đồng hoặc Trưởng khoa và không cho tự duyệt đề tài mình hướng dẫn.
+  - 2.6.4: thiếu minh chứng trả `400`. 2.9.4: thêm mã trả về `200`, `204`, `409`. 2.15.6: ca chồng giờ trả `409`. 2.18.5: quá giờ hẹn trả `409`, riêng từ chối vẫn thực hiện được.
+  - 3.2: Domain có `21 Entities`.
+- **Thêm mới:** `IAuditLogSystem` ở bước 4 của 2.18.5 và ở Bảng 2.18; Bảng 3.1 ánh xạ `26` cặp tên thao tác giữa thiết kế và mã nguồn.
+- **Kiểm chứng:** đọc lại Docs sau khi ghi, mọi chỗ thay đúng một lần, số ảnh giữ nguyên (`223`), Bảng 3.1 cùng kiểu với Bảng 2.18. Chưa xem bản in PDF.
+- **Còn lại:** thay ảnh `8` hình xuất từ `ucd_fix_hinh_hong.xml` (Mục 18).
