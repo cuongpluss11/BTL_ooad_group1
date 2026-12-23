@@ -1,45 +1,45 @@
 {
   "upload_50mb_cv_4_5mb": {
     "exit_code": 0,
-    "http_reqs": 196,
-    "http_req_rate": 2.4598807209661793,
+    "http_reqs": 278,
+    "http_req_rate": 3.4748369756343376,
     "http_req_failed": 0,
     "checks_rate": 1,
-    "upload_avg_ms": 1488.604146675675,
-    "upload_med_ms": 961.185823,
-    "upload_p95_ms": 4528.8392108,
-    "upload_max_ms": 7821.801311,
+    "upload_avg_ms": 619.8698977153559,
+    "upload_med_ms": 528.763023,
+    "upload_p95_ms": 1507.5077798999976,
+    "upload_max_ms": 2707.364034,
     "download_avg_ms": null,
     "download_p95_ms": null,
     "download_max_ms": null
   },
   "upload_10mb_report": {
-    "exit_code": 99,
-    "http_reqs": 15,
-    "http_req_rate": 0.17969093503892394,
-    "http_req_failed": 0.06666666666666667,
-    "checks_rate": 0.9,
-    "upload_avg_ms": 11840.6328066,
-    "upload_med_ms": 5643.509257,
-    "upload_p95_ms": 34736.0632124,
-    "upload_max_ms": 41713.728852,
-    "download_avg_ms": 429.18980624999995,
-    "download_p95_ms": 675.4819212999998,
-    "download_max_ms": 719.510146
+    "exit_code": 0,
+    "http_reqs": 17,
+    "http_req_rate": 2.386962593297155,
+    "http_req_failed": 0,
+    "checks_rate": 1,
+    "upload_avg_ms": 685.8346242,
+    "upload_med_ms": 356.468464,
+    "upload_p95_ms": 1864.7676773999997,
+    "upload_max_ms": 2227.665363,
+    "download_avg_ms": 102.8218464,
+    "download_p95_ms": 219.25294279999997,
+    "download_max_ms": 253.756879
   },
   "upload_45mb_report": {
     "exit_code": 99,
-    "http_reqs": 13,
-    "http_req_rate": 0.1353538414437641,
-    "http_req_failed": 0.15384615384615385,
-    "checks_rate": 0.7777777777777778,
-    "upload_avg_ms": 13737.1412912,
-    "upload_med_ms": 15528.483868,
-    "upload_p95_ms": 17162.9332644,
-    "upload_max_ms": 17399.3704,
-    "download_avg_ms": 1364.911766,
-    "download_p95_ms": 1863.8299008,
-    "download_max_ms": 1943.89066
+    "http_reqs": 17,
+    "http_req_rate": 0.38518219971667,
+    "http_req_failed": 0,
+    "checks_rate": 1,
+    "upload_avg_ms": 6082.944995,
+    "upload_med_ms": 6155.219421,
+    "upload_p95_ms": 11079.3899508,
+    "upload_max_ms": 12292.560798,
+    "download_avg_ms": 1029.995585,
+    "download_p95_ms": 2119.425875,
+    "download_max_ms": 2295.696915
   },
   "health_after": {
     "status": "UP"
@@ -47,8 +47,8 @@
   "backend_error_lines": 0,
   "backend_hikari_errors": 0,
   "peak_cpu_pct": {
-    "nckh-qa-lam-backend-1": 938.69,
-    "nckh-qa-lam-mysql-1": 308.79,
-    "nckh-qa-lam-clamav-1": 285.2
+    "nckh-qa-lam-backend-1": 204.92,
+    "nckh-qa-lam-mysql-1": 125.55,
+    "nckh-qa-lam-clamav-1": 191.9
   }
 }

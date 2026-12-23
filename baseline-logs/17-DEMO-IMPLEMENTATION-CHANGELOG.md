@@ -667,3 +667,19 @@ Hai README đưa lịch tháng và xem trước tệp vào nhóm tiện ích dem
 ## 23/12/2026 20:38 (UTC+7) — Cấu hình môi trường cho Docker Compose
 
 Thêm `nckh-demo/.env.example` để sao chép thành `.env` khi chạy demo. Mẫu giữ các cổng và profile mặc định, có chỗ điền mật khẩu MySQL và keystore TLS. Cập nhật `nckh-demo/.gitignore` để giữ cấu hình cục bộ ngoài Git. Đã kiểm tra quy tắc ignore và xác thực cấu hình Compose mặc định cùng cấu hình TLS bằng `config --quiet`.
+
+## 23/12/2026 23:01 (UTC+7) — Chặn tệp quá cỡ ở `api.js` và tối ưu timeout/buffer `ClamAvScanClient` (nhánh `test/lam`)
+
+- **Tác giả:** Nguyễn Tuấn Lâm (`24020196`).
+- **Thay đổi & tệp chính:**
+  - `nckh-demo/src/main/resources/static/js/api.js`: bổ sung `uploadLimitMb(path)` (`5 MB` cho `/profile`, `10 MB` cho `/error-reports` và `*/messages`, `50 MB` cho các luồng còn lại) kiểm tra `file.size` trước khi gửi `FormData` và bọc `fetch()` trong `try/catch` để không lọt `"Failed to fetch"`. Khắc phục triệt để lỗi `UI-15` khi tải tệp `52 MB`, `100 MB`... mà vẫn giữ nguyên `spring.servlet.multipart.max-file-size: 50MB` / `max-request-size: 51MB`.
+  - `nckh-demo/src/main/resources/application.yml`: thêm `nckh.clamd-timeout-ms: ${CLAMD_TIMEOUT_MS:30000}`; giữ nguyên `max-file-size: 50MB` và `max-request-size: 51MB`.
+  - `nckh-demo/src/main/java/vn/edu/vnu/uet/nckh/subsystem/filesecurity/ClamAvScanClient.java`: đọc `nckh.clamd-timeout-ms` thay cho hằng `8000` (giữ `connect` timeout `2500 ms` cho fail-closed `FI-04`); bọc `BufferedOutputStream`/`BufferedInputStream` và tăng buffer `zINSTREAM` từ `32 KB` lên `256 KB`.
+  - Cập nhật báo cáo và dữ liệu đo thực tế trong `nckh-demo/evidence/member-lam/` (`UI-RESULTS.md`, `NFR-RESULTS.md`, `ui-raw.json`, `nfr-raw.json`, `screenshots/`, `k6/*`).
+- **Ảnh hưởng vận hành:** Không đổi schema/migration Flyway, image Docker, cổng hay chữ ký API REST. Không sửa `ApiExceptionHandler.java`, `SecurityConfig.java`, `AuthApiController.java`, `app.js`, `messages-en.js`, `TESTING-PLAN.md` hay `baseline-logs/25-...`. Lỗi Console `401` khi chưa đăng nhập (`/api/v1/auth/me`) giữ nguyên ngoài phạm vi sửa.
+- **Kiểm chứng:**
+  - `node --check nckh-demo/src/main/resources/static/js/api.js`: đạt (`0` lỗi).
+  - `mvn -B test` (container Maven 3.9.9 / JDK 21 cài `libarchive-tools`): **48/48 PASS** (`0` lỗi, `0` thất bại, `0` bỏ qua).
+  - `check-ui-lam.py` (`nckh-qa-lam`, cổng `8184`, ClamAV thật): **`UI-07`, `UI-08`, `UI-15` đạt 100%** (CV `6 MB` và `52 MB` trên 03 form Báo cáo, Khiếu nại điểm, Tài liệu HD đều bị chặn ngay tại `api.js` với thông báo tiếng Việt `5 MB`/`50 MB`, `0` `ERR_CONNECTION_RESET`, `0` `"Failed to fetch"`, `0` ngoại lệ JS, `0` lỗi `500`).
+  - `check-nfr-lam.py`: **`BG-04`, `FI-04`, `RCV-04` đạt 100%** (`FI-04` đúng `8` email cảnh báo Mailpit; `RCV-04` `RTO = 11,073 s`).
+  - `check-load-lam.py` (`LT-05`, ClamAV thật): hết sạch lỗi `503 SCANNER_UNAVAILABLE` (`0,000%` lỗi ở cả 3 mức): `upload_50mb` CV `4,5 MB` (`267` lượt, `P95 = 1.507,5 ms`, exit `0`), `upload_10mb` (`5/5` `201`, Upload `P95 = 1.864,8 ms`, Download `P95 = 219,3 ms`, exit `0`), `upload_45mb` (`5/5` `201`, Upload TB `6.082,9 ms`, `P95 = 11.079,4 ms`, Download `P95 = 2.119,4 ms`, exit `99` — vượt ngưỡng `10 s` đúng `1,08 s` trên Docker cục bộ). Đỉnh CPU giảm mạnh (`backend` `938,69%` → `204,92%`, `mysql` `308,79%` → `125,55%`, `clamav` `285,20%` → `191,90%`).
