@@ -240,3 +240,8 @@ Ngày 12/12/2026 (UTC+7). Phạm vi gồm 8 biểu đồ lớp và 8 biểu đ�
 - **Đã kiểm tra, không phải lỗi:** `LoginAttemptPersistenceHelper` ở Mục 6.2, điểm 2 có trong mã nguồn trên `main` (`security/LoginAttemptPersistenceHelper.java`).
 - **Ảnh hưởng:** chỉ sửa chữ trên Google Docs. Không đổi hình, XML hay `nckh-demo`.
 - **Kiểm chứng:** đọc lại Google Docs, chỉ một đoạn thay đổi, số ảnh giữ nguyên.
+
+## Đồng bộ định dạng 16 chú thích hình (24/12/2026 UTC+7)
+
+- **Thay đổi trên Google Docs:** 16 chú thích hình từ cỡ 12 về cỡ 13, hình và chú thích căn giữa, bỏ thụt đầu dòng. Không sửa chữ, không sửa hình.
+- **Kiểm chứng:** đọc lại Google Docs, 16/16 chú thích cỡ 13; đã xem lại 16 hình.

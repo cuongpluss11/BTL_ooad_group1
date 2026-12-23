@@ -276,3 +276,8 @@ Ghi nhận ngày **11/12/2026 (UTC+7)** cho 06 hệ thống con của Assignment
 - Thêm tiêu đề `2.2.1. Tổng quan và tích hợp cơ chế thiết kế`: Mục 2.2 bắt đầu từ `2.2.2`, trong khi năm hệ thống con còn lại đều có mục `x.1` này.
 - **Ảnh hưởng:** chỉ sửa chữ trên Google Docs; cần cập nhật mục lục. Không đổi hình, XML hay `nckh-demo`.
 - **Kiểm chứng:** đọc lại Google Docs, chỉ thêm một đoạn kiểu Heading 3, số ảnh giữ nguyên.
+
+## 15. Đồng bộ định dạng 38 chú thích hình (24/12/2026 UTC+7)
+
+- **Thay đổi trên Google Docs:** 38 chú thích hình về cỡ 13 (trước đó 23 chú thích cỡ 11), bỏ màu chữ xám, hình và chú thích căn giữa, bỏ thụt đầu dòng. Không sửa chữ, không sửa hình.
+- **Kiểm chứng:** đọc lại Google Docs, 38/38 chú thích cỡ 13. Đã xem lại 38 hình, chỉ có Hình 2.1.3 bị dòng bản quyền của Visual Paradigm đè lên chữ.

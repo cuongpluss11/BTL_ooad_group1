@@ -569,3 +569,14 @@ Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi
 - **Ảnh hưởng:** chỉ sửa chữ trên Google Docs, không đổi hình, XML hay `nckh-demo`.
 - **Kiểm chứng:** đọc lại Google Docs, chỉ các chỗ trên thay đổi, số ảnh giữ nguyên.
 - Số mục nối tiếp Mục `18` và `19` của nhánh `claude/project-thread-g2f0vw`.
+
+## 22. Điền tên biểu đồ vào khung `ref` của Hình 2.2.4a và Hình 2.11.5a (24/12/2026 UTC+7)
+
+- **Lý do:** ảnh xuất từ Visual Paradigm để trống chữ trong các khung `ref` (03 khung ở Hình 2.2.4a, 02 khung ở Hình 2.11.5a), dù `ucd_fix_hinh_hong.xml` đã có tên.
+- **Thay đổi:** ghi tên biểu đồ tham chiếu, đúng theo XML, trực tiếp lên ảnh PNG và thay hai ảnh trên Google Docs (`17ODy79qojWRnjP3bBUn1PxpvN8N0qIOhVNzEf0ZT_UU`). Không đổi XML, chữ hay hình khác. Nếu xuất lại từ Visual Paradigm thì cần kiểm tra chữ trong khung `ref`.
+- **Rà soát chung:** đã xem 221 hình; 221/221 chú thích cỡ 13. Các lỗi hiển thị nhỏ còn lại được giữ nguyên theo quyết định của chủ tài liệu.
+
+| Tệp trong `docs/ucd-final-fixes/images/` | SHA-256 |
+| --- | --- |
+| `Hinh_2_2_4a.png` | `179fdd6ceb2055b5e0a259fb037dae7267ca3acb7d359f93659b1ce512e0294b` |
+| `Hinh_2_11_5a.png` | `11bf46c5eaa696dfa3e3931544926ebb6e13c3f153c36d8d1daeb81fe7e31af7` |

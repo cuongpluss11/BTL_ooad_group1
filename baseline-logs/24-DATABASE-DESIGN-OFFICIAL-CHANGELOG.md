@@ -41,3 +41,8 @@ Ngày 22/12/2026 18:52 (UTC+7). Phạm vi gồm kiểm chứng và đồng bộ 
 - **Chữ trên Google Docs `Thiết kế cơ sở dữ liệu`:** Bảng 2.1, 4.1, 5.1, 6.1 và Mục 3.3 sửa theo Flyway V1 và V3 (khóa ngoại thực có, quy tắc xóa, tên chỉ mục, UPDATE có điều kiện thay SKIP LOCKED, 09 liên kết ở Hình 3.3); bổ sung ghi chú kiểu dữ liệu hiển thị và hai dòng lịch sử sửa đổi.
 - **Hình cần thay trong bản chính thức:** nằm trong thư mục `docs/detail-design-fixes/`, gồm `fix_hinh_ssd.xml` (26 biểu đồ hệ thống con, 2.343 định danh) và `fix_hinh_cd_db.xml` (Hình 3.7 Thiết kế lớp, Hình 3.3 và 3.4 Thiết kế cơ sở dữ liệu, 375 định danh); hai tệp cũng đặt ở thư mục tổng trên Drive, không trùng định danh, không tham chiếu hỏng. Cả hai tệp **đã nhập và xuất đủ 29 ảnh PNG bằng Visual Paradigm Community Edition**, đã soát từng ảnh. Ngày 24/12/2026 đã chèn đủ 29 ảnh (bản PNG ở `docs/detail-design-fixes/images/`) vào ba Google Docs, thay đúng ảnh cũ theo số hình, rộng 468 pt; chữ giữ nguyên, đã xuất PDF soát từng trang có hình thay.
 - **Hình trong tệp thuộc tài liệu này:** `erd_03_research_reg` (Hình 3.3: kiểu `version_no`, thêm liên kết research_periods tới topic_registrations) và `erd_04_eval_appeal` (Hình 3.4: khóa ngoại đặt ở `council_assignments.appeal_id`, bội số 0..1 phía grade_appeals).
+
+## Bỏ thụt đầu dòng 5 hình và chú thích (24/12/2026 UTC+7)
+
+- **Thay đổi trên Google Docs:** hình và chú thích căn giữa, bỏ thụt đầu dòng; cỡ chữ 13 giữ nguyên. Không sửa chữ, không sửa hình.
+- **Kiểm chứng:** đọc lại Google Docs, 5/5 chú thích cỡ 13; đã xem lại 5 hình.
