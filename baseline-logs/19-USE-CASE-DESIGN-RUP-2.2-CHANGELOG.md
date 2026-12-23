@@ -391,3 +391,16 @@ Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi
   - **`Hình 2.11.5a` mới thay bị lỗi hiển thị từ chỉnh tay:** hộp `: CouncilEvaluationManager` mất nền xanh/viền và ngắt chữ `r` xuống dòng, nhãn `ref` gõ lỗi chính tả `HInh 2.11.5a.1 - downloadDefenseRepor` (thiếu `t`) và `Hin h 2.11.5a.2` — nên thay lại đúng bản `Hinh_2_11_5a` sạch trong `ucd_final_fixes.xml`.
   - **`Hình 2.5.5a` (Hoàng Xuân Lực):** vẫn còn đè chữ giữa `2.1.2.1.2` và `2.1.2.1.3` (cần xuất lại từ `.vpp` của Lực).
 - **Ảnh hưởng và kiểm chứng:** Không sửa đổi mã nguồn `nckh-demo`. Kiểm chứng lại AST bản chính thức Google Docs sau chỉnh sửa: bảo toàn `223/223` ảnh, `0` bình luận mở, `221/221` chú thích hình sạch (`0` dấu `–`, `0` dấu `()`, `0` khoảng trắng kép, `100%` Arial 13 pt in nghiêng căn giữa), `221/221` dòng `Bảng A.1` khớp tuyệt đối 1-1 với thân tài liệu (`0` sai lệch), `0` font ngoài Arial, `0` cỡ chữ lệch.
+
+## 18. Đóng gói 8 biểu đồ hỏng hoặc vẽ nhầm vào `ucd_fix_hinh_hong.xml` (23/12/2026 23:55 UTC+7)
+
+- **Tệp mới:** [`docs/ucd-final-fixes/ucd_fix_hinh_hong.xml`](../docs/ucd-final-fixes/ucd_fix_hinh_hong.xml), Drive ID `1M5pzxT2TBRSfdoxikR0bJk1PQowTLOf-` (thư mục `Thiết kế ca sử dụng`), SHA-256 `e39138ed50749a8e65b55d16d77f8f6a7d03c28a6d58fb785af1bd1bd3b6afb9`.
+- **Sơ đồ đã sửa:**
+  - `Hinh_2_2_4a`, `Hinh_2_11_5a`: khung `ref` có tên biểu đồ con, dựng lại hộp `CouncilEvaluationManager`.
+  - `Hinh_2_8_1a`: `checkQuotaAndIncrement()` gửi tới `ResearchTopic`, đúng tên `IAuditLogSystem`.
+  - `Hinh_2_6_3b`, `Hinh_2_2_1b`, `Hinh_2_2_2b`: bỏ thuộc tính và thao tác đặt nhầm lớp.
+  - `Hinh_2_2_2a`: đủ bước `findTopicById()` và các mũi tên trả về.
+  - `Hinh_3_2`: đảo chiều mũi tên hiện thực, đổi Domain thành `21 Entities`.
+- **Nguyên nhân có thể:** các XML theo ca dùng chung ID (`1.585` ID trỏ tới phần tử khác tên), nên nhập nhiều tệp vào một project có thể ghi đè lẫn nhau. Các khung `ref` tô nền đặc đều mất nhãn khi xuất, khung nền trong suốt thì không. Tệp mới dùng tiền tố ID riêng và nền trong suốt.
+- **Kiểm chứng:** `8` sơ đồ, `771` ID, `0` ID trùng, `0` tham chiếu lỗi, `0` ID trùng với các XML cũ. Chưa mở thử trong Visual Paradigm.
+- **Ảnh hưởng:** không sửa mã nguồn `nckh-demo` hay Google Docs. Các hình lệch hành vi so với mã được tạm bỏ qua theo yêu cầu.
