@@ -1,5 +1,5 @@
 import { t } from "../i18n.js";
-import { h, url, date, badge, table, downloadLink } from "../ui.js";
+import { h, url, date, badge, table, attachmentLinks } from "../ui.js";
 
 export function renderReportTable(rows, actions = null, singleTopic = false) {
   return table(
@@ -23,7 +23,7 @@ export function renderReportTable(rows, actions = null, singleTopic = false) {
       badge(row.submission_status),
       row.process_score == null ? "—" : h(row.process_score) + " / 10<br>" + h(row.lecturer_comment),
       row.attachment_file_id
-        ? downloadLink(t("Tải tệp"), "/reports/" + url(row.report_id) + "/files/" + url(row.attachment_file_id))
+        ? attachmentLinks(t("Tải tệp"), "/reports/" + url(row.report_id) + "/files/" + url(row.attachment_file_id))
         : "—",
       ...(actions ? [actions(row)] : [])
     ])

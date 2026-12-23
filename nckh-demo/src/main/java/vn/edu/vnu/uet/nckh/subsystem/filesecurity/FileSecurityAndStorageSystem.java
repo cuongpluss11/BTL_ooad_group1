@@ -131,7 +131,7 @@ class FileSecurityAndStorageSystem implements IFileSecurityAndStorageSystem {
 
     @Override
     public DocumentPreview previewChatDocument(Download file) {
-        return ChatDocumentPreview.read(file);
+        return AttachmentDocumentPreview.read(file);
     }
 
     @Override

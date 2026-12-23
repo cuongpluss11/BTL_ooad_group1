@@ -18,7 +18,7 @@ import {
   panel,
   empty,
   table,
-  downloadLink
+  attachmentLinks
 } from "../ui.js";
 
 export function renderReportAssignments(endpoint, { supervisor, reportAssignmentsOpen, reportAssignments }) {
@@ -77,7 +77,7 @@ export function renderReportAssignments(endpoint, { supervisor, reportAssignment
             h(row.submittedName),
             date(row.submittedAt),
             badge(row.status),
-            downloadLink(row.fileName, submissionsPath + "/" + url(row.id) + "/file")
+            attachmentLinks(row.fileName, submissionsPath + "/" + url(row.id) + "/file")
           ])
         )
       : badge("NOT_SUBMITTED");

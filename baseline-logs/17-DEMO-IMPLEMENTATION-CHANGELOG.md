@@ -17,6 +17,8 @@
 
 ### 2.1. Dịch vụ Docker Compose
 
+Image runtime của ứng dụng cài thêm gói `libarchive-tools` để liệt kê nội dung RAR bằng `bsdtar`.
+
 | Dịch vụ | Image hoặc bản build | Cổng và dữ liệu |
 | --- | --- | --- |
 | Backend | `nckh-demo-backend:latest`, build với `maven:3.9-eclipse-temurin-21`, chạy bằng `eclipse-temurin:21-jre` với người dùng `nckh`. | `127.0.0.1:8080`, tệp nghiệp vụ gắn từ volume `file-storage` vào `/var/nckh/files`. |
@@ -640,3 +642,9 @@ Mẫu ngắn cho mục tiếp theo
   5. `subsystem/audit/AuditLogSystem.java`: bổ sung kiểm tra phòng thủ chiều sâu vai trò `ADMIN` trực tiếp trong `retrieveAuditLogs(AuditLogFilter)` dựa trên `SecurityContextHolder` / `PrincipalAccount`, ném `403 FORBIDDEN` nếu tài khoản đã xác thực không mang vai trò `ADMIN` (khớp `Hình 2.6.3`).
 - **Ảnh hưởng vận hành & kiểm chứng:** Không thay đổi schema CSDL, cổng, cấu hình Docker hay chữ ký API REST công khai. Trên môi trường VM đám mây hiện tại, kho cục bộ `~/.m2` chưa có sẵn phụ thuộc Spring Boot và Maven Central trả mã `429 Too Many Requests` nên chưa chạy được `mvn test` tại chỗ; đã rà soát tĩnh toàn bộ import, kiểu dữ liệu, chữ ký constructor tiêm phụ thuộc Spring và đối chiếu không xung đột với 11 lớp test hiện hành (khuyến nghị chạy lại `mvn -B test` trên máy cục bộ/CI có cache Maven).
 
+
+## 23/12/2026, 08:56 (UTC+7) — Xem trước tệp tải lên
+
+- Giao diện thêm **Xem trước** cho tài liệu đề tài, báo cáo, bài nộp theo mục, minh chứng và tệp báo lỗi. Qua cùng API tải tệp, tham số tùy chọn `preview=true` trả nội dung sau khi kiểm tra quyền truy cập và trạng thái lưu trữ.
+- Tệp chính gồm `HttpFiles.java`, các controller phục vụ tệp, `AttachmentDocumentPreview.java`, `SecurityConfig.java`, `ui.js`, các biểu mẫu có tệp, Dockerfile và hai README. PDF/ảnh hiển thị trực tiếp, DOCX/PPTX có bản đọc văn bản, ZIP/RAR có danh sách mục. Cần build lại image để cài công cụ đọc RAR.
+- Kiểm chứng trên Windows bằng Maven: 41/41 ca đạt, gồm 7 ca mới trong `AttachmentPreviewTest`. Toàn bộ mô-đun JavaScript qua `node --check`. Chưa chạy E2E trên trình duyệt do Docker Engine chưa hoạt động.

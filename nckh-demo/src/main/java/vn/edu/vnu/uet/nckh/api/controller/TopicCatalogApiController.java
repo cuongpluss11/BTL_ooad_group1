@@ -2,7 +2,6 @@ package vn.edu.vnu.uet.nckh.api.controller;
 
 import java.io.IOException;
 import java.util.List;
-import org.springframework.core.io.Resource;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -51,8 +50,11 @@ class TopicCatalogApiController {
     }
 
     @GetMapping("/{id}/files/{file}")
-    ResponseEntity<Resource> download(@PathVariable String id, @PathVariable String file) {
-        return HttpFiles.download(topics.file(id, file));
+    ResponseEntity<?> download(
+            @PathVariable String id,
+            @PathVariable String file,
+            @RequestParam(defaultValue = "false") boolean preview) {
+        return HttpFiles.attachment(topics.file(id, file), preview);
     }
 
     @GetMapping("/supervision")

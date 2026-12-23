@@ -16,7 +16,7 @@ import {
   select,
   inputValues,
   empty,
-  downloadLink
+  attachmentLinks
 } from "../ui.js";
 import { renderTopicCard } from "../components/topicDisplay.js";
 import {
@@ -123,7 +123,7 @@ export function renderTopicDetail({ arg, login, data: detail }) {
             inline(
               ...detail.guidance_files.map((file) =>
                 state.actor
-                  ? downloadLink(file.original_file_name, "/topics/" + url(arg) + "/files/" + url(file.file_id))
+                  ? attachmentLinks(file.original_file_name, "/topics/" + url(arg) + "/files/" + url(file.file_id))
                   : action(file.original_file_name, login)
               )
             )

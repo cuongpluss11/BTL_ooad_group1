@@ -22,7 +22,7 @@ import {
   reasonAction,
   description,
   state,
-  downloadLink
+  attachmentLinks
 } from "../ui.js";
 
 export async function renderSystemConfig() {
@@ -106,7 +106,7 @@ export function renderErrorReportManagement({ arg, data: rows }) {
     const base = "/admin/error-reports/" + url(row.report_id);
     const items = [];
     if (row.attachment_file_id)
-      items.push(downloadLink(t("Tệp đính kèm"), base + "/files/" + url(row.attachment_file_id)));
+      items.push(attachmentLinks(t("Tệp đính kèm"), base + "/files/" + url(row.attachment_file_id)));
     if (row.status === "NEW") {
       items.push(
         action(

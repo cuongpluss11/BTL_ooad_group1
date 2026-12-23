@@ -277,6 +277,13 @@ export const info = (items) =>
 export const btnLink = (label, href, tone = "secondary small") =>
   '<a class="button ' + h(tone) + '" href="' + h(href) + '">' + h(label) + "</a>";
 export const downloadLink = (label, path) => btnLink(label, fileLink(path));
+export const attachmentLinks = (label, path) =>
+  inline(
+    '<a class="button secondary small" target="_blank" rel="noopener" href="' +
+      h(fileLink(path + "?preview=true")) +
+      '">' + h(t("Xem trước")) + "</a>",
+    downloadLink(label, path)
+  );
 export const topicLink = (row) => '<a href="#topic/' + url(row.topic_id) + '">' + h(row.title) + "</a>";
 export const description = (value) => '<p class="subtle">' + h(value) + "</p>";
 

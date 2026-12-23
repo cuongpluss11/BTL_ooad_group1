@@ -1,6 +1,6 @@
 import { t } from "../i18n.js";
 import { get, put } from "../api.js";
-import { h, url, date, badge, page, table, inline, action, modal, empty, downloadLink } from "../ui.js";
+import { h, url, date, badge, page, table, inline, action, modal, empty, attachmentLinks } from "../ui.js";
 import { renderScoreAction } from "../components/EvaluationScoreForm.js";
 import { topicHeading } from "../components/topicDisplay.js";
 
@@ -21,7 +21,7 @@ export function renderDefenseEvaluation({ data: rows }) {
               reports.length
                 ? inline(
                     ...reports.map((item) =>
-                      downloadLink(
+                      attachmentLinks(
                         item.original_file_name,
                         "/evaluations/topics/" + url(row.topic_id) + "/files/" + url(item.attachment_file_id)
                       )

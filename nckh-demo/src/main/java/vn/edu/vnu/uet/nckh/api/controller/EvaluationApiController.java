@@ -4,7 +4,6 @@ import static vn.edu.vnu.uet.nckh.domain.model.Rules.require;
 
 import java.util.List;
 import java.util.Set;
-import org.springframework.core.io.Resource;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -67,9 +66,12 @@ class EvaluationApiController {
 
     @GetMapping("/topics/{topic}/files/{file}")
     @PreAuthorize("hasRole('COUNCIL_MEMBER')")
-    ResponseEntity<Resource> reportFile(
-            @AuthenticationPrincipal PrincipalAccount actor, @PathVariable String topic, @PathVariable String file) {
-        return HttpFiles.download(evaluations.download(actor.id(), topic, file));
+    ResponseEntity<?> reportFile(
+            @AuthenticationPrincipal PrincipalAccount actor,
+            @PathVariable String topic,
+            @PathVariable String file,
+            @RequestParam(defaultValue = "false") boolean preview) {
+        return HttpFiles.attachment(evaluations.download(actor.id(), topic, file), preview);
     }
 
     @PutMapping("/topics/{topic}")
