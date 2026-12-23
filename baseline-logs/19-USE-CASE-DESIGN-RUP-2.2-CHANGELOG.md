@@ -574,9 +574,39 @@ Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi
 
 - **Lý do:** ảnh xuất từ Visual Paradigm để trống chữ trong các khung `ref` (03 khung ở Hình 2.2.4a, 02 khung ở Hình 2.11.5a), dù `ucd_fix_hinh_hong.xml` đã có tên.
 - **Thay đổi:** ghi tên biểu đồ tham chiếu, đúng theo XML, trực tiếp lên ảnh PNG và thay hai ảnh trên Google Docs (`17ODy79qojWRnjP3bBUn1PxpvN8N0qIOhVNzEf0ZT_UU`). Không đổi XML, chữ hay hình khác. Nếu xuất lại từ Visual Paradigm thì cần kiểm tra chữ trong khung `ref`.
-- **Rà soát chung:** đã xem 221 hình; 221/221 chú thích cỡ 13. Các lỗi hiển thị nhỏ còn lại được giữ nguyên theo quyết định của chủ tài liệu.
+- **Rà soát chung:** đã xem 221 hình; 221/221 chú thích cỡ 13. Các lỗi hiển thị nhỏ còn lại sửa ở Mục 23.
 
 | Tệp trong `docs/ucd-final-fixes/images/` | SHA-256 |
 | --- | --- |
 | `Hinh_2_2_4a.png` | `179fdd6ceb2055b5e0a259fb037dae7267ca3acb7d359f93659b1ce512e0294b` |
 | `Hinh_2_11_5a.png` | `11bf46c5eaa696dfa3e3931544926ebb6e13c3f153c36d8d1daeb81fe7e31af7` |
+
+## 23. Sửa lỗi hiển thị ở 19 hình còn lại (24/12/2026 UTC+7)
+
+- **Chữ trong ô lớp bị cắt (10 hình):** 2.2.1b, 2.3.2b, 2.6.1b, 2.6.5b, 2.8.3b, 2.8.4b, 2.10.1b, 2.10.2b, 2.11.1b, 2.12.3b. Ghi đủ chữ ký theo XML, nới ô khi thiếu chỗ. Ở Hình 2.6.1b, bỏ hai thao tác của *AppealResolutionForm* nằm nhầm trong *GradeAppealSubmissionForm* (XML không có). Ở Hình 2.10.1b, *ResearchTopic* hiện thêm *rejectWithReason()* đã có trong XML.
+- **Thông điệp 1.1 bị cắt (4 hình):** 2.6.4a, 2.10.4a, 2.11.4a, 2.12.4a.
+- **Tên gói thừa số 2 (3 hình):** 2.7.2b, 2.17.1b, 2.17.2b.
+- **Dính vạch con trỏ (2 hình):** 2.6.4b, 2.11.4b.
+- **Cách làm:** sửa trực tiếp trên ảnh PNG và thay ảnh trên Google Docs, rộng giữ nguyên; XML không đổi. Xuất lại từ Visual Paradigm sẽ mất các chỗ sửa này.
+
+| Tệp trong `docs/ucd-final-fixes/images/` | SHA-256 |
+| --- | --- |
+| `Hinh_2_10_1b.png` | `81c0837d604572484f57f14becaa13f506d751fd7563145ebc1a9c12e855c471` |
+| `Hinh_2_10_2b.png` | `b9d6c5fbfd6635402f0ef3350ae96c9043269843b74d42d83564df21d7ff7df5` |
+| `Hinh_2_10_4a.png` | `a107fd643466c7b74c4403f437cb689e5ce26a672ac0c7da0cfa3c18f87699ae` |
+| `Hinh_2_11_1b.png` | `ed1ac0505b3ba2bcd6ee07795c0a7c04177a5e71ffa0266f98f0a3ae082692d9` |
+| `Hinh_2_11_4a.png` | `06107141a35cbae5ab3b2cff96e515b71c628b00e963f7182ebc514e8a35287f` |
+| `Hinh_2_11_4b.png` | `94b15ff13aff3a878ecad3f9267a925f34dbb901309f8830c0fc004e2eefd22c` |
+| `Hinh_2_12_3b.png` | `5aaf84ba5e85032e731d38c34f0b2881ae82397434fa5e3afe10eca326c6dee0` |
+| `Hinh_2_12_4a.png` | `35c403b04e353b22e84311720965aba98980f705e47ef1d63e9518f858be524f` |
+| `Hinh_2_17_1b.png` | `142d087f0653223d85a24426de7aff613474abe5a0acdc611d1124709fc7fea6` |
+| `Hinh_2_17_2b.png` | `eb628bcac0b7d96096fd14f59b1e86078b6f79c40c9fac90b3cf503889988593` |
+| `Hinh_2_2_1b.png` | `4d2fb285de274e3f95f28a1b296a8aab85a7463cef41c15f907dcd764a318e54` |
+| `Hinh_2_3_2b.png` | `de3655f7daa2e8f2c7dafaedc321e8ecafc0b99f074076fcd77a3bb9960683db` |
+| `Hinh_2_6_1b.png` | `3bacacb3d9f0104604f6852d40e09d00541581b47e2670c437c4a9f4c4c1349e` |
+| `Hinh_2_6_4a.png` | `1ea28f3b7f5684d9f959ff7b1a9eb69ec12236a8a7d3dec2ccde9215dbca189b` |
+| `Hinh_2_6_4b.png` | `d8566cfc8f510d97a9c679ee798f53d90dcba4a0af2780576080a87c1d907f7a` |
+| `Hinh_2_6_5b.png` | `6886b091dd343ac1794f6c9009c6dda42afb6e5132a21a78ef43dcd1c21cb93d` |
+| `Hinh_2_7_2b.png` | `ad2d3d760f5b9b1940a405933bddeb84e4f3c9f4c537b28c14e50b5cc8d1c948` |
+| `Hinh_2_8_3b.png` | `48f2707bc0c5a6ae93b8761ff67a47ed601cc964b6aa804f605fdaec9a00fb52` |
+| `Hinh_2_8_4b.png` | `3039641dde4eec55bbd8d044a25d749ff91d12bf5ce038b926360f164970bb77` |
