@@ -53,7 +53,8 @@ public final class AttachmentDocumentPreview {
         String command = java.io.File.separatorChar == '\\' ? "tar.exe" : "bsdtar";
         Process process = null;
         try {
-            process = new ProcessBuilder(command, "-tf", file.resource().getFile().getAbsolutePath())
+            process = new ProcessBuilder(
+                            command, "-tf", file.resource().getFile().getAbsolutePath())
                     .redirectError(ProcessBuilder.Redirect.DISCARD)
                     .start();
             process.getOutputStream().close();
@@ -73,13 +74,16 @@ public final class AttachmentDocumentPreview {
                     if (value == '\n') entries++;
                 }
                 if (process.waitFor() != 0) throw new IOException("Cannot list RAR archive");
-                return new DocumentPreview(List.of(new PreviewSection(null, listing.toString().stripTrailing())), false);
+                return new DocumentPreview(
+                        List.of(new PreviewSection(null, listing.toString().stripTrailing())), false);
             }
         } catch (InterruptedException error) {
             Thread.currentThread().interrupt();
-            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Không thể đọc nội dung xem trước của tệp.", error);
+            throw new ResponseStatusException(
+                    HttpStatus.SERVICE_UNAVAILABLE, "Không thể đọc nội dung xem trước của tệp.", error);
         } catch (IOException error) {
-            throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_ENTITY, "Không thể đọc nội dung xem trước của tệp.", error);
+            throw new ResponseStatusException(
+                    HttpStatus.UNPROCESSABLE_ENTITY, "Không thể đọc nội dung xem trước của tệp.", error);
         } finally {
             if (process != null) process.destroyForcibly();
         }

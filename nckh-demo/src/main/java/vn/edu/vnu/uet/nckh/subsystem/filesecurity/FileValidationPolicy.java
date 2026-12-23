@@ -113,7 +113,10 @@ class FileValidationPolicy {
                             : null;
                     default -> null;
                 };
-        require(type != null, HttpStatus.UNPROCESSABLE_ENTITY, "Nội dung tệp không khớp phần mở rộng (có thể tệp bị hỏng hoặc đã đổi đuôi).");
+        require(
+                type != null,
+                HttpStatus.UNPROCESSABLE_ENTITY,
+                "Nội dung tệp không khớp phần mở rộng (có thể tệp bị hỏng hoặc đã đổi đuôi).");
         return type;
     }
 }

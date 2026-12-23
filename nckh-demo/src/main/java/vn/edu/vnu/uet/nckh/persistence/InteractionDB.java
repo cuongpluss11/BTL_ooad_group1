@@ -14,7 +14,8 @@ public class InteractionDB extends SqlStore {
     }
 
     // --- Appointments ---
-    private static final String APPOINTMENT_DETAILS = """
+    private static final String APPOINTMENT_DETAILS =
+            """
             SELECT p.*,t.title,a.full_name AS student_name,b.full_name AS lecturer_name
             FROM appointments p JOIN research_topics t USING(topic_id)
             JOIN accounts a ON a.account_id=p.student_id JOIN accounts b ON b.account_id=p.lecturer_id

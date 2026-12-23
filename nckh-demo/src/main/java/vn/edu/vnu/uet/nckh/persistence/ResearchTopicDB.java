@@ -45,7 +45,8 @@ public class ResearchTopicDB extends SqlStore {
     }
 
     // --- Topics ---
-    public List<Map<String, Object>> searchTopics(String q, String area, String period, String status, int page, int size) {
+    public List<Map<String, Object>> searchTopics(
+            String q, String area, String period, String status, int page, int size) {
         var arguments = new ArrayList<>(List.of(searchArguments(q, area, period, status)));
         arguments.add(size);
         arguments.add(page * size);
@@ -579,7 +580,8 @@ public class ResearchTopicDB extends SqlStore {
                 studentId);
     }
 
-    private static final String APPLICANT_DETAILS = """
+    private static final String APPLICANT_DETAILS =
+            """
             SELECT r.registration_id,r.status,r.registered_at,r.rejection_or_cancel_reason,r.profile_snapshot_json,r.exception_reason,r.review_note,
             r.student_id,t.topic_id,t.topic_code,t.title,a.full_name
             FROM topic_registrations r JOIN research_topics t USING(topic_id) JOIN accounts a ON a.account_id=r.student_id
@@ -928,7 +930,8 @@ public class ResearchTopicDB extends SqlStore {
                 studentId);
     }
 
-    private static final String REPORT_DETAILS = """
+    private static final String REPORT_DETAILS =
+            """
             SELECT r.report_id,r.topic_id,r.report_type,r.phase_number,r.progress_note,r.attachment_file_id,r.submitted_at,
             r.lecturer_comment,r.process_score,r.submission_status,r.version_no,t.title,a.full_name AS submitted_name,p.report_deadline
             FROM progress_reports r JOIN research_topics t USING(topic_id) JOIN research_periods p USING(period_id)
@@ -941,7 +944,8 @@ public class ResearchTopicDB extends SqlStore {
                 : """
             EXISTS(SELECT 1 FROM student_period_memberships m WHERE m.topic_id=t.topic_id AND m.student_id=? AND m.is_active)
             """;
-        return list(REPORT_DETAILS + " WHERE " + scope
+        return list(
+                REPORT_DETAILS + " WHERE " + scope
                         + " AND (? IS NULL OR r.topic_id=?) ORDER BY r.submitted_at DESC LIMIT 150",
                 actorId,
                 topicId,

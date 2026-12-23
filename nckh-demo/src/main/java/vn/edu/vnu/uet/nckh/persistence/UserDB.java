@@ -87,7 +87,8 @@ public class UserDB extends SqlStore {
                 """
             SELECT DISTINCT a.account_id FROM accounts a JOIN account_roles ar USING(account_id)
             JOIN roles r USING(role_id) WHERE a.status='ACTIVE' AND r.role_code IN (%s)
-            """.formatted(placeholders),
+            """
+                        .formatted(placeholders),
                 roleCodes.toArray());
     }
 
@@ -95,7 +96,8 @@ public class UserDB extends SqlStore {
         return strings("SELECT account_id FROM accounts WHERE status='ACTIVE'");
     }
 
-    private static final String ACCOUNT_SUMMARY = """
+    private static final String ACCOUNT_SUMMARY =
+            """
             SELECT a.account_id,a.username,a.full_name,a.email,a.status,
             (SELECT GROUP_CONCAT(r.role_code ORDER BY r.role_code) FROM roles r JOIN account_roles x USING(role_id)
              WHERE x.account_id=a.account_id) roles
@@ -104,7 +106,8 @@ public class UserDB extends SqlStore {
 
     public List<Map<String, Object>> findAccountsByFilter(String q, String role, String status, int page) {
         return list(
-                ACCOUNT_SUMMARY + """
+                ACCOUNT_SUMMARY
+                        + """
              WHERE (a.username LIKE ? OR a.full_name LIKE ?) AND (?='' OR a.status=?)
             AND (?='' OR EXISTS(SELECT 1 FROM account_roles y JOIN roles rr USING(role_id)
                  WHERE y.account_id=a.account_id AND rr.role_code=?))

@@ -88,10 +88,14 @@ class FileSecurityAndStorageSystem implements IFileSecurityAndStorageSystem {
                     "AttachmentMetadata",
                     fileId,
                     Map.of(
-                            "entityType", entityType,
-                            "entityId", entityId,
-                            "attachmentType", type.name(),
-                            "sizeBytes", stored.sizeBytes()));
+                            "entityType",
+                            entityType,
+                            "entityId",
+                            entityId,
+                            "attachmentType",
+                            type.name(),
+                            "sizeBytes",
+                            stored.sizeBytes()));
             TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
                 @Override
                 public void afterCompletion(int status) {

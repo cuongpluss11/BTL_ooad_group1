@@ -47,10 +47,15 @@ class ReportTrackingManagerTest {
 
         assertThatThrownBy(() -> manager.submit(
                         "student", "topic", new ReportTrackingManager.ReportInput("PERIODIC", 1, ""), upload, null))
-                .isInstanceOfSatisfying(ResponseStatusException.class,
-                        error -> assertThat(error.getStatusCode()).isEqualTo(HttpStatus.CONFLICT));
-        verify(files).store(
-                eq("student"), eq("REPORT"), anyString(), eq(IFileSecurityAndStorageSystem.Purpose.PROGRESS_REPORT), eq(upload));
+                .isInstanceOfSatisfying(ResponseStatusException.class, error -> assertThat(error.getStatusCode())
+                        .isEqualTo(HttpStatus.CONFLICT));
+        verify(files)
+                .store(
+                        eq("student"),
+                        eq("REPORT"),
+                        anyString(),
+                        eq(IFileSecurityAndStorageSystem.Purpose.PROGRESS_REPORT),
+                        eq(upload));
         verifyNoInteractions(notification, audit);
     }
 }

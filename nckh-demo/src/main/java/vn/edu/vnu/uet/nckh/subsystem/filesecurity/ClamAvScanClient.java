@@ -51,7 +51,8 @@ class ClamAvScanClient {
             socket.connect(new InetSocketAddress(host, port), 2500);
             socket.setSoTimeout(timeoutMs);
             try (var input = Files.newInputStream(file)) {
-                var output = new DataOutputStream(new BufferedOutputStream(socket.getOutputStream(), STREAM_BUFFER_BYTES));
+                var output =
+                        new DataOutputStream(new BufferedOutputStream(socket.getOutputStream(), STREAM_BUFFER_BYTES));
                 output.write("zINSTREAM\0".getBytes(StandardCharsets.US_ASCII));
                 byte[] buffer = new byte[STREAM_BUFFER_BYTES];
                 int length;

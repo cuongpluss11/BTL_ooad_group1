@@ -65,7 +65,11 @@ public record TopicResultDTO(
                 processReports.stream().map(ProgressReportDTO::from).toList(),
                 defenseEvaluations == null
                         ? null
-                        : defenseEvaluations.stream().map(DefenseScoreItemDTO::from).toList(),
-                appeals == null ? null : appeals.stream().map(GradeAppealDTO::from).toList());
+                        : defenseEvaluations.stream()
+                                .map(DefenseScoreItemDTO::from)
+                                .toList(),
+                appeals == null
+                        ? null
+                        : appeals.stream().map(GradeAppealDTO::from).toList());
     }
 }

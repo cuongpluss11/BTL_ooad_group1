@@ -40,7 +40,7 @@ JUnit chạy lại ngày 24/12/2026 trên `4945246`: 56 ca, 0 lỗi, 0 bỏ qua 
 
 ### 3.2. Đầu-cuối qua API
 
-`check-demo.py` chạy trên stack mới với MySQL 8.0, Mailpit và WireMock. Bốn lượt đầu dùng ClamAV thật, lượt 24/12 dùng ClamAV giả lập. Tất cả các lượt đều đạt 20/20 nhóm.
+`check-demo.py` chạy trên stack mới với MySQL 8.0, Mailpit và WireMock. Bốn lượt đầu dùng ClamAV thật, hai lượt 24/12 dùng ClamAV giả lập. Tất cả các lượt đều đạt 20/20 nhóm.
 
 | Ngày | Bản mã | Kết quả | Độ trễ SSE |
 | :--- | :--- | :--- | ---: |
@@ -49,6 +49,7 @@ JUnit chạy lại ngày 24/12/2026 trên `4945246`: 56 ca, 0 lỗi, 0 bỏ qua 
 | 22/12 | `e238158` | 20/20 trong 53 s | 0,364 s |
 | 23/12 | `3d6b4b4` | 20/20, mã thoát 0 | không ghi lại |
 | 24/12 | `4945246` | 20/20 trong 50 s | 0,382 s |
+| 24/12, sau khi dọn mã | nhánh `chore/don-ma-nguon` | 20/20 | 0,334 s |
 
 Ma trận 19 UC lõi nằm ở [TESTING-PLAN.md, Mục 2.1](../nckh-demo/TESTING-PLAN.md#21-ma-trận-truy-vết-19-ca-sử-dụng-lõi).
 

@@ -90,8 +90,7 @@ public class GradeAppealManager {
         String appeal = id();
         String file =
                 files.store(student, "APPEAL", appeal, IFileSecurityAndStorageSystem.Purpose.APPEAL_EVIDENCE, evidence);
-        db.insertGradeAppeal(
-                appeal, topicId, student, reason, file, topic.get("final_defense_score"));
+        db.insertGradeAppeal(appeal, topicId, student, reason, file, topic.get("final_defense_score"));
         topics.updateTopicStatus(topicId, TopicStatusEnum.UNDER_APPEAL.name());
         notify.sendLinked(
                 student,

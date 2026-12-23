@@ -167,10 +167,7 @@ public class CouncilEvaluationManager {
                 actor.has("COUNCIL_MEMBER") && evaluations.isCouncilMemberAssigned(topicId, actor.id());
         boolean isDean = actor.has("DEAN");
         boolean isStaff = isSupervisor || isAssignedCouncil || isDean;
-        require(
-                isMember || isStaff,
-                HttpStatus.FORBIDDEN,
-                "Bạn không có quyền xem kết quả đánh giá của đề tài này.");
+        require(isMember || isStaff, HttpStatus.FORBIDDEN, "Bạn không có quyền xem kết quả đánh giá của đề tài này.");
         var processReports = topics.findReportsByTopic(topicId);
         var publishDate = time(topic, "result_publish_date");
         boolean afterPublish = publishDate != null && !LocalDateTime.now(clock).isBefore(publishDate);
@@ -179,13 +176,7 @@ public class CouncilEvaluationManager {
         boolean published = afterPublish && finalScore != null;
         if (!published && !isStaff) {
             return new TopicEvaluationResult(
-                    topic,
-                    false,
-                    "Kết quả đánh giá chưa được công bố.",
-                    null,
-                    processReports,
-                    null,
-                    null);
+                    topic, false, "Kết quả đánh giá chưa được công bố.", null, processReports, null, null);
         }
         return new TopicEvaluationResult(
                 topic,

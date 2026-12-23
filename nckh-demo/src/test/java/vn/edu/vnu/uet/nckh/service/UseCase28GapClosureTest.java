@@ -27,8 +27,7 @@ import vn.edu.vnu.uet.nckh.security.SessionTokenStore;
 import vn.edu.vnu.uet.nckh.subsystem.interfaces.*;
 
 class UseCase28GapClosureTest {
-    private static final Clock FIXED_CLOCK =
-            Clock.fixed(Instant.parse("2026-12-20T05:00:00Z"), ZoneOffset.ofHours(7));
+    private static final Clock FIXED_CLOCK = Clock.fixed(Instant.parse("2026-12-20T05:00:00Z"), ZoneOffset.ofHours(7));
 
     @Test
     void uc39BlocksAdminAndHidesDefenseScoreBeforePublishDate() {
@@ -107,7 +106,9 @@ class UseCase28GapClosureTest {
         when(topics.lockTopic("topic-1")).thenReturn(Map.of("topic_id", "topic-1", "supervisor_id", "gv01"));
 
         assertThatThrownBy(() -> manager.evaluate(
-                        "gv01", "topic-1", new CouncilEvaluationManager.EvaluationInput(new BigDecimal("9.0"), "Ok", null)))
+                        "gv01",
+                        "topic-1",
+                        new CouncilEvaluationManager.EvaluationInput(new BigDecimal("9.0"), "Ok", null)))
                 .isInstanceOf(ResponseStatusException.class)
                 .extracting(e -> ((ResponseStatusException) e).getStatusCode())
                 .isEqualTo(HttpStatus.FORBIDDEN);
@@ -170,7 +171,8 @@ class UseCase28GapClosureTest {
         var json = manager.exportReport("dean01", "p1", "json", List.of("students"));
         assertThat(json.filename()).isEqualTo("bao-cao-dot-p1.json");
         assertThat(new String(json.content(), StandardCharsets.UTF_8)).contains("\"active_students\" : 6");
-        verify(audit, times(2)).record(eq("dean01"), eq("PERIOD_REPORT_EXPORTED"), eq("ResearchPeriod"), eq("p1"), any());
+        verify(audit, times(2))
+                .record(eq("dean01"), eq("PERIOD_REPORT_EXPORTED"), eq("ResearchPeriod"), eq("p1"), any());
     }
 
     @Test
@@ -241,7 +243,8 @@ class UseCase28GapClosureTest {
         var manager = new NotificationManager(users, notify, audit);
 
         when(users.activeWithRoles(List.of("STUDENT", "LECTURER"))).thenReturn(List.of("sv01", "gv01"));
-        when(notify.send(eq("admin01"), eq(List.of("sv01", "gv01")), any(), any(), eq("WEB"))).thenReturn("n1");
+        when(notify.send(eq("admin01"), eq(List.of("sv01", "gv01")), any(), any(), eq("WEB")))
+                .thenReturn("n1");
 
         String id = manager.send(
                 "admin01", "Thông báo", "Nội dung", "WEB", List.of(RoleCodeEnum.STUDENT, RoleCodeEnum.LECTURER));
@@ -268,7 +271,8 @@ class UseCase28GapClosureTest {
         when(admin.lockErrorReport("err-1")).thenReturn(anonRow);
 
         manager.take("admin01", "err-1");
-        verify(notify).sendDirectEmail(eq("guest@vnu.edu.vn"), eq("Báo cáo lỗi đang được xử lý"), contains("Lỗi đăng nhập"));
+        verify(notify)
+                .sendDirectEmail(eq("guest@vnu.edu.vn"), eq("Báo cáo lỗi đang được xử lý"), contains("Lỗi đăng nhập"));
 
         var userRow = new HashMap<String, Object>();
         userRow.put("status", "NEW");
@@ -307,17 +311,28 @@ class UseCase28GapClosureTest {
         var close = LocalDateTime.of(2026, 12, 22, 18, 0);
         when(topics.lockPeriod("p1"))
                 .thenReturn(Map.of(
-                        "period_id", "p1",
-                        "status", "REGISTRATION_OPEN",
-                        "registration_start_date", open.minusDays(1),
-                        "registration_end_date", close.plusDays(1)));
+                        "period_id",
+                        "p1",
+                        "status",
+                        "REGISTRATION_OPEN",
+                        "registration_start_date",
+                        open.minusDays(1),
+                        "registration_end_date",
+                        close.plusDays(1)));
         when(users.activeWithRole("STUDENT")).thenReturn(List.of("sv01"));
         when(users.activeWithRole("LECTURER")).thenReturn(List.of("gv01"));
 
         manager.create("admin01", new RegistrationShiftManager.ShiftInput("p1", "Ca 1", open, close, 1, List.of()));
 
         ArgumentCaptor<Collection<String>> captor = ArgumentCaptor.forClass(Collection.class);
-        verify(notify).sendLinked(eq("admin01"), captor.capture(), eq("Đã lên lịch ca đăng ký"), eq("Ca 1"), eq("WEB"), eq("#periods"));
+        verify(notify)
+                .sendLinked(
+                        eq("admin01"),
+                        captor.capture(),
+                        eq("Đã lên lịch ca đăng ký"),
+                        eq("Ca 1"),
+                        eq("WEB"),
+                        eq("#periods"));
         assertThat(captor.getValue()).containsExactlyInAnyOrder("sv01", "gv01");
     }
 

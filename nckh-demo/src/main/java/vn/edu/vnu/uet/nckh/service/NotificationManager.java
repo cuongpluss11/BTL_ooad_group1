@@ -50,7 +50,10 @@ public class NotificationManager {
                         .distinct()
                         .toList();
         var recipients = roleCodes.isEmpty() ? users.activeAccountIds() : users.activeWithRoles(roleCodes);
-        require(!recipients.isEmpty(), HttpStatus.CONFLICT, "Không có tài khoản hoạt động thuộc nhóm người nhận đã chọn.");
+        require(
+                !recipients.isEmpty(),
+                HttpStatus.CONFLICT,
+                "Không có tài khoản hoạt động thuộc nhóm người nhận đã chọn.");
         String id = notify.send(admin, recipients, title, content, channel);
         audit.record(
                 admin,

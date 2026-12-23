@@ -37,7 +37,8 @@ public class EvaluationDB extends SqlStore {
                 > 0;
     }
 
-    private static final String DEFENSE_DETAILS = """
+    private static final String DEFENSE_DETAILS =
+            """
             SELECT a.assignment_id,a.topic_id,a.defense_room_or_link,a.defense_time,a.session_order,
             t.topic_code,t.title,t.status,e.score,e.comment,e.version,p.defense_date,p.result_publish_date
             FROM council_assignments a JOIN research_topics t USING(topic_id) JOIN research_periods p USING(period_id)
@@ -45,7 +46,8 @@ public class EvaluationDB extends SqlStore {
             """;
 
     public List<Map<String, Object>> findDefenseAssignmentsByMember(String memberId) {
-        return list(DEFENSE_DETAILS + " WHERE a.council_member_id=? AND a.council_type='DEFENSE' ORDER BY t.topic_code",
+        return list(
+                DEFENSE_DETAILS + " WHERE a.council_member_id=? AND a.council_type='DEFENSE' ORDER BY t.topic_code",
                 memberId);
     }
 
@@ -73,12 +75,16 @@ public class EvaluationDB extends SqlStore {
     }
 
     public List<Map<String, Object>> findAssignmentsByScope(String topicId, String councilType, String scope) {
-        return list("""
+        return list(
+                """
                 SELECT assignment_id,topic_id,council_member_id,council_type,session_order,
                        defense_room_or_link,defense_time,appeal_id
                 FROM council_assignments WHERE topic_id=? AND council_type=? AND round_scope=?
                 ORDER BY council_member_id
-                """, topicId, councilType, scope);
+                """,
+                topicId,
+                councilType,
+                scope);
     }
 
     public int countAssignmentsByScope(String topicId, String councilType, String scope) {
@@ -197,7 +203,8 @@ public class EvaluationDB extends SqlStore {
                 appealId);
     }
 
-    private static final String APPEAL_DETAILS = """
+    private static final String APPEAL_DETAILS =
+            """
             SELECT g.appeal_id,g.topic_id,g.status,g.appeal_reason,g.created_at,g.resolved_at,g.old_score,g.new_appeal_score,
             g.council_resolution_comment,g.evidence_file_id,t.title,t.topic_code FROM grade_appeals g JOIN research_topics t USING(topic_id)
             """;

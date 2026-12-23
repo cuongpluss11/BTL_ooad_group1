@@ -32,8 +32,7 @@ class AppointmentReminderJobTest {
     private final AdminDB admin = mock(AdminDB.class);
     private final InteractionDB interactions = mock(InteractionDB.class);
     private final INotificationSystem notify = mock(INotificationSystem.class);
-    private final Clock clock =
-            Clock.fixed(Instant.parse("2026-12-23T02:00:00Z"), ZoneId.of("Asia/Ho_Chi_Minh"));
+    private final Clock clock = Clock.fixed(Instant.parse("2026-12-23T02:00:00Z"), ZoneId.of("Asia/Ho_Chi_Minh"));
     private final LocalDateTime now = LocalDateTime.now(clock);
     private final Map<String, Object> appointment = new HashMap<>();
     private ScheduledJobHandler handler;
@@ -51,12 +50,18 @@ class AppointmentReminderJobTest {
                         "retry_count", 0)));
         when(admin.leaseScheduledJob("job-1")).thenReturn(true);
         appointment.putAll(Map.of(
-                "status", "CONFIRMED",
-                "is_reminder_sent", false,
-                "schedule_version", 1L,
-                "start_time", now.plusMinutes(30),
-                "student_id", "sv01",
-                "lecturer_id", "gv01"));
+                "status",
+                "CONFIRMED",
+                "is_reminder_sent",
+                false,
+                "schedule_version",
+                1L,
+                "start_time",
+                now.plusMinutes(30),
+                "student_id",
+                "sv01",
+                "lecturer_id",
+                "gv01"));
         when(interactions.findAppointmentByIdForUpdate("appointment-1")).thenReturn(appointment);
         handler = new ScheduledJobHandler(
                 admin,

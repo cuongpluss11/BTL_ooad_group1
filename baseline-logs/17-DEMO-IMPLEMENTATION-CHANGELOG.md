@@ -716,3 +716,13 @@ Thêm `nckh-demo/.env.example` để sao chép thành `.env` khi chạy demo. M�
 - Sửa nút **Khóa** tài khoản hiện "Cohort" trong bản tiếng Anh.
 - `scripts/check-ui-dung.py`: đổi tên nút theo câu mới. Không đổi API, CSDL hay tiêu đề thông báo.
 - Kiểm chứng trên stack tạm (ClamAV giả lập): `mvn -B test` 56/56, `check-demo.py` 20/20, `node --check` 40/40. Đã mở các trang của 5 vai trò bằng cả hai ngôn ngữ trên Chrome, không có lỗi JavaScript hay 5xx.
+
+## 24/12/2026 03:15 (UTC+7) — Dọn mã nguồn và xóa kịch bản bảo vệ (nhánh `chore/don-ma-nguon`)
+
+- **Xóa mã thừa:** `ResearchPeriod.resolveStatusAt`, `topicLink` trong `ui.js`, một import thừa trong `NotificationView.js`, hai nhóm CSS (`.editor-list`, `.nobreak`), 9 khóa dịch không còn dùng, biến và import thừa trong `check-nfr-lam.py`.
+- **Định dạng:** chạy `spotless:apply` cho Java, `prettier` cho JS, CSS, HTML. Thêm `.gitattributes` để mã nguồn luôn dùng LF; trước đây `spotless:check` báo lỗi trên Windows vì CRLF.
+- **Giữ lại:** các lớp và phương thức miền chỉ có kiểm thử gọi tới, như `OutboxEvent` hay `ResearchTopic.incrementApprovedStudents`, vì chúng có trong Thiết kế lớp.
+- **Tài liệu:** xóa `docs/KICH-BAN-BAO-VE-KIEN-TRUC-15-PHUT.md` và liên kết tới tệp này. Kịch bản mới sẽ viết sau.
+- **Bằng chứng kiểm thử:** 176 tệp trong `nckh-demo/evidence/` không đổi. `.gitignore` nay cho phép tệp `.log` trong thư mục này. Bốn tệp `.log` k6 mà biên bản của Duy Anh dẫn tới chưa có trên Git, cần bổ sung.
+- **Tương thích:** không đổi API, CSDL, cấu hình, image hay cổng.
+- **Kiểm chứng:** JUnit 56/56, `check-demo.py` 20/20 (ClamAV giả lập), `node --check` 40/40, `spotless:check` đạt. Đã mở các trang của 5 vai trò bằng VI và EN trên Chrome, không có lỗi JavaScript hay 5xx.

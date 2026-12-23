@@ -94,7 +94,10 @@ public class StudentProfileManager {
 
     private static List<String> cleanList(List<String> values) {
         if (values == null) return null;
-        require(values.size() <= 30, HttpStatus.BAD_REQUEST, "Chỉ nhập tối đa 30 mục cho kỹ năng hoặc hướng nghiên cứu.");
+        require(
+                values.size() <= 30,
+                HttpStatus.BAD_REQUEST,
+                "Chỉ nhập tối đa 30 mục cho kỹ năng hoặc hướng nghiên cứu.");
         return values.stream().map(v -> text(v, 150, "Nội dung")).toList();
     }
 }
