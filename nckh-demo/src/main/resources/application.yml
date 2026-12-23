@@ -49,5 +49,6 @@ nckh:
   storage: ${FILE_STORAGE:./target/files}
   clamd-host: ${CLAMD_HOST:localhost}
   clamd-port: ${CLAMD_PORT:3310}
+  clamd-timeout-ms: ${CLAMD_TIMEOUT_MS:30000}
   university-url: ${UNIVERSITY_URL:http://localhost:8091/university}
   faculty-url: ${FACULTY_URL:http://localhost:8092/faculty}

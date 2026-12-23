@@ -37,15 +37,15 @@
       "experiences": "Kinh nghiem tu khai UI-07"
     },
     "cv_preview": {
-      "src": "/api/v1/profile/cv/f10c772a-a642-489f-aab0-73b5c880a689/preview",
+      "src": "/api/v1/profile/cv/d72c5b83-5775-4994-8096-d542b25d8956/preview",
       "responses": [
         {
-          "url": "http://127.0.0.1:8184/api/v1/profile/cv/f10c772a-a642-489f-aab0-73b5c880a689/preview",
+          "url": "http://127.0.0.1:8184/api/v1/profile/cv/d72c5b83-5775-4994-8096-d542b25d8956/preview",
           "status": 200,
           "content_type": "application/pdf"
         },
         {
-          "url": "http://127.0.0.1:8184/api/v1/profile/cv/f10c772a-a642-489f-aab0-73b5c880a689/preview",
+          "url": "http://127.0.0.1:8184/api/v1/profile/cv/d72c5b83-5775-4994-8096-d542b25d8956/preview",
           "status": 200,
           "content_type": null
         }
@@ -68,7 +68,7 @@
       "network_requests": [
         {
           "url": "http://127.0.0.1:8184/api/v1/registrations/topics/topic-other",
-          "idempotency_key": "a4929cdf-8298-4835-8b0b-8f5a71f69840"
+          "idempotency_key": "2d62846b-99a2-428d-bbd3-a52e3664162d"
         }
       ],
       "registrations_rows_for_NCKH_002": 1
@@ -102,12 +102,7 @@
         "file": "oversized_cv_6mb.pdf",
         "error_message": "Dung lượng tệp phải lớn hơn 0 và không vượt quá 5 MB.",
         "submit_re_enabled": true,
-        "http": {
-          "url": "http://127.0.0.1:8184/api/v1/profile",
-          "method": "PUT",
-          "status": 422,
-          "body": "{\"message\":\"Dung lượng tệp phải lớn hơn 0 và không vượt quá 5 MB.\"}"
-        }
+        "http": null
       }
     ],
     "progress_report": [
@@ -135,7 +130,7 @@
       },
       {
         "file": "oversized_52mb.pdf",
-        "error_message": "Failed to fetch",
+        "error_message": "Dung lượng tệp phải lớn hơn 0 và không vượt quá 50 MB.",
         "submit_re_enabled": true,
         "http": null
       }
@@ -165,7 +160,7 @@
       },
       {
         "file": "oversized_52mb.pdf",
-        "error_message": "Failed to fetch",
+        "error_message": "Dung lượng tệp phải lớn hơn 0 và không vượt quá 50 MB.",
         "submit_re_enabled": true,
         "http": null
       }
@@ -195,7 +190,7 @@
       },
       {
         "file": "oversized_52mb.pdf",
-        "error_message": "Failed to fetch",
+        "error_message": "Dung lượng tệp phải lớn hơn 0 và không vượt quá 50 MB.",
         "submit_re_enabled": true,
         "http": null
       }
@@ -211,14 +206,10 @@
       "Failed to load resource: the server responded with a status of 422 ()",
       "Failed to load resource: the server responded with a status of 422 ()",
       "Failed to load resource: the server responded with a status of 422 ()",
-      "Failed to load resource: net::ERR_CONNECTION_RESET",
       "Failed to load resource: the server responded with a status of 422 ()",
-      "Failed to load resource: the server responded with a status of 422 ()",
-      "Failed to load resource: net::ERR_CONNECTION_RESET",
       "Failed to load resource: the server responded with a status of 401 ()",
       "Failed to load resource: the server responded with a status of 422 ()",
-      "Failed to load resource: the server responded with a status of 422 ()",
-      "Failed to load resource: net::ERR_CONNECTION_RESET"
+      "Failed to load resource: the server responded with a status of 422 ()"
     ],
     "page_errors": [],
     "http_500": [],
@@ -234,10 +225,6 @@
       {
         "url": "http://127.0.0.1:8184/api/v1/auth/me",
         "status": 401
-      },
-      {
-        "url": "http://127.0.0.1:8184/api/v1/profile",
-        "status": 422
       },
       {
         "url": "http://127.0.0.1:8184/api/v1/profile",
