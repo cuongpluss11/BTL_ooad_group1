@@ -1,6 +1,6 @@
 # Rà soát câu chữ VI/EN của Lực
 
-Phạm vi: 10 tệp được giao trong [bảng phân công](../../../docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md), đối chiếu `messages-en.js` ở commit `c52e052`. Chưa sửa tệp giao diện nào.
+Phạm vi: 10 tệp được giao trong [bảng phân công](https://github.com/cuongpluss11/BTL_ooad_group1/blob/1bb987f861cea46170cd112f475256fc49f5fa2b/docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md), đối chiếu `messages-en.js` ở commit `c52e052`. Chưa sửa tệp giao diện nào.
 
 | Tệp & dòng | Chuỗi VI hiện tại | Đề xuất VI mới | Đề xuất EN tương ứng (`messages-en.js`) | Ghi chú (có ảnh hưởng test không) |
 | :--- | :--- | :--- | :--- | :--- |

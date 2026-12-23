@@ -1,6 +1,8 @@
-# Báo cáo tổng hợp kết quả kiểm thử · Nhóm 1
+# Báo cáo kiểm thử · Nhóm 1
 
-Cập nhật 24/12/2026, theo `main` `8dbb2b0`. Tài liệu gom kết quả các đợt kiểm thử từ 06/12 đến 24/12/2026 để viết Mục 4 của *Báo cáo cài đặt thử nghiệm hệ thống*. Mọi số liệu lấy từ biên bản đã nộp; số k6 đã đối chiếu lại với tệp `*_summary.json`.
+Cập nhật 24/12/2026. Tài liệu gom kết quả các đợt kiểm thử từ 06/12 đến 24/12/2026 để viết Mục 4 của *Báo cáo cài đặt thử nghiệm hệ thống*. Số liệu lấy từ biên bản đã nộp; số k6 đã đối chiếu lại với tệp `*_summary.json`. Riêng JUnit, `check-demo.py` và `node --check` đã chạy lại trên bản mã `4945246`, bản có câu chữ giao diện mới.
+
+Tài liệu liên quan: [Báo cáo từng ca sử dụng](bao-cao-ca-su-dung/README.md) · [Báo cáo phi chức năng](BAO-CAO-PHI-CHUC-NANG.md)
 
 ## 1. Kết luận
 
@@ -24,43 +26,21 @@ Ba vấn đề nên nêu trong báo cáo:
 
 ## 2. Đối chiếu với yêu cầu phi chức năng
 
-Ngưỡng lấy từ Đặc tả bổ sung ([Log 01](../baseline-logs/01-REQUIREMENTS-NFR-GLOSSARY.md), Mục 3).
+Bảng so từng yêu cầu với ngưỡng và số đo nằm trong [Báo cáo phi chức năng](BAO-CAO-PHI-CHUC-NANG.md). Trong các chỉ tiêu có ngưỡng định lượng đã đo, chỉ thông báo toàn trường không đạt; thông báo trên giao diện có 1/25 lần vượt 1 giây.
 
-| Yêu cầu | Ngưỡng | Kết quả đo | Đánh giá | Nguồn |
-| :--- | :--- | :--- | :--- | :--- |
-| Xem danh sách, 100-150 người dùng | P95 < 1,5 s | 1.376 ms qua Internet; 5 ms nội mạng | Đạt | `LT-02`, `HN-01` |
-| Tìm kiếm, lọc | P95 < 2,0 s | 1.327 ms qua Internet; 7 ms nội mạng | Đạt | `LT-02`, `HN-02` |
-| Tải lên tệp tới 50 MB | P95 < 10 s | 5,03 s và 8,41 s (45 MB); 1,46 s (50 MB) | Đạt | `LT-05`, `RCV-05`, `HN-04` |
-| Tải xuống tệp tới 50 MB | P95 < 10 s | 0,47 s và 2,53 s (45 MB); 0,25 s (50 MB) | Đạt | như trên |
-| Thông báo cho từng người | < 1,0 s | Tối đa 242 ms, 20 mẫu, tải 150 người dùng | Đạt | `HN-03` |
-| Thông báo trên giao diện | < 1,0 s | 24/25 lần từ 203 đến 445 ms, 1 lần 2.397 ms | Đạt 24/25 | `UI-12` |
-| Thông báo chung toàn trường | < 1,0 s | 6,4 đến 126,1 s, 10.513 tài khoản | **Không đạt** | `HN-06` |
-| Đóng, mở ca đăng ký | ≤ 1 phút | 0,66 s và 0,77 s | Đạt | `BG-03` |
-| Đồng bộ danh sách sang Khoa | ≤ 5 phút | 1,48 s | Đạt | `BG-03` |
-| Đăng ký, xét duyệt | ≥ 100 giao dịch/phút | 122 giao dịch/phút; thử tiếp đạt 600 | Đạt | `TL-01`, `TL-03` |
-| Tra cứu | ≥ 250 yêu cầu/phút | 301, chạy cùng lúc với giao dịch ghi | Đạt | `TL-02` |
-| Sức chứa giờ cao điểm | ≥ 500 người dùng | 500 người dùng ảo, 0% lỗi | Đạt | `LT-03`, `LT-04`, `SC-02` |
-| Quy mô dữ liệu | 10.000 SV, 500 GV, 300 đề tài | 10.005 SV, 508 GV và cán bộ, 319 đề tài | Đạt | `SC-01` |
-| Hết phiên khi không hoạt động | 30 phút | Trả 401 sau 31 phút, 200 ở 29 phút | Đạt | `BG-04`, `BM-01` |
-| Khóa đăng nhập sau 5 lần sai | 30 phút, báo Admin ≤ 1 phút | Khóa 29-30 phút, Admin nhận sau 2,59 s | Đạt | `SEC-01`, `BG-05` |
-| Chặn vượt quyền | ≥ 99,99%, báo Admin ≤ 1 phút | 13/13, 14/14 và 5/5 yêu cầu bị chặn; báo sau 0,32 s | Đạt trên mẫu thử | `SEC-02`, `BM-03`, `FI-05` |
-| Mã hóa đường truyền | TLS 1.3 | Nhận TLS 1.3, từ chối TLS 1.2 | Đạt | `SEC-05`, `BM-05` |
-| Sự cố loại 1 | RPO = 0 | Giữ 1.151/1.151 đăng ký đã xác nhận | Đạt | `TC-01`, `RCV-01` |
-| Thời gian phục hồi | RTO ≤ 2 giờ | Khởi động lại 10-13,55 s; khôi phục CSDL 7,33-28,77 s | Đạt | `TC-02`, `RCV-01`, `REC-02`, `RCV-04`, `RCV-05` |
+Chưa kiểm được: thời gian hoạt động 99,5%/tháng, sao lưu theo lịch và sự cố loại 2, lưu nhật ký 24 tháng, kho tệp 100 GB, các chỉ tiêu dễ dùng cần người thật tham gia.
 
-Mã `HN`, `TL`, `SC`, `BM`, `TC` thuộc bộ kiểm thử trên nhánh `test/nfr-luc` (Mục 6.2). Nhánh này chưa gộp vào `main`.
-
-**Chưa kiểm được:** uptime 99,5%/tháng, sao lưu theo lịch và sự cố loại 2, lưu nhật ký 24 tháng, kho tệp 100 GB, các chỉ tiêu dễ dùng cần người thật tham gia.
+Mã `HN`, `TL`, `SC`, `BM`, `TC`, `HT` thuộc bộ kiểm thử trên nhánh `test/nfr-luc` (Mục 6.2). Nhánh này chưa gộp vào `main`.
 
 ## 3. Kiểm thử chức năng
 
 ### 3.1. Đơn vị và kiểm tra tĩnh
 
-`mvn -B test` ngày 24/12/2026: 56 ca, 0 lỗi, 0 bỏ qua ([đầu ra](../nckh-demo/evidence/member-dung/junit.txt)). Số ca tăng từ 34 (22/12) lên 56 khi các thành viên thêm lớp kiểm thử. `node --check` trên `main` hiện tại: 40/40 tệp JavaScript không lỗi cú pháp.
+JUnit chạy lại ngày 24/12/2026 trên `4945246`: 56 ca, 0 lỗi, 0 bỏ qua ([đầu ra của lượt trước, cũng 56/56](../nckh-demo/evidence/member-dung/junit.txt)). Ca xem trước tệp RAR cần `bsdtar`; image của ứng dụng có sẵn, còn image Maven gốc thì phải cài thêm `libarchive-tools`. Số ca tăng từ 34 (22/12) lên 56 khi các thành viên thêm lớp kiểm thử. `node --check`: 40/40 tệp JavaScript không lỗi cú pháp.
 
 ### 3.2. Đầu-cuối qua API
 
-`check-demo.py` chạy trên stack mới với MySQL 8.0, ClamAV thật, Mailpit và WireMock. Tất cả các lượt đều đạt 20/20 nhóm.
+`check-demo.py` chạy trên stack mới với MySQL 8.0, Mailpit và WireMock. Bốn lượt đầu dùng ClamAV thật, lượt 24/12 dùng ClamAV giả lập. Tất cả các lượt đều đạt 20/20 nhóm.
 
 | Ngày | Bản mã | Kết quả | Độ trễ SSE |
 | :--- | :--- | :--- | ---: |
@@ -68,6 +48,7 @@ Mã `HN`, `TL`, `SC`, `BM`, `TC` thuộc bộ kiểm thử trên nhánh `test/nf
 | 22/12 | `0325ff8` | 20/20 | 0,331 s |
 | 22/12 | `e238158` | 20/20 trong 53 s | 0,364 s |
 | 23/12 | `3d6b4b4` | 20/20, mã thoát 0 | không ghi lại |
+| 24/12 | `4945246` | 20/20 trong 50 s | 0,382 s |
 
 Ma trận 19 UC lõi nằm ở [TESTING-PLAN.md, Mục 2.1](../nckh-demo/TESTING-PLAN.md#21-ma-trận-truy-vết-19-ca-sử-dụng-lõi).
 
@@ -208,11 +189,13 @@ Nguyên nhân `HN-06` theo mã nguồn: mỗi vòng quét chỉ lấy 24 thông 
 | 8 | Lỗi 401 trên Console khi chưa đăng nhập, 3 cảnh báo CSP | Không ảnh hưởng chức năng | Đổi cách kiểm tra phiên, chuyển kiểu sang CSS | `UI-05`, `UI-16` |
 | 9 | Không có thanh tiến độ đề tài | Lệch với kịch bản và đặc tả | Làm thêm hoặc sửa kịch bản | `UI-09` |
 
-Việc còn lại của Pha 2: áp dụng 47 đề xuất câu chữ của Lực, Dũng, Lâm và Duy Anh (10 đề xuất của Cường đã áp dụng), xuất biểu đồ k6 chung, cập nhật `TESTING-PLAN.md`.
+47 đề xuất sửa câu chữ giao diện của Lực, Dũng, Lâm và Duy Anh đã được áp dụng trong `4945246`. Biểu đồ k6 chung chưa làm.
+
+Các chỗ bản cài đặt khác đặc tả được ghi ở mục Hạn chế trong báo cáo của từng ca sử dụng: UC 3.11, 3.14, 3.22, 3.23 và 3.24.
 
 ## 8. Giới hạn của kết quả
 
-- **Khác bản mã.** Cấp độ 3 và 4 đo trên `e238158`, `check-demo.py` gần nhất trên `3d6b4b4`. Sau đó mã còn đổi ở phần xem trước tệp, lịch và tải tệp. Nên chạy lại ba bộ này trên `main` trước khi nộp.
+- **Khác bản mã.** Cấp độ 3 và 4 đo trên `e238158`. Sau đó mã còn đổi ở phần xem trước tệp, lịch và tải tệp, nên cần chạy lại hai bộ này trên `main` trước khi nộp. Kết quả UI và kiểm tải cũng đo trước khi sửa câu chữ.
 - **Phần lớn kiểm tải không qua Internet.** Chỉ `LT-01` và `LT-02` dùng Kaggle. Ở các bài khác, k6 dùng chung máy với hệ thống.
 - **Không dùng cột "giao dịch/phút" của script Kaggle làm bằng chứng.** Script đếm yêu cầu kiểm tra điều kiện, vốn chỉ đọc. Số giao dịch ghi lấy từ `TL-01`.
 - **Một số ca chỉ đo một lượt:** `BG-03`, `RCV-03`, nhánh `429` của `FI-01` và toàn bộ Mục 6.2.

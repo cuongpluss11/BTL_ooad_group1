@@ -116,20 +116,29 @@ Bổ sung ma trận 19 UC lõi và biên bản E2E vào [kế hoạch kiểm th�
 - Cập nhật [`nckh-demo/TESTING-PLAN.md`](../nckh-demo/TESTING-PLAN.md):
   - Bổ sung cột **`Kết quả thực đo (e238158)`** trực tiếp vào bảng Cấp độ 3 (`CONC-01`–`CONC-03`, `REC-01`–`REC-02`) và Cấp độ 4 (`SEC-01`–`SEC-05`).
   - Bổ sung mục dẫn chiếu kiểm thử UI chuyên sâu (`UI-01`–`UI-18`) ở Cấp độ 2, bổ sung Mục `5.4` về kiểm tải từ xa trên Kaggle Notebook (`LT-01`–`LT-05`) ở Cấp độ 5, và gắn liên kết sang tệp phân công chung ở Mục `4` và Mục `5.3`.
-- Khởi tạo [`docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md`](../docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md) (và thêm liên kết tại [`README.md`](../README.md)):
+- Khởi tạo [`docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md`](https://github.com/cuongpluss11/BTL_ooad_group1/blob/1bb987f861cea46170cd112f475256fc49f5fa2b/docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md) (và thêm liên kết tại [`README.md`](../README.md)):
   - Tóm tắt baseline các đợt kiểm thử đã PASS (Cấp độ 1–4 trên `e238158`/`0325ff8` và `k6` nội mạng `150 VUs` mốc `06/12/2026`) để tránh làm trùng.
   - Phân công đồng đều cho đủ **05 thành viên Nhóm 1** trên cả **04 mảng**: kiểm thử UI chuyên sâu (`UI-01`–`UI-18` từ `KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md`), 15 ca NFR nền/tiêm lỗi/phục hồi (`BG`/`FI`/`RCV`), kiểm tải Kaggle Notebook (`LT-01`–`LT-05` + Cell 4/5), và rà soát/sửa câu chữ "quá AI" trên giao diện (kèm 06 tiêu chí theo `.agents/rules/humanizer.md`, 07 mẫu câu thực tế đã quét thấy trên `static/js/**` và quy tắc đồng bộ `messages-en.js` + `node --check` + `mvn -B test`).
 - Không thay đổi mã nguồn Java/JS, cấu hình Docker hay migration SQL; kiểm tra `git diff --check` đạt sạch.
 
 ## 22/12/2026 23:06–23:10 (UTC+7) · Chuẩn hóa quy trình phân công song song không xung đột (ai xong gộp thẳng vào `main`, tổng hợp sau)
 
-- Nâng cấp [`docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md`](../docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md) và đồng bộ [`nckh-demo/TESTING-PLAN.md`](../nckh-demo/TESTING-PLAN.md) sang mô hình **02 pha hoàn toàn không xung đột**:
+- Nâng cấp [`docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md`](https://github.com/cuongpluss11/BTL_ooad_group1/blob/1bb987f861cea46170cd112f475256fc49f5fa2b/docs/PHAN-CHIA-CONG-VIEC-KIEM-THU.md) và đồng bộ [`nckh-demo/TESTING-PLAN.md`](../nckh-demo/TESTING-PLAN.md) sang mô hình **02 pha hoàn toàn không xung đột**:
   - **Pha 1 (ai xong trước gộp thẳng vào `main`, 0 tệp dùng chung):** cấp riêng nhánh `test/<ten>`, bộ cổng Docker (`8181`–`8185`), Cloudflare Quick Tunnel độc lập trên từng máy, thư mục bằng chứng độc quyền `nckh-demo/evidence/member-<ten>/` (`UI-RESULTS.md`, `NFR-RESULTS.md`, `COPY-REVIEW.md`, `screenshots/`, `k6/`), và tên script/lớp JUnit mới tách biệt (`check-nfr-<ten>.py`); không sửa chung `messages-en.js`, `static/js/**`, `check-demo.py`, `TESTING-PLAN.md`, `baseline-logs/25-...md` để bất kỳ ai xong trước đều merge ngay vào `main` mà đạt 0% merge conflict.
   - **Pha 2 (tổng hợp sau khi các PR đã vào `main`):** Cường áp trọn bộ `COPY-REVIEW.md` vào `static/js/**` + `messages-en.js`, chạy `node --check` + `mvn -B test`, cập nhật 01 lần vào `TESTING-PLAN.md`, `baseline-logs/25-...md` và báo cáo chính thức; Duy Anh chạy Cell 4 tổng hợp `evidence/member-*/k6/` vào `evidence/kaggle-k6-summary/`.
 - Không thay đổi mã nguồn Java/JS, cấu hình Docker hay migration SQL; kiểm tra `git diff --check` đạt sạch.
 
 ## 24/12/2026 02:24 (UTC+7) · Báo cáo tổng hợp kết quả kiểm thử
 
-- Thêm [`docs/BAO-CAO-TONG-HOP-KET-QUA-KIEM-THU.md`](../docs/BAO-CAO-TONG-HOP-KET-QUA-KIEM-THU.md): gom kết quả Cấp độ 1 đến 5, `UI-01` đến `UI-18`, 15 ca `BG`/`FI`/`RCV`, `LT-01` đến `LT-05` và lượt đo trên nhánh `test/nfr-luc`, để viết Mục 4 của báo cáo chính thức.
+- Thêm [`docs/BAO-CAO-TONG-HOP-KET-QUA-KIEM-THU.md`](../docs/BAO-CAO-KIEM-THU.md): gom kết quả Cấp độ 1 đến 5, `UI-01` đến `UI-18`, 15 ca `BG`/`FI`/`RCV`, `LT-01` đến `LT-05` và lượt đo trên nhánh `test/nfr-luc`, để viết Mục 4 của báo cáo chính thức.
 - Kiểm chứng: đối chiếu số k6 với các tệp `*_summary.json`, chạy `node --check` đạt 40/40 tệp. Không chạy lại các bài kiểm thử khác.
 - Không đổi mã nguồn, cấu hình hay `TESTING-PLAN.md`. Chưa cập nhật Google Docs.
+
+## 24/12/2026 02:59 (UTC+7) · Báo cáo 28 ca sử dụng, phi chức năng, kiểm thử và dọn tài liệu phân công
+
+- Thêm [`docs/bao-cao-ca-su-dung/`](../docs/bao-cao-ca-su-dung/README.md): 28 tệp, mỗi ca sử dụng một tệp, kèm 55 ảnh chụp trên bản `4945246`. Các chỗ khác đặc tả ghi ở mục Hạn chế.
+- Thêm [`docs/BAO-CAO-PHI-CHUC-NANG.md`](../docs/BAO-CAO-PHI-CHUC-NANG.md). Báo cáo tổng hợp kiểm thử đổi tên thành [`docs/BAO-CAO-KIEM-THU.md`](../docs/BAO-CAO-KIEM-THU.md); bảng NFR chuyển sang báo cáo phi chức năng.
+- Xóa ba tệp `PHAN-CHIA-CONG-VIEC-*` và `KICH-BAN-KIEM-THU-UI-CHUC-NANG-NFR-KAGGLE-K6.md`. Liên kết trong nhật ký và biên bản cũ trỏ về bản lưu trên GitHub tại commit `1bb987f`.
+- Phần còn dùng được giữ lại: [`docs/HUONG-DAN-VE-UML.md`](../docs/HUONG-DAN-VE-UML.md), [`docs/HUONG-DAN-KIEM-TAI-K6.md`](../docs/HUONG-DAN-KIEM-TAI-K6.md) và script [`nckh-sla-k6.js`](../nckh-demo/scripts/nckh-sla-k6.js). `check-load-lam.py`, `check-load-luc.py` đọc script này thay cho tệp kịch bản đã xóa.
+- Cập nhật `README.md`, `nckh-demo/README.md`, `nckh-demo/TESTING-PLAN.md` theo số liệu mới.
+- Kiểm chứng: JUnit 56/56, `check-demo.py` 20/20 (ClamAV giả lập), `node --check` 40/40. Không đổi mã ứng dụng. Hai script k6 mới kiểm cú pháp, chưa chạy lại bài tải.
