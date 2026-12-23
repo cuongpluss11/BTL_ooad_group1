@@ -219,3 +219,24 @@ Ngày 12/12/2026 (UTC+7). Phạm vi gồm 8 biểu đồ lớp và 8 biểu đ�
 - **Chữ trên Google Docs `Thiết kế lớp`:** Mục 2 (05 thành phần Security Framework); Mục 3.2 (*TopicRegistration* là liên kết 1 --> 0..*, không phải Composition); Mục 3.3 và 6.1 (khóa duy nhất `(assignmentId, evaluationRound)`); Mục 3.7 (11 cạnh phụ thuộc, *AdminDB* dùng *EntityManager*); Bảng 5.1 (*ScoreMaskingFilter* gọi *copyWithMaskedScores()*); Mục 5.2, 6.1 (ràng buộc thành viên chỉ áp dụng bản ghi còn hiệu lực); Mục 6.2 (*recordRejectedLog()*, *LoginAttemptTracker*).
 - **Hình cần xuất lại:** nằm trong `docs/detail-design-fixes/fix_hinh_cd_ssd_db.xml` (25 biểu đồ dùng chung cho ba tài liệu; 2.432 định danh, không trùng, không tham chiếu hỏng). Tệp mới được kiểm tra cấu trúc và vẽ xem trước, **chưa nhập thử trên Visual Paradigm**.
 - **Hình trong tệp thuộc tài liệu này:** `cd_07_persistence_layer` (Hình 3.7): thêm phụ thuộc *AdminDB* tới *EntityManager* và 19 thao tác mà các biểu đồ hệ thống con đang gọi; `saveScheduledJob`, `saveFacultySyncTask` trả về đối tượng đã lưu.
+
+## Bổ sung hai lớp vào `Hình 3.6` và sửa tên lớp phân tích ở `Bảng 2.1` (23/12/2026 UTC+7)
+
+- **Lý do:** `ApiExceptionHandler` và `SecurityIntrusionRecorder` có trong mã nguồn và `Hình 3.1` của Thiết kế ca sử dụng nhưng thiếu ở `Hình 3.6`. `Bảng 2.1` dùng tên lớp điều khiển khác tài liệu phân tích.
+- **Thay đổi:**
+  - `cd_06_application_layer`: thêm hai lớp trên và phụ thuộc `ApiExceptionHandler` → `SecurityIntrusionRecorder`; `SessionTokenStore.authenticate(...)` thành `validate(...)` (mã nguồn `nckh-demo` vẫn dùng `authenticate`); dàn lại bố cục.
+  - Google Docs: thay ảnh `Hình 3.6`; `26 lớp`/`16 quan hệ` thành `28`/`17`; nhóm Security Framework `04` thành `05` lớp; thêm mô tả ngắn cho hai lớp mới; sửa 05 tên lớp phân tích ở `Bảng 2.1`.
+- **Tệp:** `docs/class-design/xml/cd.xml`, `docs/class-design/png-xml/Hinh_3_6.png`.
+- **Ảnh hưởng:** Không đổi mã nguồn, cấu hình hay phụ thuộc của `nckh-demo`. `cd.xml` trên Drive **chưa** thay.
+- **Kiểm chứng:** So XML trước và sau, chỉ các phần tử trên thay đổi; `0` ID trùng, `0` tham chiếu treo mới. Đọc lại Google Docs: vẫn `18` ảnh, số đoạn không đổi.
+
+| Tệp | SHA-256 (bản mới, chưa tải lên Drive) |
+| --- | --- |
+| `cd.xml` | `cec440618eaf87d4e21f7e5ead7e81bc77f407cbea13d3d7b37f85406986289d` |
+
+## Sửa tên thuộc tính `sha256Checksum` ở Mục 6.2 (24/12/2026 UTC+7)
+
+- Mục 6.2, điểm 8: `checksumSha256` thành `sha256Checksum`, đúng tên trong `cd.xml` và lớp `AttachmentMetadata` của mã nguồn.
+- **Đã kiểm tra, không phải lỗi:** `LoginAttemptPersistenceHelper` ở Mục 6.2, điểm 2 có trong mã nguồn trên `main` (`security/LoginAttemptPersistenceHelper.java`).
+- **Ảnh hưởng:** chỉ sửa chữ trên Google Docs. Không đổi hình, XML hay `nckh-demo`.
+- **Kiểm chứng:** đọc lại Google Docs, chỉ một đoạn thay đổi, số ảnh giữ nguyên.
