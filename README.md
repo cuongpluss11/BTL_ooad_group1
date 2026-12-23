@@ -2,7 +2,12 @@
 
 Bài tập lớn môn **Phân tích và Thiết kế Hướng đối tượng (OOAD)** tại Khoa Công nghệ Thông tin, Trường Đại học Công nghệ, ĐHQGHN.
 
-Bản demo hỗ trợ **xem trước tệp tải lên ngay trên trình duyệt** cho CV, hội thoại, tài liệu hướng dẫn, báo cáo, bài nộp, minh chứng phúc khảo và báo lỗi. Người có quyền truy cập có thể đọc PDF, xem ảnh, đọc nội dung Word/PowerPoint hoặc xem danh sách tệp trong ZIP/RAR. [Hướng dẫn xem trước tệp](nckh-demo/README.md#xem-trước-tệp-tải-lên)
+## Tính năng bổ sung của demo (ngoài 28 ca sử dụng)
+
+- **Lịch tháng** trên trang Lịch NCKH đánh dấu hôm nay, ngày mở, ngày đóng và các mốc của đợt. Trang Báo cáo được giao hiển thị hạn nộp từng bài trên lịch.
+- **Xem trước tệp tải lên** cho phép người có quyền truy cập xem PDF, ảnh, nội dung Word/PowerPoint và danh sách tệp trong ZIP/RAR ngay trên trình duyệt.
+
+[Danh sách tính năng bổ sung và hướng dẫn trong README demo](nckh-demo/README.md#tính-năng-bổ-sung-của-demo)
 
 ## Tài liệu hướng dẫn chính trên GitHub
 

@@ -164,7 +164,13 @@ Bộ tài liệu Thiết kế chi tiết (Thiết kế ca sử dụng, Thiết k
 | **Trưởng khoa** | `dean01` | `2.13` (`3.21` Lên lịch trình đợt), `2.14` (`3.22` Phân công hội đồng) | `3.23` Tạo báo cáo tổng kết đợt NCKH (thống kê, xuất CSV/JSON, chốt `SUMMARIZED`) |
 | **Quản trị viên** | `admin01`, `admin02` | `2.19` (`3.24` Quản lý tài khoản & Khóa/Mở TK), `2.15` (`3.28` Quản lý ca đăng ký & Đồng bộ Khoa) | `3.25` Quản lý danh sách đề tài & chỉ tiêu trong ca, `3.26` Quản lý thông báo theo nhóm & thu hồi, `3.27` Phản hồi báo cáo lỗi + cấu hình động `SystemConfigApiController` |
 
-**Nhóm 3 — Tiện ích mở rộng riêng của bản thử nghiệm (ngoài 28 UC):** Trang chào khách (`GuestLandingView`), Không gian nhóm & hội thoại đề tài (`ResearchWorkspaceApiController`, `ResearchWorkspaceManager`, `V8`-`V9`), xem trước tất cả tệp đính kèm, lịch rảnh theo khung giờ (`V12`), tiêu chí ngoại lệ GPA/năm học (`V13`), giao mục báo cáo riêng theo đề tài (`V15`) và giao diện song ngữ VI/EN.
+### Tính năng bổ sung của demo
+
+**Nhóm 3** gồm các tiện ích riêng của bản trình diễn, ngoài 28 ca sử dụng ở hai nhóm trên.
+
+- **Lịch tháng.** Trên trang Lịch NCKH, lịch nằm cạnh bảng mốc và cho phép chuyển tháng. Viền xanh đánh dấu hôm nay theo giờ Việt Nam. Chấm xanh lá đánh dấu ngày mở, chấm cam đánh dấu ngày đóng hoặc đến hạn, chấm tím đánh dấu các mốc khác như nghiệm thu và công bố điểm. Tên từng mốc xuất hiện dưới lịch, kể cả khi nhiều mốc cùng ngày. Trong mục Báo cáo được giao, lịch hiển thị hạn nộp của từng bài.
+- **Xem trước tệp tải lên.** Người có quyền truy cập có thể mở bản xem ngay trên trình duyệt. [Định dạng và cách xem trước](#xem-trước-tệp-tải-lên)
+- **Tiện ích khác.** Trang chào khách, không gian nhóm và hội thoại đề tài, lịch rảnh theo khung giờ, tiêu chí ngoại lệ GPA/năm học, giao mục báo cáo riêng theo đề tài và giao diện song ngữ VI/EN.
 
 ---
 
