@@ -46,3 +46,8 @@ Ngày 22/12/2026 18:52 (UTC+7). Phạm vi gồm kiểm chứng và đồng bộ 
 
 - **Thay đổi trên Google Docs:** hình và chú thích căn giữa, bỏ thụt đầu dòng; cỡ chữ 13 giữ nguyên. Không sửa chữ, không sửa hình.
 - **Kiểm chứng:** đọc lại Google Docs, 5/5 chú thích cỡ 13; đã xem lại 5 hình.
+
+## Thêm Bảng 2.3 ánh xạ 26 lớp sang 27 bảng (24/12/2026 UTC+7)
+
+- **Thay đổi trên Google Docs:** Mục 2.2 thêm `Bảng 2.3` (27 dòng: 26 lớp và quan hệ kết tập sinh ra `shift_topics`) cùng hai đoạn dẫn. Không sửa hình, không sửa `erd.xml`.
+- **Kiểm chứng:** script so khóa chính và khóa ngoại của cả 27 dòng với `Bảng 4.1`, khớp hết; đọc lại Google Docs còn `7` ảnh, `5` chú thích hình; đã xem bản PDF 30 trang. Từ Mục 3 trở đi lùi 03 trang nên cần cập nhật mục lục.

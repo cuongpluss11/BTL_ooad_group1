@@ -610,3 +610,13 @@ Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi
 | `Hinh_2_7_2b.png` | `ad2d3d760f5b9b1940a405933bddeb84e4f3c9f4c537b28c14e50b5cc8d1c948` |
 | `Hinh_2_8_3b.png` | `48f2707bc0c5a6ae93b8761ff67a47ed601cc964b6aa804f605fdaec9a00fb52` |
 | `Hinh_2_8_4b.png` | `3039641dde4eec55bbd8d044a25d749ff91d12bf5ce038b926360f164970bb77` |
+
+## 25. Tách bảng đối chiếu tên mã nguồn khỏi tài liệu (24/12/2026 UTC+7)
+
+- **Lý do:** tài liệu thiết kế không chứa chi tiết cài đặt.
+- **Thay đổi trên Google Docs:** gỡ `Bảng 3.1` (26 dòng) và câu dẫn ở Mục 3.1. Nội dung bảng chuyển sang `docs/anh-xa-ten-thao-tac-thiet-ke-ma-nguon.md`, chưa thêm vào báo cáo demo.
+- **Kiểm chứng:** đọc lại Google Docs, `0` chỗ còn nhắc `Bảng 3.1`, vẫn `223` ảnh và `221` chú thích hình.
+
+| Tệp | SHA-256 |
+| --- | --- |
+| `docs/anh-xa-ten-thao-tac-thiet-ke-ma-nguon.md` | `228253803f9e1fe3adb5c7d35bdbaae17f6658fb2506c60f3ebcd180daf7242c` |

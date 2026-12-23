@@ -245,3 +245,16 @@ Ngày 12/12/2026 (UTC+7). Phạm vi gồm 8 biểu đồ lớp và 8 biểu đ�
 
 - **Thay đổi trên Google Docs:** 16 chú thích hình từ cỡ 12 về cỡ 13, hình và chú thích căn giữa, bỏ thụt đầu dòng. Không sửa chữ, không sửa hình.
 - **Kiểm chứng:** đọc lại Google Docs, 16/16 chú thích cỡ 13; đã xem lại 16 hình.
+
+## Đồng bộ Hình 3.6 với VOPC và sửa lớp biên ở Bảng 2.1 (24/12/2026 UTC+7)
+
+- **Hình 3.6 (`cd_06_application_layer`):** tên và chữ ký thao tác công khai của 28 lớp lấy theo khung nhìn các lớp tham gia trong Thiết kế ca sử dụng; vẫn 28 lớp, 17 quan hệ. Ảnh PNG vẽ bằng script theo đúng tọa độ trong XML, chưa xuất lại từ Visual Paradigm.
+- **Chữ trên Google Docs:** `Bảng 2.1` dùng 10 lớp biên giao diện và 02 lớp biên hệ thống ngoài của tài liệu phân tích; Mục 3.6 đổi `TopicSearchQueryDTO` thành `TopicInput` và nói rõ hình thể hiện thao tác công khai; bỏ tên tệp `cd.xml`, `sm.xml`.
+- **Định dạng:** bỏ thụt đầu dòng trong 03 bảng và 16 hình vì bản PDF xuất ra bị lệch lề (đặt 0,1 pt do giá trị 0 không có tác dụng khi xuất).
+- **Ảnh hưởng:** không đổi `nckh-demo`. `cd.xml` trên Drive chưa thay.
+- **Kiểm chứng:** `0` định danh trùng trong XML; đọc lại Google Docs còn `18` ảnh, `16` chú thích hình; đã xem bản PDF 37 trang.
+
+| Tệp | SHA-256 |
+| --- | --- |
+| `docs/class-design/png-xml/Hinh_3_6.png` | `0a4f951538203f8e4d44b0d50eb9695acbd0ddcc00bc94583b671f6a0bd29df6` |
+| `docs/class-design/xml/cd.xml` | `8070df5e749cab1214d014335c523b90dc7b8223cb18a2ad4ac0f10fc6556f70` |
