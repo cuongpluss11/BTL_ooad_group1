@@ -620,3 +620,50 @@ Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi
 | Tệp | SHA-256 |
 | --- | --- |
 | `docs/anh-xa-ten-thao-tac-thiet-ke-ma-nguon.md` | `228253803f9e1fe3adb5c7d35bdbaae17f6658fb2506c60f3ebcd180daf7242c` |
+
+## 26. Thống nhất tên thuộc tính ở VOPC với Thiết kế lớp (24/12/2026 UTC+7)
+
+- **Lý do:** VOPC ghi `maxStudents`, `approvedCount`, `startTime` trong khi Thiết kế lớp và Thiết kế cơ sở dữ liệu dùng `maxQuota`, `currentApprovedStudents`, `openTime`.
+- **Thay đổi trên Google Docs:** thay 32 hình (28 VOPC, 04 biểu đồ tuần tự `2.7.3a`, `2.7.5a`, `2.8.3a`, `2.8.5a.1`). Không sửa chữ, chú thích và kích thước hình giữ nguyên.
+- **Tên đã đổi:** `ResearchTopic`, `StudentProfile`, `TopicRegistration`, `RegistrationShift`, `GradeAppeal`, `ResearchPeriod`, `CouncilAssignment`, `EvaluationRecord` theo `cd.xml`. Dòng không có trong Thiết kế lớp (`guidanceDocFileId`, `shiftId` của `ResearchTopic`, `idempotencyKey`) thay bằng thuộc tính có thật của cùng lớp.
+- **Cách làm:** sửa chữ trực tiếp trên ảnh PNG, chưa xuất lại từ Visual Paradigm. Các XML có trong repo đã đổi tên tương ứng.
+- **Kiểm chứng:** so 110 ô lớp thực thể của 95 VOPC với `cd.xml`; đọc lại Google Docs còn `223` ảnh, chữ và vị trí không đổi.
+
+| Tệp | SHA-256 |
+| --- | --- |
+| `docs/ucd-final-fixes/images/Hinh_2_11_1b.png` | `d5ffc55b7f3daae6f9caeadcca8428a18ae18281c9ca50895494ffb3549270cd` |
+| `docs/ucd-final-fixes/images/Hinh_2_11_3b.png` | `4fa3e45f62a308db6db79b4cb0408cec5598c5428183f85470b9a4ee3eed00db` |
+| `docs/ucd-final-fixes/images/Hinh_2_11_5b.png` | `f8ed457d62ea3a51eec6ef636b90c2f8b3fb25803ae6cf44acc4a023cb338cd5` |
+| `docs/ucd-final-fixes/images/Hinh_2_12_1b.png` | `500f9dd1900b4eb807ccd8bb53f3e894846302ecda9edd9919c09aa1a102bb78` |
+| `docs/ucd-final-fixes/images/Hinh_2_12_5b.png` | `1006176e0e1f80a58c0f0900b1d8ab54a6516811c7a91d35fd50eb85897b8455` |
+| `docs/ucd-final-fixes/images/Hinh_2_13_1b.png` | `49a6bfa37b31699637641dcf5cd75342a175bcab88c140f515e9b8ef5c131cd2` |
+| `docs/ucd-final-fixes/images/Hinh_2_13_4b.png` | `3c46ff51731eef8aed3802c09696d3f6a67cba47dd35b56fd4a47953d9ce073e` |
+| `docs/ucd-final-fixes/images/Hinh_2_14_1b.png` | `7a84d9634fea23b96301eeded476dd703e5fb9d92a898f5c506760d71bc27228` |
+| `docs/ucd-final-fixes/images/Hinh_2_14_4b.png` | `40c99dc49c9fc7dbc1b62570859f0b7b5fe0b35390d845853355576148411283` |
+| `docs/ucd-final-fixes/images/Hinh_2_15_1b.png` | `eb9f4115c79cb3219f769aa78759d6c092d70cd6238ad8d1d6156fd33ff68d2c` |
+| `docs/ucd-final-fixes/images/Hinh_2_15_6b.png` | `3f7dfc3b6b2b791aef596019349a846ab8a609999aadc117cb4b39ba3e4e5ad6` |
+| `docs/ucd-final-fixes/images/Hinh_2_17_1b.png` | `0635c6bb8c661c37cc1239c7fdac731dc4719608e30dd58a6109655628f3a35a` |
+| `docs/ucd-final-fixes/images/Hinh_2_17_5b.png` | `d6b20c40d4b4c577f3a606a8f0188b5c2dc25a3c2d104f8fe4bfa071cc6f1baf` |
+| `docs/ucd-final-fixes/images/Hinh_2_2_1b.png` | `bbb4325bbd0638b78d9a1958a9f6b9647414e316e04012f2222b5927c70cebd9` |
+| `docs/ucd-final-fixes/images/Hinh_2_2_4b.png` | `aea0fd090a427bfe62ce2d87458b39fb567dc17af2640f64989b2937efffa2c0` |
+| `docs/ucd-final-fixes/images/Hinh_2_3_1b.png` | `eef1fdeeb639dab36b8964fcea20014a211115409d80dcc076776e52f0bf6d48` |
+| `docs/ucd-final-fixes/images/Hinh_2_3_3b.png` | `8240ac1c3ba5d2baad2b10812fa01f6fafa1584e65e21cc508c209d08f5ef9a8` |
+| `docs/ucd-final-fixes/images/Hinh_2_3_5b.png` | `a4858844c697c17db86d3063e28dd39cbe4169cc264a6cb52c43fc68ec17b4df` |
+| `docs/ucd-final-fixes/images/Hinh_2_4_1b.png` | `460e2e4514831bd90d1afa4babd82dd694f5ab8fa4b1d524ede7ad136e9b8f8d` |
+| `docs/ucd-final-fixes/images/Hinh_2_4_3b.png` | `58f987c8b83ee22c54631c4a628656ff789aabb28d981c27a51b36bef42b90ab` |
+| `docs/ucd-final-fixes/images/Hinh_2_4_5b.png` | `8c30a4b0380739fa4cc933660144cd49abb635ad471c54fcce1d02861afb46dc` |
+| `docs/ucd-final-fixes/images/Hinh_2_6_1b.png` | `7e127c206d7c67e4a3fe592661eed825d63e86ff073a5953da43716ede26e0d8` |
+| `docs/ucd-final-fixes/images/Hinh_2_6_5b.png` | `74f8404171e6eb1ed50dcf4c75f4749fdfbee2f60661560f5f327ae3aaeca65b` |
+| `docs/ucd-final-fixes/images/Hinh_2_7_1b.png` | `09aa2a40865071a0a790d1e6c74be997ffd557040ad03a7052d318ed19f06a7a` |
+| `docs/ucd-final-fixes/images/Hinh_2_7_3a.png` | `70e2f22a5340df1dd15bf008163676a900f02907fdb1b8c11a48c7d7c3a385ee` |
+| `docs/ucd-final-fixes/images/Hinh_2_7_5a.png` | `365c4e4d5a9788c29c562362f066ee16805c3bfc2bda8c8ec8d9f4bb2d5fedf8` |
+| `docs/ucd-final-fixes/images/Hinh_2_7_5b.png` | `991e5de435ce7539df4bac1d87c6ce7c0b9cefcf42ddb3629e538e102a5c133c` |
+| `docs/ucd-final-fixes/images/Hinh_2_8_1b.png` | `cd628a3c0efba306e5d2a03afd7124f728014f09a186478584301398c15beda1` |
+| `docs/ucd-final-fixes/images/Hinh_2_8_3a.png` | `ecbaf3f92cd6aea0f4c1ae609804dcdc154de82069490ede580cba4aa633a298` |
+| `docs/ucd-final-fixes/images/Hinh_2_8_3b.png` | `583b931f123cf8c10a999f347d5abbbf7b5160dd38aff08877c5ee310ea90a0e` |
+| `docs/ucd-final-fixes/images/Hinh_2_8_5a_1.png` | `c699b3d7d67b017e57c42bf457b7448b0d2f6eedbca25eb3c5a947be0f625aa0` |
+| `docs/ucd-final-fixes/images/Hinh_2_8_5b.png` | `bf95cbee249d59042697b9f15bf206fb7f1248660e15cc16f42305513ba0ce6b` |
+| `docs/ucd-2.12/xml/2.12.xml` | `2e59a040f7247b81985fde2c24523efdac3578f3e1484f22848430fec5c83a09` |
+| `docs/ucd-2.14/xml/2.14.xml` | `f4f0a91b16adc0d1386396c99d29881c1722de9b11b20771ba3372883d50b787` |
+| `docs/ucd-final-fixes/ucd_final_fixes.xml` | `979aa7a4342d046b3752352e37acf2c9ee7f007f966c39fd64e309530e85f9bb` |
+| `docs/ucd-final-fixes/ucd_fix_hinh_hong.xml` | `abaeee4272151863aa2926971718c9b4d3a2aac7435eb1e81ce534a2ebc7846a` |

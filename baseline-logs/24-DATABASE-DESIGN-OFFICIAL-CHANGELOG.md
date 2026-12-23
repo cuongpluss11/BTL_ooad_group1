@@ -51,3 +51,13 @@ Ngày 22/12/2026 18:52 (UTC+7). Phạm vi gồm kiểm chứng và đồng bộ 
 
 - **Thay đổi trên Google Docs:** Mục 2.2 thêm `Bảng 2.3` (27 dòng: 26 lớp và quan hệ kết tập sinh ra `shift_topics`) cùng hai đoạn dẫn. Không sửa hình, không sửa `erd.xml`.
 - **Kiểm chứng:** script so khóa chính và khóa ngoại của cả 27 dòng với `Bảng 4.1`, khớp hết; đọc lại Google Docs còn `7` ảnh, `5` chú thích hình; đã xem bản PDF 30 trang. Từ Mục 3 trở đi lùi 03 trang nên cần cập nhật mục lục.
+
+## Bổ sung cột `available_slots_json` cho `staff_profiles` (24/12/2026 UTC+7)
+
+- **Lý do:** tương ứng thuộc tính `availableSlotsJson` của `StaffProfile`.
+- **Thay đổi trên Google Docs:** thay Hình 3.2; Mục 3.2 đổi `staff_profiles` từ 11 thành 12 cột. `erd.xml` chỉ có trên Drive, chưa sửa.
+- **Kiểm chứng:** đọc lại Google Docs còn `7` ảnh, `5` chú thích.
+
+| Tệp | SHA-256 |
+| --- | --- |
+| `docs/detail-design-fixes/images/Hinh_DB_3_2.png` | `9f324dddbe88fce2ecaf27d43995d56fc77ed4e12e4b439504a2026b72c43cde` |

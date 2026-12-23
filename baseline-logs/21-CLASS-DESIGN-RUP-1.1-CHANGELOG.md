@@ -258,3 +258,14 @@ Ngày 12/12/2026 (UTC+7). Phạm vi gồm 8 biểu đồ lớp và 8 biểu đ�
 | --- | --- |
 | `docs/class-design/png-xml/Hinh_3_6.png` | `0a4f951538203f8e4d44b0d50eb9695acbd0ddcc00bc94583b671f6a0bd29df6` |
 | `docs/class-design/xml/cd.xml` | `8070df5e749cab1214d014335c523b90dc7b8223cb18a2ad4ac0f10fc6556f70` |
+
+## Bổ sung `availableSlotsJson` cho `StaffProfile` (24/12/2026 UTC+7)
+
+- **Lý do:** ca Đặt lịch hẹn ở Thiết kế ca sử dụng dùng thuộc tính này nhưng Thiết kế lớp chưa có.
+- **Thay đổi trên Google Docs:** thay Hình 3.1; Mục 3.1 đổi `StaffProfile` từ 11 thành 12 thuộc tính. `cd.xml` trong repo sửa theo, bản trên Drive chưa thay.
+- **Kiểm chứng:** `0` định danh trùng trong XML; đọc lại Google Docs còn `18` ảnh, `16` chú thích.
+
+| Tệp | SHA-256 |
+| --- | --- |
+| `docs/detail-design-fixes/images/Hinh_CD_3_1.png` | `75d280b0e499206bb4122662b60f84d71a249a311c346adf2d56a85cbe4cff33` |
+| `docs/class-design/xml/cd.xml` | `19bb1d2e1b3a3e6193c3f42ff36fe4aec8f7cf0187e3a1252024b9db225486d8` |

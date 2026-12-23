@@ -5517,7 +5517,7 @@
 								<ModelRefsProperty displayName="Redefined Properties" name="redefinedProperties" />
 							</ModelProperties>
 						</Model>
-						<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="NWFX000000000001" modelType="Attribute" name="availableSlotsJson">
+						<Model composite="true" considerDefaultProperties="false" displayModelType="Attribute" id="NWFXSLOT00000001" modelType="Attribute" name="availableSlotsJson">
 							<ModelProperties>
 								<StringProperty displayName="Name" name="name" value="availableSlotsJson" />
 								<StringProperty displayName="Model Type" name="modelType" value="Attribute" />
