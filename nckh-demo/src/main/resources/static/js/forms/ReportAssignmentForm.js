@@ -1,3 +1,4 @@
+import { monthCalendar } from "../components/MonthCalendar.js";
 import { t } from "../i18n.js";
 import { post, requestMultipart } from "../api.js";
 import {
@@ -95,13 +96,14 @@ export function renderReportAssignments(endpoint, { supervisor, reportAssignment
     );
   });
   return (
+    (cards.length ? '<div class="month-layout">' : "") +
     '<section><div class="section-bar"><h2>' +
     h(t("Báo cáo được giao")) +
     "</h2>" +
     create +
     "</div>" +
     (cards.length ? cards.join("") : empty(t("Chưa có mục báo cáo được giao."))) +
-    "</section>"
+    "</section>" + (cards.length ? monthCalendar(reportAssignments.map(a => [a.dueAt, a.title, "closing"])) + "</div>" : "")
   );
 }
 

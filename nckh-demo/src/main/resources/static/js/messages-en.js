@@ -1,4 +1,7 @@
 export default {
+  "Tháng sau": "Next month",
+  "Tháng trước": "Previous month",
+  "Hôm nay": "Today",
   "Tổng quan": "Dashboard",
   "Tra cứu đề tài": "Browse Topics",
   "Lịch NCKH": "Research Calendar",

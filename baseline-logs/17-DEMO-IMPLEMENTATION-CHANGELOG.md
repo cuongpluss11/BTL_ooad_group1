@@ -648,3 +648,7 @@ Mẫu ngắn cho mục tiếp theo
 - Giao diện thêm **Xem trước** cho tài liệu đề tài, báo cáo, bài nộp theo mục, minh chứng và tệp báo lỗi. Qua cùng API tải tệp, tham số tùy chọn `preview=true` trả nội dung sau khi kiểm tra quyền truy cập và trạng thái lưu trữ.
 - Tệp chính gồm `HttpFiles.java`, các controller phục vụ tệp, `AttachmentDocumentPreview.java`, `SecurityConfig.java`, `ui.js`, các biểu mẫu có tệp, Dockerfile và hai README. PDF/ảnh hiển thị trực tiếp, DOCX/PPTX có bản đọc văn bản, ZIP/RAR có danh sách mục. Cần build lại image để cài công cụ đọc RAR.
 - Kiểm chứng trên Windows bằng Maven: 41/41 ca đạt, gồm 7 ca mới trong `AttachmentPreviewTest`. Toàn bộ mô-đun JavaScript qua `node --check`. Chưa chạy E2E trên trình duyệt do Docker Engine chưa hoạt động.
+
+## 23/12/2026 (UTC+7) — Lịch tháng bên cạnh các mốc
+
+MonthCalendar.js, PeriodScheduleForm.js, ReportAssignmentForm.js, messages-en.js và app.css bổ sung lịch tháng VI/EN cho đợt NCKH, ca đăng ký và hạn báo cáo được giao. Lịch dùng ngày Việt Nam, phân màu mốc và chuyển tháng ngay trên trang. Thay đổi ở giao diện. Đã kiểm tra cú pháp bốn mô-đun, chuyển tháng và ngày nhuận bằng Node.

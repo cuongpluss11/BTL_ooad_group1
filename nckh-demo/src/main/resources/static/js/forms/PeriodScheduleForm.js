@@ -1,4 +1,5 @@
 import { t } from "../i18n.js";
+import { monthCalendar } from "../components/MonthCalendar.js";
 import { post } from "../api.js";
 import {
   h,
@@ -73,7 +74,7 @@ export function renderPeriodSchedule({ data: period }) {
   if (!period) return header + empty(t("Chưa có đợt nghiên cứu đã công bố."));
   const shifts = period.registration_shifts ?? [];
   return (
-    header +
+    header + '<div class="month-layout"><div>' +
     '<section class="panel period-panel"><div class="section-bar"><div><h2>' +
     h(period.period_name) +
     '</h2><p class="subtle">' +
@@ -98,6 +99,14 @@ export function renderPeriodSchedule({ data: period }) {
             badge(shift.status)
           ])
         )
-      : empty(t("Chưa có ca đăng ký")))
+      : empty(t("Chưa có ca đăng ký"))) +
+    "</div>" + monthCalendar([
+      ...periodMilestones.map(([key, label]) => [period[key], t(label),
+        key.includes("start") ? "opening" : key.includes("end") || key.includes("deadline") ? "closing" : "milestone"]),
+      ...shifts.filter(shift => shift.status !== "CANCELLED").flatMap(shift => [
+        [shift.open_time, t("Mở theo lịch") + " · " + shift.shift_name, "opening"],
+        [shift.close_time, t("Đóng theo lịch") + " · " + shift.shift_name, "closing"]
+      ])
+    ]) + "</div>"
   );
 }
