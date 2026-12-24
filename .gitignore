@@ -14,3 +14,11 @@ Thumbs.db
 target/
 node_modules/
 __pycache__/
+
+# Cấu hình và dữ liệu cục bộ của ứng dụng
+.env
+.env.*
+!.env.example
+tls/
+*.log
+!docs/kiem-thu/evidence/**/*.log
