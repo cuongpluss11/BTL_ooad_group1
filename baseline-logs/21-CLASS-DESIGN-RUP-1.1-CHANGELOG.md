@@ -284,3 +284,13 @@ Ngày 12/12/2026 (UTC+7). Phạm vi gồm 8 biểu đồ lớp và 8 biểu đ�
 | `CD_4.3.png` | `34d5cc019ad0ce040baaad8b8b3f5b9da94340042a52e6f08803b98d9801afa1` |
 | `CD_4.5.png` | `1ae983ce9f5189b2a4d8cb5b437026020340c88d560d2b3a900f379cdf4a6aab` |
 | `CD_4.6.png` | `3653603910578932fc0bd750fe2bfa737b69ce99e63b3751ebfe1f2b5232e84a` |
+
+## 24/12/2026 (UTC+7) · Kiểm chứng lần cuối và thu gọn Bảng 2.1
+
+- Đối chiếu với Lecture 13: đủ thuộc tính, thao tác, trạng thái, phụ thuộc theo bốn loại tầm nhìn, liên kết và tổng quát hóa. Không đổi nội dung hay hình.
+- Bảng 2.1 thu từ 577 pt về 510 pt để không sát mép giấy khi in.
+- Mục lục lệch số trang từ Mục 5, cần bấm làm mới trong Google Docs.
+
+| Tệp | Drive ID | SHA-256 |
+| --- | --- | --- |
+| `Thiết kế lớp ` (`.pdf` xuất kiểm chứng) | `12sXVWUuLEkAnjZTqqe4IuHxoJyHTul0RLDwQ_SVU4oo` | `f01b9bde8617a8a6b56f7ba20610c7e3e11b3cb125d23cdc647c8a8968e16002` |

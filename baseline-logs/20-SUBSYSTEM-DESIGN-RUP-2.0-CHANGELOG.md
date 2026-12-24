@@ -302,3 +302,14 @@ Ghi nhận ngày **11/12/2026 (UTC+7)** cho 06 hệ thống con của Assignment
 | `SSD_2.5.7.png` | `b923ab36b2998c4609862cabfdd367c3d896f8aee2129b962213507eacb4833d` |
 | `SSD_2.5.9.png` | `58203e9f1f0e82ece862a36a22c64e6e6ab473eef953f6fa8a745de0a15ce378` |
 | `SSD_2.6.5.png` | `af71d304afc5e824909a19c0b4da47edc82b4bea09bc94e132da8fa61ecdde4a` |
+
+## 24/12/2026 (UTC+7) · Kiểm chứng lần cuối và sửa bảng
+
+- Đối chiếu với Lecture 12: đủ biểu đồ tuần tự cho từng thao tác giao diện, lớp nội bộ và phụ thuộc của 06 hệ thống con. Không đổi nội dung hay hình.
+- Bỏ thụt đầu dòng trong ô ở bảng lịch sử sửa đổi, Bảng A.1 và Bảng B.1 vì bản PDF bị vỡ chữ ở cột hẹp.
+- Mục 1, Phụ lục và Phụ lục B bắt đầu ở trang mới để tiêu đề không bị tách khỏi nội dung.
+- Mục lục cần bấm làm mới trong Google Docs.
+
+| Tệp | Drive ID | SHA-256 |
+| --- | --- | --- |
+| `Thiết kế hệ thống con ` (`.pdf` xuất kiểm chứng) | `1y_h0qgCpfqhzdv-8QOUu_rOCV6CFlVI1gsAaqbkN24w` | `87e0b257786dc434b2dc1bec32d63b1c835bda11628efdadf776c08db9cbf793` |

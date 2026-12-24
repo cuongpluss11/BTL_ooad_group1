@@ -754,3 +754,18 @@ Kiểm chứng trên XML: mọi lifeline có lớp trên VOPC cùng cặp, mọi
 | `UCD_2.9.5a.png` | `785dc0e2178264bfa72de565af2bc2e945d7571919dc7fe6485d8b45eb49e5b4` |
 | `UCD_2.9.5b.png` | `803ea0dd5591b4b51cf9a6fe50e7de651e7a921fd8a02bf8ecb3906ed57d3df6` |
 | `UCD_3.2.png` | `e330206a8b4bea5ec097de9984b27e06f48c743d6f02663112744b4c33b00dc2` |
+
+## 24/12/2026 (UTC+7) · Kiểm chứng lần cuối theo RUP
+
+- **Yêu cầu của người dùng:** kiểm chứng toàn bộ tài liệu thiết kế chi tiết trước khi nộp, theo tài liệu RUP của môn học (Lecture 11 đến 14, ví dụ Payroll).
+- **Phạm vi:** đã xem 221 hình và đọc lại Mục 2.2 đến 2.19, Mục 3. Mục lục khớp 126 tiêu đề; đủ 221 chú thích cho 221 hình.
+- **Hình đã thay:** 2.2.4a.3 (lớp điều phối kiểm tra quyền trước khi gọi `IFileSecurityAndStorageSystem`), 2.11.5a.1 (nhãn ngoại lệ `AttachmentUnavailableException`), 2.17.2a (`attachmentMetadata` là thông điệp trả về, nét đứt).
+- **Câu chữ:** Mục 2.2 thống nhất nơi kiểm tra quyền tải tệp; thêm câu dẫn tới hình con ở 2.3.5, 2.4.5, 2.8.5, 2.9.5, 2.10.5, 2.11.5, 2.12.5, 2.15.6, 2.18.5, 2.19.5.
+- **Còn lại:** ba hình trên được sửa trên ảnh PNG, tệp `.vpp` và `.xml` chưa có thay đổi này. Mục lục cần bấm làm mới trong Google Docs.
+
+| Tệp | Drive ID hoặc đường dẫn | SHA-256 |
+| --- | --- | --- |
+| `Thiết kế ca sử dụng` (Google Doc) | `17ODy79qojWRnjP3bBUn1PxpvN8N0qIOhVNzEf0ZT_UU` | Không xuất được PDF qua API do quá dung lượng |
+| Hình 2.2.4a.3 | `docs/hinh-hoan-thien/images/UCD_2.2.4a.3.png` | `3bd5869667383188d7598dac5be6a8d0afef6a5b66941bc1041dbf1063a50b99` |
+| Hình 2.11.5a.1 | `docs/hinh-hoan-thien/images/UCD_2.11.5a.1.png` | `fc765268f994bc6d32fa312b5ebcd60d360dedc9d0fc51343107dc18d5755550` |
+| Hình 2.17.2a | `docs/hinh-hoan-thien/images/UCD_2.17.2a.png` | `28e03c349f84009359f81411a7b5048dd147ee2daa6eba5dc6fad26b0c1fea45` |

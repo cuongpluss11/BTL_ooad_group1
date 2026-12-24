@@ -183,3 +183,12 @@ Bổ sung ma trận 19 UC lõi và biên bản E2E vào [kế hoạch kiểm th�
 | Tệp | Drive ID hoặc đường dẫn | SHA-256 |
 | --- | --- | --- |
 | `Báo cáo cài đặt thử nghiệm hệ thống ` (`.pdf` xuất kiểm chứng) | `1TZM7L-LdjEonzBKXBgqOdwP929rjgChhEjdHdlKEw_I` | `a644daaecea88b9ef7e9942e8bc18fa20bbc23d6c27e15501049144a97127d94` |
+
+## 24/12/2026 (UTC+7) · Sửa cách trình bày bảng trong báo cáo demo
+
+- Bỏ thụt đầu dòng và khoảng cách thừa trong ô của 29 bảng vì bản PDF bị vỡ chữ ở cột hẹp. Bản PDF còn 43 trang (trước là 47). Không đổi nội dung.
+- Mục lục cần bấm làm mới trong Google Docs.
+
+| Tệp | Drive ID | SHA-256 |
+| --- | --- | --- |
+| `Báo cáo cài đặt thử nghiệm hệ thống ` (`.pdf` xuất kiểm chứng) | `1TZM7L-LdjEonzBKXBgqOdwP929rjgChhEjdHdlKEw_I` | `88ac66a94673bf7cde4cf36d787eb3c213ce9d9fb7c615d2eb4e041bb4a0fc61` |
