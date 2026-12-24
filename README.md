@@ -12,6 +12,47 @@
 
 Ứng dụng cài đặt thử nghiệm cho **Hệ thống Quản lý Sinh viên Nghiên cứu Khoa học** cấp Khoa tại Trường Đại học Công nghệ, ĐHQGHN (Nhóm 1, môn Phân tích và Thiết kế Hướng đối tượng).
 
+## Chạy nhanh
+
+Cần cài sẵn Git và [Docker Desktop](https://www.docker.com/products/docker-desktop/) (hoặc Docker Engine kèm Compose v2). Không cần cài Java, Maven hay MySQL. Mở Docker Desktop rồi chạy:
+
+```bash
+git clone https://github.com/cuongpluss11/BTL_ooad_group1.git
+cd BTL_ooad_group1
+docker compose up -d --build
+```
+
+Lần đầu phải tải image và dữ liệu quét virus nên lâu hơn các lần sau. Khi `docker compose logs -f backend` hiện dòng `Started NckhApplication` thì mở các link dưới đây.
+
+| Mở gì | Link | Ghi chú |
+| :--- | :--- | :--- |
+| **Trang web hệ thống** | **<http://localhost:8080>** | Đăng nhập bằng tài khoản mẫu bên dưới |
+| Tra cứu đề tài | <http://localhost:8080/#topics> | Khách xem được, không cần đăng nhập |
+| Lịch NCKH | <http://localhost:8080/#periods> | Khách xem được, không cần đăng nhập |
+| Hộp thư thử (Mailpit) | <http://localhost:8025> | Xem các email hệ thống đã gửi |
+| Trạng thái ứng dụng | <http://localhost:8080/actuator/health> | Trả về `{"status":"UP"}` khi sẵn sàng |
+| API Nhà trường giả lập | <http://localhost:8091/university/students/24020052/academic> | Dữ liệu học vụ mẫu của một sinh viên |
+| API Khoa giả lập | <http://localhost:8092/__admin/requests> | Các yêu cầu đồng bộ mà hệ thống đã gửi sang Khoa |
+
+Mọi tài khoản mẫu dùng chung mật khẩu `Demo@123456`:
+
+| Vai trò | Tài khoản |
+| :--- | :--- |
+| Sinh viên | `24020052`, `24020196`, `24020214`, `24020097`, `24020025` |
+| Giảng viên kiêm thành viên hội đồng | `gv01`, `gv02` |
+| Hội đồng khoa | `hd01`, `hd02`, `hd03` |
+| Trưởng khoa | `dean01` |
+| Quản trị viên | `admin01`, `admin02` |
+
+| Khi cần | Lệnh hoặc cách làm |
+| :--- | :--- |
+| Máy ít RAM, bỏ qua ClamAV thật (cần Compose 2.24.4 trở lên) | `docker compose -f docker-compose.yml -f compose.mock-clamav.yml up -d --build` |
+| Xem dịch vụ nào đang chạy | `docker compose ps` |
+| Dừng, giữ nguyên dữ liệu | `docker compose stop` |
+| Bật lại | `docker compose up -d` |
+| Xóa toàn bộ dữ liệu, về lại dữ liệu mẫu | `docker compose down -v` rồi `docker compose up -d` |
+| Cổng 8080 đã có ứng dụng khác dùng | Tạo tệp `.env` ở thư mục gốc, ghi `NCKH_PORT=8081`, chạy lại rồi mở <http://localhost:8081> |
+
 ## Thành viên nhóm
 
 | STT | Họ và tên | MSSV |
@@ -213,15 +254,7 @@ Bản thử nghiệm cài đặt đủ 28 ca trong Mô hình ca sử dụng (`3.
 | [3.27 Phản hồi báo cáo yêu cầu](docs/ca-su-dung/UC-3.27-phan-hoi-bao-cao-loi.md) | Quản trị viên | Bổ sung | `SystemConfigAndErrorForm` | `SystemErrorReportApiController` | `SystemErrorReportManager` |
 | [3.28 Quản lý ca đăng ký](docs/ca-su-dung/UC-3.28-quan-ly-ca-dang-ky.md) | Quản trị viên | 2.15 | `RegistrationShiftManagementForm` | `AdminShiftApiController` | `RegistrationShiftManager` |
 
-Tài khoản mẫu dùng chung mật khẩu `Demo@123456`:
-
-| Vai trò | Tài khoản |
-| :--- | :--- |
-| Sinh viên | `24020052`, `24020196`, `24020214`, `24020097`, `24020025` |
-| Giảng viên kiêm thành viên hội đồng | `gv01`, `gv02` |
-| Hội đồng khoa | `hd01`, `hd02`, `hd03` |
-| Trưởng khoa | `dean01` |
-| Quản trị viên | `admin01`, `admin02` |
+Tài khoản mẫu cho từng vai trò nằm ở mục [Chạy nhanh](#chạy-nhanh).
 
 ### 3.3. Ánh xạ 06 hệ thống con
 
