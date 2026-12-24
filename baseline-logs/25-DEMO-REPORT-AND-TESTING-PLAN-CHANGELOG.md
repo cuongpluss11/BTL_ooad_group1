@@ -160,3 +160,13 @@ Bổ sung ma trận 19 UC lõi và biên bản E2E vào [kế hoạch kiểm th�
 | `Báo cáo cài đặt thử nghiệm hệ thống ` (`.pdf` xuất kiểm chứng bản `v1.2`) | `1TZM7L-LdjEonzBKXBgqOdwP929rjgChhEjdHdlKEw_I` | `796333ba6b021a8adb0dd78fac42836433484658bcd91530bc80302b0e0e9125` |
 | Hình 2.1 | `docs/bao-cao-demo/hinh/hinh-2-1-trien-khai-docker.png` | `4bca1954b3eee166b7734fef8e729c4f3cf6c6be2312a92e1d0836892e041780` |
 | Hình 4.1 | `docs/bao-cao-demo/hinh/hinh-4-1-kiem-tai-500.png` | `0d4a202e68a239362dd953169ea13eeb082b17fbe6e39da0a2f58eefe108c108` |
+
+## 24/12/2026 09:05 (UTC+7) · Đồng bộ `nckh-demo/README.md` với báo cáo demo `v1.2`
+
+- Mục 1: sửa kiểm kê thành 18 kịch bản và 08 bộ bằng chứng (trước ghi 03 bộ), bổ sung các nhóm kịch bản còn thiếu trong cây thư mục, ghi mốc `46f9182`.
+- Mục 2.2: thêm sơ đồ triển khai (Hình 2.1 của báo cáo).
+- Mục 3: sửa số tệp `components/` từ 04 thành 05. Mục 3.2 thay bảng gộp theo vai trò bằng bảng 28 ca, mỗi ca dẫn tới tệp mô tả kèm màn hình, controller, lớp điều phối (khớp Bảng 5.2 của báo cáo). Thêm Mục 3.3 ánh xạ 06 hệ thống con (khớp Bảng 5.3).
+- Mục 4: thay phần tóm tắt theo cấp độ bằng bảng tổng hợp khớp Bảng 4.1; nêu chỉ tiêu thông báo toàn trường không đạt.
+- Mục 5 mới: hạn chế của 08 ca sử dụng (khớp Bảng 3.7).
+- `README.md` gốc: thêm liên kết tới báo cáo demo trên Google Docs.
+- Kiểm chứng: mọi liên kết nội bộ và mã neo trong hai tệp README đều tồn tại; tên controller, lớp điều phối và màn hình trong bảng 28 ca đều có trong mã nguồn. Không đổi mã nguồn hay cấu hình.

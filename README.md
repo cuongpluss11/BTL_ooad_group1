@@ -11,6 +11,7 @@ Bài tập lớn môn **Phân tích và Thiết kế Hướng đối tượng (O
 
 ## Tài liệu hướng dẫn chính trên GitHub
 
+- **[Báo cáo cài đặt thử nghiệm hệ thống](https://docs.google.com/document/d/1TZM7L-LdjEonzBKXBgqOdwP929rjgChhEjdHdlKEw_I/edit)** (Google Docs): báo cáo demo của nhóm, gồm nguồn GitHub, kết quả 28 ca sử dụng, kết quả kiểm thử và ánh xạ tài liệu thiết kế.
 - **[`nckh-demo/README.md`](nckh-demo/README.md)**: Tài liệu cài đặt thử nghiệm ứng dụng, cấu trúc mã nguồn, môi trường thực thi (Docker Compose, MySQL 8.0, ClamAV, Mailpit, WireMock), và bảng ánh xạ từ Thiết kế sang Cài đặt (phân biệt rõ **19 ca sử dụng cốt lõi** đã thiết kế chi tiết và **trọn bộ 28 ca sử dụng**).
 - **[`nckh-demo/TESTING-PLAN.md`](nckh-demo/TESTING-PLAN.md)**: **Kế hoạch và kết quả kiểm thử chi tiết** cho 05 cấp độ (Đơn vị & hợp đồng API, E2E 19/28 UC, Đồng thời/giao dịch/phục hồi, Bảo mật/RBAC/ClamAV/TLS 1.3, Chịu tải Grafana `k6` và 15 ca NFR tiến trình nền/tiêm lỗi/phục hồi).
 - **[`docs/bao-cao-ca-su-dung/`](docs/bao-cao-ca-su-dung/README.md)**: Báo cáo 28 ca sử dụng đã cài đặt, mỗi ca một tệp gồm mô tả và ảnh giao diện.

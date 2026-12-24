@@ -13,6 +13,7 @@
 Ứng dụng cài đặt thử nghiệm cho **Hệ thống Quản lý Sinh viên Nghiên cứu Khoa học** cấp Khoa tại Trường Đại học Công nghệ, ĐHQGHN (Nhóm 1, môn Phân tích và Thiết kế Hướng đối tượng).
 
 > **Tài liệu liên quan:**
+> - **Báo cáo cài đặt thử nghiệm hệ thống (báo cáo demo):** xem trên [Google Docs](https://docs.google.com/document/d/1TZM7L-LdjEonzBKXBgqOdwP929rjgChhEjdHdlKEw_I/edit). README này dùng cùng số liệu với báo cáo.
 > - **Kế hoạch kiểm thử chi tiết (chức năng, phi chức năng, đồng thời, bảo mật, chịu tải):** xem tại **[`TESTING-PLAN.md`](TESTING-PLAN.md)**.
 > - **Báo cáo 28 ca sử dụng, có ảnh giao diện:** xem tại [`../docs/bao-cao-ca-su-dung/`](../docs/bao-cao-ca-su-dung/README.md).
 > - **Báo cáo phi chức năng:** xem tại [`../docs/BAO-CAO-PHI-CHUC-NANG.md`](../docs/BAO-CAO-PHI-CHUC-NANG.md).
@@ -24,7 +25,7 @@
 
 ## 1. Cấu trúc cài đặt và tổ chức mã nguồn
 
-Toàn bộ mã nguồn ứng dụng gồm **163 tệp Java** (`src/main/java`), **40 mô-đun JavaScript ES6** (`src/main/resources/static/js`), **15 tệp migration Flyway** (`V1`-`V15`), **16 lớp kiểm thử JUnit 5 (56 ca)**, **các kịch bản kiểm thử tích hợp và chịu tải** trong [`scripts/`](scripts/) và **03 bộ biên bản bằng chứng** (`evidence/`).
+Toàn bộ mã nguồn ứng dụng gồm **163 tệp Java** (`src/main/java`), **40 mô-đun JavaScript ES6** (`src/main/resources/static/js`), **15 tệp migration Flyway** (`V1`-`V15`), **16 lớp kiểm thử JUnit 5 (56 ca)**, **18 kịch bản kiểm thử và đo tải** trong [`scripts/`](scripts/) và **08 bộ bằng chứng** trong [`evidence/`](evidence/). Số liệu kiểm kê trên nhánh `main` tại bản `46f9182` (24/12/2026).
 
 ```text
 nckh-demo/
@@ -34,13 +35,18 @@ nckh-demo/
 ├── compose.tls.yml                 # Ghi đè bật HTTPS / TLS 1.3 (PKCS#12) và cookie Secure
 ├── compose.mock-clamav.yml         # Ghi đè chạy profile demo-mock-clamav cho máy ít RAM
 ├── TESTING-PLAN.md                 # Kế hoạch và kết quả kiểm thử chi tiết (05 cấp độ)
-├── evidence/                       # Biên bản và ảnh bằng chứng kiểm thử (level2 đến level4 và member-* của từng thành viên)
+├── evidence/                       # 08 bộ bằng chứng: level2 đến level4 và member-* của 05 thành viên
 ├── mock-server/                    # Image WireMock 3.13.2 mô phỏng UniversityAPI (8091) và FacultyAPI (8092)
 ├── scripts/
 │   ├── check-demo.py               # Bộ kiểm thử E2E tự động (20 nhóm DS-01..DS-10 + mở rộng + B3)
 │   ├── check-level3.py             # Bộ kiểm thử đồng thời, giao dịch và phục hồi/sao lưu (CONC-01..03, REC-01..02)
 │   ├── check-level4.py             # Bộ kiểm thử bảo mật, RBAC, ClamAV fail-closed và TLS 1.3 (SEC-01..05)
-│   └── load-test.js                # Kịch bản đo tải Grafana k6 (100-150 CCU SLA và stress test)
+│   ├── check-ui-*.py               # Kiểm thử giao diện bằng Playwright (04 tệp)
+│   ├── check-nfr-*.py              # Tiến trình nền, tiêm lỗi, phục hồi: BG, FI, RCV (05 tệp)
+│   ├── check-load-*.py             # Kiểm tải và đối soát của từng thành viên (03 tệp)
+│   ├── aggregate-k6-duyanh.py      # Tổng hợp kết quả k6
+│   ├── load-test.js                # Kịch bản k6 tải chuẩn 150 người dùng ảo
+│   └── nckh-sla-k6.js              # Kịch bản k6 theo ngưỡng của Đặc tả bổ sung
 └── src/
     ├── main/
     │   ├── java/vn/edu/vnu/uet/nckh/
@@ -98,6 +104,8 @@ nckh-demo/
 
 ### 2.2. Các dịch vụ Docker Compose và cổng mặc định
 
+![Sơ đồ triển khai các dịch vụ của bản thử nghiệm trong Docker Compose](../docs/bao-cao-demo/hinh/hinh-2-1-trien-khai-docker.png)
+
 Yêu cầu máy cài **Docker Engine / Docker Desktop** và **Docker Compose v2**. Chạy từ thư mục `BTL_ooad_group1/nckh-demo`:
 
 ```bash
@@ -146,7 +154,7 @@ docker compose ps
 
 | Phần tử trong Bộ tài liệu Thiết kế chi tiết | Hiện thực trong mã nguồn `nckh-demo` | Ghi chú kỹ thuật & phạm vi |
 | :--- | :--- | :--- |
-| **Presentation (`19 *Form` lõi + `02` mở rộng)** | `src/main/resources/static/js/forms/` (`21` tệp) + `views/` (`07` tệp) + `components/` (`04` tệp) | Giao diện SPA gọi `/api/v1/**`, mở luồng `EventSource` SSE tại `/api/v1/notifications/stream`. |
+| **Presentation (`19 *Form` lõi + `02` mở rộng)** | `src/main/resources/static/js/forms/` (`21` tệp) + `views/` (`07` tệp) + `components/` (`05` tệp) | Giao diện SPA gọi `/api/v1/**`, mở luồng `EventSource` SSE tại `/api/v1/notifications/stream`. |
 | **Application::Web API (`11` Controller lõi)** | `api/controller/` (`11` Controller lõi + `04` Controller mở rộng + `HttpFiles`) và `api/dto/` (`28` DTO) | Tách hoàn toàn thực thể miền khỏi JSON trả ra; `05` Controller đổi tên phương thức handler gọn hơn so với biểu đồ tuần tự (chi tiết tại [`docs/anh-xa-api-thiet-ke-va-demo.md`](../docs/anh-xa-api-thiet-ke-va-demo.md)). |
 | **Application (`11` Service Manager lõi)** | `service/` (`11` Manager lõi khớp **33/33** tên phương thức với Thiết kế lớp + `04` Manager mở rộng + `WorkingDayCalendar` + `TopicEligibility`) | Quản lý ranh giới giao dịch `@Transactional`, kiểm tra quyền mức đối tượng và điều phối `*DB` cùng `06` `I*System`. |
 | **Business Services::Domain (`06` gói miền, `26` thực thể, `20` Enum)** | `domain/model/` (`26` thực thể + `Rules`) và `domain/enums/` (`20/20` Enum khớp 100%) | Phẳng hóa cây gói vật lý thành `model` và `enums` nhưng giữ nguyên quy tắc không tham chiếu đối tượng chéo miền (chỉ liên kết qua `String ID`). |
@@ -154,22 +162,67 @@ docker compose ps
 | **ExternalSystemInterfaces & `06 <<subsystem>>`** | `subsystem/interfaces/` (`06` giao diện `I*System`) và `06` gói riêng: `university/`, `faculty/`, `notification/`, `filesecurity/`, `scheduler/`, `audit/` | Giữ đúng đóng gói `package-private` của Java: các lớp nội bộ ẩn hoàn toàn khỏi `service/`, mọi lời gọi đi qua `I*System` và worker nền không gọi ngược lên `service/`. |
 | **Middleware::Security Framework (`04` lớp)** | `security/`: `SecurityConfig` + `OpaqueSessionAuthFilter` (vai trò `SecurityFilterChain`), `PasswordEncoder` BCrypt (`AuthenticationProvider`), `SessionTokenStore` (khớp 4/4 hàm), `LoginAttemptTracker` + `LoginAttemptPersistenceHelper` (`REQUIRES_NEW`) | Bảo đảm ranh giới proxy Spring cho giao dịch độc lập `REQUIRES_NEW` khi đếm đăng nhập sai và ghi nhật ký từ chối (`SecurityIntrusionRecorder`). |
 
-### 3.2. Phân biệt phạm vi: 19 Ca sử dụng cốt lõi và Trọn bộ 28 Ca sử dụng
+### 3.2. Ánh xạ 28 ca sử dụng sang lớp cài đặt
 
-Bộ tài liệu Thiết kế chi tiết (Thiết kế ca sử dụng, Thiết kế hệ thống con, Thiết kế lớp, Thiết kế CSDL 27 bảng) đặc tả sâu **19 ca sử dụng cốt lõi** (`2.1`-`2.19`). Mã nguồn `nckh-demo` cài đặt đầy đủ **19 ca sử dụng cốt lõi** này đồng thời bổ sung **09 ca sử dụng còn lại** từ Mô hình ca sử dụng để khép kín **trọn bộ 28 ca sử dụng (`3.1`-`3.28`)**, cùng một số tiện ích trải nghiệm người dùng riêng cho bản trình diễn.
+Bản thử nghiệm cài đặt đủ 28 ca trong Mô hình ca sử dụng (`3.1` đến `3.28`). Trong đó, **19 ca lõi** có thiết kế chi tiết tại các mục `2.1` đến `2.19` của tài liệu Thiết kế ca sử dụng; **09 ca bổ sung** được cài đặt theo Mô hình ca sử dụng. Mỗi tên ca dẫn tới tệp mô tả riêng gồm luồng chính, ảnh giao diện, kết quả kiểm thử và hạn chế.
 
-| Vai trò | Tài khoản mẫu (MK: `Demo@123456`) | **Nhóm 1: 19 UC cốt lõi** *(đã thiết kế chi tiết — 11 Controller, 11 Manager, 27 bảng)* | **Nhóm 2: 09 UC bổ sung** *(hoàn thiện trọn bộ 28 UC — thêm 03 cặp Controller/Manager)* |
-| :--- | :--- | :--- | :--- |
-| **Mọi người dùng / Khách** | Tất cả / Khách | `2.1` (`3.1` Đăng nhập), `2.2` (`3.2` Tra cứu & lọc đề tài) | `3.3` Xem thông báo thời gian thực (`NotificationApiController`), `3.4` Báo cáo lỗi hệ thống kể cả khi chưa đăng nhập (`SystemErrorReportApiController`) |
-| **Sinh viên** | `24020052`, `24020196`, `24020214`, `24020097`, `24020025` | `2.3` (`3.5` Hồ sơ & đồng bộ học vụ), `2.4` (`3.6` Đăng ký đề tài), `2.5` (`3.7` Nộp báo cáo), `2.16` (`3.8` Đặt lịch hẹn), `2.6` (`3.10` Khiếu nại điểm) | `3.9` Xem kết quả đánh giá (điểm quá trình, điểm nghiệm thu sau ngày công bố, trạng thái phúc khảo) |
-| **Giảng viên** | `gv01`, `gv02` | `2.7` (`3.11` Đề xuất đề tài), `2.8` (`3.12` Phê duyệt SV), `2.17` (`3.13` Quản lý đề tài HD), `2.9` (`3.15` Theo dõi báo cáo), `2.18` (`3.17` Quản lý lịch hẹn) | `3.14` Quản lý danh sách SV tham gia (xem hồ sơ & hủy phân công khi chưa có báo cáo/điểm), `3.16` Gửi thông báo cho nhóm SV hướng dẫn |
-| **Hội đồng khoa** | `hd01`, `hd02`, `hd03` | `2.10` (`3.18` Phê duyệt đề tài), `2.11` (`3.19` Đánh giá nghiệm thu), `2.12` (`3.20` Phúc khảo điểm) | *(Đã đủ trong 19 UC cốt lõi)* |
-| **Trưởng khoa** | `dean01` | `2.13` (`3.21` Lên lịch trình đợt), `2.14` (`3.22` Phân công hội đồng) | `3.23` Tạo báo cáo tổng kết đợt NCKH (thống kê, xuất CSV/JSON, chốt `SUMMARIZED`) |
-| **Quản trị viên** | `admin01`, `admin02` | `2.19` (`3.24` Quản lý tài khoản & Khóa/Mở TK), `2.15` (`3.28` Quản lý ca đăng ký & Đồng bộ Khoa) | `3.25` Quản lý danh sách đề tài & chỉ tiêu trong ca, `3.26` Quản lý thông báo theo nhóm & thu hồi, `3.27` Phản hồi báo cáo lỗi + cấu hình động `SystemConfigApiController` |
+| Ca sử dụng | Vai trò | Mục thiết kế | Màn hình | Controller | Lớp điều phối |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| [3.1 Đăng nhập](../docs/bao-cao-ca-su-dung/UC-3.01-dang-nhap.md) | Dùng chung | 2.1 | `SignInForm` | `AuthApiController` | `AuthenticationManager` |
+| [3.2 Tra cứu đề tài](../docs/bao-cao-ca-su-dung/UC-3.02-tra-cuu-de-tai.md) | Dùng chung | 2.2 | `TopicSearchForm` | `TopicCatalogApiController` | `TopicCatalogManager` |
+| [3.3 Xem thông báo](../docs/bao-cao-ca-su-dung/UC-3.03-xem-thong-bao.md) | Dùng chung | Bổ sung | `NotificationView` | `NotificationApiController` | `NotificationManager` |
+| [3.4 Báo cáo lỗi hệ thống](../docs/bao-cao-ca-su-dung/UC-3.04-bao-cao-loi.md) | Dùng chung | Bổ sung | `SystemConfigAndErrorForm` | `SystemErrorReportApiController` | `SystemErrorReportManager` |
+| [3.5 Quản lý hồ sơ cá nhân](../docs/bao-cao-ca-su-dung/UC-3.05-ho-so-ca-nhan.md) | Sinh viên | 2.3 | `StudentProfileForm` | `StudentProfileApiController` | `StudentProfileManager` |
+| [3.6 Đăng ký đề tài](../docs/bao-cao-ca-su-dung/UC-3.06-dang-ky-de-tai.md) | Sinh viên | 2.4 | `TopicRegistrationForm` | `TopicRegistrationApiController` | `TopicRegistrationManager` |
+| [3.7 Nộp báo cáo](../docs/bao-cao-ca-su-dung/UC-3.07-nop-bao-cao.md) | Sinh viên | 2.5 | `ReportSubmissionForm` | `ProgressReportApiController` | `ReportTrackingManager` |
+| [3.8 Đặt lịch hẹn](../docs/bao-cao-ca-su-dung/UC-3.08-dat-lich-hen.md) | Sinh viên | 2.16 | `AppointmentBookingForm` | `AppointmentApiController` | `AppointmentCoordinator` |
+| [3.9 Xem kết quả](../docs/bao-cao-ca-su-dung/UC-3.09-xem-ket-qua.md) | Sinh viên | Bổ sung | `EvaluationResultView` | `EvaluationApiController` | `CouncilEvaluationManager` |
+| [3.10 Khiếu nại điểm](../docs/bao-cao-ca-su-dung/UC-3.10-khieu-nai-diem.md) | Sinh viên | 2.6 | `GradeAppealSubmissionForm` | `GradeAppealApiController` | `GradeAppealManager` |
+| [3.11 Đề xuất đề tài nghiên cứu](../docs/bao-cao-ca-su-dung/UC-3.11-de-xuat-de-tai.md) | Giảng viên | 2.7 | `TopicProposalForm` | `TopicCatalogApiController` | `TopicCatalogManager` |
+| [3.12 Phê duyệt sinh viên](../docs/bao-cao-ca-su-dung/UC-3.12-phe-duyet-sinh-vien.md) | Giảng viên | 2.8 | `ApplicantApprovalForm` | `TopicRegistrationApiController` | `TopicRegistrationManager` |
+| [3.13 Quản lý đề tài hướng dẫn](../docs/bao-cao-ca-su-dung/UC-3.13-quan-ly-de-tai-huong-dan.md) | Giảng viên | 2.17 | `TopicSupervisionForm` | `TopicCatalogApiController` | `TopicCatalogManager` |
+| [3.14 Quản lý danh sách sinh viên tham gia](../docs/bao-cao-ca-su-dung/UC-3.14-quan-ly-sinh-vien-tham-gia.md) | Giảng viên | Bổ sung | `ResearchWorkspaceView` | `TopicRegistrationApiController` | `TopicRegistrationManager` |
+| [3.15 Theo dõi báo cáo](../docs/bao-cao-ca-su-dung/UC-3.15-theo-doi-bao-cao.md) | Giảng viên | 2.9 | `ReportTrackingForm` | `ProgressReportApiController` | `ReportTrackingManager` |
+| [3.16 Gửi thông báo](../docs/bao-cao-ca-su-dung/UC-3.16-gui-thong-bao-nhom.md) | Giảng viên | Bổ sung | `ResearchWorkspaceView` | `ResearchWorkspaceApiController` | `ResearchWorkspaceManager` |
+| [3.17 Quản lý lịch hẹn](../docs/bao-cao-ca-su-dung/UC-3.17-quan-ly-lich-hen.md) | Giảng viên | 2.18 | `AppointmentManagementForm` | `AppointmentApiController` | `AppointmentCoordinator` |
+| [3.18 Phê duyệt đề tài](../docs/bao-cao-ca-su-dung/UC-3.18-phe-duyet-de-tai.md) | Hội đồng khoa | 2.10 | `TopicApprovalForm` | `EvaluationApiController` | `CouncilEvaluationManager` |
+| [3.19 Đánh giá đề tài](../docs/bao-cao-ca-su-dung/UC-3.19-danh-gia-de-tai.md) | Hội đồng khoa | 2.11 | `DefenseEvaluationForm` | `EvaluationApiController` | `CouncilEvaluationManager` |
+| [3.20 Phúc khảo](../docs/bao-cao-ca-su-dung/UC-3.20-phuc-khao.md) | Hội đồng khoa | 2.12 | `AppealResolutionForm` | `GradeAppealApiController` | `GradeAppealManager` |
+| [3.21 Lên lịch trình các đợt NCKH](../docs/bao-cao-ca-su-dung/UC-3.21-lich-trinh-dot.md) | Trưởng khoa | 2.13 | `PeriodScheduleForm` | `ScheduleAndCouncilApiController` | `ScheduleAndCouncilManager` |
+| [3.22 Phân công hội đồng](../docs/bao-cao-ca-su-dung/UC-3.22-phan-cong-hoi-dong.md) | Trưởng khoa | 2.14 | `CouncilAssignmentForm` | `ScheduleAndCouncilApiController` | `ScheduleAndCouncilManager` |
+| [3.23 Tạo báo cáo đợt NCKH](../docs/bao-cao-ca-su-dung/UC-3.23-bao-cao-dot.md) | Trưởng khoa | Bổ sung | `PeriodReportStatisticalView` | `ScheduleAndCouncilApiController` | `ScheduleAndCouncilManager` |
+| [3.24 Quản lý người dùng](../docs/bao-cao-ca-su-dung/UC-3.24-quan-ly-nguoi-dung.md) | Quản trị viên | 2.19 | `UserAccountManagementForm` | `UserAccountApiController` | `UserAccountManager` |
+| [3.25 Quản lý danh sách đề tài](../docs/bao-cao-ca-su-dung/UC-3.25-quan-ly-danh-sach-de-tai.md) | Quản trị viên | Bổ sung | `RegistrationShiftManagementForm` | `AdminShiftApiController` | `RegistrationShiftManager` |
+| [3.26 Quản lý thông báo](../docs/bao-cao-ca-su-dung/UC-3.26-quan-ly-thong-bao.md) | Quản trị viên | Bổ sung | `NotificationView` | `NotificationApiController` | `NotificationManager` |
+| [3.27 Phản hồi báo cáo yêu cầu](../docs/bao-cao-ca-su-dung/UC-3.27-phan-hoi-bao-cao-loi.md) | Quản trị viên | Bổ sung | `SystemConfigAndErrorForm` | `SystemErrorReportApiController` | `SystemErrorReportManager` |
+| [3.28 Quản lý ca đăng ký](../docs/bao-cao-ca-su-dung/UC-3.28-quan-ly-ca-dang-ky.md) | Quản trị viên | 2.15 | `RegistrationShiftManagementForm` | `AdminShiftApiController` | `RegistrationShiftManager` |
+
+Tài khoản mẫu dùng chung mật khẩu `Demo@123456`:
+
+| Vai trò | Tài khoản |
+| :--- | :--- |
+| Sinh viên | `24020052`, `24020196`, `24020214`, `24020097`, `24020025` |
+| Giảng viên kiêm thành viên hội đồng | `gv01`, `gv02` |
+| Hội đồng khoa | `hd01`, `hd02`, `hd03` |
+| Trưởng khoa | `dean01` |
+| Quản trị viên | `admin01`, `admin02` |
+
+### 3.3. Ánh xạ 06 hệ thống con
+
+Mỗi hệ thống con là một gói riêng trong `subsystem/`, tầng nghiệp vụ chỉ gọi qua giao diện tương ứng. Bốn lớp thiết kế được gộp vào lớp khác, nghiệp vụ không đổi.
+
+| Hệ thống con (gói) | Lớp cùng tên với thiết kế | Lớp gộp hoặc bổ sung |
+| :--- | :--- | :--- |
+| Cơ sở dữ liệu Nhà trường (`university/`) | `UniversityDBSystem`, `UniversityApiAdapter`, `AcademicProfileMapper` | Không có |
+| Quản lý Khoa (`faculty/`) | `FacultyManagementSystem`, `FacultyPayloadSerializer`, `FacultySyncWorker`, `FacultyApiClient`, `FacultySyncRecoveryHandler` | `FacultySyncTaskRepository` gộp vào `AdminDB` |
+| Thông báo (`notification/`) | `NotificationSystem`, `NotificationWorker`, `SsePublisherRegistry`, `EmailNotificationChannel`, `OutboxRecoveryHandler` | `OutboxRepository` gộp vào `InteractionDB`; `SseNotificationChannel` gộp vào `SsePublisherRegistry` |
+| Bảo mật và lưu trữ tệp (`filesecurity/`) | `FileSecurityAndStorageSystem`, `FileValidationPolicy`, `ClamAvScanClient`, `LocalFileStorageAdapter`, `AttachmentReconciliationService` | Bổ sung `MalwareAlert` để cảnh báo tệp nhiễm mã độc và `AttachmentDocumentPreview` để xem trước tệp |
+| Lập lịch tác vụ nền (`scheduler/`) | `BackgroundJobSchedulerSystem`, `JobPollingScheduler`, `ScheduledJobHandler` | `ScheduledJobRepository` gộp vào `AdminDB` |
+| Nhật ký kiểm toán (`audit/`) | `AuditLogSystem`, `AuditEventSanitizer`, `SecurityAlertEvaluator`, `ScoreMaskingFilter` | Không có |
 
 ### Tính năng bổ sung của demo
 
-**Nhóm 3** gồm các tiện ích riêng của bản trình diễn, ngoài 28 ca sử dụng ở hai nhóm trên.
+Các tiện ích dưới đây chỉ có ở bản trình diễn và nằm ngoài 28 ca sử dụng.
 
 - **Lịch tháng.** Trên trang Lịch NCKH, lịch nằm cạnh bảng mốc và cho phép chuyển tháng. Viền xanh đánh dấu hôm nay theo giờ Việt Nam. Chấm xanh lá đánh dấu ngày mở, chấm cam đánh dấu ngày đóng hoặc đến hạn, chấm tím đánh dấu các mốc khác như nghiệm thu và công bố điểm. Tên từng mốc xuất hiện dưới lịch, kể cả khi nhiều mốc cùng ngày. Trong mục Báo cáo được giao, lịch hiển thị hạn nộp của từng bài.
 - **Xem trước tệp tải lên.** Người có quyền truy cập có thể mở bản xem ngay trên trình duyệt. [Định dạng và cách xem trước](#xem-trước-tệp-tải-lên)
@@ -191,17 +244,29 @@ Bản xem văn bản dài có thể được rút gọn. Với tệp nén bị h
 
 Image ứng dụng có sẵn `bsdtar` để đọc danh sách RAR. Sau khi cập nhật mã nguồn, chạy `docker compose up -d --build`. Nếu chạy Java trực tiếp, Linux cần `bsdtar` (gói `libarchive-tools` trên Ubuntu), Windows dùng `tar.exe` của hệ thống.
 
-## 4. Kiểm thử hệ thống và bằng chứng đã thực thi
+## 4. Kiểm thử hệ thống
 
-Toàn bộ chiến lược, ma trận kịch bản kiểm thử chức năng (19/28 UC), kiểm thử phi chức năng (đồng thời, phục hồi, bảo mật, TLS 1.3), kiểm thử chịu tải Grafana `k6` cùng biên bản thực chạy được quản lý đầy đủ tại **[`TESTING-PLAN.md`](TESTING-PLAN.md)**.
+Số liệu dưới đây tổng hợp các đợt kiểm thử từ 06/12 đến 24/12/2026, trùng với Mục 4 của báo cáo demo. Cách đo và lệnh chạy nằm trong [`TESTING-PLAN.md`](TESTING-PLAN.md), kết quả từng ca nằm trong [Báo cáo kiểm thử](../docs/BAO-CAO-KIEM-THU.md).
 
-Tóm tắt các đợt kiểm thử đã thực hiện:
-- **Cấp độ 1 (Đơn vị & tĩnh, 24/12/2026, `4945246`):** JUnit 5 đạt `56/56` ca trên 16 lớp; `node --check` đạt `40/40` tệp JavaScript.
-- **Cấp độ 2 (E2E & giao diện, commit `0325ff8` và `e238158`):** `20/20` nhóm kịch bản `scripts/check-demo.py` đạt mã thoát `0` trên stack QA sạch với ClamAV thật (SSE `0,364s` trên `e238158`, `0,331s` trên `0325ff8`); kiểm thử trình duyệt Chrome (Playwright) đạt trên 05 tài khoản vai trò ở desktop `1440×900` và mobile `390×844` ([`evidence/level2-0325ff8/RESULTS.md`](evidence/level2-0325ff8/RESULTS.md)). Chạy lại ngày 24/12/2026 trên `4945246` với ClamAV giả lập: `20/20`, SSE `0,382s`.
-- **Cấp độ 3 (Đồng thời & phục hồi, commit `e238158`):** `5/5` ca PASS (`CONC-01`–`CONC-03`, `REC-01` `12,25s`, `REC-02` RTO `7,33s`) qua `scripts/check-level3.py` ([`evidence/level3-e238158/RESULTS.md`](evidence/level3-e238158/RESULTS.md)).
-- **Cấp độ 4 (Bảo mật & TLS 1.3, commit `e238158`):** `5/5` ca PASS (`SEC-01`–`SEC-05`, đàm phán `TLSv1.3`, ClamAV fail-closed `503`, trigger `audit_logs` `SQLSTATE 45000`) qua `scripts/check-level4.py` ([`evidence/level4-e238158/RESULTS.md`](evidence/level4-e238158/RESULTS.md)).
-- **Cấp độ 5 (Đo tải `k6`):** Kịch bản tải chuẩn `150 VUs` (`scripts/load-test.js`, mốc `06/12/2026`) đạt `395,3 req/s`, `p(95) = 290,69 ms`, `p(99) = 383,86 ms`, `0,00%` lỗi; tải đỉnh `500 VUs` (`LT-03`) đạt `0%` lỗi, `p(95) = 372 ms` nội mạng; tệp PDF 45 MB tải lên với `p(95)` 5,03 s và 8,41 s ở hai lượt đo.
-- **Giao diện, tiến trình nền, tiêm lỗi:** `UI` đạt trọn vẹn 10/18 ca, `BG`/`FI`/`RCV` đạt 12/15 ca. Lỗi còn mở nằm trong [Báo cáo kiểm thử, Mục 7](../docs/BAO-CAO-KIEM-THU.md#7-lỗi-còn-mở).
+| Nhóm kiểm thử | Số ca | Đạt | Chưa trọn vẹn | Bằng chứng |
+| :--- | ---: | ---: | ---: | :--- |
+| Đơn vị và hợp đồng API (JUnit 5, 16 lớp) | 56 | 56 | 0 | [Báo cáo kiểm thử, Mục 3.1](../docs/BAO-CAO-KIEM-THU.md#31-đơn-vị-và-kiểm-tra-tĩnh) |
+| Chức năng đầu-cuối (`check-demo.py`) | 20 nhóm | 20 | 0 | [`level2-0325ff8`](evidence/level2-0325ff8/RESULTS.md) |
+| Đồng thời và phục hồi (`check-level3.py`) | 5 | 5 | 0 | [`level3-e238158`](evidence/level3-e238158/RESULTS.md) |
+| Bảo mật (`check-level4.py`) | 5 | 5 | 0 | [`level4-e238158`](evidence/level4-e238158/RESULTS.md) |
+| Giao diện (`UI-01` đến `UI-18`) | 18 | 10 | 8 | `evidence/member-*/UI-RESULTS.md` |
+| Tiến trình nền, tiêm lỗi, phục hồi (`BG`, `FI`, `RCV`) | 15 | 12 | 3 | `evidence/member-*/NFR-RESULTS.md` |
+| Kiểm tải (`LT-01` đến `LT-05`) | 5 | 5 | 0 | `evidence/member-*/k6/RESULTS.md` |
+
+- **Kiểm tra tĩnh:** `node --check` đạt 40/40 tệp JavaScript.
+- **Đầu-cuối:** sáu lượt từ 22/12 đến 24/12/2026 đều đạt 20/20 nhóm, độ trễ SSE từ 0,306 đến 0,382 giây ở năm lượt có ghi lại. Hai lượt ngày 24/12 dùng ClamAV giả lập.
+- **Phục hồi:** hàng đợi chạy bù xong sau 12,25 giây (`REC-01`), khôi phục cơ sở dữ liệu mất 7,33 giây (`REC-02`).
+- **Tải chuẩn 150 người dùng ảo:** 395,3 yêu cầu/giây, P95 290,7 ms, 0% lỗi (nội mạng, 06/12/2026).
+- **Tải 500 người dùng ảo:** 0% lỗi khi đo nội mạng, P95 372,2 ms ở `LT-03` (ClamAV giả lập) và 1.141,1 ms ở `load_500`.
+- **Tệp lớn, ClamAV thật:** tệp PDF 45 MB tải lên với P95 5,03 và 8,41 giây ở hai lượt đo, ngưỡng là 10 giây.
+- **Chỉ tiêu không đạt:** thông báo toàn trường tới 10.513 tài khoản mất từ 6,4 đến 126,1 giây, ngưỡng là 01 giây.
+
+Cấp độ 3 và 4 chạy trên bản `e238158` ngày 22/12/2026, chưa chạy lại trên bản `main` hiện tại. API Nhà trường và API Khoa là dịch vụ giả lập.
 
 Lệnh chạy nhanh kiểm thử tĩnh và đơn vị tại thư mục `nckh-demo`:
 
@@ -209,3 +274,22 @@ Lệnh chạy nhanh kiểm thử tĩnh và đơn vị tại thư mục `nckh-dem
 mvn -B test
 find src/main/resources/static/js -name '*.js' -exec node --check {} +
 ```
+
+---
+
+## 5. Hạn chế đã biết
+
+Cả 28 ca sử dụng đều chạy được luồng chính. Tám ca còn hạn chế hoặc khác đặc tả:
+
+| Ca sử dụng | Hạn chế hoặc điểm khác đặc tả |
+| :--- | :--- |
+| [3.7 Nộp báo cáo](../docs/bao-cao-ca-su-dung/UC-3.07-nop-bao-cao.md) | Trang tràn ngang 173 px trên điện thoại 390 px. Chưa có thanh tiến độ đề tài. |
+| [3.11 Đề xuất đề tài nghiên cứu](../docs/bao-cao-ca-su-dung/UC-3.11-de-xuat-de-tai.md) | Chỉ nhận văn bản thường và tệp đính kèm, chưa hỗ trợ định dạng LaTeX/Beamer như đặc tả. |
+| [3.14 Quản lý danh sách sinh viên tham gia](../docs/bao-cao-ca-su-dung/UC-3.14-quan-ly-sinh-vien-tham-gia.md) | Đặc tả xét báo cáo của riêng sinh viên bị hủy phân công. Bản thử nghiệm xét báo cáo của cả đề tài. |
+| [3.18 Phê duyệt đề tài](../docs/bao-cao-ca-su-dung/UC-3.18-phe-duyet-de-tai.md) | Thông báo thiếu lý do hiện theo ngôn ngữ của trình duyệt, không theo ngôn ngữ đang chọn. |
+| [3.22 Phân công hội đồng](../docs/bao-cao-ca-su-dung/UC-3.22-phan-cong-hoi-dong.md) | Chưa có số thành viên tối thiểu cấu hình được. Danh sách chọn vẫn hiện người có xung đột, hệ thống báo lỗi khi lưu. |
+| [3.23 Tạo báo cáo đợt NCKH](../docs/bao-cao-ca-su-dung/UC-3.23-bao-cao-dot.md) | Xuất báo cáo và chốt đợt là hai thao tác riêng, trong khi đặc tả gộp thành một. |
+| [3.24 Quản lý người dùng](../docs/bao-cao-ca-su-dung/UC-3.24-quan-ly-nguoi-dung.md) | Đặc tả có bước mở báo cáo vi phạm trước khi khóa tài khoản. Bản thử nghiệm chỉ yêu cầu nhập lý do. |
+| [3.26 Quản lý thông báo](../docs/bao-cao-ca-su-dung/UC-3.26-quan-ly-thong-bao.md) | Thông báo tới 10.513 tài khoản cần tới 126,1 giây, chưa đạt ngưỡng 01 giây. Thu hồi đúng lúc email đang gửi vẫn để lọt 1 trong 27 lần thử. |
+
+Lỗi còn mở và hướng xử lý nằm trong [Báo cáo kiểm thử, Mục 7](../docs/BAO-CAO-KIEM-THU.md#7-lỗi-còn-mở).
