@@ -170,3 +170,16 @@ Bổ sung ma trận 19 UC lõi và biên bản E2E vào [kế hoạch kiểm th�
 - Mục 5 mới: hạn chế của 08 ca sử dụng (khớp Bảng 3.7).
 - `README.md` gốc: thêm liên kết tới báo cáo demo trên Google Docs.
 - Kiểm chứng: mọi liên kết nội bộ và mã neo trong hai tệp README đều tồn tại; tên controller, lớp điều phối và màn hình trong bảng 28 ca đều có trong mã nguồn. Không đổi mã nguồn hay cấu hình.
+
+## 24/12/2026 (UTC+7) · Báo cáo demo: thêm Mục 5.5 về thao tác khác tên, sửa nhận định "33/33"
+
+- **Yêu cầu của người dùng:** bổ sung vào báo cáo demo các bảng nêu chỗ cài đặt khác thiết kế mà vẫn cùng chức năng.
+- **Đối chiếu:** 11 lớp điều phối trong `docs/class-design/xml/cd.xml` có 53 thao tác, 07 thao tác trùng tên với mã nguồn. Hai nhận định trước đây "33/33 tên phương thức" và "4/4 hàm" của `SessionTokenStore` không đúng nên đã bỏ.
+- **Google Doc** (giữ nguyên liên kết): thêm Mục 5.5 với Bảng 5.5 (thao tác chỉ khác tên) và Bảng 5.6 (thao tác được tổ chức lại, kèm lý do); sửa ba dòng của Bảng 5.1 về Controller, lớp điều phối và Security Framework (05 lớp, có `SecurityIntrusionRecorder`).
+- `docs/anh-xa-ten-thao-tac-thiet-ke-ma-nguon.md`: bổ sung đủ 53 thao tác của lớp điều phối, thêm phần phiên đăng nhập và thao tác nội bộ hệ thống con.
+- `nckh-demo/README.md`: sửa Mục 3.1 theo Bảng 5.1 của báo cáo, dẫn tới bảng ánh xạ tên thao tác.
+- **Kiểm chứng:** tên phương thức trong bảng ánh xạ đều có trong mã nguồn. Bản PDF 42 trang, đã xem lại Bảng 5.1 và Mục 5.5. Mục lục cần bấm làm mới trong Google Docs. Không đổi mã nguồn.
+
+| Tệp | Drive ID hoặc đường dẫn | SHA-256 |
+| --- | --- | --- |
+| `Báo cáo cài đặt thử nghiệm hệ thống ` (`.pdf` xuất kiểm chứng) | `1TZM7L-LdjEonzBKXBgqOdwP929rjgChhEjdHdlKEw_I` | `a644daaecea88b9ef7e9942e8bc18fa20bbc23d6c27e15501049144a97127d94` |

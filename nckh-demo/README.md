@@ -19,6 +19,7 @@
 > - **Báo cáo phi chức năng:** xem tại [`../docs/BAO-CAO-PHI-CHUC-NANG.md`](../docs/BAO-CAO-PHI-CHUC-NANG.md).
 > - **Báo cáo kiểm thử:** xem tại [`../docs/BAO-CAO-KIEM-THU.md`](../docs/BAO-CAO-KIEM-THU.md).
 > - **Bảng đối chiếu API thiết kế và API cài đặt:** xem tại [`../docs/anh-xa-api-thiet-ke-va-demo.md`](../docs/anh-xa-api-thiet-ke-va-demo.md).
+> - **Bảng ánh xạ tên thao tác giữa thiết kế và mã nguồn:** xem tại [`../docs/anh-xa-ten-thao-tac-thiet-ke-ma-nguon.md`](../docs/anh-xa-ten-thao-tac-thiet-ke-ma-nguon.md).
 > - **Nhật ký thay đổi và truy vết thiết kế:** xem tại [`../baseline-logs/17-DEMO-IMPLEMENTATION-CHANGELOG.md`](../baseline-logs/17-DEMO-IMPLEMENTATION-CHANGELOG.md).
 
 ---
@@ -155,12 +156,12 @@ docker compose ps
 | Phần tử trong Bộ tài liệu Thiết kế chi tiết | Hiện thực trong mã nguồn `nckh-demo` | Ghi chú kỹ thuật & phạm vi |
 | :--- | :--- | :--- |
 | **Presentation (`19 *Form` lõi + `02` mở rộng)** | `src/main/resources/static/js/forms/` (`21` tệp) + `views/` (`07` tệp) + `components/` (`05` tệp) | Giao diện SPA gọi `/api/v1/**`, mở luồng `EventSource` SSE tại `/api/v1/notifications/stream`. |
-| **Application::Web API (`11` Controller lõi)** | `api/controller/` (`11` Controller lõi + `04` Controller mở rộng + `HttpFiles`) và `api/dto/` (`28` DTO) | Tách hoàn toàn thực thể miền khỏi JSON trả ra; `05` Controller đổi tên phương thức handler gọn hơn so với biểu đồ tuần tự (chi tiết tại [`docs/anh-xa-api-thiet-ke-va-demo.md`](../docs/anh-xa-api-thiet-ke-va-demo.md)). |
-| **Application (`11` Service Manager lõi)** | `service/` (`11` Manager lõi khớp **33/33** tên phương thức với Thiết kế lớp + `04` Manager mở rộng + `WorkingDayCalendar` + `TopicEligibility`) | Quản lý ranh giới giao dịch `@Transactional`, kiểm tra quyền mức đối tượng và điều phối `*DB` cùng `06` `I*System`. |
+| **Application::Web API (`11` Controller lõi)** | `api/controller/` (`11` Controller lõi + `04` Controller mở rộng + `HttpFiles`) và `api/dto/` (`28` DTO) | Tách hoàn toàn thực thể miền khỏi JSON trả ra; tên phương thức xử lý khớp Thiết kế lớp, trừ `addTopic` của `AdminShiftApiController` được đặt là `attach`. Khác biệt về đường dẫn API nằm tại [`docs/anh-xa-api-thiet-ke-va-demo.md`](../docs/anh-xa-api-thiet-ke-va-demo.md). |
+| **Application (`11` Service Manager lõi)** | `service/` (`11` Manager lõi + `04` Manager mở rộng + `WorkingDayCalendar` + `TopicEligibility`) | Đủ chức năng các thao tác trong Thiết kế lớp, phần lớn dùng tên ngắn hơn ([bảng ánh xạ tên thao tác](../docs/anh-xa-ten-thao-tac-thiet-ke-ma-nguon.md)). Quản lý ranh giới giao dịch `@Transactional`, kiểm tra quyền mức đối tượng và điều phối `*DB` cùng `06` `I*System`. |
 | **Business Services::Domain (`06` gói miền, `26` thực thể, `20` Enum)** | `domain/model/` (`26` thực thể + `Rules`) và `domain/enums/` (`20/20` Enum khớp 100%) | Phẳng hóa cây gói vật lý thành `model` và `enums` nhưng giữ nguyên quy tắc không tham chiếu đối tượng chéo miền (chỉ liên kết qua `String ID`). |
 | **Business Services::Persistence (`06 *DB`)** | `persistence/` (`UserDB`, `ResearchTopicDB`, `EvaluationDB`, `InteractionDB`, `AdminDB`, `AttachmentDB`, `SqlStore`) + `persistence/repo/EvaluationRecordRepository` | Dùng `SqlStore` (`JdbcTemplate` + `SELECT FOR UPDATE`) cho 25/26 thực thể `record` và Spring Data JPA `@Version` trên `EvaluationRecord` để phát hiện xung đột ghi đè (`409 Conflict`). |
 | **ExternalSystemInterfaces & `06 <<subsystem>>`** | `subsystem/interfaces/` (`06` giao diện `I*System`) và `06` gói riêng: `university/`, `faculty/`, `notification/`, `filesecurity/`, `scheduler/`, `audit/` | Giữ đúng đóng gói `package-private` của Java: các lớp nội bộ ẩn hoàn toàn khỏi `service/`, mọi lời gọi đi qua `I*System` và worker nền không gọi ngược lên `service/`. |
-| **Middleware::Security Framework (`04` lớp)** | `security/`: `SecurityConfig` + `OpaqueSessionAuthFilter` (vai trò `SecurityFilterChain`), `PasswordEncoder` BCrypt (`AuthenticationProvider`), `SessionTokenStore` (khớp 4/4 hàm), `LoginAttemptTracker` + `LoginAttemptPersistenceHelper` (`REQUIRES_NEW`) | Bảo đảm ranh giới proxy Spring cho giao dịch độc lập `REQUIRES_NEW` khi đếm đăng nhập sai và ghi nhật ký từ chối (`SecurityIntrusionRecorder`). |
+| **Middleware::Security Framework (`05` lớp)** | `security/`: `SecurityConfig` + `OpaqueSessionAuthFilter` (vai trò `SecurityFilterChain`), `PasswordEncoder` BCrypt (`AuthenticationProvider`), `SessionTokenStore`, `LoginAttemptTracker` + `LoginAttemptPersistenceHelper` (`REQUIRES_NEW`) | Bảo đảm ranh giới proxy Spring cho giao dịch độc lập `REQUIRES_NEW` khi đếm đăng nhập sai và ghi nhật ký từ chối (`SecurityIntrusionRecorder`). |
 
 ### 3.2. Ánh xạ 28 ca sử dụng sang lớp cài đặt
 
