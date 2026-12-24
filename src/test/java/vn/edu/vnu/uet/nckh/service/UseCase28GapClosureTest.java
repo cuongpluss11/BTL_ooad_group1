@@ -18,6 +18,7 @@ import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.http.HttpStatus;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.web.server.ResponseStatusException;
 import vn.edu.vnu.uet.nckh.api.dto.WorkspaceDTO;
 import vn.edu.vnu.uet.nckh.domain.enums.RoleCodeEnum;
@@ -189,11 +190,11 @@ class UseCase28GapClosureTest {
         when(users.roles("sv01")).thenReturn(List.of("STUDENT"));
         when(users.findAccountSummary("sv01")).thenReturn(Map.of("account_id", "sv01", "status", "LOCKED"));
 
-        org.springframework.transaction.support.TransactionSynchronizationManager.initSynchronization();
+        TransactionSynchronizationManager.initSynchronization();
         try {
             manager.lock("admin01", "sv01", true, "Vi phạm quy chế");
         } finally {
-            org.springframework.transaction.support.TransactionSynchronizationManager.clearSynchronization();
+            TransactionSynchronizationManager.clearSynchronization();
         }
 
         verify(notify)

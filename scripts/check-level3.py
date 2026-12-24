@@ -1,4 +1,5 @@
 """Level 3 verification (CONC-01..03, REC-01..02) against a fresh, isolated NCKH Docker Compose stack."""
+
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -44,22 +45,26 @@ class Client:
             marker = ("--" + boundary).encode()
             parts = []
             if data is not None:
-                parts.extend([
+                parts.extend(
+                    [
+                        marker,
+                        b'Content-Disposition: form-data; name="data"',
+                        b"Content-Type: application/json",
+                        b"",
+                        json.dumps(data).encode(),
+                    ]
+                )
+            parts.extend(
+                [
                     marker,
-                    b'Content-Disposition: form-data; name="data"',
-                    b"Content-Type: application/json",
+                    b'Content-Disposition: form-data; name="file"; filename="' + filename.encode() + b'"',
+                    b"Content-Type: application/octet-stream",
                     b"",
-                    json.dumps(data).encode(),
-                ])
-            parts.extend([
-                marker,
-                b'Content-Disposition: form-data; name="file"; filename="' + filename.encode() + b'"',
-                b"Content-Type: application/octet-stream",
-                b"",
-                file,
-                marker + b"--",
-                b"",
-            ])
+                    file,
+                    marker + b"--",
+                    b"",
+                ]
+            )
             body = b"\r\n".join(parts)
         elif data is not None:
             headers["Content-Type"] = "application/json"
@@ -83,8 +88,18 @@ class Client:
 
 def mysql(project, sql, *, input_bytes=None):
     command = [
-        "docker", "compose", "-p", project, "exec", "-T", "mysql", "sh", "-c",
-        'MYSQL_PWD="$MYSQL_PASSWORD" exec mysql -u nckh -D nckh_db -N -B -e "$1"', "nckh-l3", sql,
+        "docker",
+        "compose",
+        "-p",
+        project,
+        "exec",
+        "-T",
+        "mysql",
+        "sh",
+        "-c",
+        'MYSQL_PWD="$MYSQL_PASSWORD" exec mysql -u nckh -D nckh_db -N -B -e "$1"',
+        "nckh-l3",
+        sql,
     ]
     result = subprocess.run(command, input=input_bytes, capture_output=True, text=(input_bytes is None), timeout=60)
     assert result.returncode == 0, result.stderr
@@ -161,9 +176,14 @@ def run(args):
 
     assert conc1_statuses.count(200) == 1, conc1_statuses
     assert all(code in (200, 403, 409) for code in conc1_statuses), conc1_statuses
-    topic_state = mysql(
-        args.project, "SELECT status, current_approved_students, max_quota FROM research_topics WHERE topic_id='topic-slot'"
-    ).strip().split("\t")
+    topic_state = (
+        mysql(
+            args.project,
+            "SELECT status, current_approved_students, max_quota FROM research_topics WHERE topic_id='topic-slot'",
+        )
+        .strip()
+        .split("\t")
+    )
     assert topic_state == ["FULL_QUOTA", "1", "1"], topic_state
     active_count = mysql(
         args.project, "SELECT COUNT(*) FROM student_period_memberships WHERE topic_id='topic-slot' AND is_active=1"
@@ -333,15 +353,23 @@ def run(args):
     assert restart.returncode == 0, restart.stderr
     wait_healthy(args.url, timeout=60)
     wait_for(
-        lambda: mysql(args.project, f"SELECT status FROM scheduled_jobs WHERE job_id='{rec_job_id}'").strip() == "COMPLETED",
+        lambda: (
+            mysql(args.project, f"SELECT status FROM scheduled_jobs WHERE job_id='{rec_job_id}'").strip() == "COMPLETED"
+        ),
         timeout=30,
     )
     wait_for(
-        lambda: mysql(args.project, f"SELECT status FROM outbox_events WHERE event_id='{rec_outbox_id}'").strip() == "DELIVERED",
+        lambda: (
+            mysql(args.project, f"SELECT status FROM outbox_events WHERE event_id='{rec_outbox_id}'").strip()
+            == "DELIVERED"
+        ),
         timeout=30,
     )
     wait_for(
-        lambda: mysql(args.project, f"SELECT status FROM faculty_sync_tasks WHERE task_id='{rec_sync_id}'").strip() == "COMPLETED",
+        lambda: (
+            mysql(args.project, f"SELECT status FROM faculty_sync_tasks WHERE task_id='{rec_sync_id}'").strip()
+            == "COMPLETED"
+        ),
         timeout=30,
     )
     rec1_elapsed = time.monotonic() - t_restart
@@ -357,7 +385,12 @@ def run(args):
     sv1.call(
         "PUT",
         "/profile",
-        {"phoneNumber": "0900000099", "skills": ["Recovery QA"], "experiences": "Backup test", "researchInterests": ["DB"]},
+        {
+            "phoneNumber": "0900000099",
+            "skills": ["Recovery QA"],
+            "experiences": "Backup test",
+            "researchInterests": ["DB"],
+        },
         file=PDF_SAMPLE,
         filename="rec02-cv.pdf",
     )
@@ -370,7 +403,15 @@ def run(args):
     t_dump = time.monotonic()
     dump = subprocess.run(
         [
-            "docker", "compose", "-p", args.project, "exec", "-T", "mysql", "sh", "-c",
+            "docker",
+            "compose",
+            "-p",
+            args.project,
+            "exec",
+            "-T",
+            "mysql",
+            "sh",
+            "-c",
             'MYSQL_PWD="$MYSQL_PASSWORD" exec mysqldump --single-transaction --no-tablespaces --routines --triggers -u nckh nckh_db',
         ],
         capture_output=True,
@@ -384,7 +425,15 @@ def run(args):
     t_restore = time.monotonic()
     restore = subprocess.run(
         [
-            "docker", "compose", "-p", args.project, "exec", "-T", "mysql", "sh", "-c",
+            "docker",
+            "compose",
+            "-p",
+            args.project,
+            "exec",
+            "-T",
+            "mysql",
+            "sh",
+            "-c",
             'MYSQL_PWD="$MYSQL_PASSWORD" exec mysql -u nckh -D nckh_db',
         ],
         input=dump.stdout,
@@ -401,7 +450,18 @@ def run(args):
     assert status_before == "AVAILABLE", status_before
 
     rm = subprocess.run(
-        ["docker", "compose", "-p", args.project, "exec", "-T", "backend", "rm", "-f", f"/var/nckh/files/{storage_key}"],
+        [
+            "docker",
+            "compose",
+            "-p",
+            args.project,
+            "exec",
+            "-T",
+            "backend",
+            "rm",
+            "-f",
+            f"/var/nckh/files/{storage_key}",
+        ],
         capture_output=True,
         text=True,
         timeout=20,

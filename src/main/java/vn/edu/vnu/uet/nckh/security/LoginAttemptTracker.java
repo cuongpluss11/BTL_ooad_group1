@@ -1,6 +1,7 @@
 package vn.edu.vnu.uet.nckh.security;
 
 import java.time.LocalDateTime;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -32,7 +33,7 @@ public class LoginAttemptTracker {
         return next.lockedUntil() != null;
     }
 
-    @org.springframework.scheduling.annotation.Scheduled(fixedDelay = 3600000)
+    @Scheduled(fixedDelay = 3600000)
     void trimExpired() {
         admin.trimExpiredLoginCounters();
     }

@@ -1,4 +1,5 @@
 """Run from the repository root against Dung's freshly seeded QA stack."""
+
 from datetime import datetime, timedelta
 import json
 from pathlib import Path
@@ -22,8 +23,14 @@ def record(case, **observations):
 
 
 def tasks(shift, state):
-    return next((item for item in admin.call("GET", "/admin/faculty-sync")
-                 if item["shift_id"] == shift and item["status"] == state), None)
+    return next(
+        (
+            item
+            for item in admin.call("GET", "/admin/faculty-sync")
+            if item["shift_id"] == shift and item["status"] == state
+        ),
+        None,
+    )
 
 
 def observed(shift, state, timeout=60):
@@ -33,9 +40,17 @@ def observed(shift, state, timeout=60):
 def create_shift(name, topics=()):
     now = datetime.now(zone).replace(microsecond=0, tzinfo=None)
     opens, closes = (now + timedelta(seconds=s) for s in (4, 10))
-    shift = admin.call("POST", "/admin/shifts", {
-        "periodId": "period-registration", "shiftName": name, "topicIds": list(topics),
-        "openTime": opens.isoformat(), "closeTime": closes.isoformat()})["id"]
+    shift = admin.call(
+        "POST",
+        "/admin/shifts",
+        {
+            "periodId": "period-registration",
+            "shiftName": name,
+            "topicIds": list(topics),
+            "openTime": opens.isoformat(),
+            "closeTime": closes.isoformat(),
+        },
+    )["id"]
     return shift, opens, closes
 
 
@@ -51,7 +66,9 @@ def requests(key):
 def main():
     admin.login("admin01")
     student.login("24020052")
-    assert sql("select status from registration_shifts where shift_id='shift-demo'") == "OPEN", "Fresh QA volume required"
+    assert sql("select status from registration_shifts where shift_id='shift-demo'") == "OPEN", (
+        "Fresh QA volume required"
+    )
     admin.call("POST", "/admin/shifts/shift-demo/close", expected=202)
     observed("shift-demo", "COMPLETED")
     sql("""INSERT INTO student_period_memberships(membership_id,student_id,period_id,topic_id)
@@ -60,14 +77,17 @@ def main():
            INSERT INTO topic_registrations(registration_id,topic_id,student_id,period_id,profile_snapshot_json)
            VALUES ('dung-pending','topic-other','sv02','period-registration','{}')""")
     shift, opens, closes = create_shift("Dung BG-03", ["topic-other"])
+
     def status():
         rows = admin.call("GET", "/periods/current")["registration_shifts"]
         return next(r["status"] for r in rows if r["shift_id"] == shift)
+
     wait(lambda: status() == "OPEN")
     open_lag = (datetime.now(zone).replace(tzinfo=None) - opens).total_seconds()
     assert audit("SHIFT_OPENED", shift)
-    assert any("Ca đăng ký đã mở" in n["title"] and "Dung BG-03" in n["content"]
-               for n in student.call("GET", "/notifications"))
+    assert any(
+        "Ca đăng ký đã mở" in n["title"] and "Dung BG-03" in n["content"] for n in student.call("GET", "/notifications")
+    )
     wait(lambda: status() == "CLOSED")
     close_lag = (datetime.now(zone).replace(tzinfo=None) - closes).total_seconds()
     completed = observed(shift, "COMPLETED", 300)
@@ -81,7 +101,9 @@ def main():
     record("BG-03", shift=shift, open_delay_s=open_lag, close_delay_s=close_lag, sync_delay_s=sync_lag)
     task = completed["task_id"]
     before = len(admin.call("GET", "/admin/audit?action=SYSTEM_FACULTY_SYNC_RECOVERED"))
-    sql(f"UPDATE faculty_sync_tasks SET status='IN_PROGRESS',next_retry_at=NOW()-INTERVAL 10 SECOND WHERE task_id='{task}'")
+    sql(
+        f"UPDATE faculty_sync_tasks SET status='IN_PROGRESS',next_retry_at=NOW()-INTERVAL 10 SECOND WHERE task_id='{task}'"
+    )
     observed(shift, "COMPLETED")
     replay = requests(key)
     assert len(replay) == 2 and replay[0]["request"]["body"] == replay[1]["request"]["body"]
@@ -93,18 +115,29 @@ def main():
 
 def faults():
     admin.login("admin01")
-    for label, response in [("503", {"status": 503, "headers": {"Retry-After": "3"}}),
-                            ("429", {"status": 429, "headers": {"Retry-After": "3"}}),
-                            ("timeout", {"status": 200, "fixedDelayMilliseconds": 5000}),
-                            ("422", {"status": 422})]:
+    for label, response in [
+        ("503", {"status": 503, "headers": {"Retry-After": "3"}}),
+        ("429", {"status": 429, "headers": {"Retry-After": "3"}}),
+        ("timeout", {"status": 200, "fixedDelayMilliseconds": 5000}),
+        ("422", {"status": 422}),
+    ]:
         mapping = str(uuid4())
         path = "/__admin/mappings/" + mapping
-        mock.call("POST", "/__admin/mappings", {"id": mapping, "priority": 1,
-                  "request": {"method": "POST", "urlPath": "/faculty/sync"}, "response": response}, expected=201)
+        mock.call(
+            "POST",
+            "/__admin/mappings",
+            {
+                "id": mapping,
+                "priority": 1,
+                "request": {"method": "POST", "urlPath": "/faculty/sync"},
+                "response": response,
+            },
+            expected=201,
+        )
         try:
             shift, _, closes = create_shift("Dung FI-01 " + label)
             state = "FAILED_INTERVENTION_REQUIRED" if label == "422" else "PENDING"
-            row = wait(lambda: (r if (r := tasks(shift, state)) and r["retry_count"] >= 1 else None), 60)
+            row = wait(lambda: r if (r := tasks(shift, state)) and r["retry_count"] >= 1 else None, 60)
             elapsed = (datetime.now(zone).replace(tzinfo=None) - closes).total_seconds()
             key = row["idempotency_key"]
             if label == "422":
@@ -121,8 +154,16 @@ def faults():
             passed = {"503": 2 <= interval < 3, "429": 3 <= interval < 5}.get(label, True)
             if label == "timeout":
                 assert elapsed >= 3.5 and interval >= 3.5
-            record("FI-01/" + label, result="PASS" if passed else "FAIL", shift=shift, observed=state, retry_count=row["retry_count"],
-                   fault_observed_s=elapsed, request_interval_s=interval, final=final["status"])
+            record(
+                "FI-01/" + label,
+                result="PASS" if passed else "FAIL",
+                shift=shift,
+                observed=state,
+                retry_count=row["retry_count"],
+                fault_observed_s=elapsed,
+                request_interval_s=interval,
+                final=final["status"],
+            )
         finally:
             mock.call("DELETE", path, expected=(200, 404))
 

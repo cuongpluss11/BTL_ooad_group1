@@ -7,8 +7,10 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import com.fasterxml.jackson.databind.json.JsonMapper;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.mock.web.MockMultipartFile;
@@ -89,7 +91,7 @@ class UseCaseApiContractTest {
     @Test
     void periodReportExportReturnsAttachmentHeadersAndPayload() {
         var schedule = mock(vn.edu.vnu.uet.nckh.service.ScheduleAndCouncilManager.class);
-        byte[] csv = "\uFEFFHeader\n".getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        byte[] csv = "\uFEFFHeader\n".getBytes(StandardCharsets.UTF_8);
         when(schedule.exportReport("dean", "p1", "csv", List.of("topics")))
                 .thenReturn(new vn.edu.vnu.uet.nckh.service.ScheduleAndCouncilManager.ExportedReport(
                         "bao-cao-dot-p1.csv", "text/csv;charset=UTF-8", csv));
@@ -107,7 +109,7 @@ class UseCaseApiContractTest {
         var evaluations = mock(vn.edu.vnu.uet.nckh.service.CouncilEvaluationManager.class);
         when(evaluations.topicResult(STUDENT, "topic-1"))
                 .thenReturn(new vn.edu.vnu.uet.nckh.service.CouncilEvaluationManager.TopicEvaluationResult(
-                        java.util.Map.of(
+                        Map.of(
                                 "topic_id", "topic-1",
                                 "topic_code", "NCKH-001",
                                 "title", "AI",

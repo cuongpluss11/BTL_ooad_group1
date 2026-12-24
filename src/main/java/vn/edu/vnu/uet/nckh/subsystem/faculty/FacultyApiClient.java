@@ -1,6 +1,7 @@
 package vn.edu.vnu.uet.nckh.subsystem.faculty;
 
 import java.time.Clock;
+import java.time.DateTimeException;
 import java.time.LocalDateTime;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
@@ -57,7 +58,7 @@ class FacultyApiClient {
             try {
                 var next = now.plusSeconds(Long.parseLong(value));
                 return next.getYear() <= 9999 ? next : null;
-            } catch (NumberFormatException | java.time.DateTimeException | ArithmeticException error) {
+            } catch (NumberFormatException | DateTimeException | ArithmeticException error) {
                 return null;
             }
         }

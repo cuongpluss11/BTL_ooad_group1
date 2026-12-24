@@ -2,6 +2,7 @@ package vn.edu.vnu.uet.nckh.security;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
@@ -33,7 +34,7 @@ final class OpaqueSessionAuthFilter extends OncePerRequestFilter {
             if (cookies != null) {
                 String token = Arrays.stream(cookies)
                         .filter(cookie -> cookie.getName().equals(SessionTokenStore.COOKIE))
-                        .map(jakarta.servlet.http.Cookie::getValue)
+                        .map(Cookie::getValue)
                         .findFirst()
                         .orElse(null);
                 var principal =

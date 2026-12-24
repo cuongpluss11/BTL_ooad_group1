@@ -4,6 +4,7 @@ import static vn.edu.vnu.uet.nckh.api.dto.RowValues.*;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
@@ -31,8 +32,8 @@ public record WorkspaceDTO(
             @JsonProperty("class_name") String className,
             @JsonProperty("academic_year") String academicYear,
             String email,
-            java.math.BigDecimal gpa,
-            java.math.BigDecimal cpa,
+            BigDecimal gpa,
+            BigDecimal cpa,
             @JsonProperty("phone_number") String phoneNumber,
             @JsonProperty("skills_json") String skillsJson,
             @JsonProperty("research_interests_json") String researchInterestsJson,

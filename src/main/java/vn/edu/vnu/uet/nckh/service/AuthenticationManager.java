@@ -1,7 +1,9 @@
 package vn.edu.vnu.uet.nckh.service;
 
+import java.nio.charset.StandardCharsets;
 import java.time.Clock;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Map;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -56,14 +58,14 @@ public class AuthenticationManager {
         this.tx = new TransactionTemplate(transactionManager);
     }
 
-    public record LoginOutcome(String token, String id, String username, String name, java.util.List<String> roles) {}
+    public record LoginOutcome(String token, String id, String username, String name, List<String> roles) {}
 
     public LoginOutcome login(String username, String password, String ip) {
         if (username == null
                 || username.isBlank()
                 || username.length() > 64
                 || password == null
-                || password.getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 72) return null;
+                || password.getBytes(StandardCharsets.UTF_8).length > 72) return null;
         String normalized = username.strip();
         var account = db.findAccountForLogin(normalized);
         var now = LocalDateTime.now(clock);

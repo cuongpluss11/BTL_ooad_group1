@@ -1,7 +1,8 @@
 """RCV-05 k6 (Tạ Duy Anh): chạy load-test.js nội mạng (150 & 500 VUs) và tải PDF 10 MB / 45 MB qua ClamAV thật.
 
-    python -X utf8 scripts/check-load-duyanh.py --project nckh-qa-duyanh --port 8185 --out docs/kiem-thu/evidence/member-duyanh/k6
+python -X utf8 scripts/check-load-duyanh.py --project nckh-qa-duyanh --port 8185 --out docs/kiem-thu/evidence/member-duyanh/k6
 """
+
 import argparse
 import gzip
 import json
@@ -123,17 +124,27 @@ def run_k6_docker(network, out_dir, script_name, profile_label, env_map):
     summary_name = f"{profile_label}_summary.json"
     raw_name = f"{profile_label}_raw.csv"
     cmd = [
-        "docker", "run", "--rm", "--network", network,
-        "-v", f"{out_dir.resolve()}:/work",
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        network,
+        "-v",
+        f"{out_dir.resolve()}:/work",
     ]
     for k, v in env_map.items():
         cmd.extend(["-e", f"{k}={v}"])
-    cmd.extend([
-        "grafana/k6:latest", "run",
-        "--summary-export", f"/work/{summary_name}",
-        "--out", f"csv=/work/{raw_name}",
-        f"/work/{script_name}",
-    ])
+    cmd.extend(
+        [
+            "grafana/k6:latest",
+            "run",
+            "--summary-export",
+            f"/work/{summary_name}",
+            "--out",
+            f"csv=/work/{raw_name}",
+            f"/work/{script_name}",
+        ]
+    )
     print(f"\n==> Running k6 profile: {profile_label} ({env_map})", flush=True)
     res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     (out_dir / f"{profile_label}.log").write_text(res.stdout + "\n" + res.stderr, encoding="utf-8")
@@ -151,8 +162,10 @@ def run_k6_docker(network, out_dir, script_name, profile_label, env_map):
 
 def summarize(code, summary):
     m = summary.get("metrics", {})
+
     def gv(name, key):
         return m.get(name, {}).get(key)
+
     return {
         "exit_code": code,
         "http_reqs": gv("http_reqs", "count"),
@@ -195,26 +208,30 @@ def main():
     results = {}
     try:
         c150, s150 = run_k6_docker(
-            network, out_dir, load_js_copy.name, "load_150",
-            {"BASE_URL": "http://backend:8080", "TARGET_VUS": "150"}
+            network, out_dir, load_js_copy.name, "load_150", {"BASE_URL": "http://backend:8080", "TARGET_VUS": "150"}
         )
         results["load_150"] = summarize(c150, s150)
 
         c500, s500 = run_k6_docker(
-            network, out_dir, load_js_copy.name, "load_500",
-            {"BASE_URL": "http://backend:8080", "TARGET_VUS": "500"}
+            network, out_dir, load_js_copy.name, "load_500", {"BASE_URL": "http://backend:8080", "TARGET_VUS": "500"}
         )
         results["load_500"] = summarize(c500, s500)
 
         c10, s10 = run_k6_docker(
-            network, out_dir, report_js_path.name, "upload_10mb",
-            {"BASE_URL": "http://backend:8080", "UPLOAD_MB": "10", "ITERATIONS": args.iters_10}
+            network,
+            out_dir,
+            report_js_path.name,
+            "upload_10mb",
+            {"BASE_URL": "http://backend:8080", "UPLOAD_MB": "10", "ITERATIONS": args.iters_10},
         )
         results["upload_10mb"] = summarize(c10, s10)
 
         c45, s45 = run_k6_docker(
-            network, out_dir, report_js_path.name, "upload_45mb",
-            {"BASE_URL": "http://backend:8080", "UPLOAD_MB": "45", "ITERATIONS": args.iters_45}
+            network,
+            out_dir,
+            report_js_path.name,
+            "upload_45mb",
+            {"BASE_URL": "http://backend:8080", "UPLOAD_MB": "45", "ITERATIONS": args.iters_45},
         )
         results["upload_45mb"] = summarize(c45, s45)
     finally:
@@ -226,7 +243,13 @@ def main():
     with urllib.request.urlopen(f"http://127.0.0.1:{args.port}/actuator/health", timeout=15) as resp:
         results["health_after"] = json.loads(resp.read().decode())
 
-    log = subprocess.run(["docker", "logs", f"{args.project}-backend-1"], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    log = subprocess.run(
+        ["docker", "logs", f"{args.project}-backend-1"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
     rows = (log.stdout + log.stderr).splitlines()
     results["backend_error_lines"] = sum(" ERROR " in r for r in rows)
     results["backend_hikari_errors"] = sum("Connection is not available" in r for r in rows)

@@ -5,6 +5,7 @@ import static vn.edu.vnu.uet.nckh.domain.model.Rules.*;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -82,7 +83,7 @@ public class UserDB extends SqlStore {
 
     public List<String> activeWithRoles(List<String> roleCodes) {
         if (roleCodes == null || roleCodes.isEmpty()) return List.of();
-        String placeholders = String.join(",", java.util.Collections.nCopies(roleCodes.size(), "?"));
+        String placeholders = String.join(",", Collections.nCopies(roleCodes.size(), "?"));
         return strings(
                 """
             SELECT DISTINCT a.account_id FROM accounts a JOIN account_roles ar USING(account_id)

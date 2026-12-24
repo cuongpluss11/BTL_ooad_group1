@@ -12,10 +12,10 @@ const PROFILE = __ENV.PROFILE || "standard_150";
 const UPLOAD_MB = Number(__ENV.UPLOAD_MB || 5); // Đặt 5 (CV) hoặc 50 (Báo cáo)
 
 // Custom metrics ánh xạ trực tiếp sang SLA Mục 5.2 & 5.3 Supplementary Spec
-const listDuration = new Trend("nckh_list_duration", true);        // SLA: P95 < 1500ms
-const searchDuration = new Trend("nckh_search_duration", true);    // SLA: P95 < 2000ms
+const listDuration = new Trend("nckh_list_duration", true); // SLA: P95 < 1500ms
+const searchDuration = new Trend("nckh_search_duration", true); // SLA: P95 < 2000ms
 const authReadDuration = new Trend("nckh_auth_read_duration", true);
-const uploadDuration = new Trend("nckh_upload_duration", true);    // SLA: P95 < 10000ms
+const uploadDuration = new Trend("nckh_upload_duration", true); // SLA: P95 < 10000ms
 const searchRequests = new Counter("nckh_search_requests");
 const bizTxRequests = new Counter("nckh_biz_tx_requests");
 const appErrorRate = new Rate("nckh_error_rate");
@@ -118,17 +118,13 @@ function loginAccount(username) {
   const cookies = jar.cookiesForURL(`${BASE_URL}/api/v1/auth/csrf`);
   const xsrf = cookies["XSRF-TOKEN"] ? cookies["XSRF-TOKEN"][0] : csrfToken;
 
-  const loginRes = http.post(
-    `${BASE_URL}/api/v1/auth/login`,
-    JSON.stringify({ username, password: PASSWORD }),
-    {
-      jar,
-      headers: {
-        "Content-Type": "application/json",
-        "X-CSRF-TOKEN": xsrf
-      }
+  const loginRes = http.post(`${BASE_URL}/api/v1/auth/login`, JSON.stringify({ username, password: PASSWORD }), {
+    jar,
+    headers: {
+      "Content-Type": "application/json",
+      "X-CSRF-TOKEN": xsrf
     }
-  );
+  });
   const ok = check(loginRes, { [`setup login ${username} 200`]: (r) => r.status === 200 });
   const sessionCookies = jar.cookiesForURL(`${BASE_URL}/api/v1/auth/login`);
   const session = sessionCookies["NCKH_SESSION"] ? sessionCookies["NCKH_SESSION"][0] : "";
@@ -154,7 +150,9 @@ export function setup() {
 
 export default function (data) {
   const sess = data.sessions.length > 0 ? data.sessions[(__VU - 1) % data.sessions.length] : null;
-  const authHeaders = sess ? { Cookie: `NCKH_SESSION=${sess.session}; XSRF-TOKEN=${sess.xsrf}`, "X-CSRF-TOKEN": sess.xsrf } : {};
+  const authHeaders = sess
+    ? { Cookie: `NCKH_SESSION=${sess.session}; XSRF-TOKEN=${sess.xsrf}`, "X-CSRF-TOKEN": sess.xsrf }
+    : {};
 
   if (PROFILE === "upload_50mb") {
     if (!sess) return;

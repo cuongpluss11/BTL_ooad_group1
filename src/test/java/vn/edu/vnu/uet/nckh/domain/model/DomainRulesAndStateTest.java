@@ -2,7 +2,9 @@ package vn.edu.vnu.uet.nckh.domain.model;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.springframework.web.server.ResponseStatusException;
@@ -238,9 +240,9 @@ class DomainRulesAndStateTest {
                 null,
                 TopicStatusEnum.UNDER_EVALUATION,
                 0);
-        defenseTopic.finalizeDefenseScore(new java.math.BigDecimal("8.75"));
+        defenseTopic.finalizeDefenseScore(new BigDecimal("8.75"));
         assertEquals(TopicStatusEnum.EVALUATED, defenseTopic.status());
-        assertEquals(new java.math.BigDecimal("8.75"), defenseTopic.finalDefenseScore());
+        assertEquals(new BigDecimal("8.75"), defenseTopic.finalDefenseScore());
 
         var reg = new TopicRegistration(
                 "reg1",
@@ -274,7 +276,7 @@ class DomainRulesAndStateTest {
                         null,
                         ReportStatusEnum.ON_TIME,
                         1)
-                .evaluate(new java.math.BigDecimal("9.00"), "Tốt");
+                .evaluate(new BigDecimal("9.00"), "Tốt");
         assertEquals(ReportStatusEnum.EVALUATED, report.submissionStatus());
         assertEquals(ReportStatusEnum.NOT_SUBMITTED, report.markNotSubmitted().submissionStatus());
 
@@ -294,7 +296,7 @@ class DomainRulesAndStateTest {
         assertFalse(assign.isAppealCouncil());
 
         var evalRecord = new EvaluationRecord("ev1", "t1", "a1", "hd1", "INITIAL_DEFENSE");
-        evalRecord.updateScore(new java.math.BigDecimal("8.50"), "Đạt", now);
+        evalRecord.updateScore(new BigDecimal("8.50"), "Đạt", now);
         assertFalse(evalRecord.isFinalized());
         evalRecord.finalizeRecord();
         assertTrue(evalRecord.isFinalized());
@@ -307,7 +309,7 @@ class DomainRulesAndStateTest {
                 "FINAL_DEFENSE",
                 "Xem lại điểm",
                 "f2",
-                new java.math.BigDecimal("7.50"),
+                new BigDecimal("7.50"),
                 null,
                 null,
                 now,
@@ -315,7 +317,7 @@ class DomainRulesAndStateTest {
                 vn.edu.vnu.uet.nckh.domain.enums.AppealStatusEnum.UNDER_REVIEW);
         assertEquals(
                 vn.edu.vnu.uet.nckh.domain.enums.AppealStatusEnum.RESOLVED,
-                appeal.resolve(new java.math.BigDecimal("8.25"), "Tăng điểm", now.plusDays(1))
+                appeal.resolve(new BigDecimal("8.25"), "Tăng điểm", now.plusDays(1))
                         .status());
         assertEquals(
                 vn.edu.vnu.uet.nckh.domain.enums.AppealStatusEnum.REJECTED,
@@ -388,7 +390,7 @@ class DomainRulesAndStateTest {
         assertEquals(5, cfg.asInt());
         assertEquals(5L, cfg.asLong());
 
-        var session = new UserSession("hash", "u1", java.util.List.of("STUDENT"), now, now, null, "ACTIVE");
+        var session = new UserSession("hash", "u1", List.of("STUDENT"), now, now, null, "ACTIVE");
         assertFalse(session.isExpired(now.plusMinutes(29), 30));
         assertTrue(session.isExpired(now.plusMinutes(31), 30));
     }

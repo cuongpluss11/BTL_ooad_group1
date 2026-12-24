@@ -1,4 +1,5 @@
 """Level 4 security verification (SEC-01..SEC-05) against an isolated TLS 1.3 NCKH Docker Compose stack."""
+
 import argparse
 from http.cookiejar import CookieJar
 import json
@@ -62,22 +63,26 @@ class Client:
             marker = ("--" + boundary).encode()
             parts = []
             if data is not None:
-                parts.extend([
+                parts.extend(
+                    [
+                        marker,
+                        b'Content-Disposition: form-data; name="data"',
+                        b"Content-Type: application/json",
+                        b"",
+                        json.dumps(data).encode(),
+                    ]
+                )
+            parts.extend(
+                [
                     marker,
-                    b'Content-Disposition: form-data; name="data"',
-                    b"Content-Type: application/json",
+                    b'Content-Disposition: form-data; name="file"; filename="' + filename.encode() + b'"',
+                    b"Content-Type: application/octet-stream",
                     b"",
-                    json.dumps(data).encode(),
-                ])
-            parts.extend([
-                marker,
-                b'Content-Disposition: form-data; name="file"; filename="' + filename.encode() + b'"',
-                b"Content-Type: application/octet-stream",
-                b"",
-                file,
-                marker + b"--",
-                b"",
-            ])
+                    file,
+                    marker + b"--",
+                    b"",
+                ]
+            )
             body = b"\r\n".join(parts)
         elif data is not None:
             headers["Content-Type"] = "application/json"
@@ -120,8 +125,18 @@ def read_sse_event(stream, name):
 
 def mysql(project, sql, allowed=0):
     command = [
-        "docker", "compose", "-p", project, "exec", "-T", "mysql", "sh", "-c",
-        'MYSQL_PWD="$MYSQL_PASSWORD" exec mysql -u nckh -D nckh_db -N -B -e "$1"', "nckh-l4", sql,
+        "docker",
+        "compose",
+        "-p",
+        project,
+        "exec",
+        "-T",
+        "mysql",
+        "sh",
+        "-c",
+        'MYSQL_PWD="$MYSQL_PASSWORD" exec mysql -u nckh -D nckh_db -N -B -e "$1"',
+        "nckh-l4",
+        sql,
     ]
     result = subprocess.run(command, capture_output=True, text=True, timeout=30)
     assert result.returncode == allowed, result.stderr
@@ -193,10 +208,14 @@ def run(args):
     for _ in range(5):
         assert brute.login("unknown_sec01_user", "wrong-pass", expected=401) == failed_body
 
-    lock_info = mysql(
-        args.project,
-        "SELECT failed_login_attempts, TIMESTAMPDIFF(MINUTE, NOW(), locked_until) FROM accounts WHERE account_id='sv03'",
-    ).strip().split("\t")
+    lock_info = (
+        mysql(
+            args.project,
+            "SELECT failed_login_attempts, TIMESTAMPDIFF(MINUTE, NOW(), locked_until) FROM accounts WHERE account_id='sv03'",
+        )
+        .strip()
+        .split("\t")
+    )
     assert lock_info[0] == "5" and int(lock_info[1]) in (29, 30), lock_info
     admin_notifs = admin.call("GET", "/notifications")
     assert any("đăng nhập" in row["title"] for row in admin_notifs), admin_notifs
@@ -283,8 +302,18 @@ def run(args):
     sv1.call("PUT", "/profile", file=PDF_SAMPLE, filename="during-outage.pdf", expected=503)
     assert sv1.call("GET", "/profile")["cv_file_id"] == clean_cv_id
     leftover = subprocess.run(
-        ["docker", "compose", "-p", args.project, "exec", "-T", "backend", "sh", "-c",
-         "find /var/nckh/files -name '*.upload' | wc -l"],
+        [
+            "docker",
+            "compose",
+            "-p",
+            args.project,
+            "exec",
+            "-T",
+            "backend",
+            "sh",
+            "-c",
+            "find /var/nckh/files -name '*.upload' | wc -l",
+        ],
         capture_output=True,
         text=True,
         timeout=20,
