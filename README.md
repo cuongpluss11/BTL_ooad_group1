@@ -14,7 +14,11 @@
 
 ## Chạy nhanh
 
-Cần cài sẵn Git và [Docker Desktop](https://www.docker.com/products/docker-desktop/) (hoặc Docker Engine kèm Compose v2). Không cần cài Java, Maven hay MySQL. Mở Docker Desktop rồi chạy:
+Cần cài sẵn Git và [Docker Desktop](https://www.docker.com/products/docker-desktop/) (hoặc Docker Engine kèm Compose v2). Không cần cài Java, Maven hay MySQL.
+
+**Cấu hình máy:** Docker cần tối thiểu 2 CPU và 4 GB RAM, nên có 4 CPU và 6 GB RAM, trống khoảng 10 GB ổ đĩa. Máy 8 GB RAM nên dùng lệnh bỏ qua ClamAV thật ở bảng cuối mục này. Số đo thực tế nằm ở [Mục 2.5](#25-tài-nguyên-sử-dụng-và-cấu-hình-máy).
+
+Mở Docker Desktop rồi chạy:
 
 ```bash
 git clone https://github.com/cuongpluss11/BTL_ooad_group1.git
@@ -202,6 +206,34 @@ docker compose ps
 | **Lõi thiết kế (19 UC)** | `V1`, `V3` | `V1`: Khởi tạo **27 bảng chuẩn** InnoDB, 42 khóa ngoại, 09 ràng buộc `CHECK`, 02 cột sinh `UNIQUE` (`active_student_period`, `open_topic_guard`), 02 trigger chống `UPDATE`/`DELETE` trên `audit_logs`. `V3`: Bổ sung `council_assignments.appeal_id`, `round_scope`, `progress_reports.version_no` và khóa duy nhất tương ứng (vẫn giữ đúng 27 bảng lõi). |
 | **Cấu hình & dữ liệu mẫu** | `V2`, `V5`, `V6`, `V7`, `V10`, `V11` | Nạp 11 tài khoản demo (`24020052`, `24020196`, `24020214`, `24020097`, `24020025`, `gv01`, `gv02`, `hd01`-`hd03`, `dean01`, `admin01`-`admin02`), 09 đề tài mẫu, 05 đợt NCKH theo mốc giờ UTC+7, tham số khóa đăng nhập động (`V5`) và đồng bộ danh tính bản chụp (`V11`). |
 | **Mở rộng UX / Demo** | `V4`, `V8`, `V9`, `V12`, `V13`, `V14`, `V15` | `V4`: cấu hình đợt hiện hành và thông báo gắn đề tài; `V8`-`V9`: thêm bảng `research_topic_messages` (`+1` bảng) và đính kèm/thông báo hội thoại; `V12`: khung giờ rảnh giảng viên theo ngày; `V13`: tiêu chí ngoại lệ GPA/năm học và liên kết điều hướng thông báo; `V14`: tối ưu hủy đơn chờ đa đợt; `V15`: thêm `report_assignments` và `report_assignment_submissions` (`+2` bảng) nâng tổng số lên **30 bảng**. |
+
+### 2.5. Tài nguyên sử dụng và cấu hình máy
+
+Số liệu lấy từ `docker stats` trong các đợt kiểm tải tháng 12/2026. Với CPU, 100% tương đương một nhân. RAM là tổng cao nhất tại một thời điểm của `backend`, `mysql` và `clamav` (nếu có đo).
+
+| Tình huống đo | CPU trung bình | CPU cao nhất | RAM cao nhất | Số liệu |
+| :--- | ---: | ---: | ---: | :--- |
+| Tối đa 150 người dùng ảo qua Internet, không đo ClamAV | 20% | 104% | 1,1 GB | [Cường](docs/kiem-thu/evidence/member-cuong/k6/docker-stats.txt) |
+| Tải 150 và 500 người dùng ảo, tệp 10 MB và 45 MB, ClamAV thật | 156% | 331% | 2,2 GB | [Duy Anh](docs/kiem-thu/evidence/member-duyanh/k6/docker-stats.txt) |
+| Tải tệp 4,5 MB, 10 MB và 45 MB, ClamAV thật | 117% | 309% | 1,9 GB | [Lâm](docs/kiem-thu/evidence/member-lam/k6/docker-stats.txt) |
+| Tăng đột ngột lên 500 người dùng ảo, không đo ClamAV | 241% | 322% | 1,0 GB | [Lực](docs/kiem-thu/evidence/member-luc/k6/docker-stats.txt) |
+| Đỉnh 500 người dùng ảo nội mạng, ClamAV giả lập | 424% | 531% | 1,4 GB | [Dũng](docs/kiem-thu/evidence/member-dung/k6/docker-stats.txt) |
+
+Các đợt đo chạy trên những máy khác nhau nên không so trực tiếp với nhau. Trong hai đợt có ClamAV thật, RAM cao nhất của từng dịch vụ là khoảng 1,1 GB cho `clamav`, 0,7 GB cho `backend` và 0,5 GB cho `mysql`. Đợt của Lâm chạy ổn định khi Docker chỉ có 3,7 GB RAM.
+
+Cấu hình đề xuất, suy ra từ số đo trên:
+
+| Cách chạy | CPU cho Docker | RAM cho Docker | RAM của máy |
+| :--- | ---: | ---: | ---: |
+| Bỏ qua ClamAV thật (`compose.mock-clamav.yml`) | 2 | 2 GB | 8 GB |
+| Đầy đủ dịch vụ, tối thiểu | 2 | 4 GB | 8 GB |
+| Đầy đủ dịch vụ, nên dùng | 4 | 6 GB | 16 GB |
+
+- Mailpit và API giả lập chưa được đo, ước tính thêm 0,3 đến 0,5 GB.
+- ClamAV dùng khoảng gấp đôi RAM trong lúc nạp mẫu virus mới ([tài liệu ClamAV](https://github.com/Cisco-Talos/clamav-documentation/blob/main/src/manual/Installing/Docker.md)).
+- Trên Windows, WSL 2 mặc định chỉ dùng tối đa một nửa RAM của máy. Có thể đổi `memory` và `processors` trong tệp `%UserProfile%\.wslconfig` ([hướng dẫn của Microsoft](https://learn.microsoft.com/en-us/windows/wsl/wsl-config)).
+- Lần chạy đầu tải khoảng 0,9 GB image đã nén, chưa kể thư viện Maven.
+- Xem mức dùng trên máy đang chạy bằng lệnh `docker stats`.
 
 ---
 
