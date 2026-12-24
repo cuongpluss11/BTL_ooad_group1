@@ -14,13 +14,13 @@
 
 ## Thành viên nhóm
 
-| STT | Họ và tên | MSSV | Hệ thống con phụ trách chính |
-| :---: | :--- | :---: | :--- |
-| 1 | Nguyễn Mạnh Cường | `24020052` | Lập lịch tác vụ nền, Cơ sở dữ liệu Nhà trường |
-| 2 | Tạ Duy Anh | `24020025` | Nhật ký kiểm toán, tổng hợp kiểm tải k6 |
-| 3 | Vũ Việt Dũng | `24020097` | Quản lý Khoa, ca đăng ký |
-| 4 | Nguyễn Tuấn Lâm | `24020196` | Bảo mật và lưu trữ tệp, phiên đăng nhập |
-| 5 | Hoàng Xuân Lực | `24020214` | Thông báo, lịch hẹn |
+| STT | Họ và tên | MSSV |
+| :---: | :--- | :---: |
+| 1 | Nguyễn Mạnh Cường | `24020052` |
+| 2 | Tạ Duy Anh | `24020025` |
+| 3 | Vũ Việt Dũng | `24020097` |
+| 4 | Nguyễn Tuấn Lâm | `24020196` |
+| 5 | Hoàng Xuân Lực | `24020214` |
 
 > **Tài liệu liên quan:**
 > - **Báo cáo cài đặt thử nghiệm hệ thống (báo cáo demo):** xem trên [Google Docs](https://docs.google.com/document/d/1TZM7L-LdjEonzBKXBgqOdwP929rjgChhEjdHdlKEw_I/edit). README này dùng cùng số liệu với báo cáo.
