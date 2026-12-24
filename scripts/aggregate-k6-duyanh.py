@@ -3,6 +3,7 @@
 Chạy sau khi tất cả thành viên (kể cả member-dung LT-03 peak_500) đã gộp vào main:
     python -X utf8 scripts/aggregate-k6-duyanh.py
 """
+
 import argparse
 import gzip
 import json
@@ -46,26 +47,32 @@ def main():
 
         sla_pass = err_rate < 1.0
         if prof == "standard_150":
-            sla_pass = sla_pass and (p95_list is not None and p95_list < 1500) and (p95_search is not None and p95_search < 2000)
+            sla_pass = (
+                sla_pass
+                and (p95_list is not None and p95_list < 1500)
+                and (p95_search is not None and p95_search < 2000)
+            )
         elif prof.startswith("upload_"):
             sla_pass = sla_pass and (p95_upload is not None and p95_upload < 10000)
 
-        rows.append({
-            "Thành viên": member,
-            "Hồ sơ": prof,
-            "Tổng Req": int(reqs),
-            "RPS": round(rps, 1),
-            "Tra cứu/phút": round(search_rpm, 1),
-            "GD/phút": round(tx_rpm, 1),
-            "Lỗi (%)": round(err_rate, 3),
-            "P50 (ms)": round(p50, 1) if p50 else None,
-            "P95 chung (ms)": round(p95, 1) if p95 else None,
-            "P99 (ms)": round(p99, 1) if p99 else None,
-            "P95 Danh sách (ms)": round(p95_list, 1) if p95_list else None,
-            "P95 Tìm kiếm (ms)": round(p95_search, 1) if p95_search else None,
-            "P95 Upload (ms)": round(p95_upload, 1) if p95_upload else None,
-            "SLA": "ĐẠT" if sla_pass else "KHÔNG ĐẠT",
-        })
+        rows.append(
+            {
+                "Thành viên": member,
+                "Hồ sơ": prof,
+                "Tổng Req": int(reqs),
+                "RPS": round(rps, 1),
+                "Tra cứu/phút": round(search_rpm, 1),
+                "GD/phút": round(tx_rpm, 1),
+                "Lỗi (%)": round(err_rate, 3),
+                "P50 (ms)": round(p50, 1) if p50 else None,
+                "P95 chung (ms)": round(p95, 1) if p95 else None,
+                "P99 (ms)": round(p99, 1) if p99 else None,
+                "P95 Danh sách (ms)": round(p95_list, 1) if p95_list else None,
+                "P95 Tìm kiếm (ms)": round(p95_search, 1) if p95_search else None,
+                "P95 Upload (ms)": round(p95_upload, 1) if p95_upload else None,
+                "SLA": "ĐẠT" if sla_pass else "KHÔNG ĐẠT",
+            }
+        )
         gz_path = path.with_name(f"{prof}_raw.csv.gz")
         csv_path = path.with_name(f"{prof}_raw.csv")
         if gz_path.exists():
@@ -89,10 +96,14 @@ def main():
             raw = pd.read_csv(src, usecols=["metric_name", "timestamp", "metric_value"])
         dur = raw[raw["metric_name"] == "http_req_duration"].copy()
         dur["sec"] = (dur["timestamp"] - dur["timestamp"].min()) // 5 * 5
-        agg = dur.groupby("sec")["metric_value"].agg(
-            p50=lambda x: x.quantile(0.50),
-            p95=lambda x: x.quantile(0.95),
-        ).reset_index()
+        agg = (
+            dur.groupby("sec")["metric_value"]
+            .agg(
+                p50=lambda x: x.quantile(0.50),
+                p95=lambda x: x.quantile(0.95),
+            )
+            .reset_index()
+        )
         ax.plot(agg["sec"], agg["p50"], label="P50 (ms)", color="#1f77b4")
         ax.plot(agg["sec"], agg["p95"], label="P95 (ms)", color="#d62728")
         ax.axhline(sla_line, linestyle="--", color="#2ca02c", label=f"Ngưỡng SLA ({sla_line} ms)")

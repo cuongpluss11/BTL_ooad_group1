@@ -7,6 +7,7 @@ import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 import vn.edu.vnu.uet.nckh.persistence.AdminDB;
 import vn.edu.vnu.uet.nckh.subsystem.interfaces.IAuditLogSystem;
 
@@ -37,8 +38,7 @@ public class SystemConfigManager {
             try {
                 parsed = Integer.parseInt(value);
             } catch (NumberFormatException error) {
-                throw new org.springframework.web.server.ResponseStatusException(
-                        HttpStatus.BAD_REQUEST, "Giá trị phải là số nguyên dương.");
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Giá trị phải là số nguyên dương.");
             }
             require(parsed > 0 && parsed <= 100000, HttpStatus.BAD_REQUEST, "Giá trị số nguyên phải từ 1 đến 100000.");
             value = Integer.toString(parsed);

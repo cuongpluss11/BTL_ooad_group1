@@ -1,7 +1,8 @@
 """LT-05 upload_50mb (Nguyễn Tuấn Lâm): đo tải CV 4.5 MB (script nckh-sla-k6.js) và PDF 10 MB / 45 MB nội mạng Docker với ClamAV thật.
 
-    python -X utf8 scripts/check-load-lam.py --project nckh-qa-lam --out docs/kiem-thu/evidence/member-lam/k6
+python -X utf8 scripts/check-load-lam.py --project nckh-qa-lam --out docs/kiem-thu/evidence/member-lam/k6
 """
+
 import argparse
 import gzip
 import json
@@ -123,17 +124,27 @@ def run_k6_docker(network, out_dir, script_name, profile_label, env_map):
     summary_name = f"{profile_label}_summary.json"
     raw_name = f"{profile_label}_raw.csv"
     cmd = [
-        "docker", "run", "--rm", "--network", network,
-        "-v", f"{out_dir.resolve()}:/work",
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        network,
+        "-v",
+        f"{out_dir.resolve()}:/work",
     ]
     for k, v in env_map.items():
         cmd.extend(["-e", f"{k}={v}"])
-    cmd.extend([
-        "grafana/k6:latest", "run",
-        "--summary-export", f"/work/{summary_name}",
-        "--out", f"csv=/work/{raw_name}",
-        f"/work/{script_name}",
-    ])
+    cmd.extend(
+        [
+            "grafana/k6:latest",
+            "run",
+            "--summary-export",
+            f"/work/{summary_name}",
+            "--out",
+            f"csv=/work/{raw_name}",
+            f"/work/{script_name}",
+        ]
+    )
     print(f"\n==> Running k6 profile: {profile_label} ({env_map})", flush=True)
     res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     (out_dir / f"{profile_label}.log").write_text(res.stdout + "\n" + res.stderr, encoding="utf-8")
@@ -151,8 +162,10 @@ def run_k6_docker(network, out_dir, script_name, profile_label, env_map):
 
 def summarize(code, summary):
     m = summary.get("metrics", {})
+
     def gv(name, key):
         return m.get(name, {}).get(key)
+
     return {
         "exit_code": code,
         "http_reqs": gv("http_reqs", "count"),
@@ -196,20 +209,29 @@ def main():
     results = {}
     try:
         c1, s1 = run_k6_docker(
-            network, out_dir, cell2_path.name, "upload_50mb",
-            {"BASE_URL": "http://backend:8080", "PROFILE": "upload_50mb", "UPLOAD_MB": "4.5"}
+            network,
+            out_dir,
+            cell2_path.name,
+            "upload_50mb",
+            {"BASE_URL": "http://backend:8080", "PROFILE": "upload_50mb", "UPLOAD_MB": "4.5"},
         )
         results["upload_50mb_cv_4_5mb"] = summarize(c1, s1)
 
         c2, s2 = run_k6_docker(
-            network, out_dir, report_js_path.name, "upload_10mb",
-            {"BASE_URL": "http://backend:8080", "UPLOAD_MB": "10", "ITERATIONS": args.iters_10}
+            network,
+            out_dir,
+            report_js_path.name,
+            "upload_10mb",
+            {"BASE_URL": "http://backend:8080", "UPLOAD_MB": "10", "ITERATIONS": args.iters_10},
         )
         results["upload_10mb_report"] = summarize(c2, s2)
 
         c3, s3 = run_k6_docker(
-            network, out_dir, report_js_path.name, "upload_45mb",
-            {"BASE_URL": "http://backend:8080", "UPLOAD_MB": "45", "ITERATIONS": args.iters_45}
+            network,
+            out_dir,
+            report_js_path.name,
+            "upload_45mb",
+            {"BASE_URL": "http://backend:8080", "UPLOAD_MB": "45", "ITERATIONS": args.iters_45},
         )
         results["upload_45mb_report"] = summarize(c3, s3)
     finally:
@@ -221,7 +243,13 @@ def main():
     with urllib.request.urlopen(f"http://127.0.0.1:{args.port}/actuator/health", timeout=15) as resp:
         results["health_after"] = json.loads(resp.read().decode())
 
-    log = subprocess.run(["docker", "logs", f"{args.project}-backend-1"], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    log = subprocess.run(
+        ["docker", "logs", f"{args.project}-backend-1"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
     rows = (log.stdout + log.stderr).splitlines()
     results["backend_error_lines"] = sum(" ERROR " in r for r in rows)
     results["backend_hikari_errors"] = sum("Connection is not available" in r for r in rows)

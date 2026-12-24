@@ -61,25 +61,25 @@ Mã UC theo tài liệu Mô hình ca sử dụng. Mã thiết kế theo bộ 19 
 
 | UC | Thiết kế | Tác nhân và ca sử dụng | Đoạn kiểm thử E2E | Điều kiện và kết quả cần quan sát |
 |---|---|---|---|---|
-| 3.1 | 2.1 | Người dùng · Đăng nhập | [DS-01](../../scripts/check-demo.py#L133) | Đăng nhập đúng nhận vai trò. Sai 5 lần nhận 401, DB ghi khóa 29–30 phút và Admin nhận cảnh báo. |
-| 3.2 | 2.2 | Người dùng · Tra cứu đề tài | [Khởi tạo trước DS-01](../../scripts/check-demo.py#L125) | Khách tìm NCKH-004 với cỡ trang 1, nhận đúng topic-report. Trang kế tiếp rỗng. |
-| 3.5 | 2.3 | SV · Quản lý hồ sơ | [DS-02](../../scripts/check-demo.py#L160) | Cập nhật hồ sơ có tệp, đối chiếu dữ liệu học vụ sau đồng bộ và phản hồi khi bộ quét chặn tệp. |
-| 3.6 | 2.4 | SV · Đăng ký đề tài | [DS-04](../../scripts/check-demo.py#L230) | Kiểm tra điều kiện đăng ký và gửi lại cùng khóa idempotency. SV đã trúng tuyển đăng ký đề tài khác nhận 409. |
-| 3.7 | 2.5 | SV · Nộp báo cáo | [reports and appointments](../../scripts/check-demo.py#L439) | Lấy ngữ cảnh nộp (`GET .../context`), nộp lặp cùng khóa idempotency trả `201`/`200` cùng ID, tạo nhiều phiên bản (`version_no = {1, 2}`); nhánh `ON_TIME`/`LATE` và chặn ngoài nhóm kiểm thêm tại [assigned reports](../../scripts/check-demo.py#L339). |
-| 3.8 | 2.16 | SV · Đặt lịch hẹn | [reports and appointments](../../scripts/check-demo.py#L459) | Đọc khung giờ GV, đặt lịch nhận PENDING. đặt trùng nhận 409. |
-| 3.10 | 2.6 | SV · Khiếu nại điểm | [DS-06](../../scripts/check-demo.py#L504) | Trong cửa sổ hợp lệ, đơn có mã và trạng thái PENDING. Mở đơn thứ hai cùng đề tài nhận 409. |
-| 3.11 | 2.7 | GV · Đề xuất đề tài | [DS-03](../../scripts/check-demo.py#L202) | Thiếu tiêu chí nhận 400. đề xuất hợp lệ có tệp nhận 201 và PENDING_APPROVAL. |
-| 3.12 | 2.8 | GV · Phê duyệt sinh viên | [DS-04](../../scripts/check-demo.py#L292) | 20 yêu cầu tranh suất cuối. Kiểm tra kết quả duyệt và chỉ một thành viên hoạt động trong DB. |
-| 3.13 | 2.17 | GV · Quản lý đề tài hướng dẫn | [DS-03](../../scripts/check-demo.py#L220) | Sau duyệt, sửa tiêu chí được lưu. Sửa tên và chỉ tiêu nhận 409, dữ liệu công khai giữ chỉ tiêu ban đầu. |
-| 3.15 | 2.9 | GV · Theo dõi báo cáo | [reports and appointments](../../scripts/check-demo.py#L439) | GV đánh giá báo cáo. SV đọc lại danh sách và thấy điểm quá trình 8,5. |
-| 3.17 | 2.18 | GV · Quản lý lịch hẹn | [reports and appointments](../../scripts/check-demo.py#L471) | GV khác xác nhận nhận 403. GV phụ trách xác nhận thành CONFIRMED. Từ chối lịch hết giờ được lưu REJECTED. |
-| 3.18 | 2.10 | HĐ khoa · Phê duyệt đề tài | [DS-03](../../scripts/check-demo.py#L213) | GV tự duyệt nhận 403. HĐ từ chối với lý do trống nhận 422. Khi duyệt, đề tài APPROVED và khóa trường lõi. |
-| 3.19 | 2.11 | HĐ khoa · Đánh giá đề tài | [DS-05](../../scripts/check-demo.py#L491) | Ghi điểm làm tăng phiên bản. Gửi phiên bản cũ nhận 409. đủ thành viên thì hoàn tất và điểm trung bình bằng 8,5. |
-| 3.20 | 2.12 | HĐ phúc khảo · Phúc khảo | [DS-06](../../scripts/check-demo.py#L515) | Người ngoài HĐ nhận 403. Hai phiếu đưa đơn từ UNDER_REVIEW sang RESOLVED. DB giữ điểm vòng đầu. |
-| 3.21 | 2.13 | Trưởng khoa · Lên lịch trình đợt | [current period](../../scripts/check-demo.py#L648) | Mốc đảo thứ tự nhận `422`. Công bố đợt mới trả `201`, khách đọc đúng ID đợt hiện hành, SV và GV đều nhận thông báo toàn khoa, sinh đủ `>= 5` tác vụ nền `PENDING`, và thành viên cũ vẫn truy cập được đề tài cũ. |
-| 3.22 | 2.14 | Trưởng khoa · Phân công hội đồng | [DS-06](../../scripts/check-demo.py#L510) | Phúc khảo (`APPEAL`): từ chối thành viên vòng đầu (`hd01`), GVHD (`gv02`) và tự phân công (`dean01`) với `422`; phân công `hd02`, `hd03` trả `201`. Nghiệm thu (`DEFENSE`, [L523](../../scripts/check-demo.py#L523)): chặn GVHD (`gv01`) và tự phân công (`dean01`) với `422`; phân công `hd01`, `hd02` trả `201` và chuyển đề tài sang `UNDER_EVALUATION`. |
-| 3.24 | 2.19 | Admin · Quản lý người dùng | [DS-09](../../scripts/check-demo.py#L610) | Khóa tài khoản làm phiên cũ nhận 401. Chặn khóa Admin cuối (409). Mở khóa trả ACTIVE. |
-| 3.28 | 2.15 | Admin · Quản lý ca đăng ký | [DS-08](../../scripts/check-demo.py#L557) | Đóng ca đang mở trả `202` tạo tác vụ `PENDING`, API công khai báo `CLOSED`, thử lại đồng bộ giữ nguyên khóa idempotency. Hủy ca sắp mở chặn lý do trống (`400`), chuyển `CANCELLED`, hủy hết tác vụ `PENDING` và ghi `SHIFT_CANCELLED`. |
+| 3.1 | 2.1 | Người dùng · Đăng nhập | [DS-01](../../scripts/check-demo.py#L162) | Đăng nhập đúng nhận vai trò. Sai 5 lần nhận 401, DB ghi khóa 29–30 phút và Admin nhận cảnh báo. |
+| 3.2 | 2.2 | Người dùng · Tra cứu đề tài | [Khởi tạo trước DS-01](../../scripts/check-demo.py#L154) | Khách tìm NCKH-004 với cỡ trang 1, nhận đúng topic-report. Trang kế tiếp rỗng. |
+| 3.5 | 2.3 | SV · Quản lý hồ sơ | [DS-02](../../scripts/check-demo.py#L200) | Cập nhật hồ sơ có tệp, đối chiếu dữ liệu học vụ sau đồng bộ và phản hồi khi bộ quét chặn tệp. |
+| 3.6 | 2.4 | SV · Đăng ký đề tài | [DS-04](../../scripts/check-demo.py#L305) | Kiểm tra điều kiện đăng ký và gửi lại cùng khóa idempotency. SV đã trúng tuyển đăng ký đề tài khác nhận 409. |
+| 3.7 | 2.5 | SV · Nộp báo cáo | [reports and appointments](../../scripts/check-demo.py#L614) | Lấy ngữ cảnh nộp (`GET .../context`), nộp lặp cùng khóa idempotency trả `201`/`200` cùng ID, tạo nhiều phiên bản (`version_no = {1, 2}`); nhánh `ON_TIME`/`LATE` và chặn ngoài nhóm kiểm thêm tại [assigned reports](../../scripts/check-demo.py#L478). |
+| 3.8 | 2.16 | SV · Đặt lịch hẹn | [reports and appointments](../../scripts/check-demo.py#L638) | Đọc khung giờ GV, đặt lịch nhận PENDING. đặt trùng nhận 409. |
+| 3.10 | 2.6 | SV · Khiếu nại điểm | [DS-06](../../scripts/check-demo.py#L696) | Trong cửa sổ hợp lệ, đơn có mã và trạng thái PENDING. Mở đơn thứ hai cùng đề tài nhận 409. |
+| 3.11 | 2.7 | GV · Đề xuất đề tài | [DS-03](../../scripts/check-demo.py#L257) | Thiếu tiêu chí nhận 400. đề xuất hợp lệ có tệp nhận 201 và PENDING_APPROVAL. |
+| 3.12 | 2.8 | GV · Phê duyệt sinh viên | [DS-04](../../scripts/check-demo.py#L410) | 20 yêu cầu tranh suất cuối. Kiểm tra kết quả duyệt và chỉ một thành viên hoạt động trong DB. |
+| 3.13 | 2.17 | GV · Quản lý đề tài hướng dẫn | [DS-03](../../scripts/check-demo.py#L290) | Sau duyệt, sửa tiêu chí được lưu. Sửa tên và chỉ tiêu nhận 409, dữ liệu công khai giữ chỉ tiêu ban đầu. |
+| 3.15 | 2.9 | GV · Theo dõi báo cáo | [reports and appointments](../../scripts/check-demo.py#L614) | GV đánh giá báo cáo. SV đọc lại danh sách và thấy điểm quá trình 8,5. |
+| 3.17 | 2.18 | GV · Quản lý lịch hẹn | [reports and appointments](../../scripts/check-demo.py#L658) | GV khác xác nhận nhận 403. GV phụ trách xác nhận thành CONFIRMED. Từ chối lịch hết giờ được lưu REJECTED. |
+| 3.18 | 2.10 | HĐ khoa · Phê duyệt đề tài | [DS-03](../../scripts/check-demo.py#L283) | GV tự duyệt nhận 403. HĐ từ chối với lý do trống nhận 422. Khi duyệt, đề tài APPROVED và khóa trường lõi. |
+| 3.19 | 2.11 | HĐ khoa · Đánh giá đề tài | [DS-05](../../scripts/check-demo.py#L683) | Ghi điểm làm tăng phiên bản. Gửi phiên bản cũ nhận 409. đủ thành viên thì hoàn tất và điểm trung bình bằng 8,5. |
+| 3.20 | 2.12 | HĐ phúc khảo · Phúc khảo | [DS-06](../../scripts/check-demo.py#L709) | Người ngoài HĐ nhận 403. Hai phiếu đưa đơn từ UNDER_REVIEW sang RESOLVED. DB giữ điểm vòng đầu. |
+| 3.21 | 2.13 | Trưởng khoa · Lên lịch trình đợt | [current period](../../scripts/check-demo.py#L922) | Mốc đảo thứ tự nhận `422`. Công bố đợt mới trả `201`, khách đọc đúng ID đợt hiện hành, SV và GV đều nhận thông báo toàn khoa, sinh đủ `>= 5` tác vụ nền `PENDING`, và thành viên cũ vẫn truy cập được đề tài cũ. |
+| 3.22 | 2.14 | Trưởng khoa · Phân công hội đồng | [DS-06](../../scripts/check-demo.py#L704) | Phúc khảo (`APPEAL`): từ chối thành viên vòng đầu (`hd01`), GVHD (`gv02`) và tự phân công (`dean01`) với `422`; phân công `hd02`, `hd03` trả `201`. Nghiệm thu (`DEFENSE`, [L523](../../scripts/check-demo.py#L720)): chặn GVHD (`gv01`) và tự phân công (`dean01`) với `422`; phân công `hd01`, `hd02` trả `201` và chuyển đề tài sang `UNDER_EVALUATION`. |
+| 3.24 | 2.19 | Admin · Quản lý người dùng | [DS-09](../../scripts/check-demo.py#L868) | Khóa tài khoản làm phiên cũ nhận 401. Chặn khóa Admin cuối (409). Mở khóa trả ACTIVE. |
+| 3.28 | 2.15 | Admin · Quản lý ca đăng ký | [DS-08](../../scripts/check-demo.py#L764) | Đóng ca đang mở trả `202` tạo tác vụ `PENDING`, API công khai báo `CLOSED`, thử lại đồng bộ giữ nguyên khóa idempotency. Hủy ca sắp mở chặn lý do trống (`400`), chuyển `CANCELLED`, hủy hết tác vụ `PENDING` và ghi `SHIFT_CANCELLED`. |
 
 ## 3. Kế hoạch kiểm thử theo 05 cấp độ
 

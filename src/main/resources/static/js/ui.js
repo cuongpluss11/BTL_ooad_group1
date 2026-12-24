@@ -138,7 +138,7 @@ let active = pageActions;
 export function onRefresh(handler) {
   refreshPage = handler;
 }
-export function refresh() {
+function refresh() {
   return refreshPage?.();
 }
 export function resetActions() {

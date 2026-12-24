@@ -1,5 +1,7 @@
 package vn.edu.vnu.uet.nckh.security;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -8,6 +10,7 @@ import java.time.Clock;
 import java.time.LocalDateTime;
 import java.util.Base64;
 import java.util.HexFormat;
+import java.util.List;
 import org.springframework.stereotype.Component;
 import vn.edu.vnu.uet.nckh.persistence.UserDB;
 
@@ -39,17 +42,16 @@ public class SessionTokenStore {
         var account = users.findActiveSession(hash, cutoff);
         if (account == null || (touch && !users.touchSession(hash, now, cutoff))) return null;
         try {
-            var roles = new com.fasterxml.jackson.databind.ObjectMapper()
+            var roles = new ObjectMapper()
                     .readerForListOf(String.class)
-                    .<java.util.List<String>>readValue(
-                            account.get("active_roles_json").toString());
+                    .<List<String>>readValue(account.get("active_roles_json").toString());
             return new PrincipalAccount(
                     (String) account.get("account_id"),
                     (String) account.get("username"),
                     (String) account.get("full_name"),
                     roles,
                     hash);
-        } catch (java.io.IOException error) {
+        } catch (IOException error) {
             throw new IllegalStateException("Phiên có định dạng sai", error);
         }
     }

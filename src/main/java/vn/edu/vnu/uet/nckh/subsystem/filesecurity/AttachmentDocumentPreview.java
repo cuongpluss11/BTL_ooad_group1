@@ -1,11 +1,14 @@
 package vn.edu.vnu.uet.nckh.subsystem.filesecurity;
 
 import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 import javax.xml.stream.XMLInputFactory;
@@ -50,7 +53,7 @@ public final class AttachmentDocumentPreview {
     }
 
     private static DocumentPreview rarEntries(Download file) {
-        String command = java.io.File.separatorChar == '\\' ? "tar.exe" : "bsdtar";
+        String command = File.separatorChar == '\\' ? "tar.exe" : "bsdtar";
         Process process = null;
         try {
             process = new ProcessBuilder(
@@ -59,11 +62,11 @@ public final class AttachmentDocumentPreview {
                     .start();
             process.getOutputStream().close();
             final Process listingProcess = process;
-            process.onExit().orTimeout(5, java.util.concurrent.TimeUnit.SECONDS).exceptionally(error -> {
+            process.onExit().orTimeout(5, TimeUnit.SECONDS).exceptionally(error -> {
                 listingProcess.destroyForcibly();
                 return null;
             });
-            try (var output = process.inputReader(java.nio.charset.StandardCharsets.UTF_8)) {
+            try (var output = process.inputReader(StandardCharsets.UTF_8)) {
                 var listing = new StringBuilder();
                 int value;
                 int entries = 0;

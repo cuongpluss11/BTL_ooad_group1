@@ -1,4 +1,5 @@
 """Browser checks for the isolated QA stack. Run from the repository root with Playwright."""
+
 import json
 from pathlib import Path
 import time
@@ -31,9 +32,11 @@ def reason(page, route, button, label, target=None):
     page.goto(base + "/#" + route)
     scope = page.locator("tr").filter(has_text=target) if target else page.locator("main")
     posts = []
+
     def track(req):
         if req.method in ("POST", "PUT", "DELETE", "PATCH"):
             posts.append(req.url)
+
     page.on("request", track)
     scope.get_by_role("button", name=button, exact=True).first.click()
     dialog = page.locator("dialog[open]")
@@ -64,12 +67,29 @@ with sync_playwright() as pw:
         gv.screenshot(path=images / ("UI-10-" + code + ".png"))
         gv.locator("#close-dialog").click()
     print("UI-10 pending editable; approved core locked", flush=True)
-    fixture(gv, "registrations/applicants", [dict(registration_id="qa-"+s, status=s,
-            title="Đề tài kiểm thử", full_name="Sinh viên QA") for s in ["PENDING", "APPROVED"]])
+    fixture(
+        gv,
+        "registrations/applicants",
+        [
+            dict(registration_id="qa-" + s, status=s, title="Đề tài kiểm thử", full_name="Sinh viên QA")
+            for s in ["PENDING", "APPROVED"]
+        ],
+    )
     reason(gv, "applicants", "Từ chối", "applicant")
     reason(gv, "applicants", "Hủy phân công", "unassign")
-    fixture(gv, "appointments/supervision", [dict(appointment_id="qa", status="PENDING",
-            title="Lịch kiểm thử", start_time="2027-01-04T08:00:00", end_time="2027-01-04T09:00:00")])
+    fixture(
+        gv,
+        "appointments/supervision",
+        [
+            dict(
+                appointment_id="qa",
+                status="PENDING",
+                title="Lịch kiểm thử",
+                start_time="2027-01-04T08:00:00",
+                end_time="2027-01-04T09:00:00",
+            )
+        ],
+    )
     reason(gv, "appointments", "Từ chối", "appointment")
     council = login(browser, "hd01")
     reason(council, "approvals", "Từ chối", "topic")
@@ -99,7 +119,9 @@ with sync_playwright() as pw:
         message = student.get_by_text("Phiên đăng nhập đã được thu hồi.", exact=True).is_visible()
         student.screenshot(path=images / "UI-13.png")
         response = student.request.get(base + "/api/v1/auth/me")
-        print("UI-13", json.dumps(dict(seconds=seconds, revocation_message=message, auth_me=response.status)), flush=True)
+        print(
+            "UI-13", json.dumps(dict(seconds=seconds, revocation_message=message, auth_me=response.status)), flush=True
+        )
         assert response.status == 401 and message
     finally:
         row.get_by_role("button", name="Mở khóa", exact=True).click()

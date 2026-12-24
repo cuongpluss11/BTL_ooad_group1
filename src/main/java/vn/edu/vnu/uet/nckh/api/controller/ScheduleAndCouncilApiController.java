@@ -1,6 +1,7 @@
 package vn.edu.vnu.uet.nckh.api.controller;
 
 import java.util.List;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -69,10 +70,8 @@ class ScheduleAndCouncilApiController {
             @RequestParam(required = false) List<String> metrics) {
         var exported = schedule.exportReport(actor.id(), id, format, metrics);
         return ResponseEntity.ok()
-                .header(
-                        org.springframework.http.HttpHeaders.CONTENT_DISPOSITION,
-                        "attachment; filename=\"" + exported.filename() + "\"")
-                .header(org.springframework.http.HttpHeaders.CONTENT_TYPE, exported.contentType())
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + exported.filename() + "\"")
+                .header(HttpHeaders.CONTENT_TYPE, exported.contentType())
                 .body(exported.content());
     }
 

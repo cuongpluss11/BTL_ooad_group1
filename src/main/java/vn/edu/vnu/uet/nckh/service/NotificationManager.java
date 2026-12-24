@@ -4,10 +4,12 @@ import static vn.edu.vnu.uet.nckh.domain.model.Rules.*;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 import vn.edu.vnu.uet.nckh.persistence.UserDB;
 import vn.edu.vnu.uet.nckh.subsystem.interfaces.IAuditLogSystem;
 import vn.edu.vnu.uet.nckh.subsystem.interfaces.INotificationSystem;
@@ -45,7 +47,7 @@ public class NotificationManager {
         List<String> roleCodes = targetRoles == null
                 ? List.of()
                 : targetRoles.stream()
-                        .filter(java.util.Objects::nonNull)
+                        .filter(Objects::nonNull)
                         .map(Enum::name)
                         .distinct()
                         .toList();
@@ -88,7 +90,7 @@ public class NotificationManager {
         notify.read(account, id);
     }
 
-    public org.springframework.web.servlet.mvc.method.annotation.SseEmitter stream(String account, String hash) {
+    public SseEmitter stream(String account, String hash) {
         return notify.connect(account, hash);
     }
 }

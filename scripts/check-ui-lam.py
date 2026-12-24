@@ -1,7 +1,8 @@
 """UI-07, UI-08, UI-15 (Nguyễn Tuấn Lâm): Playwright Chrome trên stack QA độc lập nckh-qa-lam.
 
-    python -X utf8 scripts/check-ui-lam.py --port 8184 --out docs/kiem-thu/evidence/member-lam
+python -X utf8 scripts/check-ui-lam.py --port 8184 --out docs/kiem-thu/evidence/member-lam
 """
+
 import argparse
 import json
 import runpy
@@ -13,9 +14,9 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 demo = runpy.run_path(str(Path(__file__).with_name("check-demo.py")))
-STUDENT_1 = "24020052"   # sv01 (có topic-report, topic-appeal)
-STUDENT_2 = "24020196"   # sv02 (dùng để chiếm suất cuối topic-slot thành FULL_QUOTA)
-STUDENT_3 = "24020214"   # sv03 (chưa thuộc đề tài nào, dùng kiểm tra double-submit UI-08)
+STUDENT_1 = "24020052"  # sv01 (có topic-report, topic-appeal)
+STUDENT_2 = "24020196"  # sv02 (dùng để chiếm suất cuối topic-slot thành FULL_QUOTA)
+STUDENT_3 = "24020214"  # sv03 (chưa thuộc đề tài nào, dùng kiểm tra double-submit UI-08)
 LECTURER = "gv01"
 PASSWORD = demo["DEMO_PASSWORD"]
 
@@ -47,7 +48,7 @@ def make_pdf(size_bytes=None, color_rgb="0.15 0.45 0.85"):
             padding += b"%" + b"A" * (rem - 2) + b"\n"
         elif rem == 1:
             padding += b"\n"
-        pdf = pdf[:-len(marker)] + padding + marker
+        pdf = pdf[: -len(marker)] + padding + marker
     return pdf
 
 
@@ -133,7 +134,9 @@ def run_ui07(page, base_url, shots, fixtures):
     page.locator('input[name="researchInterests"]').fill("LLM, Verification")
     page.locator('textarea[name="experiences"]').fill("Kinh nghiem tu khai UI-07")
     page.get_by_role("button", name="Lưu hồ sơ").click()
-    page.wait_for_function("() => document.querySelector('#toast')?.textContent.includes('Đã cập nhật hồ sơ')", timeout=10000)
+    page.wait_for_function(
+        "() => document.querySelector('#toast')?.textContent.includes('Đã cập nhật hồ sơ')", timeout=10000
+    )
     page.wait_for_load_state("networkidle")
     page.wait_for_timeout(300)
 
@@ -186,9 +189,13 @@ def run_ui07(page, base_url, shots, fixtures):
     page.wait_for_timeout(400)
 
     preview_statuses = []
+
     def track_preview(resp):
         if "/profile/cv/" in resp.url and "/preview" in resp.url:
-            preview_statuses.append({"url": resp.url, "status": resp.status, "content_type": resp.headers.get("content-type")})
+            preview_statuses.append(
+                {"url": resp.url, "status": resp.status, "content_type": resp.headers.get("content-type")}
+            )
+
     page.on("response", track_preview)
     page.get_by_role("button", name="Xem trước CV").click()
     page.wait_for_selector("dialog[open] iframe.cv-preview", timeout=10000)
@@ -240,9 +247,11 @@ def run_ui08(page, base_url, api_base, shots):
     time.sleep(0.3)
 
     posted_requests = []
+
     def track_reg(req):
         if req.method == "POST" and "/api/v1/registrations/topics/topic-other" in req.url:
             posted_requests.append({"url": req.url, "idempotency_key": req.headers.get("idempotency-key")})
+
     page.on("request", track_reg)
 
     page.get_by_role("button", name="Đăng ký đề tài").click()
@@ -278,6 +287,7 @@ def run_ui08(page, base_url, api_base, shots):
 def submit_bad_file_in_form(page, form_locator, file_path):
     """Chọn tệp sai định dạng/quá cỡ, bấm submit và đọc phản hồi lỗi thực tế trên form + HTTP."""
     captured = []
+
     def on_resp(resp):
         if resp.request.method in ("POST", "PUT") and "/api/v1/" in resp.url:
             try:
@@ -285,6 +295,7 @@ def submit_bad_file_in_form(page, form_locator, file_path):
             except Exception:
                 body = ""
             captured.append({"url": resp.url, "method": resp.request.method, "status": resp.status, "body": body[:300]})
+
     page.on("response", on_resp)
     form_locator.locator('input[type="file"]').set_input_files(str(file_path))
     submit_btn = form_locator.locator('button[type="submit"]')

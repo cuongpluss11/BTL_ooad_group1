@@ -3,6 +3,7 @@
     python scripts/check-ui-luc.py --out target/luc
 Cần: pip install playwright, Chrome, Edge và `playwright install firefox webkit`.
 """
+
 import argparse
 import base64
 import runpy
@@ -16,7 +17,12 @@ from playwright.sync_api import sync_playwright
 
 demo = runpy.run_path(str(Path(__file__).with_name("check-demo.py")))
 VIEWPORTS = {"desktop": (1440, 900), "laptop": (1366, 768), "tablet": (768, 1024), "mobile": (390, 844)}
-BROWSERS = {"Chrome": ("chromium", "chrome"), "Edge": ("chromium", "msedge"), "Firefox": ("firefox", None), "WebKit": ("webkit", None)}
+BROWSERS = {
+    "Chrome": ("chromium", "chrome"),
+    "Edge": ("chromium", "msedge"),
+    "Firefox": ("firefox", None),
+    "WebKit": ("webkit", None),
+}
 STUDENT, LECTURER, ADMIN = "24020052", "gv01", "admin01"
 WORKSPACE = "#workspace/topic-report"
 NEW_NOTICE = "Bạn vừa nhận một thông báo mới."
@@ -70,15 +76,23 @@ LAYOUT = r"""() => {
 def red_pdf():
     """PDF hợp lệ một trang tô đỏ, để nhận ra trên ảnh chụp rằng trình xem đã vẽ đúng tệp."""
     page = b"1 0 0 rg 0 0 300 300 re f"
-    objects = [b"<</Type/Catalog/Pages 2 0 R>>", b"<</Type/Pages/Kids[3 0 R]/Count 1>>",
-               b"<</Type/Page/Parent 2 0 R/MediaBox[0 0 300 300]/Contents 4 0 R>>",
-               b"<</Length %d>>stream\n%s\nendstream" % (len(page), page)]
+    objects = [
+        b"<</Type/Catalog/Pages 2 0 R>>",
+        b"<</Type/Pages/Kids[3 0 R]/Count 1>>",
+        b"<</Type/Page/Parent 2 0 R/MediaBox[0 0 300 300]/Contents 4 0 R>>",
+        b"<</Length %d>>stream\n%s\nendstream" % (len(page), page),
+    ]
     data, offsets = b"%PDF-1.4\n", []
     for i, body in enumerate(objects, 1):
         offsets.append(len(data))
         data += b"%d 0 obj%s\nendobj\n" % (i, body)
     table = b"".join(b"%010d 00000 n \n" % offset for offset in offsets)
-    return data + b"xref\n0 5\n0000000000 65535 f \n" + table + b"trailer<</Size 5/Root 1 0 R>>\nstartxref\n%d\n%%%%EOF" % len(data)
+    return (
+        data
+        + b"xref\n0 5\n0000000000 65535 f \n"
+        + table
+        + b"trailer<</Size 5/Root 1 0 R>>\nstartxref\n%d\n%%%%EOF" % len(data)
+    )
 
 
 class Run:
@@ -109,7 +123,14 @@ class Run:
         page.set_default_timeout(15000)
         page.problems = []
         page.on("pageerror", lambda error: page.problems.append(f"ngoại lệ JS: {error}"))
-        page.on("console", lambda m: page.problems.append(f"console: {m.text} {(m.location or {}).get('url', '')}") if m.type == "error" else None)
+        page.on(
+            "console",
+            lambda m: (
+                page.problems.append(f"console: {m.text} {(m.location or {}).get('url', '')}")
+                if m.type == "error"
+                else None
+            ),
+        )
         page.on("response", lambda r: page.problems.append(f"HTTP {r.status} {r.url}") if r.status >= 500 else None)
         page.goto(self.base)
         if username:
@@ -121,8 +142,11 @@ class Run:
 
     def go(self, page, target):
         # Đánh dấu nội dung cũ để chắc chắn trang mới đã vẽ xong trước khi đo.
-        page.evaluate("""hash => { if (location.hash !== hash) {
-            document.querySelector("main").firstElementChild?.setAttribute("data-cu", ""); location.hash = hash; } }""", target)
+        page.evaluate(
+            """hash => { if (location.hash !== hash) {
+            document.querySelector("main").firstElementChild?.setAttribute("data-cu", ""); location.hash = hash; } }""",
+            target,
+        )
         page.wait_for_function("() => !document.querySelector('main .loading, main > [data-cu]')")
         page.wait_for_timeout(250)
 
@@ -138,7 +162,10 @@ class Run:
     def notice_received(self, page, before):
         page.wait_for_function(
             "([text, n]) => !document.querySelector('#toast').hidden && document.querySelector('#toast').textContent.includes(text)"
-            " && Number(document.querySelector('.alert-count').textContent) > n", arg=[NEW_NOTICE, before], polling=20)
+            " && Number(document.querySelector('.alert-count').textContent) > n",
+            arg=[NEW_NOTICE, before],
+            polling=20,
+        )
 
     unread = staticmethod(lambda page: int(page.text_content(".alert-count") or 0))
 
@@ -147,19 +174,39 @@ class Run:
         start = (datetime.now(demo["VIETNAM"]) + timedelta(days=2)).replace(microsecond=0, tzinfo=None)
         student = demo["Client"](self.base + "/api/v1")
         student.login(STUDENT)
-        student.call("POST", "/appointments", {
-            "topicId": "topic-report", "lecturerId": "gv01", "startTime": start.isoformat(),
-            "endTime": (start + timedelta(minutes=30)).isoformat(), "meetingMode": "OFFLINE",
-            "location": "Phòng 302", "content": "Trao đổi báo cáo"}, expected=201)
+        student.call(
+            "POST",
+            "/appointments",
+            {
+                "topicId": "topic-report",
+                "lecturerId": "gv01",
+                "startTime": start.isoformat(),
+                "endTime": (start + timedelta(minutes=30)).isoformat(),
+                "meetingMode": "OFFLINE",
+                "location": "Phòng 302",
+                "content": "Trao đổi báo cáo",
+            },
+            expected=201,
+        )
         browser = self.pw.chromium.launch(channel="chrome")
         screens = {
             None: [("khach", "#home", None)],
-            STUDENT: [("sv-tong-quan", "#home", None), ("sv-tra-cuu", "#topics", None), ("sv-de-tai", WORKSPACE, None),
-                      ("sv-bao-cao", WORKSPACE + "/reports", None), ("sv-nop-bao-cao", WORKSPACE + "/reports", "Nộp báo cáo"),
-                      ("sv-chat", WORKSPACE + "/chat", None), ("sv-lich-hen", "#booking", None),
-                      ("sv-dat-lich", "#booking", "Đặt lịch hẹn"), ("sv-thong-bao", "#notifications", None)],
-            LECTURER: [("gv-theo-doi", "#tracking", None), ("gv-lich-hen", "#appointments", None),
-                       ("gv-lich-ranh", "#appointments", "Cập nhật lịch rảnh")],
+            STUDENT: [
+                ("sv-tong-quan", "#home", None),
+                ("sv-tra-cuu", "#topics", None),
+                ("sv-de-tai", WORKSPACE, None),
+                ("sv-bao-cao", WORKSPACE + "/reports", None),
+                ("sv-nop-bao-cao", WORKSPACE + "/reports", "Nộp báo cáo"),
+                ("sv-chat", WORKSPACE + "/chat", None),
+                ("sv-lich-hen", "#booking", None),
+                ("sv-dat-lich", "#booking", "Đặt lịch hẹn"),
+                ("sv-thong-bao", "#notifications", None),
+            ],
+            LECTURER: [
+                ("gv-theo-doi", "#tracking", None),
+                ("gv-lich-hen", "#appointments", None),
+                ("gv-lich-ranh", "#appointments", "Cập nhật lịch rảnh"),
+            ],
             ADMIN: [("admin-thong-bao", "#announcements", None), ("admin-gui", "#announcements", "Gửi thông báo")],
         }
         for size, (width, height) in VIEWPORTS.items():
@@ -169,7 +216,9 @@ class Run:
                 for name, target, button in items:
                     self.go(page, target)
                     if button:
-                        page.click(f'main .page-heading button:has-text("{button}"), main .section-bar button:has-text("{button}")')
+                        page.click(
+                            f'main .page-heading button:has-text("{button}"), main .section-bar button:has-text("{button}")'
+                        )
                         page.wait_for_selector("dialog[open]")
                     state = page.evaluate(LAYOUT)
                     count, scrolling = count + 1, scrolling + state["scrolling"]
@@ -179,8 +228,12 @@ class Run:
                     if button:
                         page.click("#close-dialog")
                 page.context.close()
-            self.check(f"UI-04 {size} {width}×{height}", not problems and tables > 0,
-                       f"{count} màn hình, {tables} bảng, {scrolling} bảng phải cuộn trong khung" + (f"; lỗi: {'; '.join(problems)}" if problems else ""))
+            self.check(
+                f"UI-04 {size} {width}×{height}",
+                not problems and tables > 0,
+                f"{count} màn hình, {tables} bảng, {scrolling} bảng phải cuộn trong khung"
+                + (f"; lỗi: {'; '.join(problems)}" if problems else ""),
+            )
         browser.close()
 
     def ui_05(self):
@@ -202,20 +255,30 @@ class Run:
                 self.go(page, WORKSPACE + "/reports")
                 before = page.locator("main .workspace-report-sections tbody tr").count()
                 self.submit_report(page)
-                page.wait_for_function("n => document.querySelectorAll('main .workspace-report-sections tbody tr').length > n", arg=before)
+                page.wait_for_function(
+                    "n => document.querySelectorAll('main .workspace-report-sections tbody tr').length > n", arg=before
+                )
                 page.wait_for_function("() => document.querySelector('#toast').hidden")
                 unread = self.unread(page)
                 started = time.monotonic()
-                self.admin.call("POST", "/notifications", {"title": f"UI-05 {name}", "content": "Kiểm thử", "channel": "WEB"})
+                self.admin.call(
+                    "POST", "/notifications", {"title": f"UI-05 {name}", "content": "Kiểm thử", "channel": "WEB"}
+                )
                 self.notice_received(page, unread)
                 delay = (time.monotonic() - started) * 1000
                 # Đọc console trước khi chụp: Playwright chèn CSS lúc chụp ảnh và WebKit ghi việc đó thành lỗi CSP.
                 others, guest = self.errors(page)
                 self.shot(page, f"UI-05-{name}")
-                self.check(label + " luồng chính", topic in title,
-                           f"bản {browser.version}: tra cứu, đăng nhập, tải tệp, SSE ({delay:.0f} ms)")
-                self.check(label + " console 0 lỗi đỏ", not others and not guest,
-                           f"lỗi khác: {others or 0}; lỗi 401 của /auth/me khi chưa đăng nhập: {guest}")
+                self.check(
+                    label + " luồng chính",
+                    topic in title,
+                    f"bản {browser.version}: tra cứu, đăng nhập, tải tệp, SSE ({delay:.0f} ms)",
+                )
+                self.check(
+                    label + " console 0 lỗi đỏ",
+                    not others and not guest,
+                    f"lỗi khác: {others or 0}; lỗi 401 của /auth/me khi chưa đăng nhập: {guest}",
+                )
             except Exception as error:
                 self.shot(page, f"UI-05-{name}-loi")
                 self.check(label, False, f"{str(error).splitlines()[0]}; {self.errors(page)[0]}")
@@ -236,7 +299,9 @@ class Run:
         self.go(page, "#home")
         self.go(page, WORKSPACE + "/reports")
         rows = page.locator("main .workspace-report-sections > section:last-child tbody tr").all_inner_texts()
-        return " ".join(max(rows, key=lambda text: int(text.split("Lần nộp ")[1].split()[0]) if "Lần nộp " in text else 0).split())
+        return " ".join(
+            max(rows, key=lambda text: int(text.split("Lần nộp ")[1].split()[0]) if "Lần nộp " in text else 0).split()
+        )
 
     def ui_09(self):
         browser = self.pw.chromium.launch(channel="chrome")
@@ -250,7 +315,11 @@ class Run:
         self.submit_report(page)
         second = self.latest_report(page)
         attempt = lambda text: int(text.split("Lần nộp ")[1].split()[0])
-        self.check("UI-09 phiên bản và nhãn đúng hạn", attempt(second) == attempt(first) + 1 and "Đúng hạn" in second, f"{first} → {second}")
+        self.check(
+            "UI-09 phiên bản và nhãn đúng hạn",
+            attempt(second) == attempt(first) + 1 and "Đúng hạn" in second,
+            f"{first} → {second}",
+        )
         self.shot(page, "UI-09-bao-cao")
 
         sql = lambda query: demo["mysql"](self.args.project, query).strip()
@@ -262,7 +331,7 @@ class Run:
             late = self.latest_report(page)
         finally:
             sql(f"UPDATE research_periods SET report_deadline='{deadline}' WHERE period_id='period-execution'")
-        self.check("UI-09 nhãn trễ hạn", "Nộp trễ" in late, f"{late} (kịch bản ghi \"Trễ hạn\", giao diện ghi \"Nộp trễ\")")
+        self.check("UI-09 nhãn trễ hạn", "Nộp trễ" in late, f'{late} (kịch bản ghi "Trễ hạn", giao diện ghi "Nộp trễ")')
 
         for tab in (page, other):
             self.go(tab, WORKSPACE + "/chat")
@@ -270,18 +339,30 @@ class Run:
         page.fill("#chat-body", body)
         started = time.monotonic()
         page.click('.chat-composer button[type="submit"]')
-        other.wait_for_function("text => document.querySelector('.chat-log').innerText.includes(text)", arg=body, polling=20)
-        self.check("UI-09 tin nhắn hiện ở cửa sổ giảng viên", True, f"{(time.monotonic() - started) * 1000:.0f} ms, không tải lại trang")
+        other.wait_for_function(
+            "text => document.querySelector('.chat-log').innerText.includes(text)", arg=body, polling=20
+        )
+        self.check(
+            "UI-09 tin nhắn hiện ở cửa sổ giảng viên",
+            True,
+            f"{(time.monotonic() - started) * 1000:.0f} ms, không tải lại trang",
+        )
 
-        word = ('<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r>'
-                "<w:t>Biểu đồ lớp</w:t></w:r></w:p></w:body></w:document>")
+        word = (
+            '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r>'
+            "<w:t>Biểu đồ lớp</w:t></w:r></w:p></w:body></w:document>"
+        )
         slide = '<a:p xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:r><a:t>Máy trạng thái</a:t></a:r></a:p>'
         types = {"[Content_Types].xml": "<Types/>"}
         archive = demo["archive"]
         files = {
-            "anh.png": (page.screenshot(), None), "thiet-ke.pdf": (red_pdf(), None),
+            "anh.png": (page.screenshot(), None),
+            "thiet-ke.pdf": (red_pdf(), None),
             "thiet-ke.docx": (archive({**types, "word/document.xml": word}), "Biểu đồ lớp"),
-            "trinh-bay.pptx": (archive({**types, "ppt/presentation.xml": "<presentation/>", "ppt/slides/slide1.xml": slide}), "Máy trạng thái"),
+            "trinh-bay.pptx": (
+                archive({**types, "ppt/presentation.xml": "<presentation/>", "ppt/slides/slide1.xml": slide}),
+                "Máy trạng thái",
+            ),
             "ma-nguon.zip": (archive({"so-do.puml": "@startuml"}), "so-do.puml"),
         }
         for name, (data, text) in files.items():
@@ -295,10 +376,15 @@ class Run:
                 reply = response.value
                 other.wait_for_timeout(3000)
                 red = self.red_share(browser, other.locator("dialog[open] iframe").screenshot())
-                ok, seen = reply.status == 200 and red > 0.05, f"HTTP {reply.status}, trang PDF màu đỏ chiếm {red:.0%} khung xem trước"
+                ok, seen = (
+                    reply.status == 200 and red > 0.05,
+                    f"HTTP {reply.status}, trang PDF màu đỏ chiếm {red:.0%} khung xem trước",
+                )
             elif name.endswith(".png"):
                 button.click()
-                other.wait_for_function("() => document.querySelector('dialog[open] img.chat-image-preview')?.naturalWidth > 0")
+                other.wait_for_function(
+                    "() => document.querySelector('dialog[open] img.chat-image-preview')?.naturalWidth > 0"
+                )
                 size = other.evaluate("() => document.querySelector('dialog img').naturalWidth")
                 ok, seen = size == VIEWPORTS["desktop"][0], f"ảnh rộng {size} px"
             else:
@@ -317,7 +403,8 @@ class Run:
     @staticmethod
     def red_share(browser, png):
         blank = browser.new_page()
-        share = blank.evaluate("""async source => {
+        share = blank.evaluate(
+            """async source => {
             const image = new Image(); image.src = source; await image.decode();
             const canvas = new OffscreenCanvas(image.width, image.height), pen = canvas.getContext("2d");
             pen.drawImage(image, 0, 0);
@@ -325,7 +412,9 @@ class Run:
             let red = 0;
             for (let i = 0; i < data.length; i += 4) if (data[i] > 200 && data[i + 1] < 60 && data[i + 2] < 60) red++;
             return red / (image.width * image.height);
-        }""", "data:image/png;base64," + base64.b64encode(png).decode())
+        }""",
+            "data:image/png;base64," + base64.b64encode(png).decode(),
+        )
         blank.close()
         return share
 
@@ -349,27 +438,43 @@ class Run:
             delays.append((time.monotonic() - started) * 1000)
             if i == 0:
                 self.shot(page, "UI-12-toast")
-        self.check("UI-12 toast và số chưa đọc", max(delays) < 1000, "5 lần, từ lúc bấm gửi: " + ", ".join(f"{d:.0f}" for d in delays) + " ms")
+        self.check(
+            "UI-12 toast và số chưa đọc",
+            max(delays) < 1000,
+            "5 lần, từ lúc bấm gửi: " + ", ".join(f"{d:.0f}" for d in delays) + " ms",
+        )
 
         page.click("#toast a")
-        page.wait_for_function("title => document.querySelector('main article h3')?.innerText.includes(title)", arg=title)
+        page.wait_for_function(
+            "title => document.querySelector('main article h3')?.innerText.includes(title)", arg=title
+        )
         self.go(page, "#notifications")
         entry = page.locator("main article", has_text=title)
         entry.wait_for()
-        self.check("UI-12 mở thông báo thì thành đã đọc", "Đã đọc" in entry.inner_text(), " ".join(entry.locator("h3").inner_text().split()))
+        self.check(
+            "UI-12 mở thông báo thì thành đã đọc",
+            "Đã đọc" in entry.inner_text(),
+            " ".join(entry.locator("h3").inner_text().split()),
+        )
         self.shot(page, "UI-12-da-doc")
 
         admin.locator("main tbody tr", has_text=title).locator('button:has-text("Thu hồi")').click()
         started = time.monotonic()
         admin.click('dialog button[type="submit"]')
         # Trang vẽ lại khi có sự kiện thu hồi, nên chờ danh sách hiện lại rồi mới kết luận thông báo đã mất.
-        page.wait_for_function("title => !document.querySelector('main .loading') && document.querySelector('main article')"
-                               " && !document.querySelector('main').innerText.includes(title)", arg=title, polling=20)
+        page.wait_for_function(
+            "title => !document.querySelector('main .loading') && document.querySelector('main article')"
+            " && !document.querySelector('main').innerText.includes(title)",
+            arg=title,
+            polling=20,
+        )
         delay = (time.monotonic() - started) * 1000
         same = page.evaluate("() => window.chuaTaiLai === true")
         self.check("UI-12 thu hồi", same, f"biến khỏi hộp thư sau {delay:.0f} ms, trang không tải lại")
         self.shot(page, "UI-12-sau-thu-hoi")
-        admin.wait_for_function("() => document.querySelector('main tbody tr') && !document.querySelector('main .loading')")
+        admin.wait_for_function(
+            "() => document.querySelector('main tbody tr') && !document.querySelector('main .loading')"
+        )
         self.shot(admin, "UI-12-admin")
         problems = self.errors(page)[0] + self.errors(admin)[0]
         self.check("UI-12 console và HTTP", not problems, problems or "0 lỗi ngoài /auth/me")
@@ -382,7 +487,11 @@ class Run:
             try:
                 getattr(self, name)()
             except Exception as error:  # một ca hỏng không làm mất kết quả các ca khác
-                self.check(name.upper().replace("_", "-") + " chạy trọn ca", False, f"{type(error).__name__}: {' '.join(str(error).split())[:400]}")
+                self.check(
+                    name.upper().replace("_", "-") + " chạy trọn ca",
+                    False,
+                    f"{type(error).__name__}: {' '.join(str(error).split())[:400]}",
+                )
             print(f"{name}: {time.monotonic() - started:.0f} s", flush=True)
         (self.out / "ui.txt").write_text("\n".join(self.lines) + "\n", encoding="utf-8")
         return 1 if self.failed else 0

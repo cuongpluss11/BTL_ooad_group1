@@ -1,7 +1,8 @@
 """UI-14, UI-16, UI-17, UI-18 (Tạ Duy Anh) bằng Playwright Chrome trên stack QA sạch nckh-qa-duyanh.
 
-    python -X utf8 scripts/check-ui-duyanh.py --port 8185 --out docs/kiem-thu/evidence/member-duyanh
+python -X utf8 scripts/check-ui-duyanh.py --port 8185 --out docs/kiem-thu/evidence/member-duyanh
 """
+
 import argparse
 import json
 import runpy
@@ -37,9 +38,7 @@ class Recorder:
     def snapshot(self):
         guest_401 = [e for e in self.http_4xx if "/api/v1/auth/me" in e["url"] and e["status"] == 401]
         other_4xx = [e for e in self.http_4xx if e not in guest_401]
-        non_guest_console = [
-            c for c in self.console_errors if not ("401" in c and len(guest_401) > 0)
-        ]
+        non_guest_console = [c for c in self.console_errors if not ("401" in c and len(guest_401) > 0)]
         return {
             "page_errors": list(self.page_errors),
             "http_500": list(self.http_500),
@@ -103,7 +102,10 @@ def run_ui14(page, base_url, shots, tmp_dir):
     assert guest_state["emailRequired"] is True and guest_state["hasFileInput"] is False, guest_state
 
     posted_guest = []
-    page.on("request", lambda req: posted_guest.append(req.url) if req.method == "POST" and "/error-reports" in req.url else None)
+    page.on(
+        "request",
+        lambda req: posted_guest.append(req.url) if req.method == "POST" and "/error-reports" in req.url else None,
+    )
 
     page.fill('main form input[name="title"]', "Khách thiếu email UI-14")
     page.fill('main form textarea[name="errorDescription"]', "Thử bỏ trống email liên hệ")
@@ -117,7 +119,9 @@ def run_ui14(page, base_url, shots, tmp_dir):
     page.fill('main form input[name="senderEmail"]', "khach.duyanh@uet.demo")
     page.fill('main form input[name="title"]', guest_title)
     page.fill('main form textarea[name="errorDescription"]', "Trang tra cứu phản hồi chậm khi lọc nhiều tiêu chí.")
-    with page.expect_response(lambda r: r.request.method == "POST" and "/api/v1/error-reports" in r.url, timeout=15000) as resp:
+    with page.expect_response(
+        lambda r: r.request.method == "POST" and "/api/v1/error-reports" in r.url, timeout=15000
+    ) as resp:
         page.click('main form button[type="submit"]')
     assert resp.value.status == 200, resp.value.status
     page.wait_for_function("() => !document.querySelector('#toast').hidden", timeout=10000)
@@ -134,7 +138,9 @@ def run_ui14(page, base_url, shots, tmp_dir):
     page.fill('main form input[name="title"]', student_title)
     page.fill('main form textarea[name="errorDescription"]', "Ảnh minh họa lỗi hiển thị trên trang tổng hợp.")
     page.set_input_files('main form input[type="file"]', str(png_path))
-    with page.expect_response(lambda r: r.request.method == "POST" and "/api/v1/error-reports" in r.url, timeout=15000) as resp2:
+    with page.expect_response(
+        lambda r: r.request.method == "POST" and "/api/v1/error-reports" in r.url, timeout=15000
+    ) as resp2:
         page.click('main form button[type="submit"]')
     assert resp2.value.status == 200, resp2.value.status
     page.wait_for_function("() => !document.querySelector('#toast').hidden", timeout=10000)
@@ -183,7 +189,10 @@ def run_ui14(page, base_url, shots, tmp_dir):
     guest_row.get_by_role("button", name="Từ chối").click()
     page.wait_for_selector("dialog[open] textarea[name='reason']", timeout=10000)
     reject_requests = []
-    page.on("request", lambda req: reject_requests.append(req.url) if req.method == "POST" and "/reject" in req.url else None)
+    page.on(
+        "request",
+        lambda req: reject_requests.append(req.url) if req.method == "POST" and "/reject" in req.url else None,
+    )
     page.click("dialog[open] button[type='submit']")
     page.wait_for_timeout(250)
     assert len(reject_requests) == 0, "Empty rejection reason was not blocked!"
@@ -198,21 +207,23 @@ def run_ui14(page, base_url, shots, tmp_dir):
     )
     page.screenshot(path=str(shots / "UI-14-admin-error-reports.png"), full_page=True)
 
-    result.update({
-        "guest_email_required": guest_state["emailRequired"],
-        "guest_no_file_input": not guest_state["hasFileInput"],
-        "guest_empty_email_blocked": blocked_empty_email,
-        "guest_submit_http": resp.value.status,
-        "guest_toast": guest_toast,
-        "student_attachment_submit_http": resp2.value.status,
-        "student_toast": student_toast,
-        "admin_preview_href": preview_href,
-        "admin_download_href": download_href,
-        "admin_take_http": take_resp.value.status,
-        "admin_resolve_http": res_resp.value.status,
-        "admin_reject_empty_blocked": True,
-        "admin_reject_http": rej_resp.value.status,
-    })
+    result.update(
+        {
+            "guest_email_required": guest_state["emailRequired"],
+            "guest_no_file_input": not guest_state["hasFileInput"],
+            "guest_empty_email_blocked": blocked_empty_email,
+            "guest_submit_http": resp.value.status,
+            "guest_toast": guest_toast,
+            "student_attachment_submit_http": resp2.value.status,
+            "student_toast": student_toast,
+            "admin_preview_href": preview_href,
+            "admin_download_href": download_href,
+            "admin_take_http": take_resp.value.status,
+            "admin_resolve_http": res_resp.value.status,
+            "admin_reject_empty_blocked": True,
+            "admin_reject_http": rej_resp.value.status,
+        }
+    )
     return result
 
 
@@ -278,7 +289,9 @@ def run_ui17(page, base_url, shots, tmp_dir):
     page.wait_for_selector('main select[name="periodId"]', timeout=10000)
     page.select_option('main select[name="periodId"]', "period-results")
     page.get_by_role("button", name="Xem tổng hợp").click()
-    page.wait_for_function("() => location.hash.includes('period-results') && !document.querySelector('main .loading')", timeout=10000)
+    page.wait_for_function(
+        "() => location.hash.includes('period-results') && !document.querySelector('main .loading')", timeout=10000
+    )
     page.wait_for_selector("main svg.report-chart", timeout=10000)
 
     chart_info = page.evaluate("""() => ({
@@ -311,10 +324,15 @@ def run_ui17(page, base_url, shots, tmp_dir):
     # Finalize period -> SUMMARIZED
     page.get_by_role("button", name="Chốt tổng hợp đợt").click()
     page.wait_for_selector("dialog[open] button[type='submit']", timeout=10000)
-    with page.expect_response(lambda r: r.request.method == "POST" and "/summarize" in r.url, timeout=15000) as sum_resp:
+    with page.expect_response(
+        lambda r: r.request.method == "POST" and "/summarize" in r.url, timeout=15000
+    ) as sum_resp:
         page.click("dialog[open] button[type='submit']")
     assert sum_resp.value.status == 200
-    page.wait_for_function("() => !document.querySelector('dialog[open]') && document.querySelector('main').innerText.includes('Đã tổng hợp')", timeout=10000)
+    page.wait_for_function(
+        "() => !document.querySelector('dialog[open]') && document.querySelector('main').innerText.includes('Đã tổng hợp')",
+        timeout=10000,
+    )
     finalize_btn_after = page.get_by_role("button", name="Chốt tổng hợp đợt").count()
     page.screenshot(path=str(shots / "UI-17-summary-summarized.png"), full_page=True)
 
@@ -346,7 +364,9 @@ def run_ui18(page, base_url, shots):
     # Filter DEFENSE_SCORED
     page.select_option('main select[name="action"]', "DEFENSE_SCORED")
     page.get_by_role("button", name="Lọc").click()
-    page.wait_for_function("() => location.hash.includes('DEFENSE_SCORED') && !document.querySelector('main .loading')", timeout=10000)
+    page.wait_for_function(
+        "() => location.hash.includes('DEFENSE_SCORED') && !document.querySelector('main .loading')", timeout=10000
+    )
     page.wait_for_selector("main table tbody tr pre.audit", timeout=10000)
 
     pre_texts = page.locator("main table tbody tr pre.audit").all_inner_texts()
@@ -380,7 +400,9 @@ def main():
         tmp_dir = Path(tmp)
         with sync_playwright() as pw:
             browser = launch_browser(pw)
-            context = browser.new_context(viewport={"width": 1440, "height": 900}, locale="vi-VN", accept_downloads=True)
+            context = browser.new_context(
+                viewport={"width": 1440, "height": 900}, locale="vi-VN", accept_downloads=True
+            )
             page = context.new_page()
             rec = Recorder(page)
             try:

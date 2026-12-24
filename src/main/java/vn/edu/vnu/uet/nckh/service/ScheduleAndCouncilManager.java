@@ -2,6 +2,8 @@ package vn.edu.vnu.uet.nckh.service;
 
 import static vn.edu.vnu.uet.nckh.domain.model.Rules.*;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.nio.charset.StandardCharsets;
 import java.time.Clock;
 import java.time.LocalDateTime;
 import java.util.*;
@@ -323,7 +325,7 @@ public class ScheduleAndCouncilManager {
             payload.put("summary", metricsMap);
             payload.put("topics", topics);
             try {
-                bytes = new com.fasterxml.jackson.databind.ObjectMapper()
+                bytes = new ObjectMapper()
                         .findAndRegisterModules()
                         .writerWithDefaultPrettyPrinter()
                         .writeValueAsBytes(payload);
@@ -412,7 +414,7 @@ public class ScheduleAndCouncilManager {
                         .append(csvCell(topic.get("final_defense_score")))
                         .append('\n');
             }
-            bytes = csv.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8);
+            bytes = csv.toString().getBytes(StandardCharsets.UTF_8);
             contentType = "text/csv;charset=UTF-8";
             filename = "bao-cao-dot-" + safeCode + ".csv";
         }

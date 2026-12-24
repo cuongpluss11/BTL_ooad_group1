@@ -5,6 +5,7 @@ import static vn.edu.vnu.uet.nckh.domain.model.Rules.*;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -148,7 +149,7 @@ class NotificationSystem implements INotificationSystem {
             try {
                 email.sendEmail(toEmail.strip(), subject, content);
             } catch (RuntimeException ex) {
-                org.slf4j.LoggerFactory.getLogger(NotificationSystem.class)
+                LoggerFactory.getLogger(NotificationSystem.class)
                         .warn("Không thể gửi email phản hồi tới {}", toEmail, ex);
             }
         };

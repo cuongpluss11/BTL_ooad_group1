@@ -6,6 +6,7 @@ import java.io.IOException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
@@ -86,10 +87,10 @@ class SecurityConfig {
                         .permitAll()
                         .requestMatchers("/api/v1/auth/csrf", "/api/v1/auth/login")
                         .permitAll()
-                        .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/v1/error-reports")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/error-reports")
                         .permitAll()
                         .requestMatchers(
-                                org.springframework.http.HttpMethod.GET,
+                                HttpMethod.GET,
                                 "/api/v1/topics",
                                 "/api/v1/topics/{id}",
                                 "/api/v1/periods",
