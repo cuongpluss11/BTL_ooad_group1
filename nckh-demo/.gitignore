@@ -1,8 +1,0 @@
-target/
-.env
-.env.*
-!.env.example
-tls/
-*.log
-!evidence/**/*.log
-__pycache__/

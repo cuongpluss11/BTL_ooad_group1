@@ -1,9 +1,9 @@
 # Mã nguồn luôn dùng LF để spotless và prettier cho cùng kết quả trên Windows, macOS và Linux.
-nckh-demo/src/**/*.java text eol=lf
-nckh-demo/src/**/*.js   text eol=lf
-nckh-demo/src/**/*.css  text eol=lf
-nckh-demo/src/**/*.html text eol=lf
-nckh-demo/src/**/*.sql  text eol=lf
-nckh-demo/src/**/*.yml  text eol=lf
-nckh-demo/scripts/*     text eol=lf
-nckh-demo/pom.xml       text eol=lf
+src/**/*.java text eol=lf
+src/**/*.js   text eol=lf
+src/**/*.css  text eol=lf
+src/**/*.html text eol=lf
+src/**/*.sql  text eol=lf
+src/**/*.yml  text eol=lf
+scripts/*     text eol=lf
+pom.xml       text eol=lf
